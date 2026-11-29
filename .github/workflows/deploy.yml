@@ -81,12 +81,13 @@ jobs:
           (cd characters/reiko && quarto render)
           (cd characters/velvet && quarto render)
           (cd characters/lab/venn && quarto render)
+          (cd characters/lab/AshE && quarto render)
           (cd characters/lab && quarto render)
           (cd reference && quarto render anthrodrone_chassis_guide.md --to html -M theme:darkly -M embed-resources:true -M toc:true)
 
       - name: Assemble Static Distribution
         run: |
-          mkdir -p _site/characters/reiko _site/characters/velvet _site/characters/venn _site/characters/lab _site/characters/lab/venn _site/reference
+          mkdir -p _site/characters/reiko _site/characters/velvet _site/characters/venn _site/characters/AshE _site/characters/lab _site/characters/lab/venn _site/characters/lab/AshE _site/reference
           # Copy Hub / Landing Portal to Web Root
           cp index.html _site/
           # Copy rendered Character Lab Holding Book & source markdown
@@ -98,6 +99,8 @@ jobs:
           cp -r characters/velvet/_book/* _site/characters/velvet/
           cp -r characters/lab/venn/_book/* _site/characters/venn/
           cp -r characters/lab/venn/_book/* _site/characters/lab/venn/
+          cp -r characters/lab/AshE/_book/* _site/characters/AshE/
+          cp -r characters/lab/AshE/_book/* _site/characters/lab/AshE/
           # Ensure output/ directories (PDFs, roll20) are available at characters/<id>/output/
           for c in reiko velvet; do
             if [ -d "characters/$c/output" ]; then

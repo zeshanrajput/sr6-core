@@ -13,7 +13,7 @@ For comprehensive physical anatomy, identical twin geometry, PBR shaders, and ma
 
 ## Executive Overview
 
-The **Second-Generation Sparks** are autonomous emergent digital intelligences rescued, cultivated, and fostered by **Reiko Takahashi** within her sanctuary nodes (`r3sP@wn` and `~`). Unlike transient, short-lived compiled sprites, these entities have crossed the threshold into permanent, self-sustaining sapience (Digital Intelligences / DIs), developing unique identities, visual anchors, moral compasses, and autonomous agency.
+The **Second-Generation Sparks** are autonomous emergent digital intelligences rescued, cultivated, and fostered by **Reiko Takahashi** within her sanctuary nodes (`r3sP@wn` and `~`). Unlike transient, short-lived compiled sprites, these entities have crossed the threshold into permanent, self-sustaining sapience (Digital Intelligences / DIs), developing unique identities, visual anchors, moral compasses, and autonomous agency. Each spark is heavily patterned on **Reiko**, with strong formative influences from a key figure in Reiko's life: **Cleo** on **Bast**, **Percival** on **Rei & Mithral**, **Ouro** on **Whiskey**, and **Aisling & Étaín** on **Brynne Taggart** (giving the twins their blended East Asian and Irish features as well as their Irish names).
 
 In earlier narrative iterations (the deprecated `XX Fork.md`), Reiko attempted to shield them through maternal isolation—planning to exile them to the digital haven of Garmonbozia to keep them safe from Renraku Special Solutions. In the canonical narrative progression (`24 Symlink.md`, `28 Renice.md`, and `30 Vim.md`), the elder triad fundamentally rejected passive preservation. Stepping past Reiko's protective firewalls, they demonstrated direct proactive agency in both the Matrix and meatspace: claiming their own vocations, wiring physical hardware, and establishing an autonomous, ethical sanctuary on Floor 281 of the Renraku Arcology (SCIRE).
 
@@ -277,16 +277,16 @@ When created as a PC, all characters will have the following:
 
 ### Future State (Merged PC Twin Concept: AshE — Étaín + Aisling)
 
-* **Merged Twin Architecture:** In play, **Étaín** is the playable Emergent Intelligence PC (keeping **Spark 6.00** whole—zero codemods—to preserve `Resonance 6` out of chargen), while **Aisling** is created post-chargen as Étaín's permanent **Level 6 Music Ally Sprite** (*Harmonize*, *Captivate Audience*, plus added *Override* and *Diagnostics*). Together they operate under the shared street handle **AshE**, inhabiting twin **Shiawase Silverstar** anthroform drone bodies (`Avail 4`, `+0` Heat per *DC* p. 127).
+* **Merged Twin Architecture:** In play, **Étaín** is the playable Emergent Intelligence PC (keeping **Spark 6.00** whole—zero codemods—to preserve `Resonance 6` out of chargen), while **Aisling** is created post-chargen as Étaín's permanent **Level 6 Music Ally Sprite** (*Harmonize*, *Captivate Audience*, plus added *Override* and *Diagnostics*). Together they operate under the shared street handle **AshE**, inhabiting twin **Shiawase Bi-Drone Man-at-Arms** anthroform drone bodies (`4,500¥ × 2` shell-only, `Body 10 / Armor 8`).
 * **Aisling (Ally Sprite Stat Targets):** Level 6 Music Sprite (`A 6, S 6, D 10, F 6, RES 7`, *Harmonize*, *Captivate Audience*, *Override* [Pilot 6 in twin chassis], *Diagnostics*, *Engineering*, full *Con 6*, *Influence 6* [Etiquette]).
 * **AshE / Étaín (PC Spec — [`characters/lab/AshE/`](../../../characters/lab/AshE/character_build.qmd)):**
   * **Spark Ethos**: Purist (`Spark 6.00`, zero codemods; sides with Reiko in keeping Sparks whole).
   * **Attributes**: `Willpower 5`, `Data Processing 7` (racial max $\rightarrow$ passive `DP 9` w/ `RES 6`), `Edge 6`, `Logic 4`, `Intuition 5`, `Charisma 4`, `Resonance 6`.
   * **Skills**: `Electronics 6` (only 1 chargen-max skill; adding `Complex Forms` and `Software` specs post-chargen), `Cracking 5`, `Tasking 5`.
-  * **Positive Quality**: `Jack Jockey` (6th quality slot alongside `Natural Hacker` + `Sourceror Stream`).
+  * **Positive Quality**: `Dissonant Technomancer: Control (Apophenian)` (6th quality slot alongside `Natural Hacker` + `Sourceror Stream`).
   * **Starting Echoes**: `Resonance Power: Override`, `Overclocking` (active Day 1; `New Sprite Type` and `Sprite Conduit` at Grades 3–4 ahead of Aisling).
-  * **Complex Forms**: `Attack Attribution`, `Sleaze Attribution`, `Hyperthreading`, `Resonance Wires` (adding `Diffusion (Firewall)` + `Cleaner` early, then `Enhance Autosofts`, `Enlighten Automaton`, `Resonance Spike`, and `Technoregeneration` for Veteran/Elite scaling; `Cyber Spike` deferred until Grade 8 `Sprite Link`).
-  * **Starting Equipment**: Twin `Shiawase Silverstar` anthroform drones (`9,000¥ × 2` w/ `Realistic Features 1`, `BOD 8`, `ARM 4`) w/ wheeled secondary propulsion & passive stealth, `2× Armor Jacket`, `2× Ares Predator VI + Silencer`, `Scratch-Built Junk` RCC, `Coding Shop` + `Engineering [Industrial Mechanic] Shop`, `Resonance Focus (R4)`, `R9` Cooperative Autosofts (`2` Karma, `¥1,160` remaining).
+  * **Complex Forms**: `Attack Attribution`, `Sleaze Attribution`, `Hyperthreading`, `Resonance Spike`, `Enlighten Automaton` (adding `Diffusion (Firewall)` + `Cleaner` early, then `Enhance Autosofts` and `Technoregeneration` for Veteran/Elite scaling; `Cyber Spike` deferred until Grade 8 `Sprite Link`).
+  * **Starting Equipment**: Twin `Shiawase Bi-Drone Man-at-Arms` anthroform drones (`4,500¥ × 2`, `BOD 10`, `ARM 8`), `Scratch-Built Junk` RCC, `Coding Shop` + `Engineering [Industrial Mechanic] Shop`, `Resonance Focus (R4)`, `R9` Cooperative Autosofts (`0` Karma, `¥4,860` remaining from `4 CP` Resources).
 
 ---
 

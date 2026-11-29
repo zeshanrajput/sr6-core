@@ -1,0 +1,43 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - images/
+    - narrative/audio/
+    - output/roll20/
+    - output/pdf/
+  pre-render:
+    - uv run --directory ../../.. sr6 sync-all
+
+book:
+  title: "ASHE <LAB> // Étaín & Aisling Takahashi Character Dossier"
+  author: "AshE"
+  date: "2026-11-28"
+  chapters:
+    - index.qmd
+    - part: "Core Character"
+      chapters:
+        - core/character_build.qmd
+        - chapters/character_sheet.qmd
+        - core/character_log.qmd
+        - core/character_purchases.qmd
+        - chapters/twenty_questions.qmd
+        - chapters/narrative_outline.qmd
+    - part: "Tabletop Mechanics & Audited Interplays"
+      chapters:
+        - rules/rules_and_downtime.qmd
+    - part: "Narrative Anthology"
+      chapters:
+        - narrative/01_prelude_placeholder.md
+
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    toc: true
+    number-sections: false
+    code-copy: true
+
+execute:
+  engine: jupyter
