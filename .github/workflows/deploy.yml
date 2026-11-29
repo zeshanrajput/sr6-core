@@ -108,12 +108,14 @@ jobs:
               cp -r "characters/$c/output"/* "_site/characters/$c/output/" 2>/dev/null || true
             fi
           done
-          if [ -d "characters/lab/venn/output" ]; then
-            mkdir -p "_site/characters/venn/output" "_site/characters/lab/venn/output"
-            cp -r "characters/lab/venn/output"/* "_site/characters/venn/output/" 2>/dev/null || true
-            cp -r "characters/lab/venn/output"/* "_site/characters/lab/venn/output/" 2>/dev/null || true
-          fi
-          for c in ouro AshE mad_dalek; do
+          for c in venn AshE; do
+            if [ -d "characters/lab/$c/output" ]; then
+              mkdir -p "_site/characters/$c/output" "_site/characters/lab/$c/output"
+              cp -r "characters/lab/$c/output"/* "_site/characters/$c/output/" 2>/dev/null || true
+              cp -r "characters/lab/$c/output"/* "_site/characters/lab/$c/output/" 2>/dev/null || true
+            fi
+          done
+          for c in ouro mad_dalek; do
             if [ -d "characters/lab/$c/output" ]; then
               mkdir -p "_site/characters/lab/$c/output"
               cp -r "characters/lab/$c/output"/* "_site/characters/lab/$c/output/" 2>/dev/null || true
