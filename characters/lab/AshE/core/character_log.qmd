@@ -1,0 +1,40 @@
+# Character Career Log & Ledger
+
+```{python}
+#| echo: false
+#| include: false
+from sr6core.character.ledger import init_character, state, print_contacts_summary
+
+init_character("AshE")
+```
+
+This ledger records complete campaign mission history, Karma earned and spent, liquid Nuyen balances, Submersion progression, reputation, and contact favor progressions for **AshE** (**Étaín & Aisling Takahashi**).
+
+---
+
+## Ledger Totals
+
+* **Current Available Karma:** `{python} state['Karma']`
+* **Lifetime Karma:** `{python} state['Lifetime_Karma']`
+* **Current Nuyen:** ¥`{python} f"{state['Nuyen']:,}"`
+* **Lifetime Nuyen Earned:** ¥`{python} f"{state['Lifetime_Nuyen']:,}"`
+* **Submersion Grade:** `{python} state.get('Submersion_Grade', 2)`
+* **Resonance:** `{python} state.get('Resonance', 6)`
+* **Total Reputation:** `{python} state.get('Total_Reputation', 0)`
+
+---
+
+## Mission History
+
+| Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 0 | ¥4,860 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enlighten Automaton*, *Control/Apophenian*) |
+
+---
+
+## Contact Roster
+
+* **River People** *(NOLA MUG, Connection 7 / Loyalty 8)* — Childhood kin alongside Uncle Indo & Aunt Belle; enables MUG Decay Protocol (`-8K` $\rightarrow$ `-4K` floor on Submersions).
+* **Reiko Takahashi** *(EI Mentor & Mother, Connection 5 / Loyalty 4)* — Sanctuary founder, cooperative autosoft author, and Apophenian mentor.
+
+*(Active campaign contacts pending official table launch).*

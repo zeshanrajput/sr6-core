@@ -1,0 +1,67 @@
+# Equipment & Advancement Ledger
+
+```{python}
+#| echo: false
+#| include: false
+from sr6core.character.ledger import inc, inc_many, modifier
+```
+
+This ledger itemizes character creation hardware, twin anthroform drone chassis, Resonance data structures, cooperative autosofts, software utilities, and identities for **AshE** (**Étaín & Aisling Takahashi**).
+
+---
+
+### Twin Anthroform Drone Chassis
+
+* **2× Shiawase Bi-Drone Man-at-Arms (Medium Anthroform Drones):** *(Double Clutch, p. 117 — 9,000¥ total / 4,500¥ each)*
+  * *Stats:* Handling `3/3` | Accel `5` | Speed `5/10` | **Body `10`** | **Armor `8`** (`DR 18`, Stun `≤10` immune) | Pilot `2` | Sensor `2` | Avail `3`.
+  * *Stock Features:* Anthroform cyberlimbs (`Strength 3`), `1×` factory right-arm Standard Weapon Mount, `3×` Standard Hardpoints total, `10/10/10` mod slots (`Chassis / Powertrain / Electronics`).
+  * *Allocation:* Twin Frame A houses **Étaín** (`Override` Pilot `6` / `10` w/ Focus); Twin Frame B houses a Day-1 **Level 6 Machine Sprite** until **Aisling** bonds permanently as a Music Ally Sprite at Session 4.
+
+---
+
+### RCC, Data Structure & Workshops
+
+* **Scratch-Built Junk RCC:** *(SR6 Core, p. 267 — 1,400¥)*
+  * Device Rating `1` temporary network bridge until Submersion Grade 5 (*Living Network*) replaces it as PAN master for both twin chassis.
+* **Resonance Focus (Rating 4) Data Structure Hardware:** *(Hack & Slash, p. 71 — 20,000¥; bonded for 4 Karma)*
+  * Adds `+4` dice to Resonance-linked tests, elevating effective Resonance from `6` to `10`.
+* **Engineering [Industrial Mechanic] Shop & Toolkit:** *(5,000¥ + 500¥ = 5,500¥)*
+  * Enables 50% DIY workshop pricing (*Double Clutch*, p. 120) on all post-chargen hull modifications (`Realistic Features`, `Chameleon Coating`, `Enhanced Sensors`, `Increased Structural Integrity`, `Vector Thrust`).
+* **Coding Shop:** *(Hack & Slash, p. 56 — 500¥, Avail 4L)*
+  * Halves programming intervals for single-session source-code encoding when birthing Aisling as a permanent Ally Sprite.
+* **Hardware / Electronic Parts & Software Tags (×10):** *(1,000¥)*
+
+---
+
+### Cooperative Custom Autosofts (Rating 9 via Reiko)
+
+* **6× Rating 9 Autosofts ($6 \times 4,500¥ = 27,000¥$):**
+  * `Clearsight (R9)`
+  * `Evasion (R9)`
+  * `Maneuvering [Shiawase Man-at-Arms] (R9)`
+  * `Stealth [Shiawase Man-at-Arms] (R9)`
+  * `Targeting [Close Combat / Handheld] (R9)`
+  * `Soft Engineering [Industrial Mechanic] (R9)`
+
+---
+
+### Datasofts, Languages & Cyberprograms
+
+* **Datasofts & Linguasofts (3,350¥):**
+  * `Personal Assistant (R6)` *(600¥ — default Full Matrix Defense `+3` bought hits)*
+  * `Mapsoft (Seattle & New Orleans)` *(100¥)*
+  * `Shopsoft (Drones, Weapons, Cyberware)` *(150¥)*
+  * `Soft Language: English (R5)` *(2,500¥ — acoustic vocalization through drone diaphragms)*
+* **Cyberprograms (2,990¥):**
+  * *Basic (`240¥`):* `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`
+  * *Hacking (`1,250¥`):* `Armor`, `Directional Shield`, `Fork`, `Hitchhiker`, `Overclock`
+  * *Specialty (`1,500¥`):* `Nexus Protocol` (`1,000¥`), `P-Ice Spines` (`500¥`), `MeFeed` (`0¥`)
+
+---
+
+### Identity & Lifestyle
+
+* **Primary Fake SIN (Rating 4):** *(10,000¥)*
+* **3× Fake Licenses (Rating 4 — Drone Ops, Software, Bodyguard):** *(2,400¥)*
+* **Low Lifestyle (1 Month Prepaid):** *(SR6 Core, p. 238 — 2,000¥)*
+  * Anchored to `~` (*Kernel Panic* sanctuary node) and Seattle hardware bay.

@@ -1,0 +1,15 @@
+# Character Dossier & Fillable Sheet
+
+::: {.callout-note}
+### Character Views & Exports
+* 📄 **Official Fillable PDF Sheet**: [Download AshE_sheet.pdf](../output/pdf/AshE_sheet.pdf){.btn .btn-primary target="_blank"}
+* 🎲 **Roll20 Genesis JSON**: [ashe_roll20.json](../output/roll20/ashe_roll20.json)
+:::
+
+## Official Fillable PDF Character Sheet
+
+```{=html}
+<iframe src="../output/pdf/AshE_sheet.pdf" width="100%" height="920px" style="border: 1px solid rgba(167,139,250,0.2); border-radius: 8px;" title="AshE Fillable PDF Character Sheet">
+  <p>Your browser does not support embedded PDFs. <a href="../output/pdf/AshE_sheet.pdf" target="_blank">Download AshE_sheet.pdf</a>.</p>
+</iframe>
+```

@@ -55,6 +55,14 @@ CHARGEN_BASELINES: Dict[str, Dict[str, Any]] = {
         "Nanite_Volume": 6,
         "Total_Reputation": 0,
         "Heat": 0,
+    },
+    "ashe": {
+        "Nuyen": 4860,
+        "Karma": 0,
+        "Submersion_Grade": 2,
+        "Resonance": 6,
+        "Total_Reputation": 0,
+        "Heat": 0,
     }
 }
 

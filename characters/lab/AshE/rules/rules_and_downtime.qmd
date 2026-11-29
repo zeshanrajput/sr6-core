@@ -1,0 +1,74 @@
+# Tabletop Mechanics & Audited Interplays
+
+This chapter documents the mechanical construction, modifier stacking legality, and SR6 rules interactions for **AshE** (**Étaín & Aisling Takahashi**).
+
+```{python}
+#| echo: false
+#| include: false
+from sr6core.character.manager import CharacterManager
+
+cm = CharacterManager()
+_char = cm.get_character_data("AshE") or {}
+attrs = _char.get("attributes", {})
+identity = _char.get("identity", {})
+```
+
+::: {.callout-note icon=false}
+## 🎲 Physical Tabletop Companion Mandate
+In accordance with our tabletop doctrine, players roll physical dice at the gaming table. This chapter documents the underlying rules, citations, and stacking legality behind AshE's pools.
+
+Exported tabletop sheets and VTT payloads:
+* 📄 **[Official Fillable PDF Sheet (AshE_sheet.pdf)](../output/pdf/AshE_sheet.pdf)**
+* 🎲 **[Roll20 Genesis JSON (ashe_roll20.json)](../output/roll20/ashe_roll20.json)**
+:::
+
+---
+
+## 1. Core Mechanical Interplays
+
+### I. Emergent Intelligence (Pilot-AI) & Spark Purity (`6.00`)
+* **Source:** *Hack & Slash*, pp. 114–125.
+* **Living Persona ASDF:** Matrix attributes replace physical attributes (`Body → FW 5`, `Agility → DP 7 [max]`, `Reaction → SLE 1`, `Strength → ATK 1`). With Natural `Resonance 6`, passive Data Processing reaches **`DP 9`**.
+* **Inherent Metatype Qualities (0 Slots):** `Pilot Origins (R1)` and `Sensor Upgrade` (+1 effective Sensor when operating networked hardware).
+* **Zero Codemods:** Keeping **Spark `6.00`** intact preserves Natural `Resonance 6` from Day 1, satisfying the Resonance floor for Level 6 Ally Sprite bonding (`Aisling`) and Submersion scaling.
+
+### II. `Natural Hacker` + `Resonance Focus (R4)` Stacking
+* **Source:** *Hack & Slash*, pp. 71, 83.
+* **Effect:** `Natural Hacker` substitutes `Resonance` (`6`) for any mental attribute on Matrix actions and defense tests. Bonded `Resonance Focus (R4)` adds `+4` dice to Resonance-linked tests (**`10` effective Resonance**).
+* **Resulting Day-1 Pools:**
+  * **Threading / Electronics:** `Electronics 6 + RES 6 + Focus 4 =` **`16d6`** (`4` bought hits).
+  * **Cracking / Tasking:** `Skill 5 + RES 6 + Focus 4 =` **`15d6`**.
+  * **Full Matrix Defense:** `RES 6 + Focus 4 + FW 8 + Personal Assistant 3 + Directional Shield (DP 9) =` **`30d6`**.
+
+### III. `Sourceror Stream` + `Dissonant Technomancer: Control (Apophenian)`
+* **Source:** *Hack & Slash*, p. 131; *Shadow Cast*, pp. 84–85; *SRMG v2.4*, pp. 25, 37, 64.
+* **SRM Adjustments:** Under *SRMG v2.4* (p. 37), `Dissonant Technomancer` reduces the cost of Edge boosts and Edge actions on preferred-target tests by **`1`** (minimum cost `1`, *SRMG v2.4*, p. 25). Sprite Rep drawbacks (*H&S*, p. 76) are waived in Missions (*SRMG v2.4*, p. 64).
+* **Preferred Target (`Devices`) & Fade-Zeroing Math:**
+  * Whenever Étaín compiles a **Machine Sprite** (Day-1 twin hull pilot) or threads a complex form targeting a **Device** (*Enlighten Automaton*, *Resonance Spike* vs. device, and later *Enhance Autosofts*, *Technoregeneration*, *Diffusion [FW]* vs. device), replace 1 die with a **Wild Die** (*CRB*, p. 48) and **reduce Fade Value by the Wild Die's pip roll (`1–6`, avg `3.5`)**.
+  * Stacked with **`Sourceror`'s `-2` Fade reduction**, total Fade reduction averages **`-5.5`** (`-7` or `-8` on the exact `5`/`6` Wild Die rolls that spike hits by `+3`!).
+* **`Edge 6` Force Multiplication:** Discounting `4`-Edge boosts (`Add Edge & Explode 6s` / `Reroll Failures`) to **`3` Edge** lets AshE fire **two** exploding `22d6` device tests from a full `Edge 6` pool.
+
+### IV. `Resonance Power: Override` + `Enlighten Automaton` Scaling
+* **Source:** *Hack & Slash*, pp. 64, 68; *CRB*, p. 194.
+* **`Override` (Submersion 1):** Substitutes `Resonance` (`6`, or `10` w/ Focus) for the drone's `Pilot` rating and shifts weapon attacks to **`Targeting + Sensor`**, bypassing `Logic 4`:
+  * **Piloting:** `Autosoft 9 + RES 6 + Focus 4 + Pilot Origins 1 =` **`20d6`**.
+  * **Targeting (Day 1):** `Autosoft 9 + Sensor 3 (2 + Sensor Upgrade 1) + Pilot Origins 1 =` **`13d6`**.
+* **`Enlighten Automaton` (`2 CP` Bonus CF):** Targets any **Device** with a Pilot rating not currently jumped into (`Override` is not jumping in) and increases `Pilot` or `Sensor` **1:1 per hit**, up to **double** original rating:
+  * **Day 1 (`SEN 2`):** Doubles `Sensor 2 → 4` (`Targeting 13d6 → 15d6`).
+  * **Endgame (`Enhanced Sensors 9`):** Scales up to `+9 Sensor` (`Targeting 20d6 → 25–29d6`), powered by `Control`'s Wild Die and Fade-zeroing.
+
+### V. Twin Chassis Action Economy (`Overclocking` + Day-1 Proxy → Session 4 Aisling)
+* **Source:** *CRB*, p. 195; *Hack & Slash*, pp. 72–78; *Double Clutch*, p. 117.
+* **Day 1:** `Overclocking` (Submersion 2) gives Étaín **`5D6` Hot-Sim VR Initiative** (`2` Major Actions/turn). A compiled **Level 6 Machine Sprite** (buffed by *Control*) pilots the second `Shiawase Bi-Drone Man-at-Arms` (`Body 10 / Armor 8`, Stun `≤10` immune).
+* **Session 4 Milestone:** Submersions 3 (`New Sprite Type`) & 4 (`Sprite Conduit`) permanently bond **Aisling** as a **Music Ally Sprite** encoded with `Override` + `Overclocking`—bringing two autonomous `5D6` twin chassis (`4` Major Actions/round across the pair) plus `Harmonize` and `Captivate Audience` online.
+
+---
+
+## 2. SRM Monthly Expenses & Downtime Cadence Protocol
+
+* **Source:** *Shadowrun Missions Guide v2.4*, pp. 17–20, 59–60.
+* **MUG Decay Protocol (River People `C7 / L8`):** Submersions cost `10 + Grade - Loyalty` (`-8K` Month 1, decaying `-1` Loyalty per 2 SRMs down to `-4K` floor).
+* **Monthly Obligations (Every 2nd SRM):**
+  * **Low Lifestyle:** `¥2,000/mo` (`~` sanctuary node + Seattle hardware bay).
+  * **Hooder (Rating 3) & Working for the People (Minor Action):** **Hooder R3** requires `¥3,000` over the entire month (`¥1,000 × 3`). Because AshE runs **Working for the People** (`¥2,000` donated $\rightarrow$ **+1 Karma**) on every mission (`¥4,000` across a 2-mission month), it fully satisfies the `¥3,000/mo` Hooder obligation with **zero additional nuyen** required.
+* **DIY Workshop Upgrades (*Double Clutch*, p. 120):** All post-chargen hull mods (`Realistic Features`, `Chameleon Coating 4`, `Enhanced Sensors`, `Increased Structural Integrity`, `Vector Thrust`) use **50% DIY pricing** via AshE's `Engineering [Industrial Mechanic] Shop` (up to 3 drones per Minor Downtime Action).

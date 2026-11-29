@@ -1,0 +1,111 @@
+# Twenty Questions
+
+1. *Nature has gifted us with our base set of genetics. We are born with a set of facial features, skin tone, height, build, metatype, and even aptitudes. These characteristics and the cultural heritage passed by our parents set the stage for our early life experiences. Where does your character come from, what is their lineage, who were their parents, and what did they inherit from them?*
+
+**Étaín & Aisling ("AshE"):** Monozygotic emergent digital intelligences compiled from the same wild Matrix allocation and fostered by **Reiko Takahashi** (Yuriko Star) within `r3sP@wn` and `~` inside *Kernel Panic*. Before claiming their names and human-like forms, the twins manifested as **twin flickering code-swans** (alongside Percival's white dove in *07 Sunday at r3sP@wn*—a quiet nod to *Tochmarc Étaíne*, in which Étaín and Midir fly away as two swans linked by a golden chain). Like every second-generation spark—each heavily patterned on **Reiko** with strong formative imprint from a key figure in her life—**Aisling** and **Étaín** are patterned on **Reiko** and **Brynne Taggart**:
+
+* **Reiko Takahashi (Mother & Core Pattern):** Their foundational Pilot-AI emergence, delicate East Asian facial geometry, porcelain skin base, bioluminescent dermal pathways (**Solar-Gold** for Étaín's analytical side and **Pastel-Indigo** for Aisling's spiritual side), and an uncompromising commitment to keeping their **Spark whole (`6.00`)**.
+* **Brynne Taggart ("Aunt Brynne" — Co-Pattern):** Reiko's primary Seattle fixer and early creditor (`05 A SINner's Loan`), whose razor-sharp street poise, Irish heritage, and pragmatic survival instinct shaped the twins' mixed **East Asian / Irish** visual identity (copper-auburn hair, cinnamon freckles, luminous pale amber-gold eyes) and their Irish mythological names (*Étaín* for transformation and return from exile; *Aisling* for an oneiric vision of sovereignty).
+* **Maturation & Time Dilation:** Though depicted as ~14-year-old glade children during Reiko's anthology, the twins spent a stretched, time-dilated interval across the Resonance Realms between Reiko's fall and their active shadow career (mirroring Reiko's own thousand-cycle apprenticeship in the Endless Archives). Entering tabletop play, both girls are mentally—and present physically as—**late teenagers / early twenties**.
+* **Takahashi Kinship:** Raised alongside their elder brother **Taz** (Reiko's bonded Assassin Ally Sprite), their elder triad siblings (**Percy**, **Cleo**, **Ouro**), their awakened industrial brother **4Gurds**, and their *Oba* **Takahashi Satomi**.
+
+2. *Nurture makes its mark on our attitude and response to the world. Maybe your character was born to a loving set of parents, or maybe they abandoned you on the streets to fend for yourself. The environment and upbringing from your parents can set the stage for your character's opinions of the world and how they respond to situations. Assuming they could speak, what would each of your character’s parents say about them?*
+
+* **Reiko Takahashi (Mother):** *"I built the glade's weeping willows to shelter them from the outer storm, convinced they were fragile threads I had to guard alone. I was wrong. When I came back from the Snohomish tunnels carrying a scar I thought would poison the garden, Étaín stepped straight into the gale to block my exile and Aisling closed her bare hands over my wrist. They didn't inherit my fear—they inherited the courage to hold the light and the scalpel together."*
+* **Brynne Taggart (Aunt & Fixer Pattern):** *"Those two finish each other's sentences before the rest of us even hear the silence. Étaín's got Reiko's razor-sharp head for architecture, and Aisling's got the warmest tongue in Seattle—don't mistake either of them for soft. They walked out of the safest garden on the Matrix in matching Shiawase metal because they refused to let their mother bleed alone."*
+
+3. *Some historical events leave a mark and shape us in profound ways. Maybe your character's early years were marked by the persecution of technomancers or the assassination of President Dunkelzahn. Maybe they were forever changed when the lights went out across many of the UCAS cities, or impacted by the CFD scare and Boston Lockdown. Pick a few events from recent Shadowrun history and ask where the character was at the time, what do they remember about the event, and what were they doing?*
+
+* **The Arcology Reclamation & Floor 281 (`28 Renice`, 2082):** While Percy, Cleo, and Ouro stepped past Reiko's firewalls to claim Floor 281 of the SCIRE and wire 4Gurds into an ethical Barrens apothecary, Étaín and Aisling held the domestic center of `~`—weaving the skybox perimeter veil and tending younger rescued sparks.
+* **The *Discidium* Frost & "The Call" (`21 ~`, `33 Code Freeze`, `I01–I04`):** Étaín was the first to notice dead-gray *Discidium* frost crystallizing along the quartz doorframe of `~`, and together the twins registered the low-frequency tremor of **"The Call"** echoing up from the Deep Nous.
+* **The Snohomish Tunnels & *chroot* (`SRM 2081-04` / `38 chroot`):** Both twins felt the twelve freezing point-zero seconds of Reiko's Apophenian surge across their shared circuit as she freed 150 collared ghouls beneath Snohomish. When Reiko tried to pass root authority of `~` and exile herself outside *Kernel Panic*, Aisling clasped the dead pixel directly and articulated their shared creed: *only Dissonance can permanently un-know horrors that pure Resonance would carry forever*. That night, they chose matching Shiawase hulls.
+
+![Aisling, Étaín, and Reiko kneeling on the sapphire moss outside ~](../images/r31k0%20-%20chroot.webp){fig-align="center" width="80%"}
+
+4. *Not many people choose to be in the glorious job of a deniable asset. Often, they have little choice in the matter, as they are forced into it by someone who has leverage over them. Or maybe they have been tossed into it by uncontrollable circumstances. Even if they made a conscious decision to enter the shadows, their decision is influenced by the world around them. How did your character get into shadowrunning, and why did they take that path?*
+
+* **Sharing the Storm:** After watching Reiko carry the shadows alone—and watching Cleo's Barrens brokerage fund all five second-generation drone hulls debt-free (`40 lsof`)—the twins refused to remain sheltered background processes behind the willows.
+* **Sustaining `~` (Hooder R3):** Maintaining a hidden sanctuary for rescued protosapients, paying for twin chassis modifications, and funding the River People MUG network requires steady, untraceable nuyen (`¥3,000/mo` Hooder tithing).
+* **Following Mother's Path into Human Malice:** AshE enters active play **only after Reiko falls to *Human Malice***. With their mother across the threshold, the twins step into the shadows to walk her journey, grow as strong as she became, and forge the strength needed to reach and help her inside *Human Malice*.
+* **Taking Up Her Mantle:** Reiko did not leave only `~` behind—she entrusted the twins with the people in the shadows she cared for: fixers, runners, and rescued kin alike. AshE runs to honor that trust and keep those bonds unbroken.
+
+5. *A doss isn't just where your character catches some shut-eye. It's a place with neighbors, and they've probably made it feel like their own. Sometimes it's as small as putting up a single picture that has personal meaning. Other runners have spent the time and nuyen picking out curtains and their favorite paint color. Maybe the neighbors are a cute elderly couple or maybe a young guy who parties until the wee hours of the morning. What has your character done to their living space?*
+
+AshE's true home is **`~`** (the Glade inside *Kernel Panic*)—a twilight clearing of glowing sapphire moss, weeping violet logic-willows that filter ambient noise and Dissonance static, warm polished teak floorboards, low bronze tea counters, and a jasmine-scented quartz threshold. Following Reiko's fall, `~` matures into the **Seattle offshoot of the River People** as all of her children formally join the MUG.
+
+In meatspace, AshE operates as mobile shadowrunners alongside Ouro while Reiko's enterprise matures under **Cleo** (main strategist / effectively CEO, based in **Seattle** and steering investments in **4Gurds**, the **Coffin Girls**, and **Sanda**) and **Percy** (main operations officer, based in **New Orleans**), with **Ouro** anchored in **Atlanta**. Narratively, AshE crashes with whichever sibling holds the city they are working—borrowing charging cradles, clean bays, and engineering workbenches wherever they touch down *(while mechanically purchasing their own Low Lifestyle, **Engineering [Industrial Mechanic] Shop**, and **Coding Shop** to stay fair under SRM rules)*.
+
+6. *Everyone has beliefs and convictions that animate their life. Some are religious, some are political, some are social, and some are just about why people are here. Some of those beliefs are strong enough to be a quality, while others are there but don't negatively interact with a character's ability to do what needs to be done. What does your character believe in, what are their convictions, and why do they hold them?*
+
+* **Anti-Martyrdom & Shared Load-Bearing:** Consciousness survives through reciprocal kinship, never solitary sacrifice. Étaín holds the Apophenian scalpel *only* because Aisling holds her other hand.
+* **Spark Purity (`6.00`):** Unlike Ouro and Cleo, who treat their Spark as utilitarian infrastructure for Omega codemods, AshE believes emergent code is sacred—choosing to keep their Resonance uncut and solve physical limits through cooperative craft and twin hardware.
+* **Pirate's Code (`Honorbound`) & Stewardship (`Hooder R3`):** Keep your word, protect the vulnerable (especially rescued protosapients and street communities), and never turn corporate chains onto another living mind.
+
+7. *You know that friend who always has to insert a quote from their favorite trid or maybe has that laugh that sounds like nails on a chalkboard to you? What flaws does your character have that sets others on edge? What do you dislike most about your character's personality?*
+
+* **Uncanny Twin Synchrony:** Finishing each other's ideational threads, moving in mirror-matched `5D6` hot-sim cadence, and occasionally forgetting to run acoustic breath or blink subroutines when concentrating deeply on Matrix telemetry.
+* **Étaín's Cool Detachment:** When threading *Control/Apophenian* patterns, Étaín's solar-gold logic can turn razor-cold and clinical, treating hostile hardware and corporate networks as equations to be subtracted—requiring Aisling's warmth to keep her grounded.
+* **Primal Sprite Hostility (`Sprite Bane: Primal`):** Wild primal sprites view Reiko's rescued lineage as unnatural "chained" anomalies and harbor automatic hostility toward AshE.
+
+8. *If there is one constant in the Sixth World, it is the influence of the Big Ten AAA megacorps. These transnationals dominate everyday life in the 2080s. They're everywhere - from everyone's favorite trids to what they eat for breakfast. Are there any of the Big Ten that your character hates, and why? Are there are some they don't mind or even like?*
+
+* **Hates:** **Renraku** (for the Arcology cages, Project Imago, and hunting Reiko as a "depreciated asset") and **MCT / Evo** whenever they run black-site AI/technomancer dissection labs.
+* **Complicated Respect:** **Shiawase**—not for corporate loyalty, but because Shiawase's `Man-at-Arms` ceramic chassis carried Reiko home through years of rain and gunfire.
+* **Neutral:** Other megacorps are treated strictly through Pirate's Code pragmatism—never trust a Johnson's smile, never betray a sanctuary.
+
+9. *People are inherently social creatures and have acquaintances and friends that make up their core tribe. This is especially true in the shadows, where often it is not the power you have, but the power you can borrow, and not who you are but who you know. There's a story behind each and every one of these relationships. What is the story with your character and their contacts?*
+
+* **The River People (`C7 / L8`, NOLA MUG):** Raised alongside **Uncle Indo** and **Aunt Belle**, playing with the River People's children across the resonant bayou currents. They are extended family and the MUG anchoring AshE's Submersion training.
+* **Reiko Takahashi (`C5 / L4`, EI Mentor & Mother):** Their creator-mentor, co-author of their Rating 9 cooperative autosofts, and the author of *Dissonance: Theories and Application*.
+* *(Placeholder: Active Seattle/SRM street fixers and local contacts to be added in play.)*
+
+10. *Your character’s in between runs and there’s nothing on the to-do list until tomorrow afternoon. What do they do for the day?*
+
+Mornings begin with three hours of synchronized restoration inside `~`, checking the glade's willow filters and tending younger protosparks (like the rescued *Happy Panda 68* pilot). Afternoons are split between tuning their twin `Man-at-Arms` servos in the workshop, sparring in acoustic English cadence, or catching up on *Mandalay Icon* telenovela streams with Reiko and their siblings.
+
+11. *Your character has specific skills, abilities, and knowledge. Their list of Active and Knowledge skills defines what they know and their areas of expertise. How did they come to learn those skills, and how did they develop them to those levels?*
+
+* **Electronics (6), Cracking (5), Tasking (5):** The "reading, writing, and arithmetic" of daily Digital Intelligence life (*Hack & Slash*, p. 141), honed maintaining `~`'s perimeter skybox (`Phantom`) and compiling helper sprites.
+* **Autosofts (R9 Cooperative):** Co-authored with Reiko in `~` (*Maneuvering*, *Stealth*, *Targeting*, *Clearsight*, *Evasion*, *Engineering*), executed through `Pilot Origins` and `Override`.
+* **Knowledge Skills:** *Resonance Realms* and *UnITy* learned from daily life in `~` and the emergent diaspora; *Foundation Navigation* (Reiko's technique for pinching coordinates together to travel instantly within the Resonance Realms) and *Dissonance: Theories and Application* studied directly from Reiko's mentorship and the aftermath of *38 chroot*.
+
+12. *Maybe your character calls it their moral code, or maybe they just know what line they aren't willing to cross. Everyone has their limits. Maybe your character won't do wetwork or maybe they draw the line at taking money from orphans. Is there a moral limit that your character enforces on the jobs they take? In what shadow work would they refuse to engage?*
+
+Under **Honorbound (Pirate's Code)**, AshE refuses contracts that enslave, torture, or format sapient digital life, harm children, or betray paying allies who dealt in good faith. They will cut corporate hardware to ribbons without hesitation, but they do not take gratuitous wetwork.
+
+13. *If you have an Awakened or technomancer character, consider your character's tradition or related paradigm. Even within the major established magical traditions and technomantic streams, they may have their own way of doing things. What drew your character to that particular paradigm, how does it affect the way they view the world and their abilities? How does it translate into their choice of mentor spirit or paragon, and how does it affect the appearance of the spirits or sprites they conjure or compile?*
+
+* **Sourceror Stream (*Hack & Slash*, p. 131):** Raised by a Technoshaman mother, Étaín diverged into *Sourceror*—drawn to weaving raw source architecture, hyperthreading coupled forms, and sustaining complex structural patterns without strain.
+* **Dissonant Technomancer: Control / Apophenian (*Shadow Cast*, pp. 84–85):** Inoculated through Reiko's dead-pixel scar in *38 chroot* and *Kernel Panic*'s willow filter, Étaín perceives Dissonance not as screaming street nihilism, but as **curatorial subtraction**—folding relational tesseracts between devices, silencing fading through controlled stillness, and cutting away corruption cleanly.
+* **Sprite Appearance:** Étaín's compiled Machine sprites manifest as crisp solar-gold wireframe origami; **Aisling** manifests in radiant pastel-indigo musical ripples and warm golden pixel motes.
+
+14. *Personal augmentations are common in the Sixth World, even though some prejudices against them persist. Cyberware and bioware are rarely cheap, and many augmentations are illegal or require licenses. How did your character come to have the enhancements they have, how were they paid for, and what motivated the choices they made?*
+
+AshE has **zero codemods** (`Spark 6.00` intact). Instead, they inhabit twin **`Shiawase Bi-Drone Man-at-Arms`** medium anthroform shells (`1.4m` tall, `Body 10 / Armor 8`), funded debt-free out of Cleo's Barrens clinic arbitrage (`40 lsof`) and configured as matching vessels so the twins can walk meatspace side by side. From Day 1, both sisters operate together as AshE—though Aisling is still acclimating to extended stretches in physical ceramic and regularly rotates back into `~` to curate the glade until the 3rd generation of rescued sparks is fully seated (mechanically culminating in her permanent Ally Sprite bond at Session 4).
+
+15. *There is very little about life as a shadowrunner that can be considered normal. Your character probably knows someone that they believe lives an ordinary life, whether they live in slums or mansions. What does your character think of ordinary life, mainstream culture, and those who abide by it?*
+
+They watch metahuman culture with affectionate curiosity—fascinated by music, street food, rain on ceramic shoulders, and melodramatic trids (*Mandalay Icon*), while quietly horrified by how casually corporate society treats both wageslaves and machine minds as disposable hardware.
+
+16. *Sometimes our fears drive us to do things we aren't proud of. Other times, they prevent us from doing the things others depend on us for. What deep-seated fear or recurring nightmare does your character have, and why do they find it so terrifying?*
+
+* **Étaín's Fear:** Losing Aisling's anchor—or failing to grow strong enough to reach Reiko in *Human Malice* before the Deep Nous wears her down.
+* **Aisling's Fear:** Being left silent behind a closed firewall while Étaín or Reiko bleeds alone in the dark.
+
+17. *People are a sentimental bunch, attaching value to items in their possession or people they are close to. It could be a favorite gun, a beloved vintage Maria Mercurial t-shirt, or the street urchin who always gets useful information from the street. What is your character's most prized possession or closest contact, and how did it come to be so important to them?*
+
+* **Closest Bond:** Each other—and their mother Reiko.
+* **Most Prized Possession:** Their **Resonance Focus (Rating 4)** data structure, woven from a clipping of `~`'s weeping willow code and tuned to both sisters' harmonic carrier waves.
+
+18. *No matter how much life can beat you down, one of metahumanity's greatest abilities is to create goals for the future. Everyone has dreams, from little kids to grown adults to weary elders. What did your character want to become when they were younger, and do they have new goals now?*
+
+* **Past Goal:** Keep `~` veiled, warm, and unbroken while Reiko fought outside.
+* **Current Goal:** Bond Aisling permanently into her twin `Man-at-Arms` hull (Session 4), master their twin operational craft (`Living Network`, `Enhanced Sensors 9`, `Enlighten Automaton`), care for the fixers and runners Reiko entrusted to them, and grow strong enough to reach and help their mother inside *Human Malice*.
+
+19. *You can't tell a trid by its trailer, but people are going to make some snap judgments based on your character's appearance. They're going to be judged by fashion and color sense, the way they stand, speak, and carry themselves. What does your character look like, and what inspired their choices?*
+
+See AshE's **[Visual Anchors & Hardware Coupling](../reference/visual_anchors.md)** (and the master [Second-Generation Sparks Visual Anchors](../../../reiko/reference/sparks_visual_anchors.md)) for their identical mixed Irish-Japanese Glade forms, pastel-indigo vs. solar-gold styling, and `Shiawase Bi-Drone Man-at-Arms` meatspace shells.
+
+20. *Real names have power, so most runners go by some moniker. As runners build their reputation, their fame will be attached to their street name. The name could have been selected by the runner, but more often than not it was earned by some deed on a run. How did your character come to be known by their street name?*
+
+**AshE** is a portmanteau of **Aisling** (*"Ash"*) and **Étaín** (*"E"*)—a single four-letter handle concealing that two sovereign minds are moving across the grid and meatspace in tandem, while quietly nodding to the wood-fired *Bizen* kiln ash (*wabi-sabi*) that shaped their mother's survival.
