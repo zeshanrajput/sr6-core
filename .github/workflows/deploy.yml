@@ -98,7 +98,8 @@ jobs:
           cp -r characters/reiko/_book/* _site/characters/reiko/
           cp -r characters/velvet/_book/* _site/characters/velvet/
           cp -r characters/lab/venn/_book/* _site/characters/venn/
-          cp -r characters/lab/venn/_book/* _site/characters/lab/venn/
+          mkdir -p _site/characters/lab/venn
+          rsync -a --exclude='narrative/audio' characters/lab/venn/_book/ _site/characters/lab/venn/
           cp -r characters/lab/AshE/_book/* _site/characters/AshE/
           cp -r characters/lab/AshE/_book/* _site/characters/lab/AshE/
           # Ensure output/ directories (PDFs, roll20) are available at characters/<id>/output/
@@ -132,14 +133,18 @@ jobs:
             mkdir -p "_site/characters/venn/narrative/audio"
             cp -r characters/lab/venn/narrative/audio/* "_site/characters/venn/narrative/audio/" 2>/dev/null || true
           fi
-          # Legacy alias copies for backward compatibility
-          cp -r _site/characters/reiko _site/characters/yuriko
-          cp -r _site/characters/venn _site/characters/union
+          # Legacy alias redirects (avoid duplicating ~1+ GB of audio/media assets)
+          mkdir -p _site/characters/yuriko _site/characters/union
+          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../reiko/"><link rel="canonical" href="../reiko/"></head><body><a href="../reiko/">Redirecting to Reiko...</a></body></html>\n' > _site/characters/yuriko/index.html
+          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../venn/"><link rel="canonical" href="../venn/"></head><body><a href="../venn/">Redirecting to Venn...</a></body></html>\n' > _site/characters/union/index.html
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      - name: Wait for Artifact Indexing
+        run: sleep 10
 
       - name: Deploy to GitHub Pages
         id: deployment
