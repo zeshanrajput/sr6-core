@@ -158,6 +158,8 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             stun_bonus += 1
     phys_boxes = 8 + ((bod + 1) // 2) + monad_toughness
     stun_boxes = 8 + ((wil + 1) // 2) + monad_toughness + stun_bonus
+    fw_for_cm = int(asdf.get("firewall", bod))
+    matrix_boxes = 8 + ((fw_for_cm + 1) // 2) if is_ai else stun_boxes
 
     # Derived Pools (using buffed attributes)
     composure = buffed_wil + buffed_cha
@@ -959,6 +961,8 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             "base_body": aug_profile.get("base_body", v_bod),
             "armor": aug_profile.get("augmented_armor", v_arm),
             "base_armor": aug_profile.get("base_armor", v_arm),
+            "chassis_armor": aug_profile.get("chassis_armor", aug_profile.get("base_armor", v_arm)),
+            "shield_dr": aug_profile.get("shield_dr", 0),
             "pilot": aug_profile.get("inhabited_pilot", pil),
             "base_pilot": aug_profile.get("base_pilot", pil),
             "sensor": aug_profile.get("augmented_sensor", sen),
@@ -1368,7 +1372,8 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             "physical_defense": phys_defense_pool,
             "defense_rating": total_dr,
             "physical_boxes": phys_boxes,
-            "stun_boxes": stun_boxes
+            "stun_boxes": stun_boxes,
+            "matrix_boxes": matrix_boxes
         },
         "matrix": {
             "asdf": asdf,

@@ -65,14 +65,16 @@ assign("Lifetime_Nuyen", 90000)
   * **Clearsight (R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
   * **Close Combat (R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
   * Engineering (1, R9) `{python} inc('Nuyen', -4500)`
-  * **Evasion (R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Evasion (Shiawase Man-at-Arms, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Evasion (Hawker-Siddley Bat, R9)** `{python} inc('Karma', -1)`
   * Knowledge `{python} inc('Nuyen', -1500)` `{python} knowledge_skill('Knowledge Autosoft (Base Template)', rating=3, notes='Base Knowledge Autosoft template (Double Clutch p. 145): used to program derivative Rating 3 knowsofts (8h, 1 Karma each)')`
   * Language (1, R5) `{python} inc('Nuyen', -2500)` `{python} knowledge_skill('Language Autosoft (1, R5 — Base Template)', rating=5, notes='Base Language Autosoft template (Rating 5): used to program derivative Rating 5 linguasofts (8h, 1 Karma each)')`
-  * **Maneuvering (1, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Maneuvering (Shiawase Man-at-Arms, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Maneuvering (Hawker-Siddley Bat, R9)** `{python} inc('Karma', -1)`
   * Navigation (R9) `{python} inc('Nuyen', -4500)`
   * Performance (R9) `{python} inc('Nuyen', -4500)`
-  * **Stealth (1, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
-  * **Targeting (1, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Stealth (Shiawase Man-at-Arms, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Targeting (Crimson Wasp, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
   * **Tracking (R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
 * Knowsofts
   * Japanese Cultural Etiquette (R3) `{python} inc('Nuyen', -1500)` `{python} knowledge_skill('Japanese Cultural Etiquette', rating=3, notes='Rating 3 Knowsoft: Corporate hierarchy, bowing registers, formal tea hospitality')`
@@ -117,10 +119,12 @@ Software with karma costs have been learned via the **Software Emulator** echo.
 * Hawker-Siddley Bat #1 *(SRM 2081-04 Advancement)* `{python} inc('Nuyen', -5500)`
   * Weapon Mount - Small x3 (stock Standard Hardpoint split into 2x Small + 1 free Small Hardpoint from BOD 4; 0 Chassis slots, DC pp. 124, 142-143, DIY 50%) `{python} inc('Nuyen', -750 * 3)`
   * Crimson Wasp x3 (1 with Internal Smartgun; link-fired laser array) `{python} inc('Nuyen', -1500 * 3 - 500)`
+  * Enhanced Sensors 9 (Base 3 -> 9; 4 ratings covered by Santa's Present [SMH 2081-01], 2 ratings DIY 50%, DC p. 142; 6/6 Electronics slots via 2 Powertrain + 2 Chassis shifts) `{python} inc('Nuyen', -5000)`
 
 * Hawker-Siddley Bat #2 *(CMP 2083-08 Advancement)* `{python} inc('Nuyen', -5500)`
   * Weapon Mount - Small x3 (stock Standard Hardpoint split into 2x Small + 1 free Small Hardpoint from BOD 4; 0 Chassis slots, DC pp. 124, 142-143, DIY 50%) `{python} inc('Nuyen', -750 * 3)`
   * Crimson Wasp x3 (1 with Internal Smartgun; link-fired laser array) `{python} inc('Nuyen', -1500 * 3 - 500)`
+  * Enhanced Sensors 4 (Base 3 -> 4; 1 rating DIY 50% [SMH 2081-01], DC p. 142) `{python} inc('Nuyen', -2500)`
 
 * Shiawase Man-At-Arms `{python} inc('Nuyen', -4500*.9)`
   * Weapon Mount - Small x2 (splits stock Standard Hardpoint into 2 Small Hardpoints per DC p. 124) `{python} inc('Nuyen', -1500 * 2 / 2)`
@@ -207,6 +211,13 @@ Under *Double Clutch* p. 123–124, the Man-At-Arms receives 3 free Standard Har
   * Delivered in a carved wooden box upon an orange ribbon and velvet pillow, 
   * Accompanied by a letter from Sigrûn and Crown Princess Emma (*"Sometimes a fighter becomes a princess. Sometimes one becomes a knight. Welcome to the order of the Lion of the United Netherlands."*). 
   * Commemorates the defense of Noordeinde Palace in The Hague; held in sanctuary as sovereign diplomatic regalia.
+* **Kringle Clan Armor** *(SMH 2081-01 Mission Loot — Gifted by Mary/Kris Kringle)*
+  * Jacket (DR +3, Capacity 9, Electrochromic modification permanently set to mimic a Santa Suit, Cold Resistance 2)
+  * Stocking Cap (Helmet, DR +1, Capacity 2, Cumulative, Electrochromic modification permanently set to mimic a Santa Hat)
+* **K. Rampus Arctic Expedition Kit** *(SMH 2081-01 Mission Gear — Handed out by K. Rampus)*
+  * S/K Cold-Suit (DR +0, Cold Resistance 2, Capacity 4, +1 Edge to Outdoors [Cold Weather] tests; cannot be worn over or under any other armor)
+  * Parachute (Wireless Bonus: +1 Edge to Athletics [Free Fall] tests)
+  * Snowshoes (eliminates Hobbled status condition when moving through snow)
 * **Mandalay Icon Telenovela Archives & Production Vault** *(CMP 2083-07 Mission Data)*
   * Complete digital archive of Mandalay Icon's hit telenovela series (Seasons 1–3, unreleased Season 1.5 fan-edit cut, raw camera angles, and unredacted production outtakes; liberated during the station broadcast intrusion).
 * **Burmese Local-Code Virtual T-Shirts** *(CMP 2083-07 Glade Asset)*

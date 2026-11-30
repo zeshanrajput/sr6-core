@@ -113,7 +113,7 @@ To protect living campaign integrity while maintaining sovereign narrative agenc
   * The nursery in `~` houses five active second-generation sparks with distinct operational specializations ([Sparks Lore][sparks]) plus ~36 infant sparks/protosparks in the glade. All five second-generation physical drone hulls are now funded debt-free via **4Gurds'** management profits ([Ch 40][ch-40]).
   * Deep sibling kinship active with **Indomitable Will** (who has rekindled his relationship with Reiko's core-sister **Belle Endo**) and the **Mississippi Renovation Host** ([Ch 21][ch-21], [Ch 33][ch-33]).
 * **Potential Future Threads:**
-  * **The Fledging Quartet Finale (Percy's Physical Horizon):** With Aisling & Étaín's matching Shiawase hulls ([Ch 38][ch-38]), Ouro's Skill Driver surgery ([Ch 39][ch-39]), and Cleo's *Evo Orderly* + Brynne Apprentice Fixer internship + 4Gurds brood funding ([Ch 40][ch-40]) complete, **Percy** steps into his unmasked **Ares Combat MAID Troll** (`"I am what I am"`, *Firewall Fortress*) alongside 4Gurds on Floor 281 (Ch. 41).
+  * **The Fledging Quartet Finale (Percy's Physical Horizon):** With Aisling & Étaín's matching Shiawase hulls ([Ch 38][ch-38]), Ouro's Skill Driver surgery ([Ch 39][ch-39]), and Cleo's *Evo Orderly* + Brynne Apprentice Fixer internship + 4Gurds brood funding ([Ch 40][ch-40]) complete, and Percy's fast-clock young-adult growth glimpsed in [Ch 41][ch-41], **Percy** steps into his unmasked **Ares Combat MAID Troll** (`"I am what I am"`, *Firewall Fortress*) alongside 4Gurds on Floor 281 (Ch. 42).
   * **The Pharmaforge Migration:** Helping **4Gurds** route its massive, 60-ton physical industrial synthesis pipelines through encrypted sub-sprawl channels to evade Knight Errant corporate seizures.
   * **The First Flight of Percy:** Elder spark Percy turns Floor 281's salvaged ruins into an autonomous street-clinic apothecary, standing unmasked in broad daylight (`Firewall Fortress`) so Reiko learns she no longer needs to bleed in the doorway.
   * **The Breakout of Aisling:** Aisling challenges Reiko's protective quarantine protocols, demanding the right to dive deep resonance corridors unbuffered by maternal supervision.
@@ -174,7 +174,7 @@ To protect living campaign integrity while maintaining sovereign narrative agenc
 * **Potential Future Threads:**
   * **The Confession in the Rain:** Breaking through the autonomic excuse to reunite with and express authentic devotion to Brynne Taggart without biological mimicry (within Tier 2 campaign-canon bounds in *Commencement*).
   * **The Mirror in the Glass:** Reiko loses a metahuman she cares about and struggles to mourn authentically in front of her peers without biological tears.
-  * **The Unhidden Clinic (Ch. 41–42 Horizon):** Inspired by **Percy's** unmasked *Nissan Oni* (`"I am what I am"`) and **Belle's** recognition of the *Triple Braid* as *The Unspoken Design*, Reiko sheds Renraku audit shame completely and plants an open *Living Host* practice rather than hiding in the dark.
+  * **The Unhidden Clinic (Ch. 42–43 Horizon):** Inspired by **Percy's** unmasked *Ares Combat MAID Troll* (`"I am what I am"`) and **Belle's** recognition of the *Triple Braid* as *The Unspoken Design*, Reiko sheds Renraku audit shame completely and plants an open *Living Host* practice rather than hiding in the dark.
 
 ---
 
@@ -204,7 +204,7 @@ To protect living campaign integrity while maintaining sovereign narrative agenc
     * *The Tabletop Sword of Damocles:* Every time Reiko activates a Dissonant ability at the physical table, she rolls Composure (`Dead Pixel Erosion`, currently **9d6**, Gear 1 [1/2 sessions]). A Glitch ends her shadowrunner career on the spot—pivoting cleanly into her calling.
     * *The Lucifer Morningstar (Healer) Apotheosis — Two on Two (Peer, Not Avatar):* Having cured self-exile at the Glade ([Ch 38][ch-38]), transmuted Gold dissociation and Martyrdom into **Clinical Composure** and **Chiyo's Filter** ([Ch 39][ch-39]), and admitted to Cleo that every erosion tick is the ache of hearing the abandoned beg for help while keeping her ambition small and honest ([Ch 40][ch-40]), Reiko steps into *Human Malice* intending only to open a quiet Rating 10 *Living Host* clinic and bounded safe containment sink. On the far threshold, **Apophenian** reveals he was never recruiting an avatar—standing alone for connection against **Morphinae** and **Erisian**, he was forging a **peer** to make it **two on two** (*"not a god—yet"*).
     * *The Succession Arc:* Her grown, physically anchored children (**Ouro, Cleo, Percy, Aisling, Étaín**—all five hulls now funded via **4Gurds'** profits in [Ch 40][ch-40]) peacefully inherit root access to `~` and the Oracle data structure (`Commencement`), crossing an ocean later not to rescue a self-destructive martyr, but to visit her frontier clinic and engineer the two-way bridge home.
-  * *Campaign Pacing Projection:* With `9` Karma banked post-CMP 2083-08, `57` Karma remains toward the `66`-Karma Submersion 10 / Resonance 10 horizon while her remaining narrative arc (`41+ outlines.md`) locks in **Percy** (Ch. 41) and **Indomitable Will & Belle** (Ch. 42).
+  * *Campaign Pacing Projection:* Following `SMH 2081-01` and [Ch 41][ch-41], her remaining narrative arc (`42+ outlines.md`) locks in **Percy** (Ch. 42) and **Indomitable Will & Belle** (Ch. 43) ahead of the Submersion 10 / Resonance 10 horizon.
 * **Data Structure Attunement:** Strictly respects single-slot attunement rule (*per the SRM Guide*); Reiko can only use one structure at a time.
   * Resonance Focus: Built into Reiko's Man-At-Arms drone-body. What she uses 99.9% of the time.
   * Oracle: Built into `~`. Reiko can use this by leaving her Man-At-Arms body and returning to `~`. Her children can also use this on her behalf (and will ultimately receive its root keys at Submersion 10).
@@ -213,7 +213,7 @@ To protect living campaign integrity while maintaining sovereign narrative agenc
 
 ## VII. Post-Session Story Queue (Immediate Candidates)
 
-*(Upcoming **Chapters 41–42 & Endgame** blueprints are staged in `narrative/41+ outlines.md`.)*
+*(Upcoming **Chapters 42–43 & Endgame** blueprints are staged in `narrative/42+ outlines.md`.)*
 
 1. **Future Thread — *"The Thirteenth Dose (The Biolink & The Glass Tiger)"*:**
 
@@ -317,4 +317,5 @@ To protect living campaign integrity while maintaining sovereign narrative agenc
 [ch-38]: ../narrative/38%20chroot.md
 [ch-39]: ../narrative/39%20modprobe.md
 [ch-40]: ../narrative/40%20lsof.md
+[ch-41]: ../narrative/41%20Snowflake.md
 [lore-megacorps]: ../../../reference/megacorps_power_plays.md

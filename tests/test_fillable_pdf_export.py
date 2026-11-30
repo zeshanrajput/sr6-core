@@ -72,7 +72,21 @@ def test_fillable_pdf_template_repairs_and_reiko_fields(char_manager, tmp_path):
     assert "22/20/17/12" in values["Primary Ranged Stats"]
     assert "DV 3P" in values["Primary Melee Stats"]
     assert values["Armor"] != values["Vehicle Armor"]
-    assert values["Vehicle Armor"] == "8(12)"
+    assert values["Vehicle Armor"] == "8 (+4 Shd)"
+    assert "Chassis Armor (DR +8)" in values["Armor"]
+    assert "Wrist Shield" in values["Armor"]
+    assert "Matrix CM 13" in values["Misc"]
+    assert "CM 13" in values["Devices/DR"]
+    assert "M-TOC II (Edge/+1 Smartgun AR)" in values["Devices/DR"]
+    assert "Personal Assistant (R6)" in (
+        values.get("Programs 1", "") + values.get("Programs 2", "") +
+        values.get("Programs 3", "") + values.get("Programs 4", "") +
+        values.get("Gear", "")
+    )
+    assert "Biotech (Autosoft R9)" in values["Skills"]
+    assert "Base Template" not in values["Skills"]
+    assert "Realistic Features 4" in values["Augmentations"]
+    assert "Hydrocarbon Fuel Converter (RP)" in values["Augmentations"]
 
     # All 10 multi-row boxes must have PDF_TX_FIELD_IS_MULTILINE enabled
     for field_name in MULTILINE_FIELDS:
@@ -81,8 +95,12 @@ def test_fillable_pdf_template_repairs_and_reiko_fields(char_manager, tmp_path):
 
     # Reiko dossier accuracy
     assert values["MagicResonance"] == "9(13)"
-    assert values["Karma"] == "0"
-    assert values["Total Karma"] == "343"
+    assert int(values["Karma"]) == int(data["identity"]["karma"])
+    assert int(values["Total Karma"]) == int(data["identity"]["lifetime_karma"])
+    assert "Cleaner [Persona]" in values["Spells/Preparations/Rituals/Complex Forms"]
+    assert "Cyber Spike [Persona (Cyberware)]" in values["Spells/Preparations/Rituals/Complex Forms"]
+    assert "Maneuvering (Hawker-Siddley Bat)" in values["Skills"]
+    assert "Evasion (Hawker-Siddley Bat)" in values["Skills"]
     assert values["Vehicle"] == "Shiawase Man-at-Arms"
     assert values["Pilot"] == "2(10)"
     assert "Syntax Error" in values["Adept Powers or Other Abilities"]

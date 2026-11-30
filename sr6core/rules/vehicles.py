@@ -274,6 +274,8 @@ def parse_vehicle_modifications(drone_dict: Dict[str, Any], char_data: Optional[
         "augmented_body": aug_body,
         "inhabited_body": inhabited_body,
         "base_armor": armor,
+        "chassis_armor": effective_base_armor if (is_anthro and char_data) else (armor + armor_bonus),
+        "shield_dr": shield_dr,
         "augmented_armor": aug_armor,
         "base_pilot": pilot,
         "inhabited_pilot": inhabited_pilot,
