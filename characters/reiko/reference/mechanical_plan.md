@@ -55,8 +55,6 @@ Because post-apotheosis advancement is gated by **three independent finite resou
 | **K1** | **Natural Resonance `9 -> 10`** | Attribute | 50 Karma | Between runs | **Apex Resonance Capstone.** Pushes all Matrix pools to **18d6+** (*Natural Hacker*), Fading Resistance to **16d6**, `Override` Pilot to **10**, ASDF arrays, and unlocks **Submersion Grade 10 (*Living Host*)** in Tracker 1. |
 | **K2+** | **Natural Resonance `10 -> 11+`** *(Scaling)* | Attribute | **55K, 60K, …** *(New Rating × 5)* | Between runs | Scales all Resonance-linked Matrix, Tasking, and `Override` Pilot pools and unlocks **Submersion Grades 11–18 (*Matrix Attribute Upgrades*)** in Tracker 1. |
 
-*(Note: Derivative Bat autosofts `Maneuvering (Bat) R9` and `Stealth (Bat) R9` require **2 Karma** total alongside their Software Tags in Tracker 3, `N1`.)*
-
 ---
 
 ### Tracker 3: Nuyen & DIY Hardware Queue (Minor Actions)
@@ -65,7 +63,7 @@ Because post-apotheosis advancement is gated by **three independent finite resou
 
 | Priority | Hardware / Software Target | Source / Book | Cost (DIY / Retail) | Slots & Tactical Role |
 | :---: | :--- | :--- | :---: | :--- |
-| **N1** | **Software Tags (×2–4) & Derivative Bat Autosofts** | *H&S* 43 / *CRB* 201 | **¥200–¥400**<br>+ **2 Karma** *(12h/soft via Software Emulator)* | Chained to `DroneMaster` (`DP 4`) to share **`Maneuvering (Bat) R9`** (`1K`), **`Stealth (Bat) R9`** (`1K`), `Evasion R9`, existing `Targeting (Crimson Wasp) R9`, `Clearsight R9`, plus optional `Swarm`/`Smartsoft`. |
+| **N1** | **Software Tags (×2–4)** *(Optional RCC Slot Tags)* | *H&S* 43 / *CRB* 201 | **¥200–¥400** | Derivative Bat autosofts (**`Evasion (Hawker-Siddley Bat, R9)`**, **`Maneuvering (Hawker-Siddley Bat, R9)`**, **`Stealth (Hawker-Siddley Bat, R9)`**) are **COMPLETE**. Optional tags chain to `DroneMaster` (`DP 4`) alongside `Targeting (Crimson Wasp) R9`, `Clearsight R9`, and `Swarm`/`Smartsoft`. |
 | **N2** | **Bat #2 Sensor Package Completion (`Enhanced Sensors R4 -> R9`, `+5` ranks)** | *DC* p. 142 | **¥12,500 DIY remaining**<br>*(¥2,500 DIY/rating × 5 ratings; Bat #1 `R9` complete & Bat #2 `R4` installed post-**SMH 2081-01**)* | Raises Bat #2's Sensors from `4` to `9` (matching Bat #1's `R9`), pushing its link-fired `Targeting (9) + Sensors (9)` attack pool from `14d6` to **`18d6`** (`+1d6` w/ `Take Aim`). **Slot Allocation (`Bod 4` = 4 base Electronics slots):** Install 4 ranks in Electronics (`4/4`), then convert **2 Powertrain slots** (`2:1` $\rightarrow$ +1 Electronics) and **2 Chassis slots** (`2:1` $\rightarrow$ +1 Electronics) for **`6/6` Electronics slots**. |
 
 *(Ongoing Consumables: Replenish spare non-rechargeable laser battery packs at **¥100** each as needed.)*
