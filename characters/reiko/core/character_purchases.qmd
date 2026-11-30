@@ -23,7 +23,7 @@ assign("Lifetime_Nuyen", 90000)
 * Lightning Breath / Mega Lightning Breath / Giga Lightning Breath — Tesla Coil (Straight / Wobbly / Sweeping) *(housed in Right Synthetic Cyberarm)*
 * Glitter Grenades x10 `{python} inc('Nuyen', -1000)`
 * Drone Martial Arts (Vehicle Ramming w/ Ram Plate - Shiawase Man-at-Arms)
-  * *Attack Rating:* 33 passive / 39 sustained (Maneuvering 7 + Sensors 11 passive / 17 Enlighten Automaton + Ram Plate Body 15; Close Range 33 (39) / — / — / — / —)
+  * *Attack Rating:* 36 passive / 42 sustained (Pilot 10 [Override: RES 9 + Designer 1] + Sensors 11 passive / 17 Enlighten Automaton + Ram Plate Body 15; Close Range 36 (42) / — / — / — / —)
   * *Damage:* 8P base (MAA Body 15 / 2 rounded up, +1 per current Speed Interval)
   * *Test:* Piloting + Reaction vs. Defense (CRB p. 201; -1 Threshold via Pilot Origins)
   * *Recoil / Self-Damage:* **Reduced by Ram Plate** (DC p. 144; CRB p. 201): Moves blowback damage to **BOD/8 (vehicles)** and **BOD/16 (non-vehicles)**.
@@ -74,6 +74,7 @@ assign("Lifetime_Nuyen", 90000)
   * Navigation (R9) `{python} inc('Nuyen', -4500)`
   * Performance (R9) `{python} inc('Nuyen', -4500)`
   * **Stealth (Shiawase Man-at-Arms, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
+  * **Stealth (Hawker-Siddley Bat, R9)** `{python} inc('Karma', -1)`
   * **Targeting (Crimson Wasp, R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
   * **Tracking (R9)** `{python} inc_many(('Nuyen', -4500),('Karma', -1))`
 * Knowsofts

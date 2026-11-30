@@ -8,7 +8,7 @@ identity:
   gender: DIVERSE
   age: ~ 10
   system: shadowrun6e
-  karma: 16
+  karma: 15
   lifetime_karma: 361
   nuyen: 1775.0
   lifetime_nuyen: 540400
@@ -348,12 +348,11 @@ contacts:
     connection: 7
     loyalty: 4
     favors: 0
-    type: NOLA Technomancer Network / MUG
+    type: NOLA Emergent Group / MUG
     region: GEN
     types:
     - Matrix
-    - Law Enforcement
-    types_str: Matrix, Law Enforcement
+    types_str: Matrix
     description: Character Creation
     notes: Character Creation
     history:
@@ -1768,19 +1767,18 @@ contacts:
     - 'SMH 2081-01 Drek the Halls (Met: C6 L1, +1 FP)'
 reputation:
   Vory: 2
-  Seattle: 7
-  AMS: 2
+  Seattle: 15
+  Amsterdam: 3
   Kentucky: 3
-  Amsterdam: 1
   Mercenary: 3
-  NOLA: 11
+  Kozlowski Family: 8
   UNL: 2
-  Southeast Asia: 4
+  Southeast Asia: 6
+  Riverboat Alliance: 1
+  Epoch: 0
+  League of Laveau: 3
   DW: 2
-  Kozlowski Family: 2
-  SEA: 10
   Aurelian: 1
-  Epoch: -1
 total_reputation: 49
 drones:
 - name: MCT Gnat
@@ -2038,14 +2036,15 @@ weapons:
       9. Damage: 2P (Blades) / 3S (Clubs).'
   - name: Drone Martial Arts
     damage: 8P
-    attack_rating: 33 (39)/-/-/-/-
+    attack_rating: 36 (42)/-/-/-/-
     category: close_combat
     is_melee: true
+    precomputed_ar: true
     skill: piloting
     notes: CRB p. 201 / DC p. 144. Vehicle Ramming w/ Ram Plate (Shiawase Man-at-Arms).
       Attack roll is a Piloting test (Maneuvering 7 + Pilot/RES vs. Defense, -1 Threshold
-      via Pilot Origins). AR = Piloting (7) + Sensors (11 passive / 17 Enlightened)
-      + Ram Plate Body (15) = 33 (39). Base DV = BOD/2 rounded up (Body 15 / 2 = 8P)
+      via Pilot Origins). AR = Pilot (10) + Sensors (11 passive / 17 Enlightened)
+      + Ram Plate Body (15) = 36 (42). Base DV = BOD/2 rounded up (Body 15 / 2 = 8P)
       + 1 per Speed Interval. Ram Plate moves blowback damage to BOD/8 (vehicles)
       and BOD/16 (non-vehicles).
 armors: []
@@ -2123,6 +2122,11 @@ gear:
   category: Autosoft
   notes: Rating 9 Autosoft (always slotted via Living Persona / Software Emulator).
 - name: Stealth (Shiawase Man-at-Arms, R9)
+  rating: 9
+  qty: 1
+  category: Autosoft
+  notes: Rating 9 Autosoft (learned via Software Emulator Echo, 1 Karma; always slotted).
+- name: Stealth (Hawker-Siddley Bat, R9)
   rating: 9
   qty: 1
   category: Autosoft
