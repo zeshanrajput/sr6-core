@@ -25,22 +25,7 @@ Each of the first four chapters (**The Fledging Quartet**, Ch. 38–41) pairs on
 
 ---
 
-## Chapter 42: "I Am What I Am" (Percy)
-
-* **Ontological Turn:** **Turn 1B (Floor 281 Stands on Its Own Without a Bleeding Shield)** + **The Unhidden *Living Host* Blueprint**.
-* **Thematic Core:** Refusing camouflage; transforming the *Centurion* from a reactive shield into an unhidden builder and public witness—and handing Reiko the final blueprint for her *Living Host*.
-* **Setting:** Floor 281 of the SCIRE—surrounded by 4Gurds' humming sixty-ton stainless steel vessels, hand-soldered copper grounding wire, and blue fiber-tape.
-
-### Scene Blueprint
-
-1. **The Prototype in the Ruins:** Open on Percy doing physical, load-bearing work alongside **4Gurds**—no elegance, no stealth, just load-bearing iron. Watching Percy, 4Gurds, and the street-clinic distribution pipelines in action, Reiko recognizes what her children actually built here: they took a floor of **DEUS's old corporate slaughterhouse** and turned it into an **autonomous, self-sustaining apothecary** that heals the Barrens—proving once and for all that they no longer need her to stand in the doorway and bleed for them.
-2. **The Critique of Camouflage:** Reiko catches herself worrying aloud about how Percy will stay *hidden* once he leaves `~` for the Seattle grid. Percy pushes back cleanly: Reiko spent a decade running silent, wearing *Realistic Features 4*, and hiding behind an eleven-year-old girl's smile, and the dark still found her anyway.
-3. **The Unhidden Choice:** Percy unveils his chosen physical body: a **Ares Combat MAID Troll**—and explicitly specifies **no further Realistic Features**. No synthetic dermis, no fake warmth, no polite human mask. When Reiko hesitates (remembering how violently Seattle treats obvious machines), Percy answers with unadorned gravity: **"I am what I am."**
-4. **The *Firewall Fortress* & *Living Host* Mirror:** Mechanically and philosophically, this locks in Percy's **Firewall Fortress** (`[Shadow Cast, Page 77]`) identity—the guardian who *cannot* run silent, who wants every predator on the grid to see him standing in broad daylight so they hit his armor instead of the patients behind him. Looking at Percy standing proud and unmasked inside a rehabilitated house of horrors, Reiko gets the final architectural blueprint for her own calling: **when she steps into *Human Malice*, she won't crawl in running silent. Like Percy, she will plant an unhidden, Rating 10 *Living Host* clinic right in the middle of the dark and open the doors.**
-
----
-
-## Chapter 43: The Unspoken Design (Indomitable Will & Belle)
+## Chapter 42: The Unspoken Design (Indomitable Will & Belle)
 
 * **Ontological Turn:** **Turn 2 (Establish Why *Only* Reiko Can Do It)** + **Passing the Godparent Mantle**.
 * **Thematic Core:** Closing Reiko's oldest peer bond while answering the final theological question—why every scar across thirty chapters was building the one bridge between the Endless Archives and the Pit.

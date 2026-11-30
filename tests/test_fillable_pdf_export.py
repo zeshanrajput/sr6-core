@@ -80,13 +80,23 @@ def test_fillable_pdf_template_repairs_and_reiko_fields(char_manager, tmp_path):
     assert "M-TOC II (Edge/+1 Smartgun AR)" in values["Devices/DR"]
     assert "Personal Assistant (R6)" in (
         values.get("Programs 1", "") + values.get("Programs 2", "") +
-        values.get("Programs 3", "") + values.get("Programs 4", "") +
-        values.get("Gear", "")
+        values.get("Programs 3", "") + values.get("Programs 4", "")
     )
-    assert "Biotech (Autosoft R9)" in values["Skills"]
-    assert "Base Template" not in values["Skills"]
+    skills_flat = " ".join(values["Skills"].split())
+    assert "Autosofts (R9):" in skills_flat
+    assert "Biotech" in skills_flat
+    assert "Evasion (Man-at-Arms, Bat)" in skills_flat
+    assert "Maneuvering (Man-at-Arms, Bat)" in skills_flat
+    assert "Language Autosofts:" in skills_flat
+    assert "Knowledge Autosofts:" in skills_flat
+    assert "Base Template" not in skills_flat
+    assert "Biotech (R9)" not in values["Gear"]
+    assert "Personal Assistant (R6)" not in values["Gear"]
     assert "Realistic Features 4" in values["Augmentations"]
     assert "Hydrocarbon Fuel Converter (RP)" in values["Augmentations"]
+    assert "Drone Martial Arts | DV 8P | AR 36(42)/-/-/-/-" in values["Melee Weapons"]
+    assert "Emergent Group" in values["Contacts"]
+    assert "NOLA:" not in values["Reputation"]
 
     # All 10 multi-row boxes must have PDF_TX_FIELD_IS_MULTILINE enabled
     for field_name in MULTILINE_FIELDS:
@@ -98,9 +108,8 @@ def test_fillable_pdf_template_repairs_and_reiko_fields(char_manager, tmp_path):
     assert int(values["Karma"]) == int(data["identity"]["karma"])
     assert int(values["Total Karma"]) == int(data["identity"]["lifetime_karma"])
     assert "Cleaner [Persona]" in values["Spells/Preparations/Rituals/Complex Forms"]
-    assert "Cyber Spike [Persona (Cyberware)]" in values["Spells/Preparations/Rituals/Complex Forms"]
-    assert "Maneuvering (Hawker-Siddley Bat)" in values["Skills"]
-    assert "Evasion (Hawker-Siddley Bat)" in values["Skills"]
+    assert "Diffusion [Device/Persona/Host] | FV 4 | Sustained" in values["Spells/Preparations/Rituals/Complex Forms"]
+    assert "Cyber Spike [Persona (Cyberware)] | FV Hits | Instant" in values["Spells/Preparations/Rituals/Complex Forms"]
     assert values["Vehicle"] == "Shiawase Man-at-Arms"
     assert values["Pilot"] == "2(10)"
     assert "Syntax Error" in values["Adept Powers or Other Abilities"]

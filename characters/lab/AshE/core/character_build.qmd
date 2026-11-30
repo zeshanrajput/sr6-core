@@ -25,10 +25,6 @@ This build is incubating in the **[Character Lab](../../index.html)** (Taxonomy:
 * 🎲 **Roll20 Genesis JSON**: [Download Roll20 JSON](../output/roll20/ashe_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payload)*
 :::
 
-This page tracks the character creation process for **AshE** (**Takahashi Étaín & Aisling**)—with her twin **Aisling** modeled as Étaín's post-chargen **Music Ally Sprite**—built using the Point Buy system (*Sixth World Companion*, pp. 28–30) and the Digital Intelligence and Codesmithing rules (*Hack & Slash*, pp. 114–128).
-
-> **Lab Template Relationship:** Étaín (+ Aisling) is the **Spark Purist Twin Pair** fork of the [Takahashi Second-Generation Sparks Template](../../sparks_template.md). Unlike Ouro, Étaín sides with Reiko in keeping her **Spark whole (6.00)**—forgoing all codemods to preserve **Resonance 6** on Day 1 and dedicating her resources to twin **Shiawase Bi-Drone Man-at-Arms** anthroform bodies (`4,500¥ × 2`, `Body 10 / Armor 8`, *Double Clutch* p. 117) for herself and Aisling.
-
 ```{python}
 #| echo: false
 #| include: false
@@ -74,14 +70,25 @@ def inc_many(*pairs):
 from sr6core.character.ledger import complex_form, echo, language, modifier, knowledge_skill
 ```
 
+---
+
+## Step 1: Define Your Role and History
+
+* **Primary Role**: **Technology Specialist / Street Samurai** — Resonance-first Matrix veil & cracking specialist (*Étaín*) paired with autonomous dual anthroform drone combatant bodies (*2× Shiawase Bi-Drone Man-at-Arms*, `Body 10 / Armor 8`, *Double Clutch* p. 117), joined at Session 4 by her twin **Aisling** as a **Level 6 Music Ally Sprite**.
+* **Character History**: See **[Twenty Questions](../chapters/twenty_questions.qmd)** for Étaín & Aisling's complete background, twin-swan origin, Resonance Realm time dilation, and *River People* MUG history.
+* **System & Template**: Built using the Point Buy system (*Sixth World Companion*, pp. 28–30) and the Digital Intelligence and Codesmithing rules (*Hack & Slash*, pp. 114–128).
+* **Lab Template Relationship**: Étaín (+ Aisling) is the **Spark Purist Twin Pair** fork of the [Takahashi Second-Generation Sparks Template](../../sparks_template.md). Unlike Ouro, Étaín sides with Reiko in keeping her **Spark whole (6.00)**—forgoing all codemods to preserve **Resonance 6** on Day 1.
+
+---
+
+## Step 2: Point Buy
+
 Shadowrunners are built with **100 Character Points (CP)** and gain **50 points of customization Karma** (*6WC*, p. 28).
 
 * `{python} assign('Character_Points', 100)`
 * `{python} assign('Karma', 50)`
 
----
-
-## 1. Choose Your Metatype/Metavariant
+### 2a) Choose Your Metatype/Metavariant
 
 * **Metatype**: **AI / Pilot AI** (*Hack & Slash*, p. 114) `{python} inc('Karma', 0)`
 * **Digital Intelligence Trait**: Living Persona Matrix attributes replace physical attributes (*Hack & Slash*, pp. 114–120):
@@ -96,19 +103,16 @@ Shadowrunners are built with **100 Character Points (CP)** and gain **50 points 
   * Charisma: Base 1, Racial Max 5
 * **Inherent Virtual Life Form Qualities** (*Hack & Slash*, p. 114):
   * **Pilot Origins (Rating 1)**: Inherent metatype trait (kept at baseline R1 so it does not consume a chargen quality slot).
-  * **Sensor Upgrade**: Inherent metatype trait enhancing sensory processing telemetry.
+  * **Sensor Upgrade**: Inherent metatype trait enhancing sensory processing telemetry (`+1 Sensor` on inhabited chassis).
+* **Spark Integrity (Zero Codemods)**: Initial Spark **6.00**, Total Spark Loss **0.00** (`{python} round(Spark, 2)` remaining). Keeping **Spark 6.00** intact preserves **Natural Resonance 6** at chargen—satisfying the Resonance prerequisite to birth **Aisling** as a **Level 6 Ally Sprite** post-chargen.
 
----
-
-## 2. Choose Mundane, Awakened, or Emerged
+### 2b) Choose Mundane, Awakened, or Emerged
 
 * **Emerged (Technomancer)**: `{python} inc('Character_Points', -10)`
 * Technomancers start with `{python} assign('Resonance', 1)`.
 * Unlocks access to complex forms (up to $\text{Resonance} \times 2 = 12$), purchasable at 2 CP or 5 Karma each (*6WC*, p. 29).
 
----
-
-## 3. Purchase Special / Metatype Adjustment Points with CP
+### 2c) Purchase Special / Metatype Adjustment Points with CP
 
 * All characters start with 1 Edge: `{python} inc('Edge', 1)`
 * All characters start with 1 metatype adjustment point for free: `{python} inc('Resonance', 1)` (Resonance 1 $\rightarrow$ 2)
@@ -117,9 +121,7 @@ Shadowrunners are built with **100 Character Points (CP)** and gain **50 points 
   * 4 points to Resonance: `{python} inc('Resonance', 4)` : `{python} inc('Character_Points', -16)` (Resonance 2 $\rightarrow$ 6, unreduced)
 * Total CP spent on Special Adjustments: **36 CP** (9 points $\times$ 4 CP; $\le 12$-point *6WC* cap).
 
----
-
-## 4. Purchase Attributes with CP
+### 2d) Purchase Attributes with CP
 
 All Matrix and mental attributes start at minimum 1:
 
@@ -133,9 +135,11 @@ All Matrix and mental attributes start at minimum 1:
 * `{python} assign('Charisma', 1)`
 
 All characters receive 4 attribute points for free (*6WC*, p. 29):
+
 * `{python} inc('Data_Processing', 4)` (Data Processing 1 $\rightarrow$ 5)
 
 Purchase 20 additional attribute points for 2 CP each (20 points max, 40 CP):
+
 * `{python} inc('Firewall', 4)` : `{python} inc('Character_Points', -8)` (Firewall 1 $\rightarrow$ 5)
 * `{python} inc('Data_Processing', 2)` : `{python} inc('Character_Points', -4)` (Data Processing 5 $\rightarrow$ 7)
 * `{python} inc('Willpower', 4)` : `{python} inc('Character_Points', -8)` (Willpower 1 $\rightarrow$ 5)
@@ -150,53 +154,6 @@ Total CP spent on Attributes: **40 CP** (20 points $\times$ 2 CP).
 * **Chargen Max Constraint**: Only **one** attribute (**Data Processing 7**) is at its racial maximum during chargen (*SR6 CRB* p. 66 compliant).
 :::
 
----
-
-## 5. Purchase Skills with CP
-
-Per *Hack & Slash* ("Actions in the Foundation", p. 141; "Operating in the Realms", p. 158), all Digital Intelligences share the foundational skills of daily Matrix life (`Electronics`, `Cracking`). Under *6WC* p. 29 and *CRB* p. 65, only **one** skill may start at the chargen maximum of Rating 6 without *Aptitude*: Étaín maxes **Electronics 6** (meeting the Level 6 Ally Sprite source-code threshold and *Infusion* tests), leaving **Cracking 5** and **Tasking 5**.
-
-All characters start with 12 skill points for free (*6WC*, p. 29):
-* `{python} inc('Electronics', 6)` (Base 0 $\rightarrow$ 6)
-* `{python} inc('Cracking', 5)` (Base 0 $\rightarrow$ 5)
-* `{python} inc('Tasking', 1)` (Base 0 $\rightarrow$ 1)
-
-Additional skill points cost 2 CP each:
-* `{python} inc('Tasking', 4)` : `{python} inc('Character_Points', -8)` (Tasking 1 $\rightarrow$ 5)
-
-Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
-
----
-
-## 6. Purchase Resources with CP
-
-* All characters start with `{python} assign('Nuyen', 10000)` (10,000¥ free).
-* Purchase **4 CP of resources** at 20,000¥ per CP (*6WC*, p. 29):
-  * `{python} inc_many(('Nuyen', 80000), ('Character_Points', -4))` (90,000¥ resource budget; 0 Karma converted to nuyen)
-
----
-
-## 7. Character Points (CP) Balance Verification
-
-| Step | Allocation | CP Spent | Remaining CP |
-|:---|:---|:---:|:---:|
-| **Starting Pool** | Base CP (*6WC*, p. 28) | — | 100 |
-| **Step 2** | Emerged (Technomancer) | 10 | 90 |
-| **Step 3** | Special Adjustments (Edge +5, Resonance +4) | 36 | 54 |
-| **Step 4** | Attributes (20 bought points @ 2 CP) | 40 | 14 |
-| **Step 5** | Skills (4 bought points @ 2 CP: Electronics 6, Cracking 5, Tasking 5) | 8 | 6 |
-| **Step 6** | Resources (4 CP @ 20,000¥ = 90,000¥) | 4 | 2 |
-| **Step 7** | Bonus Complex Form (*Enlighten Automaton*, 2 CP) | 2 | **0** |
-
-::: {.callout-tip title="Character Points Allocation Complete: 0 CP Remaining"}
-* **All `100 CP` allocated** (`Edge 6`, `Resonance 6`, `Data Processing 7`, `Electronics 6`, `¥90,000` Resources, 5th CF `Enlighten Automaton`).
-* **Remaining Post-Step-6 Buffers:** **`0 Karma`** carried into play (0 Karma converted to nuyen) and **`¥4,860`** starting pocket cash *(already compliant with the `≤5,000¥` starting cash cap!)*.
-:::
-
----
-
-## 8. Summary of Attributes and Skills
-
 | Attributes | Current Value | Notes |
 |:---|:---:|:---|
 | Firewall (Body) | `{python} Firewall` | Boosted via *Infusion (Firewall)* in play |
@@ -210,23 +167,46 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
 | Edge | `{python} Edge` | Tactical rerolls and Matrix Edge |
 | Resonance | `{python} Resonance` | Full unreduced Spark 6.00 (**10 effective** w/ R4 Focus) |
 
+### 2e) Purchase Skills with CP
+
+Per *Hack & Slash* ("Actions in the Foundation", p. 141; "Operating in the Realms", p. 158), all Digital Intelligences share the foundational skills of daily Matrix life (`Electronics`, `Cracking`). Under *6WC* p. 29 and *CRB* p. 65, only **one** skill may start at the chargen maximum of Rating 6 without *Aptitude*: Étaín maxes **Electronics 6** (meeting the Level 6 Ally Sprite source-code threshold and *Infusion* tests), leaving **Cracking 5** and **Tasking 5**.
+
+All characters start with 12 skill points for free (*6WC*, p. 29):
+* `{python} inc('Electronics', 6)` (Base 0 $\rightarrow$ 6)
+* `{python} inc('Cracking', 5)` (Base 0 $\rightarrow$ 5)
+* `{python} inc('Tasking', 1)` (Base 0 $\rightarrow$ 1)
+
+Additional skill points cost 2 CP each:
+* `{python} inc('Tasking', 4)` : `{python} inc('Character_Points', -8)` (Tasking 1 $\rightarrow$ 5)
+
+Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
+
 | Skills | Current Value | Notes |
 |:---|:---:|:---|
 | Electronics | `{python} Electronics` | Only chargen-max skill (6); Software coding & *Infusion* |
 | Cracking | `{python} Cracking` | Hacking, stealth, and direct-connection exploits |
 | Tasking | `{python} Tasking` | Compiling & Registering (*Aisling* & companion sprites) |
 
+### 2f) Purchasing Resources with CP
+
+* All characters start with `{python} assign('Nuyen', 10000)` (10,000¥ free).
+* Purchase **4 CP of resources** at 20,000¥ per CP (*6WC*, p. 29):
+  * `{python} inc_many(('Nuyen', 80000), ('Character_Points', -4))` (90,000¥ resource budget; 0 Karma converted to nuyen)
+* The final **2 CP** remaining are spent on a 5th Complex Form (*Enlighten Automaton*, *6WC* p. 29; recorded under Complex Forms in Step 4).
+
+| Step | Allocation | CP Spent | Remaining CP |
+|:---|:---|:---:|:---:|
+| **Starting Pool** | Base CP (*6WC*, p. 28) | — | 100 |
+| **Step 2b** | Emerged (Technomancer) | 10 | 90 |
+| **Step 2c** | Special Adjustments (Edge +5, Resonance +4) | 36 | 54 |
+| **Step 2d** | Attributes (20 bought points @ 2 CP) | 40 | 14 |
+| **Step 2e** | Skills (4 bought points @ 2 CP: Electronics 6, Cracking 5, Tasking 5) | 8 | 6 |
+| **Step 2f** | Resources (4 CP @ 20,000¥ = 90,000¥) | 4 | 2 |
+| **Step 4 (Bonus CF)** | Bonus Complex Form (*Enlighten Automaton*, 2 CP) | 2 | **0** |
+
 ---
 
-## 9. Spark Integrity (Zero Codemods)
-
-* Initial Spark: **6.00**
-* Total Spark Loss: **0.00** (`{python} round(Spark, 2)` remaining)
-* **Design Mandate:** Étaín and Aisling refuse to fracture their emergent Resonance code with Omega codemods. Keeping **Spark 6.00** intact preserves **Natural Resonance 6** at chargen—satisfying the Resonance prerequisite to birth **Aisling** as a **Level 6 Ally Sprite** as soon as post-chargen Karma and the *Software* specialization are secured.
-
----
-
-## 10. Qualities & Customization Karma (50 Karma Budget)
+## Step 3: Select Qualities
 
 ### Qualities Selection (6-Slot Legal)
 
@@ -239,7 +219,7 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
     * *Preferred Target: Devices.* Edge boosts and actions cost 1 less (min 1) on Matrix actions or complex forms targeting devices; replaces 1 die with a Wild Die and reduces fading by the Wild Die roll when compiling Machine sprites or threading device-targeted complex forms (stacking with *Sourceror* `-2` Fade). Narrative bridge to Reiko's curatorial Apophenian arc (*38 chroot*).
 * **Negative Qualities (3):**
   * **Hooder (Rating 3)** (*6WC*, p. 137): `{python} inc('Karma', 15)`
-    * ¥3,000/month community tithing toward `~`; funds *Work for the People* (+1 Karma/month).
+    * ¥3,000/month community tithing toward `~`; covered by *Work for the People* (+1 Karma/month).
   * **Sprite Bane (Primal)** (*CRB*, p. 77): `{python} inc('Karma', 12)`
     * Primal sprites harbor deep hostility toward Reiko's rescued lineage.
   * **Honorbound (Pirate's Code)** (*CRB*, pp. 76–77): `{python} inc('Karma', 10)`
@@ -254,7 +234,7 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
 
 ---
 
-## 11. Submersion, MUG Affiliation, Foci, and Complex Forms
+## Step 4: Spend Customization Karma
 
 ### Matrix User Group (MUG): River People
 
@@ -276,9 +256,7 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
   * `{python} modifier("Resonance Focus", "attribute:resonance", 4, type="focus", rule_anchor="rules/rules_matrix.html#foci", notes="+4 dice to tests using RES")`
   * Elevates Étaín's effective Resonance dice pool from 6 to **10**.
 
-### Complex Forms (Karma Purchases)
-
-Because Complex Forms (`5K`), Specializations (`5K`), and Focus bonding (`4K`) cost the **exact same Karma post-chargen** (unlike Qualities at 2×, Attributes, or Submersions), chargen Karma prioritizes Qualities and Submersions first, while the remaining customization Karma covers Day-1 operational Complex Forms and the Resonance Focus (deferring *Electronics Spec: Complex Forms* and *Infusion* until Mission 1 / Submersion 4):
+### Complex Forms (Karma + Remaining 2 CP)
 
 * **Attack Attribution** (*Hack & Slash*, pp. 62–63): `{python} inc('Karma', -5)` `{python} complex_form('Attack Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Attack attribute equal to hits on Electronics + RES test.')`
 * **Sleaze Attribution** (*Hack & Slash*, pp. 66–67): `{python} inc('Karma', -5)` `{python} complex_form('Sleaze Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Sleaze attribute equal to hits on Electronics + RES test.')`
@@ -288,15 +266,14 @@ Because Complex Forms (`5K`), Specializations (`5K`), and Focus bonding (`4K`) c
 
 ---
 
-## 12. Equipment, Twin Drone Chassis, and Software (90,000¥ Budget)
+## Step 5: Buy Gear
 
 ### 1. Twin Anthroform Chassis Pair: 2× Shiawase Bi-Drone Man-at-Arms (*Double Clutch*, p. 117)
 
 * **2× Shiawase Bi-Drone Man-at-Arms Medium Anthro Drones** (`4,500¥ × 2` = **9,000¥**): `{python} inc('Nuyen', -9000)`
-  * *Handling*: 3/3 | *Accel*: 5 | *Speed*: 5/10 | *Body*: 10 | *Armor*: 8 | *Pilot*: 2 | *Sensor*: 2 | *Avail*: 3
+  * *Handling*: 3/3 | *Accel*: 5 | *Speed*: 5/10 | *Body*: 10 | *Armor*: 8 | *Pilot*: 2 | *Sensor*: 2 (`3` w/ *Sensor Upgrade*) | *Avail*: 3
   * *Stock Features*: `Anthroform cyberlimbs (Strength 3)`, `1× Standard Weapon Mount` (right arm), `3×` Standard Hardpoints total (`10/10/10` mod slots), stock **Body 10 / Armor 8** (`DR 18`, Stun `≤10` immune Day 1).
-  * One frame houses **Étaín**; the identical twin frame houses **Aisling**—piloted on **Day 1** by a compiled **Level 6 Machine Sprite** (`15d6` Tasking + *Control* Wild Die; `Override` Pilot 6, `Engineering/Gunnery 12d6`, `Diagnostics`, `Stability`) for immediate two-body map Force Multiplication, then piloted permanently by **Aisling** via *Override* once bonded as a Music Ally Sprite at Session 4!
-  * *(Chargen chassis modifications—`Wheeled`, `Passive Stealth`, `Realistic Features`, etc.—left unallocated pending nuyen reassessment.)*
+  * One frame houses **Étaín**; the identical twin frame houses **Aisling**—piloted on **Day 1** by a compiled **Level 6 Machine Sprite** (`15d6` Tasking + *Control* Wild Die; `Override` Pilot 6, `Engineering/Gunnery 12d6`, `Diagnostics`, `Stability`) for immediate two-body map Force Multiplication, then piloted permanently by **Aisling** via *Override* once bonded as a Music Ally Sprite at Session 4.
 
 ### 2. RCC, Data Structure & Workshops
 
@@ -332,7 +309,9 @@ Because Complex Forms (`5K`), Specializations (`5K`), and Focus bonding (`4K`) c
 
 ---
 
-## 13. Contacts Allocation (24 Points Available)
+## Step 6: Finishing Steps
+
+### 6a) Contacts
 
 Starting contact points equal $\text{Charisma} \times 6 = 4 \times 6 = \mathbf{24\text{ Points}}$ (*CRB*, p. 66):
 
@@ -342,9 +321,7 @@ Starting contact points equal $\text{Charisma} \times 6 = 4 \times 6 = \mathbf{2
 
 Total Contact Points Remaining: `{python} Contact_Points`
 
----
-
-## 14. Languages & Knowledge Skills
+### 6b) Knowledge and Language Skills
 
 *Free Knowledge Skills equal Logic (`4`) per CRB p. 66:*
 
@@ -357,7 +334,38 @@ Total Contact Points Remaining: `{python} Contact_Points`
 
 ---
 
-## 15. Final Totals & Verification
+## Final Calculations
+
+### Attack Rating
+
+| Attack / Mode | Formula | Starting AR | Notes |
+|:---|:---|:---:|:---|
+| **Drone Ramming** (*CRB*, p. 201) | `Piloting (Override) + Sensor` | **9** *(**13** w/ Focus)* | Base `Override` Pilot `6` (`10` w/ R4 Focus) + `Sensor 3` (`2` stock + `1` *Sensor Upgrade*); deals `5P` (`Body/2`, `+1` per Speed Interval). Scales with *Enlighten Automaton* and N1 *Ram Plate* (`+Body 10`). |
+
+### Defense Rating
+
+| Form | Formula | Defense Rating | Notes |
+|:---|:---|:---:|:---|
+| **Living Persona (Matrix)** | `DP + FW` | **12** *(**14** passive w/ RES 6)* | `Data Processing 7` (`9` passive w/ `RES 6`) + `Firewall 5`; further boosted by *Infusion (Firewall/DP)* and *Directional Shield*. |
+| **Shiawase Bi-Drone Man-at-Arms** | `BOD + ARM` | **18** | `Body 10 + Armor 8` (Stun `≤10` immune Day 1). |
+
+### Initiative
+
+* **Hot-Sim VR Initiative**: `(DP + INT) + 4D6 + Overclocking (+1D6)` = **`12 + 5D6`** *(**`14 + 5D6`** with passive `DP 9` from `RES 6`)* — **2 Major Actions/turn** from Day 1.
+
+### Attribute-Only Tests
+
+* **Composure (`WIL + CHA`)**: `5 + 4` = **`9d6`**
+* **Judge Intentions (`WIL + INT`)**: `5 + 5` = **`10d6`**
+* **Memory (`LOG + INT`)**: `4 + 5` = **`9d6`**
+* **Lift/Carry (`BOD + WIL`)**: *(using drone's `BOD 10`)* `10 + 5` = **`15d6`**
+
+### Starting Values
+
+* **Karma**: **`{python} Karma`** *(0 Karma carried into play; 0 Karma converted to nuyen)*
+* **Nuyen**: **¥`{python} f"{Nuyen:,}"`** *($\le 5,000¥$ starting cash cap compliant)*
+
+### Verification & Starting Operational Pools
 
 | Metric | Final Value | Target / Rules Limit | Status |
 |:---|:---:|:---:|:---:|
@@ -370,14 +378,11 @@ Total Contact Points Remaining: `{python} Contact_Points`
 | **Customization Karma** | `{python} Karma` | 0 Karma carried into play (`0K` converted) | **Rules Legal (<= 5)** |
 | **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`4,860¥` remaining) | **Rules Legal** |
 
-## Starting Operational Pools
-
 * **Astral**: 0d6 (Mundane / Digital Intelligence)
 * **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(Passive `DP 9` via `DP 7 + RES 6`)*
 * **Physical**: Piloting (*Override*: Autosoft 9 + RES 6 + Focus 4 + Pilot Origins 1) = **20d6** | Targeting (*Override*: Autosoft 9 + Sensor 3 + Pilot Origins 1) = **13d6** *(across twin `Shiawase Bi-Drone Man-at-Arms` chassis)*
 * **Social**: Étaín Unaugmented: `CHA (4)` = **4d6** *(unlocked in Session 4 when Aisling bonds; Aisling's non-Resonance `Con`/`Influence` pools are `Level × 2`, scaling to `12d6` at L6, while Resonance-linked tests like `Captivate Audience` use `Level + RES` = `13d6` at L6)*
-* **Defense**: RES (6) + Focus (4) + FW (8) + Personal Assistant (3) + Directional Shield (DP:9) = **30d6** Matrix Defense | Twin `Body 10 / Armor 8` (`DR 18`, Stun `≤10` immune Day 1)
-* **Initiative**: 5d6 (Hot-Sim VR w/ Day-1 *Overclocking*; **2 Major Actions/turn** immediately)
+* **Matrix Defense**: RES (6) + Focus (4) + FW (8) + Personal Assistant (3) + Directional Shield (DP:9) = **30d6**
 * **Edge Engine**: Resonance Edge accumulation & *Control (Apophenian)* `-1` Edge cost vs. devices
 
 ---
@@ -395,7 +400,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
   * **Physical**: Piloting **20d6** *(no Teamwork—each twin pilots her own Man-at-Arms independently)* | Targeting **13d6** *(+ Aisling operating her twin Man-at-Arms independently at `5D6`!)*
   * **Social**: **6d6** (`Aisling Con/Influence 3 + Level 3` [`Level × 2`]; **7d6** on Resonance-linked `Captivate Audience` [`Con 3 + RES 4`], + `RF 1` disguise; scales to `12d6` / `13d6` at Aisling L6)
   * **Defense**: 30d6 Matrix / `2× Body 10 / Armor 8` twin chassis + `Chameleon Coating 4`
-  * **Initiative**: 5d6 Hot-Sim VR (**×2 twin bodies = 4 Major Actions/round across the pair!**)
+  * **Initiative**: `12 + 5D6` Hot-Sim VR (**×2 twin bodies = 4 Major Actions/round across the pair!**)
   * **Edge Engine**: Resonance Edge + *Control (Apophenian)* `-1` Edge cost vs. devices
   * **Bonus TEK**: +310
   * **Key Unlocks**: Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY

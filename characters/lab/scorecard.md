@@ -11,7 +11,7 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 | Character | Status & Archetype | Planes<br>(D1 → S4) | OBS (0–20)<br>(D1 → S4) | Day-1 TEK (KER) | Session-4 TEK (KER) | Session-4 Mulligan Gate Highlights (+28K / +30,000¥) | Resource Audit |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
 | **Takahashi Ouroboros** (`ouro`) | `<LAB>` AI-Pilot Technomancer | **3/4 → 3/4** | **15 → 15** | **2,282** (22.82x) | **2,532** (25.32x, +250k) | Level 1 Machine Ally Sprite, Electronics Spec (16d6), Living & Transcendent Network, Diffusion (FW) + Cleaner, Sensor 9 + Chameleon 4 + Wheeled DIY | **PASS** (`4K`, `¥410`) |
-| **AshE (Étaín & Aisling)** (`AshE`) | `<LAB>` AI-Pilot Technomancer (Twin PC + Ally Sprite) | **3/4 → 3/4** | **16 → 15** | **2,124** (21.24x) | **2,434** (24.34x, +310k) | Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY | **PASS** (`0K`, `¥4,860`) |
+| **AshE (Étaín & Aisling)** (`AshE`) | `<LAB>` AI-Pilot Technomancer (Twin PC + Ally Sprite) | **1/4 → 3/4** | **8 → 15** | **2,124** (21.24x) | **2,434** (24.34x, +310k) | Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY | **PASS** (`0K`, `¥4,860`) |
 | **Venn (Nathan & Veronica)** (`venn`) | `<LAB>` Monad Street Samurai / Operative | **3/4 → 3/4** | **14 → 14** | **1,960** (19.6x) | **2,125** (21.25x, +165k) | Streetdoc 1:7,000¥ conversion (+¥105k), Alphaware Cyberarm Essence recovery, Tae Kwon Do + Kick Attack, Firearms R6, Defense Floor 9d6, Fake SIN R4 | **PASS** (`3K`, `¥570`) |
 | **MAD Dalek** (`mad_dalek`) | `<LAB>` Mystic Adept Decker | **4/4 → 4/4** | **17 → 17** | **1,756** (17.56x) | **1,861** (18.61x, +105k) | Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Force 4 Sorcery Qi Focus (14d6 Spellcasting / 19d6 Drain), ¥21.6k banked toward Power Focus R3 | **PASS** (`5K`, `¥3,575`) |
 | **Velvet** (`velvet`) | `ACTIVE` Mystic Adept Face / Shaman | **2/4 → 2/4** | **13 → 13** | **1,653** (16.53x) | **1,698** (16.98x, +45k) | Baseline +28 Karma / +30,000¥ advancement projection | **PASS** (`0K`, `¥4,025`) |
@@ -24,7 +24,7 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 | Character | Astral | Matrix | Physical | Social | Def | Act | Edge | Soak | Sustain | Force | Perm | Burst | **OBS** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Takahashi Ouroboros** | 0d6 (0) | 15d6 (3) | 21d6 (3) | 10d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ | **15 / 20** |
-| **AshE (Étaín & Aisling)** | 0d6 (0) | 16d6 (3) | 20d6 (3) | 13d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **16 / 20** |
+| **AshE (Étaín & Aisling)** | 0d6 (0) | 12d6 (2) | 1d6 (0) | 4d6 (0) | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | **8 / 20** |
 | **Venn (Nathan & Veronica)** | 0d6 (0) | 14d6 (3) | 16d6 (3) | 10d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | **14 / 20** |
 | **MAD Dalek** | 17d6 (3) | 20d6 (3) | 8d6 (2) | 8d6 (2) | ✅ | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | **17 / 20** |
 | **Velvet** | 15d6 (3) | 0d6 (0) | 4d6 (0) | 24d6 (3) | ✅ | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | **13 / 20** |
