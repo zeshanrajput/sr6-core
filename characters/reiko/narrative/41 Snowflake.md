@@ -47,3 +47,5 @@ Reiko shifted the canvas sack on her shoulder—heavy with silk from the Kowloon
 They reached the corner and stopped across from Brynne's apartment building. Percy looked back down the quiet street they had walked, where a single set of footprints trailed through the snow. *I wish you Christmas joy, Mother,* he sent, warm indigo threading his signal. He leaned down and pressed a kiss to her cheek—and Reiko pulled the boundary thin enough to feel it, a cool brush of winter static against her skin. *You should know, Santa decorated `~`. The tree, the garlands, the works. Étaín is putting the finishing touches on a "roast"—a knowledge autosoft compiling the sensory experiences of the top five hundred roasted turkey recipes from the 2070s. When you come home, we'll open presents together.*
 
 Reiko ducked her head, a quiet laugh catching in her chest as she grinned in disbelief. *I suppose I'm not the only one with a few last secrets,* she threaded. *Merry Christmas, Percival. I'll be home in just a little bit.*
+
+![Reiko reaching up to touch Percival's AR projection under the bakery awning](../images/r31k0%20-%20snowflake.webp)
