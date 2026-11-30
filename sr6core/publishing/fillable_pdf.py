@@ -241,8 +241,13 @@ def _sort_vehicles(vehicles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return sorted(vehicles, key=_tier)
 
 
-def _build_skills_text(skills: List[Dict[str, Any]], knowledge_skills: List[Dict[str, Any]]) -> str:
-    """Format active skills (with specializations) and knowledge/language skills for Page 1."""
+def _build_skills_text(
+    skills: List[Dict[str, Any]],
+    knowledge_skills: List[Dict[str, Any]],
+    autosofts_gear: Optional[List[Dict[str, Any]]] = None,
+    is_ai: bool = False,
+) -> str:
+    """Format active skills (with specializations), active autosoft skills, and knowledge/language skills for Page 1."""
     lines: List[str] = []
     for sk in skills:
         s_name = _clean_pdf_text(sk.get("name", "Skill"))
@@ -256,21 +261,38 @@ def _build_skills_text(skills: List[Dict[str, Any]], knowledge_skills: List[Dict
         for sp in specs:
             lines.append(f"  * {_clean_pdf_text(sp)}: {spec_pool}d6")
 
+    if autosofts_gear:
+        lines.append("-- Autosoft Skills --")
+        for ag in autosofts_gear:
+            a_name = _clean_pdf_text(ag.get("name", "Autosoft")).strip()
+            a_rtg = ag.get("rating")
+            # Normalize trailing "(R9)" or "(..., R9)" so we append a clean "(Autosoft R9)" label without duplicating rating
+            base_label = re.sub(r",?\s*\bR\d+\b", "", a_name).strip()
+            base_label = re.sub(r"\(\s*\)", "", base_label).strip()
+            base_label = re.sub(r"\(\s*1\s*\)", "", base_label).strip()
+            rtg_sfx = f" R{a_rtg}" if a_rtg is not None else ""
+            lines.append(f"{base_label} (Autosoft{rtg_sfx})")
+
     if knowledge_skills:
         lines.append("-- Knowledge & Languages --")
         for ks in knowledge_skills:
             k_name = _clean_pdf_text(ks.get("name", "Knowledge"))
+            if "base template" in k_name.lower():
+                continue
             rtg = ks.get("rating")
-            if ks.get("is_knowsoft"):
-                tag = f"Knowsoft R{rtg}" if rtg else "Knowsoft"
-            elif ks.get("is_linguasoft"):
-                tag = f"Linguasoft R{rtg}" if rtg else "Linguasoft"
+            k_notes_low = str(ks.get("notes", "")).lower()
+            if ks.get("is_knowsoft") or ("knowledge autosoft" in k_notes_low):
+                lbl = "Knowledge Autosoft" if is_ai else "Knowsoft"
+                tag = f"{lbl} R{rtg}" if rtg else lbl
+            elif ks.get("is_linguasoft") or ("language autosoft" in k_notes_low):
+                lbl = "Language Autosoft" if is_ai else "Linguasoft"
+                tag = f"{lbl} R{rtg}" if rtg else lbl
             elif ks.get("is_native") or ks.get("level") == "Native":
                 tag = "Native"
             elif ks.get("level"):
                 tag = _clean_pdf_text(ks.get("level"))
             elif rtg:
-                tag = f"R{rtg}"
+                tag = f"Knowledge Autosoft R{rtg}" if is_ai else f"R{rtg}"
             else:
                 tag = "Knowledge"
             pool = ks.get("pool")
@@ -495,8 +517,11 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
     """
     Format primary drone/vehicle chassis modifications concisely for the Page 2
     `Augmentations` box (~85pt tall) when an AI character inhabits a drone body.
+    Strips verbose rulebook citations and groups sensor sub-components so every
+    modification (including Realistic Features, Vector Thrust, and RP mods) fits visibly.
     """
     items: List[str] = []
+    sensor_parts: List[str] = []
     for raw_mod in mods:
         text = _clean_pdf_text(raw_mod).strip()
         if not text:
@@ -505,27 +530,63 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
         # Skip descriptive sub-bullets that explain a preceding modification rank.
         if low.startswith("increases combat acceleration") or low.startswith("increases top speed"):
             continue
-        # Trim verbose cost/citation prose inside parentheticals while keeping key tags.
-        if "; base " in text:
+        # Group individual Sensor Array sub-items into a single compact line
+        if "(sensor 9 array)" in low or "(sensor array" in low:
+            short_s = re.sub(r"\s*\(Sensor[^)]*\)", "", text, flags=re.IGNORECASE).strip()
+            short_s = short_s.replace("Omni-directional mic with sound link", "Omni-Mic/Sound")
+            short_s = short_s.replace("Camera w/ image link", "Camera/Img")
+            short_s = short_s.replace("Flare compensation", "Flare Comp")
+            short_s = short_s.replace("Olfactory Sensor", "Olfactory")
+            short_s = short_s.replace("Oral chemical analyzer", "Chem Analyzer")
+            short_s = short_s.replace("Low-light Vision", "Low-Light")
+            sensor_parts.append(short_s)
+            continue
+        # Compact verbose parenthetical explanations while preserving key names & ratings
+        if "taken for narrative/rp purposes only" in low or "taken for rp purposes only" in low:
+            text = re.sub(r"\s*\([^)]*rp purposes only[^)]*\)", " (RP)", text, flags=re.IGNORECASE).strip()
+        elif "; base " in text:
             head = text.split("; base ")[0].strip()
             text = f"{head})" if "(" in head and not head.endswith(")") else head
-        elif "from the evo orderly" in low:
-            text = re.sub(r"\s*\(from the EVO Orderly[^)]*\)", "", text, flags=re.IGNORECASE).strip()
+        elif "splits stock standard hardpoint" in low:
+            text = re.sub(r"\s*\(splits stock[^)]*\)", "", text, flags=re.IGNORECASE).strip()
+        elif "ocular mounts;" in low:
+            text = re.sub(r"\s*\(ocular mounts[^)]*\)", " (Ocular)", text, flags=re.IGNORECASE).strip()
+        elif "3rd standard hardpoint" in low:
+            text = re.sub(r"\s*\(3rd Standard Hardpoint[^)]*\)", " (Left Forearm)", text, flags=re.IGNORECASE).strip()
+        elif "expands capacity" in low:
+            text = re.sub(r"\s*\((Right|Left) Arm;\s*expands capacity[^)]*\)", r" (\1)", text, flags=re.IGNORECASE).strip()
+        elif "invisible [imp.]" in low:
+            text = re.sub(r"\s*\(4 Cap;[^)]*\)", " (4 Cap)", text, flags=re.IGNORECASE).strip()
+        elif "concealed 1m disc" in low:
+            text = "Wrist Shield (10 Cap, +4 DR)"
+        elif "engineering tools" in low:
+            text = "Built-In Utility Kit (2 Cap)"
+        elif "base 2 -> 9" in low:
+            text = "Enhanced Sensors 9"
         elif "; drone includes " in low:
             text = re.sub(r"\s*\(1 additional;\s*drone includes[^)]*\)", "", text, flags=re.IGNORECASE).strip()
-        elif "taken for narrative/rp purposes only" in low:
-            text = re.sub(r"\s*\([^)]*narrative/rp purposes only[^)]*\)", " (RP)", text, flags=re.IGNORECASE).strip()
+        elif "from the evo orderly" in low:
+            text = re.sub(r"\s*\(from the EVO Orderly[^)]*\)", " (RP)", text, flags=re.IGNORECASE).strip()
+        # Abbreviate verbose cyberarm labels slightly while keeping full clarity
+        text = text.replace("Used Synthetic Cyberarm (Right, 8 -> 12 Capacity)", "Used Synth Cyberarm (R, 12 Cap)")
+        text = text.replace("Used Synthetic Cyberarm (Left, 8 -> 12 Capacity)", "Used Synth Cyberarm (L, 12 Cap)")
+        text = text.replace("Increased Structural Integrity ", "Structural Integrity ")
+        text = text.replace("Improved Acceleration (2 Ranks)", "Improved Accel R2")
+        text = text.replace("Top Speed Increase (3 Ranks)", "Top Speed R3")
         items.append(text)
 
-    if len(items) <= 10:
+    if sensor_parts:
+        items.append("Sensors: " + ", ".join(sensor_parts))
+
+    if len(items) <= 8:
         return items
 
-    # Pack intact items onto wrapped lines so all modifications remain readable on printouts.
+    # Pack intact items onto wrapped lines so all modifications remain visible on printouts.
     lines: List[str] = []
     current = ""
     for item in items:
         candidate = f"{current}; {item}" if current else item
-        if current and len(candidate) > 74:
+        if current and len(candidate) > 82:
             lines.append(current)
             current = item
         else:
@@ -671,9 +732,15 @@ def build_pdf_field_map(
         primary_armor_rtg = str(armors[0].get("defense_rating", 0))
         def_rating_str = f"{int(bod_b) + int(total_dr)}"
     elif is_ai and primary_v:
+        v_bod = int(primary_v.get("body", 0))
+        v_chassis_arm = int(primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor", 0))))
+        v_shield_dr = int(primary_v.get("shield_dr", 0))
         primary_armor_name = f"{_clean_pdf_text(primary_v.get('name', 'Chassis'))} Armor"
-        primary_armor_rtg = str(primary_v.get("armor", 0))
-        def_rating_str = f"{int(primary_v.get('body', 0)) + int(primary_v.get('armor', 0))} (Chassis)"
+        primary_armor_rtg = f"{v_chassis_arm} (+{v_shield_dr} Shd)" if v_shield_dr > 0 else str(v_chassis_arm)
+        if v_shield_dr > 0:
+            def_rating_str = f"{v_bod + v_chassis_arm}({v_bod + v_chassis_arm + v_shield_dr}) (Chassis)"
+        else:
+            def_rating_str = f"{v_bod + v_chassis_arm} (Chassis)"
     else:
         primary_armor_name = "None"
         primary_armor_rtg = "0"
@@ -695,7 +762,11 @@ def build_pdf_field_map(
         mod_s = f" [{mods}]" if mods else ""
         armor_lines.append(f"{_clean_pdf_text(a.get('name', 'Armor'))} (DR +{a.get('defense_rating', 0)}){mod_s}")
     if not armor_lines and is_ai and primary_v:
-        armor_lines.append(f"{_clean_pdf_text(primary_v.get('name', 'Chassis'))} Base Armor (DR +{primary_v.get('armor', 0)})")
+        v_chassis_arm = int(primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor", 0))))
+        v_shield_dr = int(primary_v.get("shield_dr", 0))
+        armor_lines.append(f"{_clean_pdf_text(primary_v.get('name', 'Chassis'))} Chassis Armor (DR +{v_chassis_arm})")
+        if v_shield_dr > 0:
+            armor_lines.append(f"Wrist Shield [Deployed, Minor Action] (DR +{v_shield_dr})")
 
     aug_lines = []
     for aug in bundle.get("augmentations", []):
@@ -721,7 +792,9 @@ def build_pdf_field_map(
     for md in bundle.get("matrix_devices", []):
         md_qty = int(md.get("qty") or 1)
         md_qty_s = f"{md_qty}x " if md_qty > 1 else ""
-        gear_lines.append(f"{md_qty_s}[Commlink] {_clean_pdf_text(md.get('name', 'Device'))} (DR {md.get('rating', 3)})")
+        md_accs = [_clean_pdf_text(a) for a in (md.get("accessories") or []) if a]
+        acc_s = f" [{', '.join(md_accs)}]" if md_accs else ""
+        gear_lines.append(f"{md_qty_s}[Commlink] {_clean_pdf_text(md.get('name', 'Device'))} (DR {md.get('rating', 3)}){acc_s}")
     for extra_v in vehicles[1:]:
         v_qty = int(extra_v.get("qty") or extra_v.get("quantity") or 1)
         v_qty_s = f"{v_qty}x " if v_qty > 1 else ""
@@ -748,13 +821,19 @@ def build_pdf_field_map(
 
     asdf = bundle.get("matrix", {}).get("asdf", {})
     matrix_devs = bundle.get("matrix_devices", [])
+    matrix_cm = derived.get("matrix_boxes")
     if bundle.get("identity", {}).get("is_ai") or bundle_attrs.get("resonance", 0) > 0:
         mdef_obj = ModifierEngine.get_full_matrix_defense(char_data)
         base_mdef = mdef_obj.get("pool", 25)
         all_in_mdef = mdef_obj.get("all_in_pool", base_mdef)
-        lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6)"
+        cm_sfx = f", CM {matrix_cm}" if (is_ai and matrix_cm) else ""
+        lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx})"
         if matrix_devs:
-            lp_label += f" + {_clean_pdf_text(matrix_devs[0].get('name', 'Commlink'))} DR{matrix_devs[0].get('rating', '')}"
+            d0_name = _clean_pdf_text(matrix_devs[0].get("name", "Commlink"))
+            if "m-toc" in d0_name.lower():
+                lp_label += f" | {d0_name} (Edge/+1 Smartgun AR)"
+            else:
+                lp_label += f" | {d0_name} DR{matrix_devs[0].get('rating', '')}"
         devices_dr_str = lp_label
     elif matrix_devs:
         devices_dr_str = ", ".join(f"{_clean_pdf_text(d.get('name', 'Device'))} (DR {d.get('rating', 1)})" for d in matrix_devs[:3])
@@ -766,6 +845,14 @@ def build_pdf_field_map(
         p for p in (inv.get("programs", []) or [])
         if not any(k in str(p).lower() for k in ("knowsoft", "autosoft", "smartsoft", "swarm", "encryption (rigger)"))
     ]
+    # Surface key Commlink / M-TOC apps (e.g., Personal Assistant R6, P-ICE Spines, Social HUD) in Programs slots
+    seen_progs = {str(p).lower() for p in all_progs}
+    for md in matrix_devs:
+        for acc in (md.get("accessories") or []):
+            acc_s = _clean_pdf_text(acc).strip()
+            if acc_s and acc_s.lower() not in seen_progs:
+                all_progs.append(acc_s)
+                seen_progs.add(acc_s.lower())
     prog_slots = _chunk_programs(all_progs, 4)
 
     ethnicity = raw_identity.get("ethnicity") or ("Emergent AI" if is_ai else raw_identity.get("heritage") or "-")
@@ -776,6 +863,8 @@ def build_pdf_field_map(
     misc_parts = []
     if raw_identity.get("submersion"):
         misc_parts.append(f"Submersion {raw_identity['submersion']}")
+    if is_ai and matrix_cm:
+        misc_parts.append(f"Matrix CM {matrix_cm}")
     if raw_identity.get("initiation"):
         misc_parts.append(f"Init {raw_identity['initiation']}")
     pp_val = raw_identity.get("power_points") or raw_attrs.get("power_points")
@@ -847,7 +936,15 @@ def build_pdf_field_map(
         "Primary Ranged Stats": primary_w_fields.get("Primary Ranged Stats", ""),
         "Primary Melee Weapon": primary_w_fields.get("Primary Melee Weapon", ""),
         "Primary Melee Stats": primary_w_fields.get("Primary Melee Stats", ""),
-        "Skills": _build_skills_text(bundle.get("skills", []), bundle.get("knowledge_skills", [])),
+        "Skills": _build_skills_text(
+            bundle.get("skills", []),
+            bundle.get("knowledge_skills", []),
+            autosofts_gear=[
+                g for g in bundle.get("gear_items", [])
+                if str(g.get("category", "")).lower() == "autosoft"
+            ],
+            is_ai=is_ai,
+        ),
         "Qualities": _build_qualities_text(char_data.get("qualities", {})),
         "Contacts": _build_contacts_text(bundle.get("contacts", [])),
         "Primary Lifestyle": primary_lifestyle,
@@ -896,6 +993,11 @@ def build_pdf_field_map(
         mob_short = mob_short.replace(" (Iron-Man thrusters)", "").replace("Vector Thrust (LAV):", "LAV:")
         v_notes = " | ".join(p for p in (pool_summary, mob_short) if p)
         sensor_s = _format_val(primary_v.get("hardware_sensor", primary_v.get("base_sensor")), primary_v.get("enlightened_sensor", primary_v.get("sensor")))
+        v_chassis_arm = primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor")))
+        v_shield_dr = int(primary_v.get("shield_dr", 0))
+        v_arm_str = _format_val(primary_v.get("base_armor"), v_chassis_arm)
+        if v_shield_dr > 0:
+            v_arm_str = f"{v_arm_str} (+{v_shield_dr} Shd)"
         field_map.update(
             {
                 "Vehicle": _clean_pdf_text(primary_v.get("name", "")),
@@ -904,7 +1006,7 @@ def build_pdf_field_map(
                 "Speed Interval": interval_str,
                 "Top Speed": speed_str,
                 "Vehicle Body": _format_val(primary_v.get("base_body"), primary_v.get("body")),
-                "Vehicle Armor": _format_val(primary_v.get("base_armor"), primary_v.get("armor")),
+                "Vehicle Armor": v_arm_str,
                 "Pilot": _format_val(primary_v.get("base_pilot"), primary_v.get("pilot")),
                 "Sensor": sensor_s,
                 "Seats": _clean_pdf_text(primary_v.get("seats", "-")),

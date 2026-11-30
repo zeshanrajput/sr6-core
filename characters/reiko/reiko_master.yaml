@@ -8,10 +8,10 @@ identity:
   gender: DIVERSE
   age: ~ 10
   system: shadowrun6e
-  karma: 9
-  lifetime_karma: 352
-  nuyen: 275.0
-  lifetime_nuyen: 529400
+  karma: 16
+  lifetime_karma: 361
+  nuyen: 1775.0
+  lifetime_nuyen: 540400
   heat: 0
   submersion: 9
 attributes:
@@ -190,13 +190,13 @@ complex_forms:
   ref: cleaner
   fading: 2
   duration: Permanent
-  target: Device
+  target: Persona
   notes: Electronics + RES test. Each hit reduces OS by 1.
 - name: Diffusion
   ref: diffusion
   fading: 4
   duration: Sustained
-  target: Device
+  target: Device/Persona/Host
   notes: 'Source: core'
 - name: Puppeteer
   ref: puppeteer
@@ -208,25 +208,25 @@ complex_forms:
   ref: cyber_spike
   fading: -1
   duration: Instant
-  target: Device
+  target: Persona (Cyberware)
   notes: 'Source: hack_slash'
 - name: Resonance Wires
   ref: resonance_wires
   fading: 2
   duration: Sustained
-  target: Device
+  target: Device/Character
   notes: 'Source: hack_slash'
 - name: Enlighten Automaton
   ref: enlighten_automaton
   fading: -1
   duration: Sustained
-  target: Device
+  target: Drone/Device
   notes: 'Source: hack_slash'
 - name: Resonance Spike
   ref: resonance_spike
   fading: 4
   duration: Instant
-  target: Device
+  target: Persona/Device/IC
   notes: 'Source: core'
 meta_echoes: &id001
 - name: New Sprite Type
@@ -368,7 +368,7 @@ contacts:
     is_canonical: true
     connection: 4
     loyalty: 3
-    favors: 1
+    favors: 2
     type: SEA Fixer
     region: SEA
     types:
@@ -385,6 +385,7 @@ contacts:
     - Auto-Promoted to Loyalty 2 (-2 FP)
     - SRM.2081.18 (+4 FP)
     - Auto-Promoted to Loyalty 3 (-3 FP)
+    - SMH.2081.01 (+1 FP)
   Roanoke:
     name: Roanoke
     canonical_name: Roanoke
@@ -1733,6 +1734,38 @@ contacts:
     notes: CMP 2083-08 Darkest Jungle
     history:
     - 'CMP 2083-08 Darkest Jungle (Met: C4 L1, +1 FP)'
+  Kringle Rampus:
+    name: Kringle Rampus
+    canonical_name: Kringle Rampus
+    is_canonical: false
+    connection: 6
+    loyalty: 1
+    favors: 1
+    type: Immortal Elf Boogeyman / Magical Info Broker
+    region: Global
+    types:
+    - Street
+    types_str: Street
+    description: SMH 2081-01 Drek the Halls
+    notes: SMH 2081-01 Drek the Halls
+    history:
+    - 'SMH 2081-01 Drek the Halls (Met: C6 L1, +1 FP)'
+  Kringle Kris:
+    name: Kringle Kris
+    canonical_name: Kringle Kris
+    is_canonical: false
+    connection: 6
+    loyalty: 1
+    favors: 1
+    type: Immortal Elf / Santa Claus Gear Contact
+    region: Global
+    types:
+    - Street
+    types_str: Street
+    description: SMH 2081-01 Drek the Halls
+    notes: SMH 2081-01 Drek the Halls
+    history:
+    - 'SMH 2081-01 Drek the Halls (Met: C6 L1, +1 FP)'
 reputation:
   Vory: 2
   Seattle: 7
@@ -1745,10 +1778,10 @@ reputation:
   Southeast Asia: 4
   DW: 2
   Kozlowski Family: 2
-  SEA: 7
+  SEA: 10
   Aurelian: 1
   Epoch: -1
-total_reputation: 46
+total_reputation: 49
 drones:
 - name: MCT Gnat
   ref: mctgnat
@@ -2059,12 +2092,22 @@ gear:
   qty: 1
   category: Autosoft
   notes: Rating 9 Autosoft (always slotted via Living Persona / Software Emulator).
-- name: Evasion (R9)
+- name: Evasion (Shiawase Man-at-Arms, R9)
   rating: 9
   qty: 1
   category: Autosoft
   notes: Rating 9 Autosoft (learned via Software Emulator Echo, 1 Karma; always slotted).
-- name: Maneuvering (1, R9)
+- name: Evasion (Hawker-Siddley Bat, R9)
+  rating: 9
+  qty: 1
+  category: Autosoft
+  notes: Rating 9 Autosoft (learned via Software Emulator Echo, 1 Karma; always slotted).
+- name: Maneuvering (Shiawase Man-at-Arms, R9)
+  rating: 9
+  qty: 1
+  category: Autosoft
+  notes: Rating 9 Autosoft (learned via Software Emulator Echo, 1 Karma; always slotted).
+- name: Maneuvering (Hawker-Siddley Bat, R9)
   rating: 9
   qty: 1
   category: Autosoft
@@ -2079,12 +2122,12 @@ gear:
   qty: 1
   category: Autosoft
   notes: Rating 9 Autosoft (always slotted via Living Persona / Software Emulator).
-- name: Stealth (1, R9)
+- name: Stealth (Shiawase Man-at-Arms, R9)
   rating: 9
   qty: 1
   category: Autosoft
   notes: Rating 9 Autosoft (learned via Software Emulator Echo, 1 Karma; always slotted).
-- name: Targeting (1, R9)
+- name: Targeting (Crimson Wasp, R9)
   rating: 9
   qty: 1
   category: Autosoft

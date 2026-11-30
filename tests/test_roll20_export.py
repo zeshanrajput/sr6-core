@@ -483,7 +483,14 @@ def test_reiko_roll20_export():
     ):
         assert sw_not_in_gear not in items_map
     # R9 Autosofts live on the Gear tab (Software Emulator)
-    for expected_auto in ("Biotech (R9)", "Clearsight (R9)", "Close Combat (R9)", "Evasion (R9)", "Performance (R9)", "Targeting (1, R9)"):
+    for expected_auto in (
+        "Biotech (R9)",
+        "Clearsight (R9)",
+        "Close Combat (R9)",
+        "Evasion (Shiawase Man-at-Arms, R9)",
+        "Performance (R9)",
+        "Targeting (Crimson Wasp, R9)",
+    ):
         assert expected_auto in items_map
     # Knowledge Skills include Mapsofts, Shopsofts, and base Knowsoft/Linguasoft templates
     know_names = {s["name"] for s in payload["skills"] if s["id"] in ("knowledge", "language")}
@@ -546,8 +553,8 @@ def test_reiko_roll20_export():
     assert payload["armors"][0]["primary"] is True
     assert payload["armors"][0]["rating"] == 8
 
-    # 13. Contacts (Full 71 Contacts Verified Including McAllister, Kingston, JinJin, Laurig Heartwell, J. P. Chakraborty & Chargen Contacts)
-    assert len(payload["contacts"]) == 71
+    # 13. Contacts (75 Contacts Verified Including Morgan Cox, Sanda, Kringle Rampus, Kringle Kris & Chargen Contacts)
+    assert len(payload["contacts"]) == 75
     contact_map = {c["name"]: c for c in payload["contacts"]}
     assert "Kingston" in contact_map
     assert contact_map["Kingston"]["loyalty"] == 2
@@ -564,10 +571,10 @@ def test_reiko_roll20_export():
     assert contact_map["Laurig Heartwell"]["loyalty"] == 1
     assert contact_map["Laurig Heartwell"]["connection"] == 2
 
-    assert "Brynne Taggart (1 FP)" in contact_map
-    assert contact_map["Brynne Taggart (1 FP)"]["loyalty"] == 3
-    assert contact_map["Brynne Taggart (1 FP)"]["influence"] == 4
-    assert contact_map["Brynne Taggart (1 FP)"]["favors"] == 1
+    assert "Brynne Taggart (2 FP)" in contact_map
+    assert contact_map["Brynne Taggart (2 FP)"]["loyalty"] == 3
+    assert contact_map["Brynne Taggart (2 FP)"]["influence"] == 4
+    assert contact_map["Brynne Taggart (2 FP)"]["favors"] == 2
 
     assert "River People" in contact_map
     assert contact_map["River People"]["loyalty"] == 8

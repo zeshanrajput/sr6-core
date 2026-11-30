@@ -105,7 +105,7 @@ def test_scan_audio_prep_heteronyms_and_unmapped():
     """Verifies TTS heteronym detection and unmapped proper noun / lore term extraction."""
     sample_prose = (
         "Reiko bowed before the shrine, brushing away her tears.\n"
-        "At his boot heel, needles of *Discidium* frost clung to the frame.\n"
+        "At his boot heel, needles of *Charybdis* frost clung to the frame.\n"
         "The silver entity inclined his head. *I am Xylothrope.*\n"
     )
 
@@ -130,12 +130,12 @@ def test_scan_audio_prep_heteronyms_and_unmapped():
     unmapped_names = [u["term"] for u in report["unmapped_terms"]]
     assert "Xylothrope" in unmapped_names
 
-    # 3. Discidium is already mapped in pronunciations.yaml -> must NOT be in unmapped_terms
-    assert "Discidium" not in unmapped_names
+    # 3. Charybdis is already mapped in pronunciations.yaml -> must NOT be in unmapped_terms
+    assert "Charybdis" not in unmapped_names
 
-    # 4. Discidium should be tracked in mapped_lore_terms
+    # 4. Charybdis should be tracked in mapped_lore_terms
     mapped_terms = [m["term"] for m in report["mapped_lore_terms"]]
-    assert "Discidium" in mapped_terms
+    assert "Charybdis" in mapped_terms
 
 
 def test_print_audio_prep_report():
@@ -152,7 +152,7 @@ def test_print_audio_prep_report():
 def test_audio_prep_unicode_stoplist_and_italic_span():
     """Verifies Unicode capitalized matching, mapped stoplist override, and italic span deduplication."""
     sample_prose = (
-        "Reiko spoke quietly with Aisling and Étaín beside the shrine.\n"
+        "Reiko spoke quietly with Ouro and Étaín beside the shrine.\n"
         "Wait, she whispered. Okay. Tomorrow they would cross *Human Malice* together.\n"
     )
     report, err = scan_audio_prep(sample_prose)
@@ -164,7 +164,7 @@ def test_audio_prep_unicode_stoplist_and_italic_span():
 
     # Mapped names even at sentence start or inside linter stoplist appear in mapped_lore_terms
     assert "Reiko" in mapped_terms
-    assert "Aisling" in mapped_terms
+    assert "Ouro" in mapped_terms
     assert "Étaín" in mapped_terms
     assert "Étaín" not in unmapped_terms
 
