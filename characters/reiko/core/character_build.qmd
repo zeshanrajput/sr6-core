@@ -187,7 +187,7 @@ Gain 6 * Charisma contact points to spend.
 
 #### Matrix User Group (MUG)
 
-* River People (NOLA Technomancer Network / MUG, C7 L8) `{python} inc('Contact_Points', -15)`
+* River People (NOLA Emergent Group / MUG, C7 L8) `{python} inc('Contact_Points', -15)`
   * *SRMG v2.4* pp. 59–60; *Hack & Slash* p. 101 (*Symmetrical Submersion*). Reiko joins the River People with Sysop Indomitable Will at Loyalty 8, enabling the MUG Coven Decay Protocol.
 
 #### Seattle Contacts

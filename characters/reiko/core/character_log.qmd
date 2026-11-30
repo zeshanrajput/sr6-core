@@ -44,7 +44,7 @@ Submersion_Grade = state["Submersion_Grade"]
 * **Rewards:** `{python} inc_many(('Karma', 1), ('Nuyen', 1000))`
 * **Chargen Submersions:** Starting Submersion Grade 2 (Sprite Symbiosis & Hybrid Sprites via Technoshaman Stream)
 * **Chargen Contacts:**
-  * `{python} contact("River People", connection=7, loyalty=8, type_name="NOLA Technomancer Network / MUG", notes="Character Creation")`
+  * `{python} contact("River People", connection=7, loyalty=8, type_name="NOLA Emergent Group / MUG", notes="Character Creation")`
   * `{python} contact("Brynne Taggart", connection=4, loyalty=1, type_name="SEA Fixer", notes="Character Creation")`
   * `{python} contact("Roanoke", connection=3, loyalty=1, type_name="NOLA Ecological Activist", notes="Character Creation")`
 
@@ -96,7 +96,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("CMP.2081.09", date="2026-05-02", karma=7, nuyen=12000, rep={'AMS': 1})`
+`{python} mission("CMP.2081.09", date="2026-05-02", karma=7, nuyen=12000, rep={'Amsterdam': 1})`
 
 * **Summary:** The team met their Johnson duo, Baby Face and The Butcher, at Mama Appeltaart in Amsterdam and took on the job to kidnap the Vory Líder Grisha Semyonovich who basically never leaves the Vory controlled hookah bar "Sasha Lounge". After some scouting the team just entered as guests, found Grisha and convinced him to look at their car and maybe come along for a ride. Soon after that, a tranq patch sealed the deal. The team went to the safehouse as instructed, only to learn that a hostile armada was heading their way. Even though 7 players led to 35 gangers, they tore through their ranks via stun grenades and burst fire, leaving only few of them still somewhat alive by the time of the reinforcements. The cavalry at round 5 proved unnecessary. They assured that Grisha would leave the chat as alive as promised and left before the execution of the traitor happened.  
 * **Team:** Bast (teapot_tempest), Elknar (elknar), Mithral (mithral_gleaming), P!X (danthebuilder), Rei (snowcrash3969), Robuki Fox (jagator), Yuriko Star (wardr)  
@@ -132,7 +132,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("CMP.2081.11", date="2026-05-25", karma=8, nuyen=9000, rep={'AMS': 1})`
+`{python} mission("CMP.2081.11", date="2026-05-25", karma=8, nuyen=9000, rep={'Amsterdam': 1})`
 
 * **Summary:** The group met S-K Johnson Simon Andrews in an all-yellow interior bar at Utrecht and took on the mission to steal some crates off a secured convoy. They rescued an informant out of a soccer bar, learned some details and went about the heist as the vehicles got stuck in traffic. Using an Ares Scylla, they fried the convoy, got the stuff and left as quickly as they came.  
 * **Team:** Elknar (elknar), Frostbyte (dash2059), Queen of Foxes (orrfieldmedic), Rei (snowcrash3969), Robuki Fox (jagator), Yuriko Star (wardr)  
@@ -247,7 +247,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.19", date="2026-06-20", karma=8, nuyen=13500, rep={'NOLA': 3})`
+`{python} mission("SRM.2083.19", date="2026-06-20", karma=8, nuyen=13500, rep={'Kozlowski Family': 3})`
 
 * **Summary:**: Hired by Monsieur Johnson to ascertain the whereabouts of Snaggletooth. Ultimately found him long since dead and possessed by a spirit attempting to destroy the world. 
 * **Team:**: Eris Pomme, Ice Lily, Jolee, Bob, Yuriko
@@ -375,7 +375,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.12", date="2026-07-24", karma=9, nuyen=9000, rep={'NOLA': 1})`
+`{python} mission("SRM.2083.12", date="2026-07-24", karma=9, nuyen=9000, rep={'Kozlowski Family': 1})`
 
 * **Summary:** NOLA Network News at 9 reported evidence linking Zobop / Red Tide Hitman, Mackenson “Mr. Smiley” Salomon to Blood Magic, Sacrifice, and murder was turned over to NOMS by a concerned citizen and member of the Koslowski family. Mr. Smiley seems to have departed the NOLA area.
 * **Team:** Jolthead, Lord Hattington, Dreamwalker, Silicon Mage, Yuriko Star (WarDoctor), Havoc (ShuiroHanaya1)
@@ -392,7 +392,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.17", date="2026-07-30", karma=6, nuyen=7450, rep={'NOLA': 2})`
+`{python} mission("SRM.2083.17", date="2026-07-30", karma=6, nuyen=7450, rep={'Riverboat Alliance': 1, 'Epoch': 1})`
 
 * **Summary:** Jolene Price asked us to investigate the Crescent City Creative Culture Expo and get dirt on both Aurelian and Enoch. We then sabotaged Aurelian so that investments in Enoch skyrocketed.
 * **Team:** Griz, Deckeyon, Mustang Sally, Jeeves, Yuriko
@@ -409,7 +409,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.20", date="2026-08-01", karma=8, nuyen=7000, rep={'NOLA': 2})`
+`{python} mission("SRM.2083.20", date="2026-08-01", karma=8, nuyen=7000, rep={'League of Laveau': 2})`
 
 * **Summary:** NOLA Detective Remy LeBlanc is framed for the serial killings of the Ghoul of Gentilly. Renée asked Yuriko and her team to secure the detective. We also rescued a few other 'notable' people who were kidnapped by the Ghoul during the op.
 * **Team:** Sersha, Colin, Samurai Jack, John Mick, Sammy, Yuriko
@@ -427,7 +427,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.18", date="2026-08-01", karma=7, nuyen=10000, rep={'NOLA': 1})`
+`{python} mission("SRM.2083.18", date="2026-08-01", karma=7, nuyen=10000, rep={'League of Laveau': 1})`
 
 * **Summary:** Voodoo practitioners in NOLA were going missing. Renée Martin and The Old Man asked Yuriko to investigate. 
 * **Team:** Fast Eddie, Rocky Robadeau, Harold Goodlaner, Technoviking, Gung Ho, Yuriko
@@ -534,7 +534,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2081.12", date="2026-10-01", karma=9, nuyen=8000, rep={'SEA': 1}, expenses=100)`
+`{python} mission("SRM.2081.12", date="2026-10-01", karma=9, nuyen=8000, rep={'Seattle': 1}, expenses=100)`
 
 * **GM:** JaGator
 * **Team:** Mithral, Bast, Cherry (connor2847), Ninja (ArrogantNinja), Buddy (Medtec28), Yuriko (WarDoctor)
@@ -555,7 +555,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2081.13", date="2026-10-06", karma=8, nuyen=10000, rep={'SEA': 2}, gm="JaGator", difficulty="Veteran")`
+`{python} mission("SRM.2081.13", date="2026-10-06", karma=8, nuyen=10000, rep={'Seattle': 2}, gm="JaGator", difficulty="Veteran")`
 
 * **GM:** JaGator
 * **Team:** Mithral, Bast, Connor (connor2847), Ninja (ArrogantNinja), Silicon Mage, Yuriko (WarDoctor)
@@ -576,7 +576,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2083.16", date="2026-10-12", karma=8, nuyen=14500, rep={'NOLA': 2}, gm="Raven2049", difficulty="Veteran")`
+`{python} mission("SRM.2083.16", date="2026-10-12", karma=8, nuyen=14500, rep={'Kozlowski Family': 2}, gm="Raven2049", difficulty="Veteran")`
 
 * **GM:** Raven2049
 * **Team:** Frostbite, BunnyR, Jolthead, Shades, Rei, Yuriko (WarDoctor)
@@ -627,7 +627,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2081.16", date="2026-11-04", karma=9, nuyen=11000, bribe=1000, rep={'SEA': 1}, gm="JaGator", difficulty="Veteran")`
+`{python} mission("SRM.2081.16", date="2026-11-04", karma=9, nuyen=11000, bribe=1000, rep={'Seattle': 1}, gm="JaGator", difficulty="Veteran")`
 
 * **GM:** JaGator
 * **Team:** Bast, Mithral , Rei (Snowcrash; Shadow Chapters), Ninja (ArrogantNinja), Buddy (Medtec28), Yuriko (WarDoctor)
@@ -697,7 +697,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("CMP.2083.07", date="2026-11-11", karma=6, nuyen=13000, rep={'SEA': 2}, gm="JaGator", difficulty="Normal")`
+`{python} mission("CMP.2083.07", date="2026-11-11", karma=6, nuyen=13000, rep={'Southeast Asia': 2}, gm="JaGator", difficulty="Normal")`
 
 * **GM:** JaGator
 * **Team:** Bishop (Medtec28), Mithral (Mithral), Ninja (ArrogantNinja), Snow (Wyntr), Coleman Jones (Silicon Mage), Yuriko Star (WarDoctor)
@@ -751,7 +751,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SRM.2081.04", date="2026-11-21", karma=9, nuyen=12200, rep={'SEA': 1}, gm="Kira_Capalu", difficulty="Veteran")`
+`{python} mission("SRM.2081.04", date="2026-11-21", karma=9, nuyen=12200, rep={'Seattle': 1}, gm="Kira_Capalu", difficulty="Veteran")`
 
 * **GM:** CDT Agent Kira Capalu
 * **Team:** Ninja (Arrogant Ninja), La Lupa (Connor), ESMe (JaGator; with little sister Messy), Imugi (Inirlan), Phoenix (FireWraith), Yuriko Star (WarDoctor)
@@ -809,7 +809,7 @@ Submersion_Grade = state["Submersion_Grade"]
 
 ---
 
-`{python} mission("SMH.2081.01", date="2026-11-29", karma=8, nuyen=11000, rep={'SEA': 3}, gm="MedTec", difficulty="Veteran")`
+`{python} mission("SMH.2081.01", date="2026-11-29", karma=8, nuyen=11000, rep={'Seattle': 3}, gm="MedTec", difficulty="Veteran")`
 
 * **GM:** MedTec
 * **Team:** Phoenix (FireWraith), Fox (JaGator), La Lupa (Connor), Jolthead (Jolthead), Ninja (ArrogantNinja), Yuriko Star (WarDoctor)

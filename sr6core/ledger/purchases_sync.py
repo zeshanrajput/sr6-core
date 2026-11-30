@@ -707,14 +707,15 @@ class PurchasesSyncEngine:
                     new_close.append({
                         "name": "Drone Martial Arts",
                         "damage": "8P",
-                        "attack_rating": "33 (39)/-/-/-/-",
+                        "attack_rating": "36 (42)/-/-/-/-",
                         "category": "close_combat",
                         "is_melee": True,
+                        "precomputed_ar": True,
                         "skill": "piloting",
                         "notes": (
                             "CRB p. 201 / DC p. 144. Vehicle Ramming w/ Ram Plate (Shiawase Man-at-Arms). "
                             "Attack roll is a Piloting test (Maneuvering 7 + Pilot/RES vs. Defense, -1 Threshold via Pilot Origins). "
-                            "AR = Piloting (7) + Sensors (11 passive / 17 Enlightened) + Ram Plate Body (15) = 33 (39). "
+                            "AR = Pilot (10) + Sensors (11 passive / 17 Enlightened) + Ram Plate Body (15) = 36 (42). "
                             "Base DV = BOD/2 rounded up (Body 15 / 2 = 8P) + 1 per Speed Interval. "
                             "Ram Plate moves blowback damage to BOD/8 (vehicles) and BOD/16 (non-vehicles)."
                         ),

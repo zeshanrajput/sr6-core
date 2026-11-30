@@ -663,27 +663,29 @@ def get_weapon_attack_table(char_id: str) -> str:
             aug_s = p_prof["augmented_sensor"]
             enl_s = p_prof["enlightened_sensor"]
             maa_body = p_prof["augmented_body"]
+            maa_pilot = p_prof["inhabited_pilot"]
             has_ram_plate = p_prof.get("has_ram_plate", False)
         else:
             aug_s = 11
             enl_s = 17
             maa_body = 15
+            maa_pilot = 10
             has_ram_plate = False
         ram_dv = (maa_body + 1) // 2
         ram_plate_bonus = maa_body if has_ram_plate else 0
-        ram_ar_passive = maneuvering_val + aug_s + ram_plate_bonus
-        ram_ar_sustained = maneuvering_val + enl_s + ram_plate_bonus
+        ram_ar_passive = maa_pilot + aug_s + ram_plate_bonus
+        ram_ar_sustained = maa_pilot + enl_s + ram_plate_bonus
         ram_ar_str = f"{ram_ar_passive} ({ram_ar_sustained})" if enl_s > aug_s else str(ram_ar_passive)
         if has_ram_plate:
             ram_note = (
                 f"*CRB p. 201 / DC p. 144.* Vehicle Ramming w/ Ram Plate (Shiawase Man-at-Arms). Attack roll: Piloting test (Maneuvering {maneuvering_val} + Pilot/RES vs. Defense). "
-                f"AR = Piloting ({maneuvering_val}) + Sensor ({aug_s} passive / {enl_s} Enlightened) + Ram Plate Body ({maa_body}) = {ram_ar_passive} ({ram_ar_sustained} sustained). "
+                f"AR = Pilot ({maa_pilot}) + Sensor ({aug_s} passive / {enl_s} Enlightened) + Ram Plate Body ({maa_body}) = {ram_ar_passive} ({ram_ar_sustained} sustained). "
                 f"Base DV = MAA BOD ({maa_body})/2 = {ram_dv}P (+1/Speed Interval). Ram Plate moves blowback damage to BOD/8 (vehicles) and BOD/16 (non-vehicles)."
             )
         else:
             ram_note = (
                 f"Ramming attack (CRB p. 201). Attack roll: Piloting test (Maneuvering {maneuvering_val} + Pilot/RES vs. Defense). "
-                f"AR = Piloting of Driver ({maneuvering_val}) + Sensor ({aug_s} passive / {enl_s} Enlighten Automaton) = {ram_ar_passive} ({ram_ar_sustained} sustained). "
+                f"AR = Pilot ({maa_pilot}) + Sensor ({aug_s} passive / {enl_s} Enlighten Automaton) = {ram_ar_passive} ({ram_ar_sustained} sustained). "
                 f"Base DV = MAA BOD ({maa_body})/2 = {ram_dv}P (+1/Speed Interval). Attacker resists damage based on target's Body: "
                 f"Target BOD/2 (+1/Speed Interval) for vehicles, or Target BOD/4 (rounded up) for soft targets."
             )

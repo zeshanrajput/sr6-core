@@ -91,13 +91,28 @@ def _format_val(base: Any, buffed: Any) -> str:
 
 
 def _format_ar(ar_val: Any) -> str:
-    """Render Attack Rating list or string compactly (e.g., `21/23/21/14/-`)."""
+    """Render Attack Rating list or string compactly (e.g., `21/23/21/14/-` or `36(42)/-/-/-/-`)."""
     if isinstance(ar_val, list):
-        return "/".join(str(x) if (isinstance(x, (int, float)) and x > 0) or (isinstance(x, str) and x.isdigit() and int(x) > 0) else "-" for x in ar_val[:5])
+        if len(ar_val) == 1 and isinstance(ar_val[0], str) and "/" in ar_val[0]:
+            ar_val = ar_val[0]
+        else:
+            out = []
+            for x in ar_val[:5]:
+                if isinstance(x, (int, float)):
+                    out.append(str(int(x)) if x > 0 else "-")
+                elif isinstance(x, str):
+                    sx = _clean_pdf_text(x).strip().replace(" (", "(")
+                    if not sx or sx in ("0", "-", "\u2014"):
+                        out.append("-")
+                    else:
+                        out.append(sx)
+                else:
+                    out.append("-")
+            return "/".join(out)
     if isinstance(ar_val, str) and "/" in ar_val:
-        parts = [p.strip() for p in ar_val.split("/")]
+        parts = [_clean_pdf_text(p).strip().replace(" (", "(") for p in ar_val.split("/")]
         return "/".join("-" if p in ("0", "", "-", "\u2014") else p for p in parts[:5])
-    s = _clean_pdf_text(ar_val)
+    s = _clean_pdf_text(ar_val).strip().replace(" (", "(")
     return "-" if s in ("0", "", "-") else s
 
 
@@ -247,7 +262,10 @@ def _build_skills_text(
     autosofts_gear: Optional[List[Dict[str, Any]]] = None,
     is_ai: bool = False,
 ) -> str:
-    """Format active skills (with specializations), active autosoft skills, and knowledge/language skills for Page 1."""
+    """
+    Format active skills (specializations inline), grouped autosoft skills, and
+    grouped knowledge/language softs compactly so everything fits cleanly inside Page 1 `Skills`.
+    """
     lines: List[str] = []
     for sk in skills:
         s_name = _clean_pdf_text(sk.get("name", "Skill"))
@@ -255,49 +273,82 @@ def _build_skills_text(
         s_base = sk.get("base_pool", s_rtg)
         s_buff = sk.get("buffed_pool", s_base)
         pool_str = f"{s_base}({s_buff})d6" if s_base != s_buff else f"{s_buff}d6"
-        lines.append(f"{s_name} R{s_rtg} [{pool_str}]")
         specs = sk.get("specializations") or ([sk["specialization"]] if sk.get("specialization") else [])
-        spec_pool = sk.get("specialized_pool", s_buff + 2)
-        for sp in specs:
-            lines.append(f"  * {_clean_pdf_text(sp)}: {spec_pool}d6")
+        clean_specs = [_clean_pdf_text(sp).replace("(Expertise)", "[Exp]").strip() for sp in specs if sp]
+        spec_sfx = f" ({', '.join(clean_specs)})" if clean_specs else ""
+        lines.append(f"{s_name} R{s_rtg} [{pool_str}]{spec_sfx}")
 
     if autosofts_gear:
-        lines.append("-- Autosoft Skills --")
+        # Group autosofts by rating and merge variants under the same base skill (e.g. Evasion (Man-at-Arms, Bat))
+        by_rtg: Dict[str, Dict[str, List[str]]] = {}
         for ag in autosofts_gear:
             a_name = _clean_pdf_text(ag.get("name", "Autosoft")).strip()
             a_rtg = ag.get("rating")
-            # Normalize trailing "(R9)" or "(..., R9)" so we append a clean "(Autosoft R9)" label without duplicating rating
+            rtg_key = f"R{a_rtg}" if a_rtg is not None else ""
             base_label = re.sub(r",?\s*\bR\d+\b", "", a_name).strip()
             base_label = re.sub(r"\(\s*\)", "", base_label).strip()
             base_label = re.sub(r"\(\s*1\s*\)", "", base_label).strip()
-            rtg_sfx = f" R{a_rtg}" if a_rtg is not None else ""
-            lines.append(f"{base_label} (Autosoft{rtg_sfx})")
+            m_var = re.match(r"^([^(]+?)\s*\(([^)]+)\)\s*$", base_label)
+            if m_var:
+                s_base_name = m_var.group(1).strip()
+                variant = m_var.group(2).strip()
+                variant = variant.replace("Shiawase Man-at-Arms", "Man-at-Arms").replace("Hawker-Siddley Bat", "Bat")
+                by_rtg.setdefault(rtg_key, {}).setdefault(s_base_name, []).append(variant)
+            else:
+                by_rtg.setdefault(rtg_key, {}).setdefault(base_label, [])
+
+        for rtg_key, skill_map in by_rtg.items():
+            entries = []
+            for s_base_name, variants in skill_map.items():
+                dedup_v = list(dict.fromkeys(variants))
+                entries.append(f"{s_base_name} ({', '.join(dedup_v)})" if dedup_v else s_base_name)
+            hdr = f"Autosofts ({rtg_key}): " if rtg_key else "Autosofts: "
+            lines.extend(textwrap.wrap(hdr + ", ".join(entries), width=60, subsequent_indent="  ", break_on_hyphens=False))
 
     if knowledge_skills:
-        lines.append("-- Knowledge & Languages --")
+        native_items: List[str] = []
+        lang_by_tag: Dict[str, List[str]] = {}
+        know_soft_by_tag: Dict[str, List[str]] = {}
+        plain_know: List[str] = []
+        plain_pool: Optional[int] = None
+
         for ks in knowledge_skills:
-            k_name = _clean_pdf_text(ks.get("name", "Knowledge"))
+            k_name = _clean_pdf_text(ks.get("name", "Knowledge")).strip()
             if "base template" in k_name.lower():
                 continue
             rtg = ks.get("rating")
-            k_notes_low = str(ks.get("notes", "")).lower()
-            if ks.get("is_knowsoft") or ("knowledge autosoft" in k_notes_low):
-                lbl = "Knowledge Autosoft" if is_ai else "Knowsoft"
-                tag = f"{lbl} R{rtg}" if rtg else lbl
-            elif ks.get("is_linguasoft") or ("language autosoft" in k_notes_low):
-                lbl = "Language Autosoft" if is_ai else "Linguasoft"
-                tag = f"{lbl} R{rtg}" if rtg else lbl
-            elif ks.get("is_native") or ks.get("level") == "Native":
-                tag = "Native"
-            elif ks.get("level"):
-                tag = _clean_pdf_text(ks.get("level"))
-            elif rtg:
-                tag = f"Knowledge Autosoft R{rtg}" if is_ai else f"R{rtg}"
-            else:
-                tag = "Knowledge"
             pool = ks.get("pool")
-            pool_sfx = f", {pool}d6" if pool else ""
-            lines.append(f"{k_name} ({tag}{pool_sfx})")
+            k_notes_low = str(ks.get("notes", "")).lower()
+
+            if ks.get("is_native") or ks.get("level") == "Native":
+                p_sfx = f" ({pool}d6)" if pool else ""
+                native_items.append(f"{k_name}{p_sfx}")
+            elif ks.get("is_linguasoft") or ("language autosoft" in k_notes_low):
+                tag = f"R{rtg}, {pool}d6" if (rtg and pool) else (f"R{rtg}" if rtg else "Soft")
+                lang_by_tag.setdefault(tag, []).append(k_name)
+            elif ks.get("is_knowsoft") or ("knowledge autosoft" in k_notes_low) or (is_ai and rtg):
+                tag = f"R{rtg}, {pool}d6" if (rtg and pool) else (f"R{rtg}" if rtg else "Soft")
+                know_soft_by_tag.setdefault(tag, []).append(k_name)
+            else:
+                short_k = k_name.replace("UNified Information TheorY (UnITy)", "UnITy")
+                short_k = short_k.replace("Mapsoft: Burma / Rangoon & Irrawaddy Delta", "Mapsoft: Burma")
+                plain_know.append(short_k)
+                if pool and plain_pool is None:
+                    plain_pool = pool
+
+        if native_items:
+            lines.append("Native: " + ", ".join(native_items))
+        if lang_by_tag:
+            lang_lbl = "Language Autosofts: " if is_ai else "Linguasofts: "
+            lang_parts = [f"{', '.join(names)} ({tag})" for tag, names in lang_by_tag.items()]
+            lines.extend(textwrap.wrap(lang_lbl + "; ".join(lang_parts), width=60, subsequent_indent="  ", break_on_hyphens=False))
+        if know_soft_by_tag:
+            know_lbl = "Knowledge Autosofts: " if is_ai else "Knowsofts: "
+            know_parts = [f"{', '.join(names)} ({tag})" for tag, names in know_soft_by_tag.items()]
+            lines.extend(textwrap.wrap(know_lbl + "; ".join(know_parts), width=60, subsequent_indent="  ", break_on_hyphens=False))
+        if plain_know:
+            k_hdr = f"Knowledge ({plain_pool}d6): " if plain_pool else "Knowledge: "
+            lines.extend(textwrap.wrap(k_hdr + ", ".join(plain_know), width=60, subsequent_indent="  ", break_on_hyphens=False))
 
     return "\n".join(lines)
 
@@ -391,7 +442,8 @@ def _build_powers_and_spells_texts(
     cf_spell_lines: List[str] = []
     for cf in bundle.get("complex_forms", []):
         name = _clean_pdf_text(cf.get("name", "Complex Form"))
-        fade = _clean_pdf_text(cf.get("fading", 0))
+        raw_fade = cf.get("fading", 0)
+        fade = "Hits" if str(raw_fade).strip() == "-1" else _clean_pdf_text(raw_fade)
         dur = _clean_pdf_text(cf.get("duration", "Instant"))
         tgt = _clean_pdf_text(cf.get("target", ""))
         tgt_s = f" [{tgt}]" if tgt else ""
@@ -782,6 +834,8 @@ def build_pdf_field_map(
 
     gear_lines = []
     for g in bundle.get("gear_items", []):
+        if str(g.get("category", "")).lower() == "autosoft":
+            continue
         g_name = _clean_pdf_text(g.get("name", "Gear"))
         qty = g.get("qty", 1)
         qty_s = f"{qty}x " if qty and int(qty) > 1 and not re.match(r"^\s*\d+\s*x\b", g_name, re.I) else ""
@@ -792,9 +846,7 @@ def build_pdf_field_map(
     for md in bundle.get("matrix_devices", []):
         md_qty = int(md.get("qty") or 1)
         md_qty_s = f"{md_qty}x " if md_qty > 1 else ""
-        md_accs = [_clean_pdf_text(a) for a in (md.get("accessories") or []) if a]
-        acc_s = f" [{', '.join(md_accs)}]" if md_accs else ""
-        gear_lines.append(f"{md_qty_s}[Commlink] {_clean_pdf_text(md.get('name', 'Device'))} (DR {md.get('rating', 3)}){acc_s}")
+        gear_lines.append(f"{md_qty_s}[Commlink] {_clean_pdf_text(md.get('name', 'Device'))} (DR {md.get('rating', 3)})")
     for extra_v in vehicles[1:]:
         v_qty = int(extra_v.get("qty") or extra_v.get("quantity") or 1)
         v_qty_s = f"{v_qty}x " if v_qty > 1 else ""

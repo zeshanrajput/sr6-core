@@ -33,6 +33,7 @@ All second-generation sparks share a common architectural core derived from Reik
 ### B. Remaining Flex Budget (Before Sibling Specialization)
 
 From `100 CP` and `50 Karma`, after locking the fixed core above:
+
 * **Flex CP Remaining:** `100 - 10 - 16 - 32 - 6 = 36 CP` to distribute across:
   * **Edge** (`12–16 CP` for Edge 4–5)
   * **Mental Attribute Peaks** (`8 CP` + the `4` free points = 8 additional attribute points across `WIL`, `LOG`, `INT`, `CHA`)
@@ -61,6 +62,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 ## 3. Sibling Build Diffs
 
 ### A. Ouroboros ("Ouro") — *Compiled Benchmark in [`characters/lab/ouro/`](ouro/character_build.qmd)*
+
 * **Divergence Philosophy:** Treats his own Spark as utilitarian infrastructure (`Spark 5.01`) to afford an `Ares Nurse MAID Troll` (tuned down to ~`2.0m` height for interior access while retaining full `Body 10` slot capacity for an uncompromised endgame build) + Omega-grade `Synthetic Skill Driver R6`, `Damage Mitigation Protocols`, and `Optimized Restoration`.
 * **Quality Diff:** `-Sprite Bane (Primal)` (+12K) $\rightarrow$ `+Glitchy` (+12K); upgrades `Pilot Origins` R1 $\rightarrow$ R3 (-16K). Total = 6 non-metatype qualities.
 * **Attribute / Skill Diff:** `Edge 4`, `Resonance 5` (post-codemod), `WIL 5, LOG 4, INT 7, CHA 4`; `Tasking 6`, `Electronics 5 (Complex Forms)`, `Cracking 5`.
@@ -70,6 +72,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 ---
 
 ### B. Étaín & Aisling ("AshE") — *Standalone `<LAB>` Book in [`characters/lab/AshE/`](AshE/index.html)*
+
 * **Divergence Philosophy:** Sides with Reiko to keep **Spark 6.00 whole** (zero codemods). Merged twin concept: **Étaín** is the playable technomancer (Resonance-first veil & cracking specialist) and **Aisling** is her post-chargen **Level 6 Music Ally Sprite** (`Harmonize`, `Captivate Audience`, plus added `Override` & `Diagnostics`), each inhabiting a matching **Shiawase Bi-Drone Man-at-Arms** anthroform drone body (`4,500¥ × 2` shell-only at chargen, `Body 10 / Armor 8`, matching Reiko's `1.4m` ceramic chassis).
 * **Quality Diff:** Uses the 6th slot on **`Dissonant Technomancer: Control` (-15K)** alongside `Natural Hacker` + `Sourceror` and all 3 base negatives (`Hooder R3`, `Honorbound`, `Sprite Bane: Primal`). Keeps `Pilot Origins` at free R1.
 * **Attribute / Skill Diff:** `Edge 6` (saves `55K` post-chargen), `Resonance 6` (unreduced!), `DP 7` (racial max $\rightarrow$ hits `DP 9` passively w/ `RES 6`), `WIL 5, LOG 4, INT 5, CHA 4` (`24` Contact Pts: `River People C7/L8` + `Reiko C5/L4`); `Electronics 6` (only 1 chargen-max skill), `Cracking 5`, `Tasking 5`. (`0 CP`, `0 Karma`, `¥4,860` remaining from `4 CP` Resources; uses `Scratch-Built Junk` RCC until `Living Network`.)
@@ -82,6 +85,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 ---
 
 ### C. Percival ("Percy") — *Concept Diff (Not Yet Compiled)*
+
 * **Divergence Philosophy:** Sides with Reiko to keep **Spark 6.00 whole** (`Resonance 6`). Heavy tactical anchor, defensive Matrix shield, and small-unit drone coordinator.
 * **Quality Diff (6-Slot Resolution):** Wants both **`Firewall Fortress` (-5K)** and **`Reinforced Firewall` (-7K)**. Because the base already uses 5 slots (`Natural Hacker`, `Sourceror`, `Hooder R3`, `Honorbound`, `Sprite Bane`), Percy must either:
   * *Option 1 (Recommended):* Drop `Sourceror` (-20K) $\rightarrow$ take `Firewall Fortress` (-5K) + `Reinforced Firewall` (-7K), freeing `+8K` for Complex Forms/Specs while keeping all 3 base negatives (6 slots exact: `3 Pos / 3 Neg`), **or**
@@ -92,6 +96,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 ---
 
 ### D. Cleopatra ("Cleo") — *Concept Diff (Not Yet Compiled)*
+
 * **Divergence Philosophy:** Utilitarian arbitrageur (`Spark 5.01`, Omega codemods: `Synthetic Skill Driver R6` + `Damage Mitigation Protocols` + `Optimized Restoration`) focused on social manipulation, supply-chain telemetry, and multi-channel action economy.
 * **Quality Diff:** Uses the 6th quality slot on **`Multiprocessing` (-11K)** (*H&S*, p. 120) — 6 slots exact (`Natural Hacker`, `Sourceror`, `Multiprocessing` | `Hooder R3`, `Honorbound`, `Sprite Bane: Primal`).
 * **Attribute / Skill Diff:** `Edge 4`, `Resonance 5` (post-codemod), `WIL 5, LOG 4, INT 5, CHA 5` (maxed Charisma for social presence & contacts); `Electronics 6` (Matrix Searches), `Cracking 5`, `Tasking 5`; `Con 6 / Influence 6` via `Synthetic Skill Driver R6`.
