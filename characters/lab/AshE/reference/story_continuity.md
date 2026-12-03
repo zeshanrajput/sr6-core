@@ -15,9 +15,10 @@
 
 | Entity | Tier | Role & Relationship to AshE | Appearances |
 | :--- | :---: | :--- | :--- |
-| **Étaín Takahashi** | `PC` | Primary playable EI (*The Veil / Skybox Weaver*); *Sourceror* + *Control/Apophenian* | Reiko `28–38`, AshE *Prelude 01 (Placeholder)* |
-| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Music Ally Sprite target (Session 4) | Reiko `28–38`, AshE *Prelude 01 (Placeholder)* |
-| **Reiko Takahashi** | `Tier B (Contact C5/L4)` | Mother & EI Mentor; *Dead Pixel Erosion* Succession Arc anchor | Reiko `01–40` |
-| **The River People** | `Tier B (MUG C7/L8)` | NOLA MUG extended family (*Uncle Indo*, *Aunt Belle*) | Reiko canon |
-| **Percy, Cleo, Ouro, Taz, 4Gurds** | `Tier B (Kin)` | Elder siblings, guardian brother, and Floor 281 industrial apothecary | Reiko `24–40` |
-| **Brynne Taggart** | `Tier B (Kin)` | "Aunt Brynne" — Seattle Fixer & cultural hearth-anchor | Reiko canon |
+| **Étaín Takahashi** | `PC` | Primary playable EI (*The Veil / Skybox Weaver*); *Sourceror* + *Control/Apophenian* | Reiko `28–38`, AshE `01–05`, `I01–I04` |
+| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Music Ally Sprite target (Session 4) | Reiko `28–38`, AshE `01–05`, `I01–I04` |
+| **Reiko Takahashi** | `Tier B (Contact C5/L4)` | Mother & EI Mentor; *Dead Pixel Erosion* Succession Arc anchor | Reiko `01–40`, AshE `01–02, 04–05` |
+| **The River People** | `Tier B (MUG C7/L8)` | NOLA MUG extended family (*Uncle Indo*, *Aunt Belle*) | Reiko canon, AshE `03` |
+| **Janie** | `Tier B (River People Ward)` | Eleven-year-old NOLA technomancer rescued in *13 Field Trip*; carries a Dissonant scar beneath her ribs from *33 Code Freeze* | Reiko `13, 33`, AshE `03` |
+| **Percy, Cleo, Ouro, Taz, 4Gurds** | `Tier B (Kin)` | Elder siblings, Reiko's constant companion sprite (Taz always stays with Reiko), and Floor 281 industrial apothecary | Reiko `24–40`, AshE `01–02, 04–05` |
+| **Brynne Taggart** | `Tier B (Kin)` | "Aunt Brynne" — Seattle Fixer & cultural hearth-anchor | Reiko canon, AshE `01` |

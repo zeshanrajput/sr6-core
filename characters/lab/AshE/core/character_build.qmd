@@ -329,7 +329,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 * **English (Slotted Linguasoft):** `{python} language('English', rating=5, notes='Slotted Linguasoft')`
 * **Resonance Realms:** `{python} knowledge_skill('Resonance Realms', notes='Glade skybox architecture and wild Resonance currents')`
 * **Foundation Navigation:** `{python} knowledge_skill('Foundation Navigation', notes="Reiko's technique for pinching coordinates together to travel instantly within the Resonance Realms")`
-* **UnITy:** `{python} knowledge_skill('UnITy', notes='UnITy protocols, factions, and digital consciousness ethics')`
+* **UnITy:** `{python} knowledge_skill('UnITy', notes='Unfied Information Theory and general noosphere metaphysics')`
 * **Dissonance: Theories and Application:** `{python} knowledge_skill('Dissonance: Theories and Application', notes="Reiko's thesis on Dissonance theory and containment")`
 
 ---

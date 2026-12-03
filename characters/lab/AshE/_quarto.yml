@@ -13,6 +13,18 @@ book:
   title: "ASHE <LAB> // Étaín & Aisling Takahashi Character Dossier"
   author: "AshE"
   date: "2026-11-28"
+  navbar:
+    left:
+      - text: "🏠 SR6 Main Portal"
+        href: ../../index.html
+      - text: "🔬 Character Lab"
+        href: ../lab/index.html
+      - text: "📖 Reiko's Chronicle"
+        href: ../reiko/index.html
+      - text: "🗺️ Arc 1 Timeline"
+        href: chapters/narrative_outline.qmd
+  sidebar:
+    collapse-level: 2
   chapters:
     - index.qmd
     - part: "Core Character"
@@ -26,9 +38,17 @@ book:
     - part: "Tabletop Mechanics & Audited Interplays"
       chapters:
         - rules/rules_and_downtime.qmd
-    - part: "Narrative Anthology"
+    - part: "Arc 1: Pre-Gameplay Foundations"
       chapters:
-        - narrative/01_prelude_placeholder.md
+        - narrative/01_claiming_their_names.md
+        - narrative/I01.qmd
+        - narrative/I02.qmd
+        - narrative/I03.qmd
+        - narrative/I04.qmd
+        - narrative/02_whois.qmd
+        - narrative/03_girls_night_in_the_quarter.md
+        - narrative/04_the_five_in_the_studio.md
+        - narrative/05_chroot.qmd
 
 format:
   html:

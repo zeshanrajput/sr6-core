@@ -56,7 +56,7 @@ The SR6 narrative ecosystem is organized as an **Editorial House** of specialize
 
 ### Stage 1: Context Ingestion & Story Breaking
 Before drafting or editing, `narrative-director` ingests:
-1. **Writers' Room Story Break & Pre-Flight Packet**: Turn a `storyboard.md` queue item into a 4-beat scene card—querying `ref_missions` when the chapter follows a tabletop module to anchor the mission's external hazards/pyrotechnics—and compile the writer's context deterministically directly to `scratch/`:
+1. **Writers' Room Story Break & Cohesion Contract**: Default to **Kishōtenketsu (`Ki` 起 $\rightarrow$ `Shō` 承 $\rightarrow$ `Ten` 転 $\rightarrow$ `Ketsu` 結)** for ontological/inter-session stories (reserving *Conflict Escalation* for mission runs and solo off-table fights such as Reiko vs. Omniswarm remnants in `35 ptrace.md`). Lock a compact **Cohesion & Voice Contract** (`1` central cadence/motif; `<= 2` spaces for Tier 3 vignettes; `recurring_cast_voices` age/register rules for every speaker; distributed cold-reader grounding; active POV dialogue mandate), querying `ref_missions` when the chapter follows a tabletop module, and compile the writer's context deterministically directly to `scratch/`:
    ```bash
    uv run sr6 story packet <char_id> <target_file> [--beat N] [--mission "<code_or_title>"] [--callbacks ...] [--items ...] --output scratch/packet_<char_id>_beat_<N>.md
    ```
@@ -68,8 +68,8 @@ Before drafting or editing, `narrative-director` ingests:
 ### Stage 2: Clean-Room Beat-by-Beat Drafting (`narrative-director <target_file> <beat>`)
 To prevent overfitting ("Checklist Prose") and protect voice, `narrative-director` strictly enforces the **Context Firewall & Deterministic Sandwich Protocol**:
 1. **The Writer's Hat (`Draft v1`)**:
-   - Dispatch a clean-room sub-agent (`pro` or `inherit`).
-   - The drafter receives **ONLY** the deterministic `uv run sr6 story packet` output (premise, target beat outline, preceding beat prose, character voice essence, and targeted lore/item cards).
+   - Dispatch a clean-room sub-agent (`pro` or `inherit`), optionally drafting cohesive Tier 3 vignettes (`<= 1,600` words) in **2 joined halves** (`Ki + Shō`, then `Ten + Ketsu`) to preserve cadence.
+   - The drafter receives **ONLY** the deterministic `uv run sr6 story packet` output (premise, target beat outline, Cohesion & Voice Contract, preceding beat prose, character voice essence, and targeted lore/item cards).
    - **Zero Rubric Dumping**: Withhold 32-pattern slop lists, lexical quota tables, and 7-axis scorecards from Pass 1 so the drafter focuses entirely on emotional truth, voice cadence, and sensory momentum.
 2. **The Editor's Hat (Non-Human Review Gate — Max 1 Loop to `Draft v2`)**:
    - Stage `Draft v1` to `scratch/beat_<N>_test.md`.
@@ -77,7 +77,7 @@ To prevent overfitting ("Checklist Prose") and protect voice, `narrative-directo
      ```bash
      uv run sr6 lint "scratch/beat_<N>_test.md" --window 3 --tier <1|2|3> --char <char_id>
      ```
-   - Check for **egregious violations**: premise drift, AR/physical ontological blurring, merged multi-speaker paragraphs, Tier 0 buzzwords, or broken callback continuity.
+   - Check for **egregious violations**: premise drift, AR/physical ontological blurring, merged multi-speaker paragraphs, mute POV protagonist, exposition-heavy *Ten* (`"knot gave way"` clichés / thesis summaries), recurring-cast age/register drift, rulebook-term leakage (`Resonance Link`, `Edge`), Tier 0 buzzwords, or broken callback continuity.
    - Dispatch the Line Chisel Worker (`flash`) with `Draft v1` + `sr6 lint` output (`ZERO-RENT SUSPECTS` + gate warnings) + the 5 Chisel Transformations and **3-Step Active Chisel Discipline** (Declare Paragraph Job $\rightarrow$ Active Eviction Pass targeting `-5%` to `-8%` words $\rightarrow$ Post-Cut Load-Bearing Readback Test, reporting net word-count delta) from `literary-analysis` to produce `Draft v2` in `scratch/`.
    - **Stop after ONE review loop.** Minor stylistic nuances pass through to human review to preserve organic voice. Clean up `scratch/beat_<N>_test.md`.
 3. **Collaborative Human Line-Edit Gate**:

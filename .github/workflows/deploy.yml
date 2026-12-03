@@ -54,18 +54,20 @@ jobs:
         run: |
           mkdir -p audio_downloads
           gh release download narrative-audio-v1 --dir audio_downloads || true
-          mkdir -p characters/reiko/narrative/audio characters/velvet/narrative/audio characters/lab/venn/narrative/audio
+          mkdir -p characters/reiko/narrative/audio characters/velvet/narrative/audio characters/lab/venn/narrative/audio characters/lab/AshE/narrative/audio
           [ -f audio_downloads/reiko-audio.zip ] && unzip -q -o audio_downloads/reiko-audio.zip -d characters/reiko/narrative/audio/ || true
           [ -f audio_downloads/velvet-audio.zip ] && unzip -q -o audio_downloads/velvet-audio.zip -d characters/velvet/narrative/audio/ || true
           [ -f audio_downloads/venn-audio.zip ] && unzip -q -o audio_downloads/venn-audio.zip -d characters/lab/venn/narrative/audio/ || true
+          [ -f audio_downloads/ashe-audio.zip ] && unzip -q -o audio_downloads/ashe-audio.zip -d characters/lab/AshE/narrative/audio/ || true
           find audio_downloads -maxdepth 1 -name "*.mp3" | while read -r f; do
             fname=$(basename "$f")
             case "$fname" in
               reiko_*)  cp "$f" "characters/reiko/narrative/audio/${fname#reiko_}" ;;
               velvet_*) cp "$f" "characters/velvet/narrative/audio/${fname#velvet_}" ;;
               venn_*)   cp "$f" "characters/lab/venn/narrative/audio/${fname#venn_}" ;;
+              ashe_*|AshE_*) cp "$f" "characters/lab/AshE/narrative/audio/${fname#*_}" ;;
               *)
-                for c in reiko velvet lab/venn; do
+                for c in reiko velvet lab/venn lab/AshE; do
                   [ -d "characters/$c/narrative/audio" ] && cp "$f" "characters/$c/narrative/audio/" 2>/dev/null || true
                 done
                 ;;
@@ -101,7 +103,8 @@ jobs:
           mkdir -p _site/characters/lab/venn
           rsync -a --exclude='narrative/audio' characters/lab/venn/_book/ _site/characters/lab/venn/
           cp -r characters/lab/AshE/_book/* _site/characters/AshE/
-          cp -r characters/lab/AshE/_book/* _site/characters/lab/AshE/
+          mkdir -p _site/characters/lab/AshE
+          rsync -a --exclude='narrative/audio' characters/lab/AshE/_book/ _site/characters/lab/AshE/
           # Ensure output/ directories (PDFs, roll20) are available at characters/<id>/output/
           for c in reiko velvet; do
             if [ -d "characters/$c/output" ]; then

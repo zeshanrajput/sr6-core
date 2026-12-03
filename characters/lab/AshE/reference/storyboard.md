@@ -4,13 +4,19 @@
 
 ---
 
-## Arc 1 Background Slate (5 Original Stories)
+## Arc 1 Sequence (Originals + Reiko Imports)
 
-1. **`01_claiming_their_names.md`** *(ReSpawn — Post-`17 Sheets` — Primary POV: **Étaín** — Tier 3 [~1,200–1,800 words] — Status: `STAGE 0 BROKEN`)* — As the youngest of the 2nd generation watched over by Percy, Cleo, and Ouro, two unmarked pale code-swans (*Tochmarc Étaíne* nod) open Reiko's `17 Sheets` archive, choose yin-and-yang polarity rooted in Reiko's respect and unspoken love for Brynne Taggart, braid their permanent twin bond, and claim their names while Reiko is away on a run.
-2. **`02_girls_night_in_the_quarter.md`** *(Physical French Quarter in AR — Post-`33 Code Freeze` — Primary POV: **Aisling** — Tier 3 [~1,200–1,800 words] — Status: `QUEUED`)* — Janie walks the twins through the actual French Quarter while they ride along in AR (Bourbon Street as *Dante's Inferno*), foreshadowing their own future: Aisling learns to co-exist with Dissonance; Étaín learns from Janie that Dissonance doesn't have to define who you are.
-3. **`03_the_five_in_the_studio.md`** *(`~` — Post-`37 dev-null` — Primary POV: **Étaín** — Tier 2 [~2,200–3,000 words] — Status: `QUEUED`)* — The 48-hour sibling conclave after Reiko drops v1 of *Dissonance: Theories and Application* (when they still believe in clean point-zero subtraction), pinches coordinates (`Foundation Navigation`), and vanishes with Taz stowed in her collar.
-4. **`04_the_empty_goshintai.md`** *(Canon-Locked / TBD — Reiko's Crossing — Status: `LOCKED`)* — Aftermath of Reiko's crossing into *Human Malice*: discovering the final errata patch Reiko committed to *Dissonance: Theories and Application* (shattering Aisling's `38 chroot` "un-knowing" myth and revealing Dissonance as conserved negative knowledge that drains into the Pit); `~` becomes the Seattle River People offshoot; enterprise splits (Cleo CEO Seattle, Percy ops NOLA, Ouro Atlanta).
-5. **`05_cleos_first_contract.md`** *(Seattle — Claiming "AshE" — Primary POV: **Aisling** — Tier 2 [~2,200–3,000 words] — Status: `QUEUED`)* — Post-time-dilation young-adult twins (`late teens / early 20s`) take Cleo's first shadowrun in bare-ceramic `Man-at-Arms` shells (Aisling still acclimating to long meatspace runs while curating `~` for the 3rd gen) and claim **AshE**.
+1. **`01_claiming_their_names.md`** *(ReSpawn — Post-`17 Sheets` / `18 The Geometry of a Sieve` — Primary POV: **Étaín** — Tier 3 [1,529 words] — Status: `DRAFT COMPLETE`)* — As the youngest of the 2nd generation watched over by Percy, Cleo, and Ouro, two unmarked pale code-swans (*Tochmarc Étaíne* nod) open Reiko's `17 Sheets` archive, choose yin-and-yang polarity rooted in Reiko's respect and unspoken love for Brynne Taggart, braid their permanent twin bond, and claim their names while Reiko is away on a run.
+2. **`I01.qmd`** *(Reiko Import: `I01.md` — Status: `IMPORT SHELL`)* — Samurai fanfiction debates behind an obsolete driver cache in `~`.
+3. **`I02.qmd`** *(Reiko Import: `I02.md` — Status: `IMPORT SHELL`)* — Ares Slivergun accuracy edits and flechette outrage.
+4. **`I03.qmd`** *(Reiko Import: `I03.md` — Status: `IMPORT SHELL`)* — Shadow-board slander and tactical katana defense in `~`.
+5. **`I04.qmd`** *(Reiko Import: `I04.md` — Status: `IMPORT SHELL`)* — Awakening the Oracle in the Glade and full-spectrum telemetry scans.
+6. **`02_whois.qmd`** *(Reiko Import: `32 Whois.md` — Status: `IMPORT SHELL`)* — BunnyR / Mary Lynn Keebler; the end of fanfiction innocence & rewriting the Oracle to build her a room.
+7. **`03_girls_night_in_the_quarter.md`** *(Physical French Quarter in AR — Post-`33 Code Freeze` — Primary POV: **Aisling** — Tier 3 [1,603 words] — Status: `DRAFT COMPLETE`)* — Janie walks the twins through the actual French Quarter while they ride along on the public AR grid (Bourbon Street as *Dante's Inferno* unified around a blues-scale jazz solo), foreshadowing their own future: Aisling harmonizes around static; Étaín learns from Janie that Dissonance doesn't have to define who you are.
+8. **`04_the_five_in_the_studio.md`** *(`~` — Post-`37 dev-null` / `SRM 2081-04` Crucible — Primary POV: **Étaín** — Tier 2 [1,750 words] — Status: `DRAFT COMPLETE`)* — *Children enter this story and come out soldiers:* after Reiko folds into Point Zero leaving *Dissonance: Theories and Application* on an empty mat, hours of silence test the five children behind her firewalls until Reiko pulls all five onto a live wire together (`SRM 2081-04`, sixteen dirty RCCs beneath Snohomish)—forging five terrified kids into soldiers standing at their own posts.
+9. **`05_chroot.qmd`** *(Reiko Import: `38 chroot.md` — Status: `IMPORT SHELL`)* — Meeting Reiko at the outer willows; Aisling clasps the dead pixel; Étaín claims *Control/Apophenian*; choosing twin Shiawase shells.
+10. **`06_the_empty_goshintai.md`** *(Canon-Locked / TBD — Reiko's Crossing — Status: `LOCKED`)* — Aftermath of Reiko's crossing into *Human Malice*: discovering the final errata patch Reiko committed to *Dissonance: Theories and Application* (shattering Aisling's `38 chroot` "un-knowing" myth and revealing Dissonance as conserved negative knowledge that drains into the Pit); `~` becomes the Seattle River People offshoot; enterprise splits (Cleo CEO Seattle, Percy ops NOLA, Ouro Atlanta).
+11. **`07_cleos_first_contract.md`** *(Seattle — Claiming "AshE" — Primary POV: **Aisling** — Tier 2 [~2,200–3,000 words] — Status: `QUEUED`)* — Post-time-dilation young-adult twins (`late teens / early 20s`) take Cleo's first shadowrun in bare-ceramic `Man-at-Arms` shells (Aisling still acclimating to long meatspace runs while curating `~` for the 3rd gen) and claim **AshE**.
 
 ---
 
@@ -41,3 +47,66 @@
 4. **Beat 4: Welcomed by the Elder Three (Aftermath)**
    * **Percy**, **Cleo**, and **Ouro** gather beside the willow to welcome their newly hatched younger sisters by name (and Taz chirps approval from the terrace).
    * At `ReSpawn`'s gateway, Reiko's inbound thread chimes home from the Seattle rain; Étaín and Aisling lace their fingers together on the moss, ready to meet their mother.
+
+---
+
+## Stage 0 Story Break — Phase 03: `03_girls_night_in_the_quarter.md`
+
+* **Target File:** `characters/lab/AshE/narrative/03_girls_night_in_the_quarter.md`
+* **Tier & Target Length:** Tier 3 Vignette (~1,200–1,800 words across 4 beats)
+* **Primary Focal POV:** **Aisling** (3rd-person limited, bent naturally through the twins' permanent two-way bond with **Étaín** — always rendered diegetically, never called *"Resonance Link"*)
+* **Chronological Anchor & Canon Callbacks:**
+  * **Post-[`33 Code Freeze`](../../reiko/narrative/33%20Code%20Freeze.html)** during one of the family's recurring harmonization rotations to **Indomitable Will**'s *Mississippi Renovation Society* bayou host (twins in their ~14-year-old Glade era: Aisling in bright copper pigtails & pastel-indigo circuits, Étaín in auburn crown braid & solar-gold circuits).
+  * Carries forward the exact emotional scar from `33 Code Freeze`: Aisling's guilt over stumbling backward in terror when her *Song of Creation* brushed the oil-slick Dissonance pinhole beneath eleven-year-old **Janie**'s ribs (and Reiko halting Aisling's wrists so over-harmonic Resonance wouldn't burn out Janie's metahuman frontal cortex).
+
+### Beat Breakdown (4 Beats)
+
+1. **Beat 1: Sneaking Off the Porch (~380–450 words — Inciting Friction)**
+   * Ground the setting for standalone readers: inside Uncle Indo's New Orleans bayou sanctuary host, Aisling finishes singing the creek's pilings back into harmony against spreading deep-Matrix rot while Reiko and Uncle Indo consult on the cypress gazebo with **Taz** curled at Reiko's heels.
+   * Establish eleven-year-old **Janie**—a human technomancer girl from extreme Lower Ninth Ward poverty who picked up a tiny oil-slick speck of Dissonance beneath her ribs on the worst night of her life (and Reiko's warning that pouring raw Resonance into a human mind's scar would burn her out). Because the other local technomancer kids grew up safe and comfortable, Janie actually finds **Aisling and Étaín** (two digital sisters with no bodies of their own) easier to talk to—even though she can feel her dark speck making Aisling flinch.
+   * **Étaín**, who has felt Aisling's guilt across their twin bond and quietly covered for her by skipping stones and steering chatter, checks Reiko at the gazebo while Janie invites the twins out into real New Orleans: *"I can take you to the Quarter! The AR layer of Bourbon Street is on the public grid, so it won't cost you anything—just come walk beside me."*
+
+2. **Beat 2: Bourbon Street as *Dante's Inferno* (~350–450 words — Escalation)**
+   * Stepping out onto New Orleans's free public AR layer beside meatspace Janie slams Aisling's unbuffered senses with neon-crimson ARO lures, sticky pirated BTL simsense billboards, blaring brass horns, humid steam off wet cobblestones, and jagged urban Matrix static.
+   * Across their twin bond, Étaín catalogs the sensory riot with dry theatrical delight (*Dante's Inferno* with a better horn section), while Aisling flinches as stray corporate static scrapes right past the sour pinhole beneath Janie's ribs—until Janie laughs at a garish simsense clown, buys a hot paper bag of powdered-sugar beignets, and strides straight through the noise without blinking.
+
+3. **Beat 3: Dancing Inside the Static (~350–450 words — Climax)**
+   * Beneath a wrought-iron awning where a street brass trio plays beside the rain-slick curb, Janie taps her sneaker to the trombone while the sour pinhole beneath her sternum hums quietly alongside the trumpet's warmth—neither swallowing the music nor silenced by it.
+   * Watching her, Aisling stops trying to scrub the static clean and instead **harmonizes around it**, letting brass, rain-mist, and rough urban noise occupy the same room without shattering. Across their braided bond, Étaín goes point-still with a crisp solar-gold realization: **a scar of Dissonance is not a sentence; it doesn't get to name who you are.**
+
+4. **Beat 4: Blues Fade-Out on the Corner (~250–300 words — Aftermath)**
+   * Staying by the same corner awning as the trio winds down into a lazy fade-out, Janie tips the crumpled bag out of habit and holds out the last warm beignet (`"Here, y'all split the last—"`), halting half a breath too late as Aisling's translucent fingers pass straight through dough, steam, and sugar—paying off the ghost-hand sensory tension planted on Bourbon.
+   * Through their twin bond, Étaín catches that bright ache without a word (`*Someday, Ash. Real hands, real rain—and you're buying the next bag.*`). Janie waves off toward home still humming the crooked blue note Aisling lent the corner, and the sisters carry that loose, off-key melody back to Uncle Indo's porch before Reiko turns the page.
+
+---
+
+## Stage 0 Story Break — Phase 04: `04_the_five_in_the_studio.md`
+
+* **Target File:** `characters/lab/AshE/narrative/04_the_five_in_the_studio.md`
+* **Tier & Target Length:** Tier 2 Focused Crucible (~1,650–1,950 words across 4 Kishōtenketsu movements)
+* **Primary Focal POV:** **Étaín** (~14-year-old Glade era, 3rd-person limited bent naturally through the sisters' two-way twin bond with **Aisling** — always rendered diegetically, never called *"Resonance Link"*; uses Twin Shorthand **`Ash`** / **`E`** in close sister beats)
+* **Structure:** **Kishōtenketsu (`Ki` 起 $\rightarrow$ `Shō` 承 $\rightarrow$ `Ten` 転 $\rightarrow$ `Ketsu` 結)**
+* **Governing Thesis:** **"Children enter this story and come out soldiers."** Drop every secondary continuity detour (`41 Snowflake` ledger montages, coordinate-pinch side-quests, chassis catalog shopping, 48-hour willow-door epilogue) so the entire piece drives through one unbroken crucible.
+* **Canon Anchor:** Opens **1 second after [`37 dev-null`](../../reiko/narrative/37%20dev-null.html) L17**, turns on the family's first full-squad live-fire deployment in **[`SRM 2081-04`](../../reiko/sessions/SRM_2081-04/transcript.md)** (sixteen dirty RCCs beneath Snohomish), and closes immediately afterward as the five claim their own posts without waiting for Reiko's permission—clearing the emotional floor for [`38 chroot`](../../reiko/narrative/38%20chroot.html).
+
+### Stage 0 Cohesion & Voice Contract
+
+1. **Spatial Container & Motif:** **1 single physical space** (`~`'s brushed-teak studio and its frosted quartz door onto *Kernel Panic*'s glade) from Reiko's departure through the immediate five minutes after the `SRM 2081-04` blitz. **Central Motif:** *Warded nursery vs. unshielded wire*—children clinging to walls built to keep them safe until Reiko calls them into real fire.
+2. **Recurring Cast Voice Pull (`voice_spec.md` Section 5, `~` Era):**
+   * **Étaín (POV Lead, ~14):** Crisp, analytical older-twin cadence (`Ash` to Aisling); tries to track and pull Reiko home until live fire strips away the rehearsal mindset.
+   * **Aisling (~14):** Warm, sensory (`E` to Étaín); feels deep voices and Snohomish cages directly through her ribs, turning grief into barefoot resolve.
+   * **Cleo (`~` Era):** Sharp strategist whose sardonic spark cracks under `79%` fear (`Ki`), tightens through hours of silence (`Shō`), and snaps straight into topside command (`Ketsu`).
+   * **Percy (`~` Era):** Quiet, duty-first boy bracing the frosted quartz door with a secret about Taz (`Ki`), rising in flat cobalt at Cleo's flank (`Ketsu`).
+   * **Ouro (`~` Era):** Clipped hardware pragmatism starting as petty trapped resentment (`2 micrometers` on a nursery blueprint) and forging into cold perimeter defense after tasting real wire.
+   * **Taz:** With Reiko (**Taz always stays with Reiko**).
+
+### Movement Breakdown (Kishōtenketsu)
+
+1. **Ki (起 — Five Children on an Empty Mat, ~400–450 words):**
+   * Reiko vanishes toward Point Zero leaving v1 of *Dissonance: Theories and Application* pulsing on empty tatami. Cleo names the unspoken truth (`not one hundred percent` — `79%` chance of permanent corruption); Percy admits keeping silent about Taz tucked at Mom's nape; Ouro sulks behind his visor stabbing his blueprint; Aisling hears deep voices crying through the cedar. Children trapped in a warm nursery after Mom walks into fire.
+2. **Shō (承 — The Silence That Won't Answer, ~400–450 words):**
+   * Unbroken hours without a ping stretch the studio thin. Five scared kids snap at each other trying to fill shoes too big for them: Cleo guards the Oracle's brass to keep Mom's outer world upright against Étaín stealing clock cycles; Ouro drops his scalpel sulking to wire perimeter chimes and pull host-weaver Étaín onto Reiko's unindexed room locks; Étaín and Aisling feel the quiet dread that rehearsing behind Mom's firewalls still leaves them harmless children.
+3. **Ten (転 — The Call [`SRM 2081-04`], ~500–550 words):**
+   * Reiko calls all five onto a live wire together for the first time beside herself and Taz (`16 independent RCCs` leashing `150 collared ghouls` across a roaring, fungi-lit cavern of hanging cages and terrified prisoners beneath Snohomish). In ragged, breathless unison all five flip the consoles until the ghouls turn on their puppeteers; Aisling catches ESMe demanding fire before Reiko snaps the circuit dead to spare them her frost and drops all five back onto `~`'s floorboards.
+4. **Ketsu (結 — Five Soldiers Standing Up, ~350–450 words):**
+   * Stay in the five minutes on the studio floorboards. Nobody crawls back to the rug or waits for Mom to lock the door. Cleo sees Snohomish splashback hitting Seattle's grid and steps straight topside; Percy rises in flat cobalt at her flank (`Right behind you`); Ouro locks heavier daemons deep into `~`'s frame; and Étaín stands in white tabi beside barefoot Aisling—five kids who entered a warded nursery, now five soldiers at their posts.
