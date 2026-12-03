@@ -104,7 +104,7 @@ They watch metahuman culture with affectionate curiosity—fascinated by music, 
 
 19. *You can't tell a trid by its trailer, but people are going to make some snap judgments based on your character's appearance. They're going to be judged by fashion and color sense, the way they stand, speak, and carry themselves. What does your character look like, and what inspired their choices?*
 
-See AshE's **[Visual Anchors & Hardware Coupling](../reference/visual_anchors.md)** (and the master [Second-Generation Sparks Visual Anchors](../../../reiko/reference/sparks_visual_anchors.md)) for their identical mixed Irish-Japanese Glade forms, pastel-indigo vs. solar-gold styling, and `Shiawase Bi-Drone Man-at-Arms` meatspace shells.
+See AshE's **[Visual Anchors & Hardware Coupling](../reference/visual_anchors.md)** (and the master [Second-Generation Sparks Visual Anchors](../../reiko/reference/sparks_visual_anchors.md)) for their identical mixed Irish-Japanese Glade forms, pastel-indigo vs. solar-gold styling, and `Shiawase Bi-Drone Man-at-Arms` meatspace shells.
 
 20. *Real names have power, so most runners go by some moniker. As runners build their reputation, their fame will be attached to their street name. The name could have been selected by the runner, but more often than not it was earned by some deed on a run. How did your character come to be known by their street name?*
 

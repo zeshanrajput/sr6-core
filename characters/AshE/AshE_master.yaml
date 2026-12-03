@@ -8,8 +8,8 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 0
-  lifetime_karma: 0
+  karma: 2
+  lifetime_karma: 2
   nuyen: 4860
   lifetime_nuyen: 4860
   heat: 0
@@ -29,27 +29,30 @@ attributes:
   essence: 6.0
 qualities:
   positive:
-  - name: Sourceror Stream
+  - name: Sourceror
     ref: sourceror
   - name: Natural Hacker
     ref: natural_hacker
-  - name: Jack Jockey
-    ref: jack_jockey
+  - name: Online Fame
+    ref: online_fame
+    rating: 6
   - name: Pilot Origins
     ref: pilot_origins
     rating: 1
+    karma: 0
   - name: Sensor Upgrade
     ref: sensor_upgrade
+    karma: 0
   negative:
   - name: Hooder
     ref: hooder
     rating: 3
   - name: Sprite Bane
     ref: sprite_bane
-    choice: primal
-  - name: Honorbound
-    ref: honorbound
-    choice: Pirate's Code
+    choice: Primal
+  - name: Gear Acquisition Syndrome
+    ref: gear_acquisition_syndrome
+    rating: 3
 skills:
 - name: Electronics
   id: electronics
@@ -99,15 +102,13 @@ complex_forms:
   duration: Immediate
   target: Device/Persona/IC
   notes: Cracking + RES vs. WIL + FW; each net hit deals 1 unresisted Matrix damage.
-    Triggers Control Wild Die, Fade reduction, and -1 Edge cost vs. devices.
 - name: Enlighten Automaton
   ref: enlighten_automaton
   fading: Hits
   duration: Sustained
   target: Device
-  notes: Raises Pilot or Sensor up to 2x stock rating (1:1 per hit). Triggers Control
-    Wild Die, Fade reduction, and -1 Edge cost; scales with every rank of Enhanced
-    Sensors.
+  notes: Raises Pilot or Sensor up to 2x stock rating (1:1 per hit); scales with every
+    rank of Enhanced Sensors.
 meta_echoes: &id001
 - name: 'Resonance Power: Override'
   ref: resonance_power:_override
@@ -203,16 +204,6 @@ synergies:
       data_processing: 4
       firewall: 4
 exceptions:
-- id: dissonant_control_srm_edge
-  title: Dissonant Technomancer (Control) SRM Edge Adjustment
-  category: mechanics
-  description: Per SRMG v2.4 (p. 37), Dissonant Technomancer reduces Edge boost/action
-    costs on preferred-target (Device) tests by 1 (minimum 1 per SRMG v2.4 p. 25)
-    instead of halving; Sprite Rep penalties are waived in Missions (SRMG v2.4 p.
-    64).
-  source: rules_and_downtime.qmd
-  gm: SRM v2.4 Baseline
-  active: true
 - id: hooder_karma_funding
   title: Hooder R3 Downtime Karma Exchange
   category: financial

@@ -14,7 +14,7 @@ _AUDIO_TAG_RE = re.compile(
 _IMAGE_EMBED_RE = re.compile(r'!\[([^\]]*)\]\(\.\./images/([^)\s]+)\)')
 
 _ASHE_DIR = Path(__file__).resolve().parents[1]
-_REIKO_DIR = Path(__file__).resolve().parents[3] / "reiko"
+_REIKO_DIR = Path(__file__).resolve().parents[2] / "reiko"
 
 
 def _rewrite_audio(match: re.Match[str]) -> str:

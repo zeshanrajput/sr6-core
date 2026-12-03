@@ -1,0 +1,24 @@
+# Interlude 03
+
+::: {.callout-note icon=false}
+## 🎵 #NotAGunAdept — Promo Reel & Theme Track
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+  <video controls playsinline preload="metadata" style="max-width: 360px; width: 100%; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.4);">
+    <source src="../media/i03_not_a_gun_adept_promo.mp4" type="video/mp4">
+  </video>
+  <div style="width: 100%;">
+    <div style="font-size: 0.9em; margin-bottom: 4px;"><strong>Full Track:</strong> <em>#NotAGunAdept</em> (`.m4a`)</div>
+    <audio controls preload="metadata" style="width: 100%;">
+      <source src="../media/i03_not_a_gun_adept.m4a" type="audio/mp4">
+    </audio>
+  </div>
+</div>
+:::
+
+```{python}
+#| echo: false
+#| output: asis
+from _reiko_import import render_reiko_chapter
+
+render_reiko_chapter("I03.md")
+```

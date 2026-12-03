@@ -110,6 +110,7 @@ def compile_character(char_id: str) -> Dict[str, Any]:
     purchases_data = PurchasesSyncEngine.parse_purchases_qmd(purchases_path) if os.path.exists(purchases_path) else {}
 
     skills = [dict(s) for s in existing_char.get("skills", [])]
+    build_text = ""
     if os.path.exists(build_path):
         with open(build_path, "r", encoding="utf-8") as bf:
             build_text = bf.read()
@@ -159,8 +160,86 @@ def compile_character(char_id: str) -> Dict[str, Any]:
         base_qualities["positive"] = base_pos
         base_qualities["negative"] = base_neg
 
-    qualities = dict(base_qualities)
     from sr6core.character.ledger import _query_db_row
+
+    def _parse_build_quality_entry(raw_label: str) -> Dict[str, Any]:
+        """Normalize a quality heading like 'Online Fame (Rating 6)' into master YAML structure."""
+        label = raw_label.strip()
+        rating = None
+        choice = None
+        m_paren = re.search(r"\(([^)]+)\)", label)
+        if m_paren:
+            inner = m_paren.group(1).strip()
+            m_rate = re.match(r"Rating\s+(\d+)", inner, re.IGNORECASE)
+            if m_rate:
+                rating = int(m_rate.group(1))
+            else:
+                choice = inner
+        base_name = re.sub(r"\s*\([^)]*\)", "", label).strip()
+
+        candidates = [base_name]
+        if base_name.lower().endswith(" stream"):
+            candidates.append(base_name[:-7].strip())
+
+        row = None
+        for cand in candidates:
+            cand_ref = cand.lower().replace(" ", "_")
+            row = _query_db_row(
+                "SELECT id, name FROM ref_qualities WHERE id = ? OR name = ? COLLATE NOCASE",
+                (cand_ref, cand),
+            )
+            if row:
+                break
+
+        entry: Dict[str, Any] = {
+            "name": row["name"] if row else base_name,
+            "ref": row["id"] if row else candidates[-1].lower().replace(" ", "_"),
+        }
+        if rating is not None:
+            entry["rating"] = rating
+        if choice is not None:
+            entry["choice"] = choice
+        return entry
+
+    if build_text and "Upgraded Metatype" not in build_text:
+        m_pos_blk = re.search(
+            r"^\s*[\*\-]\s*\*\*Positive Qualities[^\n]*\n(.*?)(?=\n\s*[\*\-]\s*\*\*Negative Qualities|\Z)",
+            build_text,
+            re.DOTALL | re.MULTILINE | re.IGNORECASE,
+        )
+        m_neg_blk = re.search(
+            r"^\s*[\*\-]\s*\*\*Negative Qualities[^\n]*\n(.*?)(?=\n\s*[\*\-]\s*\*\*Inherent|\n:::|\n---|\Z)",
+            build_text,
+            re.DOTALL | re.MULTILINE | re.IGNORECASE,
+        )
+        if m_pos_blk and m_neg_blk:
+            q_pat = re.compile(
+                r"^\s*[\*\-]\s+\*\*([^*]+)\*\*.*?inc\(\s*['\"]Karma['\"]\s*,\s*(-?\d+)\s*\)",
+                re.MULTILINE,
+            )
+            parsed_pos = [_parse_build_quality_entry(m.group(1)) for m in q_pat.finditer(m_pos_blk.group(1))]
+            parsed_neg = [_parse_build_quality_entry(m.group(1)) for m in q_pat.finditer(m_neg_blk.group(1))]
+            if parsed_pos and parsed_neg:
+                # Preserve inherent metatype traits (0 Karma / 0 slots) from existing snapshot or Inherent line
+                inherent_refs = {"pilot_origins", "sensor_upgrade"}
+                m_inh = re.search(
+                    r"^\s*[\*\-]\s*\*\*Inherent Metatype Traits[^\n]*\n(.*?)(?=\n:::|\n---|\Z)",
+                    build_text,
+                    re.DOTALL | re.MULTILINE | re.IGNORECASE,
+                )
+                inh_text = m_inh.group(1) if m_inh else ""
+                seen_refs = {q.get("ref") for q in parsed_pos}
+                for eq in base_qualities["positive"]:
+                    if eq.get("ref") in inherent_refs and eq.get("ref") not in seen_refs:
+                        inh_copy = dict(eq)
+                        if inh_text:
+                            inh_copy["karma"] = 0
+                        parsed_pos.append(inh_copy)
+                        seen_refs.add(inh_copy.get("ref"))
+                base_qualities["positive"] = parsed_pos
+                base_qualities["negative"] = parsed_neg
+
+    qualities = dict(base_qualities)
     for q in purchases_data.get("qualities", []):
         q_ref = q.get("ref", q.get("name", "").lower().replace(" ", "_"))
         row = _query_db_row(

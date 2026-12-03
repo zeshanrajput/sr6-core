@@ -71,7 +71,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 
 ---
 
-### B. Étaín & Aisling ("AshE") — *Standalone `<LAB>` Book in [`characters/lab/AshE/`](AshE/index.html)*
+### B. Étaín & Aisling ("AshE") — *Active Portfolio in [`characters/AshE/`](../AshE/index.html)*
 
 * **Divergence Philosophy:** Sides with Reiko to keep **Spark 6.00 whole** (zero codemods). Merged twin concept: **Étaín** is the playable technomancer (Resonance-first veil & cracking specialist) and **Aisling** is her post-chargen **Level 6 Music Ally Sprite** (`Harmonize`, `Captivate Audience`, plus added `Override` & `Diagnostics`), each inhabiting a matching **Shiawase Bi-Drone Man-at-Arms** anthroform drone body (`4,500¥ × 2` shell-only at chargen, `Body 10 / Armor 8`, matching Reiko's `1.4m` ceramic chassis).
 * **Quality Diff:** Uses the 6th slot on **`Dissonant Technomancer: Control` (-15K)** alongside `Natural Hacker` + `Sourceror` and all 3 base negatives (`Hooder R3`, `Honorbound`, `Sprite Bane: Primal`). Keeps `Pilot Origins` at free R1.

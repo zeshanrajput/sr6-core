@@ -1,9 +1,0 @@
-# Interlude 03
-
-```{python}
-#| echo: false
-#| output: asis
-from _reiko_import import render_reiko_chapter
-
-render_reiko_chapter("I03.md")
-```

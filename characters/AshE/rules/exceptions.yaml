@@ -1,13 +1,4 @@
 exceptions:
-- id: dissonant_control_srm_edge
-  title: Dissonant Technomancer (Control) SRM Edge Adjustment
-  category: mechanics
-  description: Per SRMG v2.4 (p. 37), Dissonant Technomancer reduces Edge boost/action
-    costs on preferred-target (Device) tests by 1 (minimum 1 per SRMG v2.4 p. 25)
-    instead of halving; Sprite Rep penalties are waived in Missions (SRMG v2.4 p. 64).
-  source: rules_and_downtime.qmd
-  gm: SRM v2.4 Baseline
-  active: true
 - id: hooder_karma_funding
   title: Hooder R3 Downtime Karma Exchange
   category: financial

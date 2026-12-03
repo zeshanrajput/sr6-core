@@ -51,6 +51,8 @@ KNOWN_CHAR_ALIASES = {
     "velvet": "velvet",
     "etain": "AshE",
     "ashe": "AshE",
+    "ash ey": "AshE",
+    "ash_ey": "AshE",
 }
 
 QUALITY_CHOICE_UUIDS = {
@@ -387,7 +389,7 @@ def map_metatype_ref(raw_meta: str) -> str:
     return m.replace(" ", "_").replace("-", "_")
 
 
-def get_accessory_slot(acc_ref: str, is_vehicle: bool = False) -> str:
+def get_accessory_slot(acc_ref: str, is_vehicle: bool = False, db_path: str = DEFAULT_DB_PATH) -> str:
     """Determines canonical CommLink accessory slot name to prevent null-parent formula exceptions."""
     r = acc_ref.lower()
     if is_vehicle:
@@ -416,6 +418,26 @@ def get_accessory_slot(acc_ref: str, is_vehicle: bool = False) -> str:
         if any(k in r for k in ["laser_jack"]):
             return "UNDER"
 
+    # Data-driven lookup from ref_programs raw_xml <usage mode="EMBEDDED" slot="...">
+    db_file = os.path.expanduser(db_path)
+    if os.path.exists(db_file):
+        try:
+            conn = sqlite3.connect(db_file)
+            cur = conn.cursor()
+            cur.execute("SELECT raw_xml FROM ref_programs WHERE id = ? LIMIT 1", (r,))
+            row = cur.fetchone()
+            conn.close()
+            if row:
+                if row[0]:
+                    m_slot = re.search(r'<usage[^>]*\bmode="EMBEDDED"[^>]*\bslot="([A-Z0-9_]+)"', row[0])
+                    if not m_slot:
+                        m_slot = re.search(r'<usage[^>]*\bslot="([A-Z0-9_]+)"[^>]*\bmode="EMBEDDED"', row[0])
+                    if m_slot:
+                        return m_slot.group(1)
+                return "SOFTWARE"
+        except Exception:
+            pass
+
     if any(k in r for k in ["silencer", "suppressor", "gas_vent", "barrel"]):
         return "BARREL"
     if any(k in r for k in ["smartlink", "scope", "sight", "imaging"]):
@@ -430,7 +452,7 @@ def get_accessory_slot(acc_ref: str, is_vehicle: bool = False) -> str:
         return "ARMOR"
     if any(k in r for k in ["fashion", "chic"]):
         return "FASHION"
-    if any(k in r for k in ["soft", "p-ice", "assistant", "program", "app"]):
+    if any(k in r for k in ["soft", "p-ice", "assistant", "program", "app", "virtual_machine", "nanomask", "mefeed", "facial_scanner", "thermal_mood"]):
         return "SOFTWARE"
     if any(k in r for k in ["rack", "mount"]):
         return "VEHICLE_HARDPOINT"
@@ -772,19 +794,13 @@ def extract_data_structures(char_data: Dict[str, Any], char_repo_path: Optional[
 def get_all_character_items(char_data: Dict[str, Any], char_repo_path: Optional[str] = None) -> list:
     """Gathers all items across weapons, armors, matrix_devices, gear, drones, vehicles, cyberware, and bioware."""
     all_raw = []
-    equipped_device_seen = False
     for sec in ["weapons", "armors", "matrix_devices", "items", "gear", "drones", "vehicles"]:
         val = char_data.get(sec, [])
         for item in _safe_item_list(val):
             if isinstance(item, dict):
                 d = dict(item)
                 if sec == "matrix_devices" and not d.get("mode"):
-                    item_k = str(d.get("ref", d.get("name", ""))).lower()
-                    if not equipped_device_seen and any(k in item_k for k in ["erika", "hermes", "transys", "commlink", "deck"]):
-                        d["mode"] = "EQUIPPED"
-                        equipped_device_seen = True
-                    else:
-                        d["mode"] = "CARRIED"
+                    d["mode"] = "CARRIED"
                 all_raw.append(d)
             elif isinstance(item, str):
                 all_raw.append(item)
@@ -854,11 +870,11 @@ def get_all_character_items(char_data: Dict[str, Any], char_repo_path: Optional[
                                         m_qty = re.search(r"x\s*(\d+)", clean_name, re.I)
                                         d_rating = int(m_rat.group(1)) if m_rat else None
                                         d_qty = int(m_qty.group(1)) if m_qty else 1
-                                        mode = "EQUIPPED" if ("erika" in clean_ref or "equipped" in line_lower) and not primary_commlink else "CARRIED"
+                                        is_primary_dev = ("erika" in clean_ref or "equipped" in line_lower) and not primary_commlink
                                         device_item = {
                                             "name": m_dev_name,
                                             "ref": clean_ref,
-                                            "mode": mode,
+                                            "mode": "CARRIED",
                                             "count": d_qty,
                                             "accessories": []
                                         }
@@ -868,7 +884,7 @@ def get_all_character_items(char_data: Dict[str, Any], char_repo_path: Optional[
                                             res.append(device_item)
                                             seen_refs.add(clean_ref)
                                             current_device = device_item
-                                            if mode == "EQUIPPED" or not primary_commlink:
+                                            if is_primary_dev or not primary_commlink:
                                                 primary_commlink = device_item
                                         continue
 
@@ -1211,9 +1227,28 @@ def export_commlink_xml(
             elif me_ref in ["stealth_effect", "stealtheffect"]:
                 me_ref = "stealth_effect"
             me_ref = CANONICAL_REF_ALIASES.get(me_ref, me_ref)
-            if me_ref in seen_echo_refs:
+
+            # Adept / Magician Ways are modeled in CommLink 6 as metaecho 'finding_your_way' with a QUALITY decision
+            extra_decision = None
+            norm_way = re.sub(r"[^a-z0-9_]", "", me_ref.lower())
+            if norm_way.startswith("the_"):
+                norm_way = norm_way[4:]
+            ADEPT_WAYS = {
+                "artisans_way", "artists_way", "athletes_ways", "beasts_way",
+                "burnouts_way", "invisible_way", "magicians_way", "speakers_way", "warriors_way"
+            }
+            if norm_way in ADEPT_WAYS:
+                extra_decision = ("296c80c3-af41-4b88-ab94-791a729683df", norm_way)
+                me_ref = "finding_your_way"
+            elif me_ref.lower().startswith("resonance_power:") or me_ref.lower().startswith("resonance_power_"):
+                # CommLink 6's ShadowrunReference has no resolver for SPRITE_POWER choices (crashes on load
+                # if a <decision> is attached), so emit bare ref="resonance_power" matching CommLink 6 UI saves.
+                me_ref = "resonance_power"
+
+            dedup_key = (me_ref, extra_decision)
+            if dedup_key in seen_echo_refs:
                 continue
-            seen_echo_refs.add(me_ref)
+            seen_echo_refs.add(dedup_key)
 
             me_el = ET.SubElement(echoes_el, "metaEcho")
             me_el.set("lang", "en")
@@ -1225,6 +1260,10 @@ def export_commlink_xml(
             elif "value" in me_dict and int(me_dict["value"]) > 0:
                 me_el.set("value", str(me_dict["value"]))
             me_el.set("ref", me_ref)
+            if extra_decision:
+                dec_el = ET.SubElement(me_el, "decision")
+                dec_el.set("choice", extra_decision[0])
+                dec_el.set("value", extra_decision[1])
 
     # Data Structures (<datastructures>)
     datastructures = extract_data_structures(char_data, char_repo_path)
@@ -1403,7 +1442,7 @@ def export_commlink_xml(
         if not is_valid_gear_template(g_ref, db_path=db_path):
             continue
 
-        valid_modes = {"CARRIED", "EQUIPPED", "HOLSTERED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
+        valid_modes = {"CARRIED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
         raw_mode = str(g.get("mode", "CARRIED")).upper()
         g_mode = raw_mode if raw_mode in valid_modes else "CARRIED"
         if g_mode != "IMPLANTED" and g_ref in seen_emitted_refs and g_ref not in ["contacts", "earbuds"]:
@@ -1589,10 +1628,14 @@ def export_commlink_xml(
                     a_sub.set("lang", "en")
                     a_sub.set("mode", "EMBEDDED")
                     a_sub.set("ref", acc_ref)
-                    a_sub.set("slot", get_accessory_slot(acc_ref))
+                    a_sub.set("slot", get_accessory_slot(acc_ref, db_path=db_path))
                     a_sub.set("uuid", str(uuid.uuid4()))
+                    if acc_ref == "virtual_machine":
+                        a_sub.set("variant", "rcc" if "rcc" in g_ref.lower() else "regular")
                     m_acc_rat = re.search(r'(?:Rating|R)\s*(\d+)', acc_name, re.IGNORECASE)
                     acc_rating = int(m_acc_rat.group(1)) if m_acc_rat else (acc.get("rating") if isinstance(acc, dict) else None)
+                    if acc_ref == "comhack_securelink_upgrade" and not acc_rating:
+                        acc_rating = 1
                     if acc_rating and acc_rating > 0:
                         a_sub.set("value", str(acc_rating))
                         dec_el = ET.SubElement(a_sub, "decision")

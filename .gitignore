@@ -33,6 +33,12 @@ characters/*/scratch/
 *.aac
 *.ogg
 *.opus
+
+# Media assets (hosted via GitHub Releases, zero-git-bloat)
+*.mp4
+*.webm
+*.mov
+*.mkv
 *.exe
 bin/
 
