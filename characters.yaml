@@ -56,13 +56,14 @@ characters:
   AshE:
     name: "AshE (Étaín & Aisling)"
     handle: "AshE"
-    repo: "characters/lab/AshE"
+    repo: "characters/AshE"
     master_yaml: "AshE_master.yaml"
-    status: "prototype"
+    status: "active"
     role: "AI-Pilot Technomancer (Twin PC + Ally Sprite)"
     metatype: "AI-Pilot AI"
     stream: "Sourcerors"
     mortype: "Technomancer"
+    commlink_uuid: "2920229f-2d8d-47ad-b589-4b3df8e772be"
 
 
 

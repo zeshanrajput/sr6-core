@@ -40,13 +40,12 @@ Exported tabletop sheets and VTT payloads:
   * **Cracking / Tasking:** `Skill 5 + RES 6 + Focus 4 =` **`15d6`**.
   * **Full Matrix Defense:** `RES 6 + Focus 4 + FW 8 + Personal Assistant 3 + Directional Shield (DP 9) =` **`30d6`**.
 
-### III. `Sourceror Stream` + `Dissonant Technomancer: Control (Apophenian)`
-* **Source:** *Hack & Slash*, p. 131; *Shadow Cast*, pp. 84–85; *SRMG v2.4*, pp. 25, 37, 64.
-* **SRM Adjustments:** Under *SRMG v2.4* (p. 37), `Dissonant Technomancer` reduces the cost of Edge boosts and Edge actions on preferred-target tests by **`1`** (minimum cost `1`, *SRMG v2.4*, p. 25). Sprite Rep drawbacks (*H&S*, p. 76) are waived in Missions (*SRMG v2.4*, p. 64).
-* **Preferred Target (`Devices`) & Fade-Zeroing Math:**
-  * Whenever Étaín compiles a **Machine Sprite** (Day-1 twin hull pilot) or threads a complex form targeting a **Device** (*Enlighten Automaton*, *Resonance Spike* vs. device, and later *Enhance Autosofts*, *Technoregeneration*, *Diffusion [FW]* vs. device), replace 1 die with a **Wild Die** (*CRB*, p. 48) and **reduce Fade Value by the Wild Die's pip roll (`1–6`, avg `3.5`)**.
-  * Stacked with **`Sourceror`'s `-2` Fade reduction**, total Fade reduction averages **`-5.5`** (`-7` or `-8` on the exact `5`/`6` Wild Die rolls that spike hits by `+3`!).
-* **`Edge 6` Force Multiplication:** Discounting `4`-Edge boosts (`Add Edge & Explode 6s` / `Reroll Failures`) to **`3` Edge** lets AshE fire **two** exploding `22d6` device tests from a full `Edge 6` pool.
+### III. `Sourceror Stream`, `Online Fame (R6)` & `Gear Acquisition Syndrome (R3)`
+* **Source:** *Hack & Slash*, pp. 83, 131; *Sixth World Companion*, p. 137; *SRMG v2.4*, p. 131.
+* **`Sourceror Stream`:** Reduces complex form Fade Value by **`2`** (minimum Fade `1`, *SRMG v2.4*, p. 131) and allows sustaining $\lfloor \text{Grade}/2 \rfloor$ complex forms without penalty (unlocking `2` hyperthreaded slots at Submersion 4 for *Attack/Sleaze Attribution* and *Infusion DP/FW*).
+* **`Online Fame (Rating 6)` (`-18` Karma):** Grants **`+6`** bonus dice to `Influence` and `Con` tests while in the Matrix (lifting Day-1 defaulting `CHA 4` to **`9d6`**); invoking this bonus during a run adds **`+1` personal Heat** at run's end.
+* **`Gear Acquisition Syndrome (Rating 3 — Drones)` (`+15` Karma):** Compulsive hardware tinkering and acquisition focused on drones (`Soft Engineering [Industrial Mechanic] (R9)` counts toward the skill requirement).
+* **0-Karma Narrative Vow:** AshE also observes *Honorbound (Pirate's Code)* strictly as an in-character oath at the table (`0 Karma`, `0` quality slots).
 
 ### IV. `Resonance Power: Override` + `Enlighten Automaton` Scaling
 * **Source:** *Hack & Slash*, pp. 64, 68; *CRB*, p. 194.
@@ -55,11 +54,11 @@ Exported tabletop sheets and VTT payloads:
   * **Targeting (Day 1):** `Autosoft 9 + Sensor 3 (2 + Sensor Upgrade 1) + Pilot Origins 1 =` **`13d6`**.
 * **`Enlighten Automaton` (`2 CP` Bonus CF):** Targets any **Device** with a Pilot rating not currently jumped into (`Override` is not jumping in) and increases `Pilot` or `Sensor` **1:1 per hit**, up to **double** original rating:
   * **Day 1 (`SEN 2`):** Doubles `Sensor 2 → 4` (`Targeting 13d6 → 15d6`).
-  * **Endgame (`Enhanced Sensors 9`):** Scales up to `+9 Sensor` (`Targeting 20d6 → 25–29d6`), powered by `Control`'s Wild Die and Fade-zeroing.
+  * **Endgame (`Enhanced Sensors 9`):** Scales up to `+9 Sensor` (`Targeting 20d6 → 25–29d6`), powered by `Sourceror`'s `-2` Fade reduction.
 
 ### V. Twin Chassis Action Economy (`Overclocking` + Day-1 Proxy → Session 4 Aisling)
 * **Source:** *CRB*, p. 195; *Hack & Slash*, pp. 72–78; *Double Clutch*, p. 117.
-* **Day 1:** `Overclocking` (Submersion 2) gives Étaín **`5D6` Hot-Sim VR Initiative** (`2` Major Actions/turn). A compiled **Level 6 Machine Sprite** (buffed by *Control*) pilots the second `Shiawase Bi-Drone Man-at-Arms` (`Body 10 / Armor 8`, Stun `≤10` immune).
+* **Day 1:** `Overclocking` (Submersion 2) gives Étaín **`5D6` Hot-Sim VR Initiative** (`2` Major Actions/turn). A compiled **Level 6 Machine Sprite** pilots the second `Shiawase Bi-Drone Man-at-Arms` (`Body 10 / Armor 8`, Stun `≤10` immune).
 * **Session 4 Milestone:** Submersions 3 (`New Sprite Type`) & 4 (`Sprite Conduit`) permanently bond **Aisling** as a **Music Ally Sprite** encoded with `Override` + `Overclocking`—bringing two autonomous `5D6` twin chassis (`4` Major Actions/round across the pair) plus `Harmonize` and `Captivate Audience` online.
 
 ---

@@ -82,16 +82,26 @@ def test_export_velvet_commlink_xml():
     # Verify all 6 Initiations / Metamagics are in <metaEchoes>
     metas = [m.get("ref") for m in root.findall(".//metaEchoes/metaEcho")]
     assert len(metas) == 6, f"Expected 6 metamagics, got {metas}"
-    assert set(metas) == {"power_points", "channeling", "centering", "masking", "stealth_effect", "the_magician's_way"}
+    assert set(metas) == {"power_points", "channeling", "centering", "masking", "stealth_effect", "finding_your_way"}
+    way_el = [m for m in root.findall(".//metaEchoes/metaEcho") if m.get("ref") == "finding_your_way"][0]
+    way_dec = way_el.find("decision")
+    assert way_dec is not None and way_dec.get("value") == "magicians_way"
 
-    # Verify Matrix Devices (Erika Elite equipped with apps, Renraku Sensei carried)
+    # Verify Matrix Devices (Erika Elite carried with apps in SOFTWARE slot, Renraku Sensei carried)
     items = root.findall(".//items/item")
     item_map = {it.get("ref"): it for it in items}
     assert "erika_elite" in item_map, "Erika Elite commlink must be exported"
-    assert item_map["erika_elite"].get("mode") == "EQUIPPED"
-    erika_accs = [acc.get("ref") for acc in item_map["erika_elite"].findall(".//accessories/item")]
-    assert "p-ice_nope" in erika_accs
-    assert "personal_assistant" in erika_accs
+    assert item_map["erika_elite"].get("mode") == "CARRIED"
+    erika_acc_map = {acc.get("ref"): acc for acc in item_map["erika_elite"].findall(".//accessories/item")}
+    assert "p-ice_nope" in erika_acc_map
+    assert "personal_assistant" in erika_acc_map
+    for app_ref in ("virtual_machine", "nanomask", "thermal_mood_reading", "facial_scanner", "mefeed"):
+        if app_ref in erika_acc_map:
+            assert erika_acc_map[app_ref].get("slot") == "SOFTWARE", f"{app_ref} must use SOFTWARE slot"
+    if "virtual_machine" in erika_acc_map:
+        assert erika_acc_map["virtual_machine"].get("variant") == "regular"
+    if "comhack_securelink_upgrade" in erika_acc_map:
+        assert erika_acc_map["comhack_securelink_upgrade"].find("decision") is not None
     assert "renraku_sensei" in item_map, "Renraku Sensei commlink must be exported"
     assert item_map["renraku_sensei"].get("count") == "2"
 
@@ -163,8 +173,8 @@ def test_export_reiko_commlink_xml():
     assert "oracle" in ds_refs
     assert "resonance_focus" in ds_refs
 
-    # Verify top-level items have valid CommLink ItemUsage modes (no firing modes like SA/BF/SS)
-    valid_modes = {"CARRIED", "EQUIPPED", "HOLSTERED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
+    # Verify top-level items have valid CommLink CarryMode enums (no firing modes or invalid values like EQUIPPED)
+    valid_modes = {"CARRIED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
     for it in root.findall(".//items/item"):
         assert it.get("mode") in valid_modes, f"Item {it.get('ref')} has invalid mode {it.get('mode')}"
 
@@ -275,7 +285,7 @@ def test_commlink_xml_cross_character_invariants():
     import sqlite3
     from sr6core.publishing.commlink_xml import DEFAULT_DB_PATH
 
-    VALID_MODES = {"CARRIED", "EQUIPPED", "HOLSTERED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
+    VALID_MODES = {"CARRIED", "IMPLANTED", "EMBEDDED", "VIRTUAL"}
     VALID_HOOKS = {
         "BARREL", "TOP", "UNDER", "OPTICAL", "AUDIO", "ARMOR", "FASHION",
         "SOFTWARE", "VEHICLE_HARDPOINT", "VEHICLE_POWERTRAIN", "VEHICLE_CHASSIS",
@@ -429,6 +439,8 @@ def test_commlink_xml_structural_and_decision_invariants():
         "281aba04-1bd9-4d84-b6f4-f7bb97d217f0",  # Spirit bane / affinity choice
         "05054102-0183-482a-9e2b-84bc8d5f153f",  # Improved ability skill choice
         "428282c1-c1d2-4d42-94e1-6f5cb5febf2b",  # Honorbound code choice
+        "296c80c3-af41-4b88-ab94-791a729683df",  # Finding Your Way (Adept/Magician Way)
+        "3c8ed47a-3eac-4094-af88-7f7e407bb6be",  # Resonance Power (Sprite Power)
     }
 
     cm = CharacterManager()

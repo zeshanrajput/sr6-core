@@ -1,0 +1,217 @@
+# `@AshE_Official` // MeFeed Creator Hub
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 24px; background: linear-gradient(135deg, rgba(30, 20, 56, 0.78), rgba(15, 23, 42, 0.85));">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+    <div>
+      <span style="font-size: 1.35rem; font-weight: 800; letter-spacing: 0.02em; color: #f8fafc;">@AshE_Official</span>
+      <span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;">✓ VERIFIED CREATOR // ShadowSEA</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <span style="padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(244, 114, 182, 0.16); border: 1px solid rgba(244, 114, 182, 0.4); color: #f9a8d4;">🔥 FANDOM: EMBERS</span>
+      <span style="padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fcd34d;">📈 #NotAGunAdept TRENDING</span>
+    </div>
+  </div>
+  <p style="margin: 0; color: #e2e8f0; line-height: 1.6;">
+    <strong>Bio:</strong> Hey <strong>Embers</strong>!! 🔥✨ Indie synth-pop, electric Strat riffs, live-action-meets-2D-anime AMVs, and unapologetic Seattle shadow-lore deep dives. Debut single <em>#NotAGunAdept</em> out NOW! Stay bright, keep the static weird, and remember: there is literally nothing suspicious in the diagnostics log. —<em>Ash</em> 💜<br>
+    <span style="color: #cbd5e1; font-size: 0.92rem;"><em>Editorial Addendum: Ballistic paper-crane telemetry claims remain peer-reviewed and non-negotiable. Also stop DMing us asking for our home node address.</em> —<em>E</em> 💛</span>
+  </p>
+</div>
+```
+
+::: {.grid}
+
+::: {.g-col-4}
+![Lead Guitar & Vocals (`Pastel-Indigo`)](../images/aisling_guitar.webp){width="100%"}
+:::
+
+::: {.g-col-4}
+![Hybrid Stage Banner — *Take On Me* Cut](../images/ashe_hybrid_jam.webp){width="100%"}
+:::
+
+::: {.g-col-4}
+![Keytar Synth & Production (`Solar-Gold`)](../images/etain_synth.webp){width="100%"}
+:::
+
+:::
+
+---
+
+## 📌 Pinned Drop: `#NotAGunAdept` — Season 2 Stinger & Debut Single
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 14.8K Reshares · #NotAGunAdept #Embers #ReiOniisama*
+>
+> **EMBERS!! IT’S FINALLY LIVE!!** 🔥🎸🎹
+>
+> Look what we cooked up in the back of an encrypted driver cache while somebody-who-shall-remain-nameless was busy pretending grounding rods are a totally normal Tuesday! Turn it up loud enough to rattle your neighbor’s commlink—our 36-second Season 2 AMV stinger *and* the full single **`#NotAGunAdept`** are both right here in the feed! —*Ash*
+>
+> *Creator’s Note: For the final time in the shadow-board comments, a bullet fired from thirty meters across a storm-tossed oil rig catwalk is simply an extremely compact, aerodynamic tanto. I will not be taking further ballistics criticism at this time.* —*E*
+
+```{=html}
+<div style="border: 1px solid rgba(244, 114, 182, 0.35); border-radius: 12px; padding: 18px; margin: 16px 0 20px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: center;">
+    <div style="flex: 0 1 320px; text-align: center;">
+      <div style="font-weight: 700; margin-bottom: 8px; color: #f9a8d4;">🎬 Official 36s Promo Reel (9:16 Vertical Cut)</div>
+      <video controls playsinline preload="metadata" style="max-width: 320px; width: 100%; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);">
+        <source src="../media/i03_not_a_gun_adept_promo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div style="flex: 1 1 320px; min-width: 260px;">
+      <div style="font-weight: 700; margin-bottom: 8px; color: #7dd3fc;">🎧 Full Debut Single — <em>#NotAGunAdept</em> (2:32 Master)</div>
+      <audio controls preload="metadata" style="width: 100%; margin-bottom: 14px;">
+        <source src="../media/i03_not_a_gun_adept.m4a" type="audio/mp4">
+      </audio>
+      <div style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.55;">
+        <strong>Liner Notes:</strong><br>
+        • <strong>Arrangement &amp; Guitars:</strong> Stratocaster overdrive + synth-pop arpeggio weave (135 BPM)<br>
+        • <strong>Animation Cut:</strong> Hand-inked 2D storm rig sequences composited over live-stage performance<br>
+        • <strong>Executive Producer Note:</strong> <em>“Recorded strictly during approved routine diagnostics.”</em>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics &amp; Track Breakdown — <em>#NotAGunAdept</em></summary>
+
+**[Intro]** *(Bright retro synth arpeggio riff with punchy pop-punk guitars, stripping down to bass and steady drums)*
+
+**[Verse 1]**
+We're hidden in our violet Glade,
+The trolls are throwing all this shade,
+Calling him a pistol guy!
+
+Just take a look right at the feed,
+Totes obvious what did the deed—
+His sword is right there by his side!
+
+**[Pre-Chorus]**
+Storm is rolling off the coast,
+Thirty meters—way too close!
+Oil-rig catwalk in the rain,
+Can't get near to swing a blade.
+
+**[Chorus]**
+He's not shooting! It's a flying blade!
+Every bullet's just a sword in the rain!
+Every shell turns to a paper crane—
+Cherry petals in a hurricane!
+Say the tag! Make Seattle confess:
+Hashtag Not A Gun Adept!
+*(Not a gun adept!)*
+
+**[Verse 2]**
+Mom's in white with wooden sticks,
+Standing where the lightning hits—
+Metal conducts, so duh, she's smart!
+
+One quick tap, the goon turns stone,
+Sad cello plays all alone,
+Grounding rods are martial art!
+
+**[Bridge]**
+Wait... red alert!
+Mother's home!
+Hide the logs—she's out of the drone!
+Fold our hands beneath the tree,
+Sweet and cute as we can be...
+
+**[Spoken Break]**
+*"Girls? Why is Seattle trending... Not A Gun Adept?"*
+*"Routine diagnostics, Mom! Nothing to see!"*
+
+**[Final Chorus]**
+He's not shooting! It's a flying blade!
+Every bullet's just a sword in the rain!
+Every shell turns to a paper crane—
+Cherry petals in a hurricane!
+Everyone—let's trend it now!
+Hashtag Not A Gun Adept!
+*(Season Two, out tonight!)*
+
+**[Outro]** *(Bright retro synth arpeggio reprise and one final crashing pop-punk guitar chord)*
+
+</details>
+
+### 💬 Feed Replies on `#NotAGunAdept`
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Velvet_Rain</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Neo-Tokyo / Seattle</span><br>
+    I swear half the runners in Downtown have had that chorus stuck in their head since sunrise. Also <em>“grounding rods are martial art”</em> has no right being that catchy. Keep burning bright, kiddos. Let's do a collab sometime.
+  </div>
+  <div style="border-left: 3px solid #a78bfa; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cello_Lian</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Coffin Girls, NOLA</span><br>
+    Checking my telemetry—my cello is <em>not</em> “sad all alone,” thank you very much! 🎻💜 Though I suppose if anyone asks me to score a storm over an oil rig next week, I know who wrote the chord progression.
+  </div>
+  <div style="border-left: 3px solid #fb923c; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified Fixer/ShadowSEA</span><br>
+    Cute guitar tone. Very clever. Now explain why three separate Johnsons just asked me if I represent “that paper-crane synth act” before negotiating extraction rates. Stay off corporate boards, you two.
+  </div>
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic</span><br>
+    Traffic spike on Seattle public relays is up 310%. I have muted notifications on this thread purely out of respect for plausible deniability. (Also Percy already looped the stinger twice on watch duty.)
+  </div>
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay</span><br>
+    Frame 00:11 is clearly ballistic recoil, not a sword edge. Your keytar arpeggio is passable. Send me the stems before you drop the next one.
+  </div>
+  <div style="border-left: 3px solid #64748b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SlivergunTruth84</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Seattle Firearms Board</span><br>
+    LOOK AT THE MUZZLE FLASH AT 0:11. IT IS LITERALLY A PISTOL. STOP GASLIGHTING THE SEATTLE NODE.<br>
+    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
+      ↳ <strong>@AshE_Official</strong>: Photonic shimmer from blade refraction in saltwater mist. Read the liner notes. Ratioed. —<em>E</em> 💛
+    </div>
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(15, 23, 42, 0.85); border-radius: 0 8px 8px 0;">
+    <strong>@r31k0</strong> <span style="color: #94a3b8; font-size: 0.85em;">· ~</span><br>
+    Routine diagnostics?<br>
+    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #c084fc; color: #f5d0fe;">
+      ↳ <strong>@AshE_Official</strong>: HI MOM!! TOTALLY NORMAL STRESS-TESTING!! LOVE YOU BYE!! —<em>Ash</em> 💜
+    </div>
+  </div>
+</div>
+```
+
+---
+
+## 📼 From the Vault: The *Rei-Oniisama* Director’s Cut Archive (`I01–I04`)
+
+> **Posted by `@AshE_Official`** · *#Embers #LoreDrop #ReiOniisama*
+>
+> For any brand-new **Embers** who wandered in off `#NotAGunAdept` wondering *who* the oil-rig blade guy is or how this whole fandom accidentally escaped quarantine—welcome to the original four episodes straight from the old driver-cache vault!! Watch our descent from “quietly organizing footage” into full ballistic revisionism: 🔥✨
+
+| Track / Episode | Feed Synopsis | Full Chapter |
+| :--- | :--- | :--- |
+| **Episode `I01`** | **The Obsolete Driver Cache:** Two anonymous editors huddle in an encrypted folder to write totally objective *Rei-Oniisama* action commentary—strictly for archival reasons. | [Read Interlude 01](../narrative/I01.qmd) |
+| **Episode `I02`** | **The Slivergun Errata Incident:** Full editorial meltdown over thirty rounds of flechette suppression vs. a “heavy pistol” typo. Still canonically furious about it. | [Read Interlude 02](../narrative/I02.qmd) |
+| **Episode `I03`** | **The `#NotAGunAdept` Origin Thread:** The shadow-board war that birthed our debut single—thirty meters in the storm, paper cranes, and one very crisp *"Girls?"* from the doorway. | [Read Interlude 03](../narrative/I03.qmd) |
+| **Episode `I04`** | **The Oracle Telemetry Upgrade:** *We got an Oracle!!* Full-spectrum grid feeds, dancing protosparks, and why our mixes suddenly sound way too high-resolution for a garage band. | [Read Interlude 04](../narrative/I04.qmd) |
+
+### 💬 Feed Replies on the Vault Drop
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 10px;">
+  <div style="border-left: 3px solid #fb7185; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Janie_9thWard</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Lower Ninth // River People</span><br>
+    Okay y'all are way too funny in Episode 2 😂 When are you dropping a NOLA brass remix?? Still humming that corner tune from Bourbon Street! 🔥🎺
+  </div>
+  <div style="border-left: 3px solid #22d3ee; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Venn_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Grid</span><br>
+    Veronica insists I point out that thirty meters in driving rain actually favors compact ballistic trajectories—she also already added the track to her combat-prep playlist, so take that however you want.
+  </div>
+  <div style="border-left: 3px solid #a3e635; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@4Gurds_Pharma</strong> <span style="color: #94a3b8; font-size: 0.85em;">· SCIRE Sector</span><br>
+    Acoustic resonance profile is cleaner than a 60-ton centrifugal batch stabilizer at midnight. Cleo told me not to comment on public nodes, so consider this an unmarked chemical assay report.
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Jax_Redmond</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Redmond Barrens</span><br>
+    Been lurking this feed since <code>I01</code> and I still can't tell—is <code>@AshE_Official</code> two people running one channel, or one decker running an insane twin-persona rig?<br>
+    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #f472b6; color: #fce7f3;">
+      ↳ <strong>@AshE_Official</strong>: A magician—or a synth-pop band—never reveals her encryption keys! Stay warm, Embers! 🔥💜💛 —<em>Ash &amp; E</em>
+    </div>
+  </div>
+</div>
+```

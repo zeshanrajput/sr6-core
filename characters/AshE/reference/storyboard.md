@@ -22,7 +22,7 @@
 
 ## Stage 0 Story Break — Story 1: `01_claiming_their_names.md`
 
-* **Target File:** `characters/lab/AshE/narrative/01_claiming_their_names.md`
+* **Target File:** `characters/AshE/narrative/01_claiming_their_names.md`
 * **Tier & Target Length:** Tier 3 Vignette (~1,200–1,800 words across 4 beats)
 * **Primary Focal POV:** **Étaín** (3rd-person limited, bent naturally through the sisters' forming two-way twin tether—rendered diegetically, never called *"Resonance Link"*)
 * **Chronological Anchor & Canon Callbacks:**
@@ -52,7 +52,7 @@
 
 ## Stage 0 Story Break — Phase 03: `03_girls_night_in_the_quarter.md`
 
-* **Target File:** `characters/lab/AshE/narrative/03_girls_night_in_the_quarter.md`
+* **Target File:** `characters/AshE/narrative/03_girls_night_in_the_quarter.md`
 * **Tier & Target Length:** Tier 3 Vignette (~1,200–1,800 words across 4 beats)
 * **Primary Focal POV:** **Aisling** (3rd-person limited, bent naturally through the twins' permanent two-way bond with **Étaín** — always rendered diegetically, never called *"Resonance Link"*)
 * **Chronological Anchor & Canon Callbacks:**
@@ -82,7 +82,7 @@
 
 ## Stage 0 Story Break — Phase 04: `04_the_five_in_the_studio.md`
 
-* **Target File:** `characters/lab/AshE/narrative/04_the_five_in_the_studio.md`
+* **Target File:** `characters/AshE/narrative/04_the_five_in_the_studio.md`
 * **Tier & Target Length:** Tier 2 Focused Crucible (~1,650–1,950 words across 4 Kishōtenketsu movements)
 * **Primary Focal POV:** **Étaín** (~14-year-old Glade era, 3rd-person limited bent naturally through the sisters' two-way twin bond with **Aisling** — always rendered diegetically, never called *"Resonance Link"*; uses Twin Shorthand **`Ash`** / **`E`** in close sister beats)
 * **Structure:** **Kishōtenketsu (`Ki` 起 $\rightarrow$ `Shō` 承 $\rightarrow$ `Ten` 転 $\rightarrow$ `Ketsu` 結)**

@@ -28,7 +28,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 0 | ¥4,860 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enlighten Automaton*, *Control/Apophenian*) |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥4,860 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enlighten Automaton*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
 
 ---
 

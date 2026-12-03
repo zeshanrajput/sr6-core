@@ -3,14 +3,15 @@ project:
   output-dir: _book
   resources:
     - images/
+    - media/
     - narrative/audio/
     - output/roll20/
     - output/pdf/
   pre-render:
-    - uv run --directory ../../.. sr6 sync-all
+    - uv run --directory ../.. sr6 sync-all
 
 book:
-  title: "ASHE <LAB> // Étaín & Aisling Takahashi Character Dossier"
+  title: "ASHE // Étaín & Aisling Takahashi Portfolio"
   author: "AshE"
   date: "2026-11-28"
   navbar:
@@ -23,6 +24,8 @@ book:
         href: ../reiko/index.html
       - text: "🗺️ Arc 1 Timeline"
         href: chapters/narrative_outline.qmd
+      - text: "🔥 @AshE MeFeed"
+        href: chapters/mefeed.qmd
   sidebar:
     collapse-level: 2
   chapters:
@@ -38,6 +41,9 @@ book:
     - part: "Tabletop Mechanics & Audited Interplays"
       chapters:
         - rules/rules_and_downtime.qmd
+    - part: "Media & Online Fame"
+      chapters:
+        - chapters/mefeed.qmd
     - part: "Arc 1: Pre-Gameplay Foundations"
       chapters:
         - narrative/01_claiming_their_names.md

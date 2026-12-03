@@ -17,8 +17,8 @@ book:
         href: ../../index.html
       - text: "📖 Venn Book (<LAB>)"
         href: venn/index.html
-      - text: "✦ AshE Book (<LAB>)"
-        href: AshE/index.html
+      - text: "✦ AshE Portfolio (Active)"
+        href: ../AshE/index.html
       - text: "🤖 Anthrodrone Guide"
         href: ../../reference/anthrodrone_chassis_guide.html
   chapters:
