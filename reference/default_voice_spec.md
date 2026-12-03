@@ -83,6 +83,14 @@ domain_vocabulary_rules:
     context: string             # Direct communication, street/corporate dialects
     rule: string
     approved_terms: list
+
+# Supporting & recurring cast voices (enforces consistent era, age, register & taboo slang)
+recurring_cast_voices:
+  - character_name: string      # e.g., "Percy", "Cleo", "Ouro", "Janie", "Brynne Taggart"
+    chronological_era: string   # Developmental stage per era (elementary-equivalent vs. adolescent vs. adult)
+    vocal_register: string      # Cadence, tone, honorifics (e.g., "Miss Reiko", formal vs. colloquial)
+    signature_tell: string      # Recurring physical/matrix delivery cue
+    forbidden_slang: list       # Registers/terms out of bounds for this speaker (e.g., veteran runner slang for kids)
 ```
 
 ---
@@ -121,6 +129,10 @@ Unless overridden by a character-specific `voice_spec.md`, the following baselin
   * *Metahuman Invaders in VR / Sprawl Meatspace*: Communicate in acoustic or serialized speech (`"..."`).
   * *DI Concealment*: When a digital intelligence interacts with metahumans, they deliberately code-switch to simulated acoustic speech (`"..."`) and slotted human linguasofts to mask their true nature and avoid corporate asset recovery flags.
 * **Audio TTS Integration**: `sr6core.narration` dynamically converts `*...*` mindspeech into spoken quotes `"..."` during TTS preprocessing for seamless audio delivery.
+
+### 2.7 Recurring Cast Voice Registry
+
+Every character repository's `reference/voice_spec.md` should include a **Recurring Cast Voice Registry** codifying developmental era/age, vocal register, signature cues, and forbidden slang/registers for every recurring secondary character (siblings, contacts, mentors, wards) so voice stays invariant across chapters and story breakers can pull exact speaker contracts into Stage 0 packets.
 
 ---
 

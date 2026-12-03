@@ -93,7 +93,14 @@ To prevent overfitting ("Checklist Prose") and protect natural prose rhythm, `na
 ### Phase 1: Writers' Room Story Break & Pre-Flight Packet
 
 Before dispatching any writing agent, the showrunner transforms story intent into a clean generative brief:
-1. **Story Break**: Select a Story Queue item from `characters/<char_id>/reference/storyboard.md` and decompose it into a crisp 4-beat structure (Inciting Friction $\rightarrow$ Escalation $\rightarrow$ Climax $\rightarrow$ Aftermath).
+1. **Story Break & Cohesion Contract**: Select a Story Queue item from `characters/<char_id>/reference/storyboard.md` and choose its dramatic spine:
+   - **Ontological / Inter-Session Default — Kishōtenketsu (`Ki` 起 $\rightarrow$ `Shō` 承 $\rightarrow$ `Ten` 転 $\rightarrow$ `Ketsu` 結):** Use this 4-movement structure when the story explores identity, somatic/spiritual friction, quiet intimacy, or thematic contrast rather than combat victory (*Ki*: stable motif/baseline; *Shō*: develop/deepen across the same space or motif; *Ten*: unexpected turn/juxtaposition without inventing cheap antagonist conflict; *Ketsu*: reverberation carrying back into life). Reserve Hero's Journey escalation for the gaming table—except when a solo off-table crisis genuinely requires conflict escalation (e.g., Reiko fighting Omniswarm remnants in `35 ptrace.md`).
+   - **Operational / Run Chapters Only — Conflict Escalation:** Use *Inciting Friction $\rightarrow$ Escalation $\rightarrow$ Climax $\rightarrow$ Aftermath* strictly for kinetic shadowruns, rescues, or off-table solo fights that cannot happen at the table.
+   - **Lock the Stage 0 Cohesion & Voice Contract** (include this compact header inside every `scratch/packet_*.md`):
+     1. *Governing Cadence & Spatial Ceiling:* Name **1 central motif/rhythm** (e.g., *clean textbook scale $\rightarrow$ clashing noise $\rightarrow$ bent blue note $\rightarrow$ fade-out*) and keep Tier 3 vignettes to **$\le 2$ physical spaces** so the *Ketsu* resolves inside an already-established space/seed instead of relocating to a fourth sightseeing stop.
+     2. *Recurring Cast Voice Pull:* Pull age/era, vocal register, signature cadence, and taboo-slang rules for **every speaking character** directly from `reference/voice_spec.md`'s Recurring Cast Voice Registry (`recurring_cast_voices`) so secondary cast never flatten into generic adult runner banter.
+     3. *Distributed Cold-Reader Anchors:* Flag every prior-chapter callback a cold reader wouldn't know (`17 Sheets` loan trade, `33 Code Freeze` scar). Ground each in **1 plain clause before** its dialogue/payoff, and defer secondary backstory/warnings to the exact beat where friction hits live—never dump 5 lore facts into Paragraph 2.
+     4. *POV Dialogue Mandate:* Allocate active spoken/mindspeech turns for the focal protagonist in every movement (unless explicitly tagged Silent/Solitary) so narration never mutes the lead in their own spotlight story.
    - **Mission Backdrop & Pyrotechnics Check**: When the chapter follows a tabletop module, look up its entry in `ref_missions` (`uv run sr6 db query "SELECT code, title, synopsis, scenes_json FROM ref_missions WHERE code LIKE '%...%'" --compact` or `missions_fts`) and tag `Mission: <CODE>` in the outline (or pass `--mission "<CODE>"`). Explicitly separate the **external pyrotechnics** (run hazards, alarms, teammate explosives) from the protagonist's **signature resolution** (e.g., Velvet's *pianissimo* subtraction and quiet diffusion).
 2. **Deterministic Packet Assembly**: Run `sr6 story packet` to curate an isolated context packet directly to `scratch/`:
    ```bash
@@ -144,6 +151,7 @@ Before dispatching any writing agent, the showrunner transforms story intent int
 
 #### Step 1: Clean-Room Writer (`inherit` / `pro`) — "The Writer's Hat"
 Invoke `invoke_subagent(TypeName="self", Role="Beat N Creative Drafter", ...)` passing **ONLY** the assembled `sr6 story packet` output.
+- **Tier 3 Two-Movement Option:** For cohesive Tier 3 vignettes (`1,200–1,600` words) built on musical or meditative cadence, draft in **2 joined halves** (`Ki + Shō` together, then `Ten + Ketsu` together) rather than 4 tiny slices, reducing seam drift while preserving a mid-chapter human review gate.
 - **Context Firewall**: Withhold all 32-pattern slop lists, negative rules, lexical quota tables, and 7-axis evaluation scorecards.
 - **Generative Prompt**: Instruct the drafter to focus 100% on emotional authenticity, sensory immersion, character voice, and pacing friction. The only structural constraints provided are: braided 3–6 sentence paragraphs, one speaker per paragraph, and somatic translation of mechanics rather than tabletop jargon.
 - Drafter returns `Draft v1`.
@@ -153,7 +161,8 @@ Invoke `invoke_subagent(TypeName="self", Role="Beat N Creative Drafter", ...)` p
    ```bash
    uv run sr6 lint "scratch/beat_<N>_test.md" --window 3 --tier <1|2|3> --char <char_id> --fast --compact
    ```
-2. If `sr6 lint` flags defects or any hard gate fails, invoke a fast line-chisel sub-agent (`flash`, `EnableMCPTools: false`):
+2. **Structural & Craft Spot-Check (Before Human Review):** Verify (a) the POV protagonist speaks actively rather than letting narrator exposition carry every emotional beat; (b) the *Ten* (or climax) lands through concrete craft/action/dialogue or a partner's reaction—**never** via `"knot gave way"` clichés or `"she realized X meant Y"` thesis summaries; (c) recurring cast match their `voice_spec.md` age/register; and (d) zero rulebook terms (`Resonance Link`, `Edge`, Condition Monitors) leaked into prose.
+3. If `sr6 lint` flags defects or any hard gate / spot-check fails, invoke a fast line-chisel sub-agent (`flash`, `EnableMCPTools: false`):
    - Provide the chisel worker with **ONLY** `Draft v1`, the compact diagnostics from `sr6 lint`, and the 5 Chisel Transformations + 3-Step Active Chisel Discipline (Declare Paragraph Job $\rightarrow$ Active Eviction Pass targeting `-5%` to `-8%` words $\rightarrow$ Post-Cut Load-Bearing Readback Test, reporting net word-count delta) from [`literary-analysis`](file:///c:/GitHub/sr6-core/.agents/plugins/sr6-narrative/skills/literary-analysis/SKILL.md) (`apply_prose_chisel`).
    - Instruct the worker to execute **1 whole-file `write_file(Overwrite=true)` pass** saving `Draft v2` in `scratch/beat_<N>_test.md`, followed by **1 `uv run sr6 lint ... --fast --compact` verification** (never multi-step incremental `edit_file` loops).
 3. **Hard Constraint: Max 1 Review Loop**:

@@ -1,0 +1,9 @@
+# chroot
+
+```{python}
+#| echo: false
+#| output: asis
+from _reiko_import import render_reiko_chapter
+
+render_reiko_chapter("38 chroot.md")
+```

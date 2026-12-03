@@ -68,8 +68,11 @@ For AshE's canonical background questionnaire, twin ontology, ethics, and contac
 
 ---
 
-### Background & Prelude Narratives *(Placeholders)*
+### Arc 1: Pre-Gameplay Foundations
 
-* **[Story 01: Claiming Their Names *(Placeholder)*](narrative/01_prelude_placeholder.md)** *(r3sP@wn — Twin Code-Swans Hatching into Brynne-Patterned Forms)*
-* See **[Narrative Outline](chapters/narrative_outline.qmd)** for the full 5-story original Arc 1 formative slate and integrated Reiko/AshE timeline.
+* **[01 — Claiming Their Names](narrative/01_claiming_their_names.md)** *(`ReSpawn` — Twin Code-Swans Hatching into Brynne-Patterned Forms)*
+* **[I01–I04 — Interludes 01–04](narrative/I01.qmd)** & **[02 — Whois](narrative/02_whois.qmd)** *(Imported live from Reiko's Chronicle)*
+* **[03 — Girls' Night in the Quarter](narrative/03_girls_night_in_the_quarter.md)** *(Physical French Quarter in AR with Janie)*
+* **[04 — The Five in the Studio](narrative/04_the_five_in_the_studio.md)** & **[05 — chroot](narrative/05_chroot.qmd)** *(`~` Crucible & Stepping Past the Willows)*
+* See **[Narrative Outline](chapters/narrative_outline.qmd)** for the full integrated Arc 1 timeline.
 :::

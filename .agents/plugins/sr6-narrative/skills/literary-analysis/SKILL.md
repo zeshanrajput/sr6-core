@@ -96,12 +96,14 @@ Rather than relying on arbitrary synthetic numeric scores (e.g. `X/10`), drafts 
 
 ### Axis 1: Character Voice & Internality
 - **Deep Limited Third-Person POV**: Stay anchored behind the protagonist’s eyes, sensors, and cognitive biases. Never float into omniscient narrator territory.
+- **Active POV Dialogue & Recurring Cast Register Fidelity**: The focal protagonist must carry live spoken/mindspeech voice in their own spotlight scenes rather than surrendering emotional weight to passive narrator exposition. Supporting cast registers must match their developmental age, era, and background in `voice_spec.md` (`recurring_cast_voices`) rather than flattening into generic adult runner banter.
+- **Distributed Cold-Reader Grounding**: Every scene must stand cleanly without prior-chapter recall. Ground callbacks in 1 concise clause immediately before they matter (e.g., anchoring a creditor or trade before quoting it) and distribute backstory across live tension points instead of front-loading lore dumps.
 - **Sensory Palette & Vocabulary Matrix**: Ground metaphors in the character's lived professional reality (e.g., Reiko's dual Gold TacNet / Indigo Resonance telemetry; Velvet's transmutational body and aesthetic geomancy; Venn's monad bus clocks and ceramic stress).
 - **Chronological Arc Calibration**: Calibrate to the chapter's active era from `voice_spec.md` (e.g. Arc 1 debt-collar vs. Arc 4 sovereign authority). Avoid retrospective flattening.
 - **Asymmetric Dynamic Range (*Ma* & Pianissimo Climaxes)**: When `voice_spec.md` defines quiet subtraction as the protagonist's signature (e.g., Velvet), protect the contrast between loud external pressure (alarms, AR clutter, heavy ordnance) and a *pianissimo* internal/relational apex. Never inflate a quiet moral hinge into blockbuster rhetoric or strip away pauses of *Ma* during editing.
 
 ### Axis 2: Pacing & Structure
-- **4-Beat Scene Architecture**: Inciting Friction $\rightarrow$ Escalation $\rightarrow$ Climax $\rightarrow$ Aftermath. Arrive late, leave early.
+- **Dual 4-Part Architecture**: Default to **Kishōtenketsu** (*Ki* establish $\rightarrow$ *Shō* deepen $\rightarrow$ *Ten* unexpected turn/juxtaposition $\rightarrow$ *Ketsu* resonance/reconciliation) for ontological, meditative, and character-study scenes. Reserve **Conflict Escalation** (*Inciting Friction $\rightarrow$ Escalation $\rightarrow$ Climax $\rightarrow$ Aftermath*) for active shadowruns and solo off-table battles (e.g., Reiko vs. Omniswarm remnants in `35 ptrace.md`). Keep Tier 3 vignettes grounded in $\le 2$ physical spaces—return to an established space/motif for the *Ketsu* rather than wandering to a new stop. Arrive late, leave early.
 - **Paragraph Braiding (3 to 6 Sentences)**: Group sensory atmosphere, physical micro-action, gear interaction, and immediate somatic consequences into cohesive braided non-dialogue paragraphs without padding crisp dialogue volleys.
 - **Sequential Staccato Prevention**: Avoid stacking `3+` sequential 1-sentence non-dialogue lines; isolated 1-sentence pivots and dialogue beats require no filler or justification.
 - **One Speaker Per Paragraph**: Every speaker turn is an independent paragraph; short dialogue exchanges may stay 1–2 sentences cleanly without invented stage business.
@@ -167,16 +169,17 @@ When refactoring drafts during Stage 4/6, apply these five transformations:
    - *De-Stack Intensifiers in High-Voltage Beats*: In climax or horror paragraphs, strip editorializing intensifiers (*"crushing"*, *"terrifying"*, *"annihilating"*, *"bone-chilling"*) so concrete nouns and verbs carry the weight.
    - *Prune Pre-Action Emotional Labels*: Never pre-label an emotion (*"fiercely affectionate hiss"*, *"defensive static"*) when the physical action in the same or next sentence (*"butted his forehead against her jaw"*, *"her arm snapped across her ribs"*) already stages it.
    - *Cut Pacing Throat-Clearers & Clinical Intrusions*: Strip transitional padding (*"A moment passed as..."*, *"a soft hint of..."*) and textbook qualifiers (*"anthroform"*, *"sapient"*) during mythic or emotional beats.
-   - *Audit Repeated Body Staging & Adjacent Image Echoes*: Check that no single body-part anchor (e.g., *"bare soles"*) or closing horizon image is staged twice across nearby paragraphs.
+   - *Prune Exposition *Ten*s & "Knot Release" Clichés*: At a chapter's emotional or thematic turn, strike somatic relief clichés (*"the knot under her collarbone gave way"*) and narrator thesis summaries (*"she understood harmony meant holding room..."*). Stage the turn through concrete craft/domain action, live dialogue, or a partner's involuntary reaction across a bond.
+- *Audit Repeated Body Staging & Adjacent Image Echoes*: Check that no single body-part anchor (e.g., *"bare soles"*) or closing horizon image is staged twice across nearby paragraphs.
 
 ### The 3-Step Active Chisel Discipline (Saunders / Klinkenborg Loop)
 
 Do not treat line-editing as passive re-reading; execute an active subtraction and verification loop on every pass:
 
 1. **Step 1 — Lock the Paragraph's Load-Bearing Job**: Before cutting, identify the exact work the paragraph must perform (dramatic hinge, sensory anchor, relational shift, or essential domain scaffolding).
-2. **Step 2 — The Active Eviction Pass (Target: `-5%` to `-8%` Word Delta)**: Hunt across every sentence to delete at least 1 non-rent-paying modifier or throat-clearer per multi-clause sentence and 1 redundant clause per multi-paragraph beat, guided by `sr6 lint`'s `ZERO-RENT SUSPECTS` list and the 6-Category Zero-Rent Taxonomy:
+2. **Step 2 — The Active Eviction Pass (Target: `-5%` to `-8%` Word Delta)**: Hunt across every sentence to delete at least 1 non-rent-paying modifier or throat-clearer per multi-clause sentence and 1 redundant clause per multi-paragraph beat, guided by `sr6 lint`'s `ZERO-RENT SUSPECTS` list and the 7-Category Zero-Rent Taxonomy:
 
-| Category | What It Looks Like | Example (`37 dev-null`) |
+| Category | What It Looks Like | Example (`37 dev-null` / `AshE 02`) |
 | :--- | :--- | :--- |
 | **1. Tautological Modifiers** | Adjective restates a property built into the noun | `narrow wire`, `solitary filament`, `dry papyrus`, `luminous fire`, `internally seeded` |
 | **2. Pre-Action Emotional Spoilers** | Labels an emotion right before a physical action stages it | `defensive static` before an arm snaps across ribs; `fiercely affectionate hiss` before a forehead butt |
@@ -184,6 +187,7 @@ Do not treat line-editing as passive re-reading; execute an active subtraction a
 | **4. Pacing Throat-Clearers** | Transitional padding before the character acts or thinks | `A moment passed as...`, `a soft hint of...`, `came to stand` |
 | **5. Sensory Filter Scaffolding** | Naming the act of sensing instead of the sensation | `the sensory echoes of Seattle rain` $\rightarrow$ `Seattle rain` |
 | **6. Adjacent Bookend Echoes** | Repeating a body anchor or horizon image in nearby paragraphs | `bare soles` 4x; framing `where the storms/wells met in silence` twice across L71 & L73 |
+| **7. Exposition *Ten* & Knot Clichés** | Somatic relief cliché + thesis summary burying a *Ten* | `The knot under her collarbone gave way. It meant holding room...` $\rightarrow$ action + partner reaction |
 
 3. **Step 3 — The Load-Bearing Readback Test**: Read the tightened paragraph back in full. If any cut weakened the paragraph's job, flattened character voice, or left staccato fragments, restore the load-bearing beam; if the paragraph performs 100% of its work with sharper nouns and cleaner rhythm, lock the cut.
 
