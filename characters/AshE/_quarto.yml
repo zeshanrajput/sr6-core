@@ -25,6 +25,7 @@ book:
         - core/character_log.qmd
         - core/character_purchases.qmd
         - chapters/twenty_questions.qmd
+        - chapters/visual_spec.qmd
     - part: "Tabletop Mechanics & Audited Interplays"
       chapters:
         - rules/rules_and_downtime.qmd

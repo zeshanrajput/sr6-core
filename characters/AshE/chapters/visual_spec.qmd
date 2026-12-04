@@ -1,0 +1,227 @@
+# Visual Specification & Concept Gallery
+
+> **Canonical Lineage:** Derived from Reiko Takahashi's [sparks_visual_anchors.md](../../reiko/reference/sparks_visual_anchors.md), maintained in [reference/visual_anchors.md](../reference/visual_anchors.md), and coupled to active meatspace hardware in [core/character_purchases.qmd](../core/character_purchases.qmd).
+
+---
+
+## 1. Identical Twin Architecture & Age Progression
+
+Aisling and Étaín are **monozygotic identical twins** compiled from the same wild Matrix allocation (first emerging in `ReSpawn` as twin flickering code-swans—a nod to *Tochmarc Étaíne*—before compiling metahuman forms patterned on **Reiko Takahashi** and **Brynne Taggart**).
+
+* **Anti-Fraternal Constraint (Shared Base Geometry):** Strictly identical heart-shaped mixed Irish-Japanese (Eurasian) facial structure, slender compact stature, warm porcelain-ivory skin (`#FDFBF7`), dense cinnamon freckles across nose bridge and upper cheeks, luminous pale amber-gold almond eyes (`#F4C430` / `#D4AF37`), and slender tapered elven ears.
+* **Time-Dilation Maturation:** Reference portraits from Reiko's anthology ([`A&E-Glade.webp`](../images/A&E-Glade.webp), [`r31k0 - chroot.webp`](../images/r31k0%20-%20chroot.webp)) depict their **~14-year-old childhood era** in `~`. Following a time-dilated stretch across the Resonance Realms after Reiko's fall, active-play AshE portrays themselves as **late teenagers / early twenties (~18–21)** while preserving the exact shared geometry below.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+### Aisling — The Radiant Hearth (`Pastel-Indigo`)
+
+* **Color Signature:** Pastel-indigo (`#7B68EE` / `#9370DB`) dermal pathways across neck, collarbone, and fretting/strumming hands, plus drifting musical/pixel motes.
+* **Hair & Poise:** Bright copper-ginger hair in two bouncy shoulder-length pigtails tied with dark ribbons and wispy bangs; animated, emotive warmth.
+* **Wardrobe:** Draped cream-and-apricot ribbed crossover knitwear (or pale willow-green in Glade casual wear).
+* **Signature Prop:** Pearlescent white Stratocaster-style electric guitar with glowing pastel-indigo LED fretboard inlays.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+### Étaín — The Skybox Weaver (`Solar-Gold`)
+
+* **Color Signature:** Solar-gold (`#FFD700` / `#E6A100`) dermal circuit pathways tracing temple, neck, sleeve cuffs, and hands, plus floating holographic vector lattices.
+* **Hair & Poise:** Deep auburn-copper hair in a neat half-up crown braid; composed, analytical poise.
+* **Wardrobe:** Tailored slate-indigo sleeveless vest over a dark charcoal mock-neck/tunic (*tasuki*-tied sleeves and indoor tabi socks in Glade formal wear).
+* **Signature Prop:** Sleek black-and-silver retro keytar synthesizer with illuminated amber-gold keys.
+:::
+
+:::
+
+---
+
+## 2. Studio Reference Turnaround Sheets
+
+Dual-panel front and three-quarter studio character sheets locking exact twin facial proportions, freckle distribution, ear taper, garment construction, and dermal circuit routing for visual consistency across portraits and video experiments.
+
+::: {.cyber-card}
+### Aisling — Dual-Panel Studio Sheet (`ref_aisling.webp`)
+
+![Aisling Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_aisling.webp){fig-align="center" width="100%"}
+
+* **Key Anchors:** Symmetrical dark-ribbon copper pigtails with wispy bangs, cream-and-apricot ribbed crossover knit sweater, and branching pastel-indigo circuit filigree rising along the neck, clavicle, and back of the hand.
+:::
+
+::: {.cyber-card}
+### Étaín — Dual-Panel Studio Sheet (`ref_etain.webp`)
+
+![Étaín Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_etain.webp){fig-align="center" width="100%"}
+
+* **Key Anchors:** Half-up auburn crown braid, tailored slate-indigo lapel vest over a dark charcoal mock-neck, and crisp solar-gold circuit traces along the temples, neck, sleeve cuffs, and hand.
+:::
+
+---
+
+## 3. Live Stage & Avatar Portraits
+
+Active Succession Era stage and social imagery used across the main portfolio banner, Roll20 VTT tokens, and the [`@AshE_Official` MeFeed Hub](mefeed.qmd).
+
+::: {.cyber-card}
+### Joint Stage Hero Banner (`ashe_stage_hero.webp`)
+
+![AshE — Aisling & Étaín Takahashi Live on Stage](../images/ashe_stage_hero.webp){fig-align="center" width="100%"}
+
+* **Portfolio Hero:** Aisling (stage left, Stratocaster with indigo LED inlays) and Étaín (stage right, retro keytar with amber-gold keys) performing live under dual pastel-indigo and solar-gold rim lighting.
+:::
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+### Aisling Avatar
+![Aisling — Electric Guitar Concert Portrait](../images/aisling_guitar.webp){width="100%"}
+
+Avatar & MeFeed solo portrait (`Pastel-Indigo`).
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+### Hybrid Stage Cut
+![AshE — Take On Me Hybrid Stage Banner](../images/ashe_hybrid_jam.webp){width="100%"}
+
+Joint MeFeed banner & `#NotAGunAdept` Season 2 live-action/2D-anime hybrid visual.
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+### Étaín Avatar
+![Étaín — Keytar Synth Concert Portrait](../images/etain_synth.webp){width="100%"}
+
+Avatar & MeFeed solo portrait (`Solar-Gold`).
+:::
+
+:::
+
+### Tabletop VTT Tokens (Roll20 3-Sheet Set)
+
+Circular `512×512` RGBA WebP tokens mapped to AshE's [three-sheet Roll20 architecture](../output/roll20/ashe_roll20_macros.md):
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
+#### Sheet 1 — `AshE (Étaín & Aisling)`
+![AshE Combo Sheet VTT Token](../images/token_ashe.webp){fig-align="center" width="220"}
+
+Master Joint Persona / Combo Sheet (`Pastel-Indigo` + `Solar-Gold` split bezel).
+
+`<a href="../images/token_ashe.webp" download="token_ashe.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
+#### Sheet 2 — `Étaín — Man-at-Arms`
+![Étaín Drone Sheet VTT Token](../images/token_etain.webp){fig-align="center" width="220"}
+
+Étaín's physical `Shiawase Bi-Drone Man-at-Arms` token (`Solar-Gold` bezel).
+
+`<a href="../images/token_etain.webp" download="token_etain.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
+#### Sheet 3 — `Aisling — Man-at-Arms`
+![Aisling Drone Sheet VTT Token](../images/token_aisling.webp){fig-align="center" width="220"}
+
+Aisling's physical `Shiawase Bi-Drone Man-at-Arms` token (`Pastel-Indigo` bezel).
+
+`<a href="../images/token_aisling.webp" download="token_aisling.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+---
+
+## 4. Motion Study: Bourbon Street Prototype (*Girls' Night in the Quarter*)
+
+Early scored video experiment and four vertical `9:16` storyboard keyframes testing motion continuity, lighting, and AR harmonic VFX for **[Chapter 03 — Girls' Night in the Quarter](../narrative/03_girls_night_in_the_quarter.md)**.
+
+```{=html}
+<div class="cyber-card" style="border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 24px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center;">
+    <div style="flex: 0 1 340px; text-align: center;">
+      <div style="font-weight: 700; margin-bottom: 8px; color: #ffd166;">🎬 Bourbon Street Scored Reel (360p Prototype)</div>
+      <video controls playsinline preload="metadata" style="max-width: 340px; width: 100%; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);">
+        <source src="../media/bourbon_test_360p_scored.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div style="flex: 1 1 280px; min-width: 240px;">
+      <h4 style="margin-top: 0;">Production Notes</h4>
+      <p style="line-height: 1.6;">
+        An early scored vertical video test capturing eleven-year-old <strong>Janie</strong> and the translucent twins stepping out onto Bourbon Street's public AR grid during Saturday-night brass busking.
+      </p>
+      <ul style="line-height: 1.65; padding-left: 1.2rem;">
+        <li><strong>Audio / Score:</strong> Rain-slick street brass, ambient Bourbon Street bustle, and resonant harmonic swell.</li>
+        <li><strong>VFX Test:</strong> Pastel-indigo collar telemetry, expanding violet AR puddle ripples, and Étaín's solar-gold temple/sleeve filigree under warm neon glare.</li>
+        <li><strong>Narrative Companion:</strong> <a href="../narrative/03_girls_night_in_the_quarter.html">Read Chapter 03 — Girls' Night in the Quarter</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+```
+
+::: {.grid}
+
+::: {.g-col-6 .g-col-md-3 .cyber-card}
+![Shot 01 — Janie at the Lamppost](../images/shot01_janie_lamppost.webp){width="100%"}
+
+**Shot 01:** Janie leaning against the cast-iron lamppost with powdered-sugar beignets as the brass trio plays behind her.
+:::
+
+::: {.g-col-6 .g-col-md-3 .cyber-card}
+![Shot 02 — Aisling's Counter-Melody](../images/shot02_aisling_hum.webp){width="100%"}
+
+**Shot 02:** Aisling leaning in beside the neon-lit iron pole, matching the trumpet's bent blue note in pastel-indigo.
+:::
+
+::: {.g-col-6 .g-col-md-3 .cyber-card}
+![Shot 03 — Indigo Puddle Ripples](../images/shot03_puddle_spin.webp){width="100%"}
+
+**Shot 03:** Violet AR halos rippling across rainwater around Janie's sneakers as she spins mid-laugh.
+:::
+
+::: {.g-col-6 .g-col-md-3 .cyber-card}
+![Shot 04 — Étaín's Realization](../images/shot04_etain_awe.webp){width="100%"}
+
+**Shot 04:** Étaín lowering her guard in the rain, solar-gold sleeve and temple circuits glowing as she watches Janie.
+:::
+
+:::
+
+---
+
+## 5. Meatspace Hardware Coupling & Lineage Archive
+
+### Active Chargen Hardware Anchors
+
+Visual details for physical meatspace scenes are strictly coupled to [core/character_purchases.qmd](../core/character_purchases.qmd):
+
+* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, matte ceramic-and-polymer shell, stock `Strength 3` articulated anthroform cyberlimbs, `1×` stock right-arm Standard Weapon Mount each).
+* **Current Disguise Tier:** Bare ceramic `RF 0` shells at chargen (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—updated alongside DIY workshop mods).
+* **Meatspace Distinction:** Subtle **matte-indigo** (`Aisling` / Frame B) and **brushed solar-gold** (`Étaín` / Frame A) trim accents along the collar seam and shoulder plates, echoing Reiko's `1.4m` ceramic silhouette.
+
+### Chronological Lineage Archive (`~` Era → Succession Era)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### 1. The Glade (`~14` Era)
+![Aisling & Étaín at the Oracle in ~](../images/A&E-Glade.webp){width="100%"}
+
+Early Glade Twins era inside `~` (*32 Whois* / [02_whois.qmd](../narrative/02_whois.qmd)), inspecting the Oracle beneath the weeping logic-willows.
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### 2. The Threshold (`38 chroot`)
+![Aisling, Étaín, and Reiko kneeling on sapphire moss outside ~](../images/r31k0%20-%20chroot.webp){width="100%"}
+
+Post-Snohomish crucible on the sapphire moss outside `~` as the twins refuse Reiko's self-exile ([Twenty Questions](twenty_questions.qmd)).
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### 3. Time-Dilated Transition (`~18–21`)
+![Takahashi Family Portrait inside ~](../images/r31k0%20-%20christmas%20card.webp){width="100%"}
+
+Takahashi family portrait on the tatami inside `~`, anchoring the twins' matured late-teen/early-twenties visual proportions alongside Reiko, Taz, Percy, Ouro, and Cleo.
+:::
+
+:::

@@ -7,7 +7,7 @@ Graduated from the **[Character Lab](../lab/index.html)** for active tabletop pl
 
 Welcome to the consolidated operative dossier and story anthology for **AshE** (**Takahashi Étaín & Aisling**) in Shadowrun 6th Edition.
 
-![Aisling & Étaín — The Glade Twins in ~](images/A&E-Glade.webp){fig-align="center" width="85%"}
+![AshE — Aisling & Étaín Takahashi Live on Stage](images/ashe_stage_hero.webp){fig-align="center" width="95%"}
 
 ```{python}
 #| echo: false
@@ -21,6 +21,7 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 ## 🎲 At-the-Table Companion Tools
 * 📄 **Official Fillable PDF Sheet**: [Download PDF Sheet](output/pdf/AshE_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossier)*
 * 🎲 **Roll20 Genesis JSON**: [Download Roll20 JSON](output/roll20/ashe_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payload)*
+* 🎯 **VTT Tabletop Tokens (`512×512` RGBA):** [AshE Combo](images/token_ashe.webp){.btn .btn-sm .btn-outline-secondary download="token_ashe.webp"} [Étaín](images/token_etain.webp){.btn .btn-sm .btn-outline-secondary download="token_etain.webp"} [Aisling](images/token_aisling.webp){.btn .btn-sm .btn-outline-secondary download="token_aisling.webp"} *(Roll20 3-sheet set — see [Visual Spec](chapters/visual_spec.qmd#tabletop-vtt-tokens-roll20-3-sheet-set))*
 :::
 
 ::: {.grid}
@@ -65,6 +66,7 @@ This anthology explores the living synthesis of Reiko's entire philosophical jou
 
 For AshE's canonical background questionnaire, twin ontology, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**.
 
+* **Visual Specification & Concept Gallery:** **[🎨 Visual Spec, Turnarounds & Motion Study](chapters/visual_spec.qmd)** — canonical studio turnaround sheets, twin visual anchors, meatspace chassis specs, and the Bourbon Street concept reel.
 * **In-Character Creator Feed (`Online Fame R6`):** **[🔥 `@AshE_Official` MeFeed Hub](chapters/mefeed.qmd)** — featuring the *Embers* fandom thread, `#NotAGunAdept` Season 2 stinger video & full track, and the *Rei-Oniisama* vault archive (`I01–I04`).
 
 ---
