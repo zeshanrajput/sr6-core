@@ -277,6 +277,42 @@ def compile_character(char_id: str) -> Dict[str, Any]:
             }
         }
 
+    drones_list = existing_char.get("drones", [])
+    if (
+        build_text
+        and re.search(r"2\s*[×x]\s*Shiawase Bi-Drone Man-at-Arms", build_text, re.IGNORECASE)
+        and (
+            not drones_list
+            or any("silverstar" in str(d.get("ref", "") or d.get("name", "")).lower() for d in drones_list if isinstance(d, dict))
+        )
+    ):
+        drones_list = [
+            {
+                "name": "Shiawase Bi-Drone Man-at-Arms (Étaín)",
+                "ref": "shiawase_bi_drone_man_at_arms",
+                "handling": 3,
+                "handling_off_road": 3,
+                "speed": 10,
+                "accel": 5,
+                "body": 10,
+                "armor": 8,
+                "pilot": 2,
+                "sensor": 2,
+            },
+            {
+                "name": "Shiawase Bi-Drone Man-at-Arms (Aisling Twin)",
+                "ref": "shiawase_bi_drone_man_at_arms",
+                "handling": 3,
+                "handling_off_road": 3,
+                "speed": 10,
+                "accel": 5,
+                "body": 10,
+                "armor": 8,
+                "pilot": 2,
+                "sensor": 2,
+            },
+        ]
+
     # 5. Build master structure
     compiled: Dict[str, Any] = {
         "identity": identity,
@@ -294,7 +330,7 @@ def compile_character(char_id: str) -> Dict[str, Any]:
         "contacts": totals.get("Contacts") or existing_char.get("contacts", {}),
         "reputation": totals.get("Reputation", {}),
         "total_reputation": totals.get("Total_Reputation", 0),
-        "drones": existing_char.get("drones", []),
+        "drones": drones_list,
         "weapons": existing_char.get("weapons", []),
         "armors": existing_char.get("armors", []),
         "matrix_devices": purchases_data.get("matrix_devices") or existing_char.get("matrix_devices", []),

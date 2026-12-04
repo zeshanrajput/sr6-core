@@ -296,9 +296,10 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
   * Mapsoft (Seattle & New Orleans): **100¥** `{python} inc('Nuyen', -100)`
   * Shopsoft (Drones, Weapons, Cyberware): **150¥** `{python} inc('Nuyen', -150)`
   * Soft Language: English (R5): **2,500¥** `{python} inc('Nuyen', -2500)`
-* **Cyberprograms (2,990¥)**:
+* **Cyberprograms (3,240¥)**:
   * 4 Basic Programs (`Baby Monitor, Emulator, Signal Scrubber, Toolbox` @ 60¥ = **240¥**): `{python} inc('Nuyen', -240)`
   * 5 Standard Hacking Programs (`Armor, Directional Shield, Fork, Hitchhiker, Overclock` @ 250¥ = **1,250¥**): `{python} inc('Nuyen', -1250)`
+  * `Encryption` (*CRB*, p. 198 — Rigger `+1 Firewall`): **250¥** `{python} inc('Nuyen', -250)`
   * `Nexus Protocol` (**1,000¥**): `{python} inc('Nuyen', -1000)`
   * `P-Ice Spines` (**500¥**): `{python} inc('Nuyen', -500)`
   * `MeFeed` (**0¥**)
@@ -307,6 +308,11 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 
 * **Primary Fake SIN (Rating 4)** + **3 Licenses (R4: Drone Ops, Software, Bodyguard)**: `10,000 + 2,400` = **12,400¥** `{python} inc('Nuyen', -12400)`
 * **Low Lifestyle (1 Month)** (*CRB*, p. 238): **2,000¥** `{python} inc('Nuyen', -2000)`
+
+### 6. Tactical Supplies & Toxins
+
+* **20× Narcoject** (`10` doses per twin chassis; *CRB*, pp. 122, 257 — Avail `4L`, Injection, Immediate, Power `15` Stun; `20 × 50¥` = **1000¥**): `{python} inc('Nuyen', -1000)`
+* **4× Stun Grenades** (`2` per twin chassis; *CRB*, p. 262 — Avail `4L`, `DV 10S / 8S / 6S`, Blast `15m`; `4 × 100¥` = **400¥**): `{python} inc('Nuyen', -400)`
 
 ---
 
@@ -347,12 +353,12 @@ Total Contact Points Remaining: `{python} Contact_Points`
 
 | Form | Formula | Defense Rating | Notes |
 |:---|:---|:---:|:---|
-| **Living Persona (Matrix)** | `DP + FW` | **12** *(**14** passive w/ RES 6)* | `Data Processing 7` (`9` passive w/ `RES 6`) + `Firewall 5`; further boosted by *Infusion (Firewall/DP)* and *Directional Shield*. |
+| **Living Persona (Matrix)** | `DP + FW` | **18** *(**20** w/ `Armor`)* | Active **`5/5/9/9`** (`1/1/7/5` + `4/4` bought-hit Attributions + `0/0/1/1` Toolbox & Rigger Encryption + `1/1/1/3` Resonance points); `Armor` adds `+2` DR. |
 | **Shiawase Bi-Drone Man-at-Arms** | `BOD + ARM` | **18** | `Body 10 + Armor 8` (Stun `≤10` immune Day 1). |
 
 ### Initiative
 
-* **Hot-Sim VR Initiative**: `(DP + INT) + 4D6 + Overclocking (+1D6)` = **`12 + 5D6`** *(**`14 + 5D6`** with passive `DP 9` from `RES 6`)* — **2 Major Actions/turn** from Day 1.
+* **Hot-Sim VR Initiative**: `(DP + INT) + 4D6 + Overclocking (+1D6)` = **`14 + 5D6`** *(with Active `DP 9`)* — **2 Major Actions/turn** from Day 1.
 
 ### Attribute-Only Tests
 
@@ -377,13 +383,13 @@ Total Contact Points Remaining: `{python} Contact_Points`
 | **Submersion Grade** | **2** | *Resonance Power: Override*, *Overclocking* (MUG L8) | **Verified** |
 | **Contact Points** | `{python} Contact_Points` | 0 Remaining (24 Spent) | **Exact Match** |
 | **Customization Karma** | `{python} Karma` | 2 Karma carried into play (`0K` converted; toward *Fast Friend*) | **Rules Legal (<= 5)** |
-| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`4,860¥` remaining) | **Rules Legal** |
+| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`3,410¥` remaining) | **Rules Legal** |
 
 * **Astral**: 0d6 (Mundane / Digital Intelligence)
-* **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(Passive `DP 9` via `DP 7 + RES 6`)*
+* **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(`18d6`/`17d6` w/ `Overclock`, `5/5/9/9` active ASDF)*
 * **Physical**: Piloting (*Override*: Autosoft 9 + RES 6 + Focus 4 + Pilot Origins 1) = **20d6** | Targeting (*Override*: Autosoft 9 + Sensor 3 + Pilot Origins 1) = **13d6** *(across twin `Shiawase Bi-Drone Man-at-Arms` chassis)*
 * **Social**: Matrix `Con`/`Influence` (*Online Fame R6* + `CHA 4` defaulting): **9d6** (`+6` bonus dice in the Matrix from Day 1; `+1` personal Heat if invoked) | Physical Unaugmented: `CHA (4)` = **4d6** *(expanded in Session 4 when Aisling bonds; Aisling's non-Resonance `Con`/`Influence` pools are `Level × 2`, scaling to `12d6` at L6, while Resonance-linked tests like `Captivate Audience` use `Level + RES` = `13d6` at L6)*
-* **Matrix Defense**: RES (6) + Focus (4) + FW (8) + Personal Assistant (3) + Directional Shield (DP:9) = **30d6**
+* **Matrix Defense**: Standard (`FW 9 + RES 10`): **19d6** (`4` BH) | Full Defense (`+ PA 3 + Directional Shield DP 9`, Cybercombat & Res Spike only): **31d6** (`7` BH) | Matrix Soak (`FW 9` only): **9d6** (`DR 18` / `20` w/ `Armor`)
 * **Edge Engine**: Natural `Edge 6` + Resonance Edge accumulation
 
 ---
