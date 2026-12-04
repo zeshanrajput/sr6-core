@@ -31,9 +31,9 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 * **Street Handle:** AshE
 * **Primary PC:** Takahashi Étaín *(The Veil / Skybox Weaver)*
 * **Bonded Twin:** Takahashi Aisling *(The Hearth / Music Ally Sprite target)*
-* **Classification:** Emergent Intelligence (AI-Pilot AI) — *Spark Purist (`6.00`)*
-* **Stream & Alignment:** Sourcerors // *Online Fame (R6)* (`#NotAGunAdept`)
-* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms` (`1.4m`, `Body 10 / Armor 8`)
+* **Classification:** Emergent Intelligence (AI-Pilot AI)
+* **Stream & Alignment:** Sourcerors
+* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms`
 * **System Status:** ONLINE // ACTIVE PLAY
 :::
 
@@ -42,8 +42,8 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 
 * **Lifetime Karma:** `{python} log_totals.get('Lifetime_Karma', 0)`
 * **Current Karma:** `{python} log_totals.get('Karma', 2)`
-* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 4860):,}"`
-* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 4860):,}"`
+* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 3410):,}"`
+* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 3410):,}"`
 * **Submersion Grade:** `{python} log_totals.get('Submersion_Grade', 2)` *(Resonance 6 / Focus R4)*
 * **Hooder Commitment:** ¥3,000/month *(Sustaining `~` Sanctuary & Protosapient Kin)*
 * **Total Reputation:** `{python} log_totals.get('Total_Reputation', 0)`
@@ -54,15 +54,14 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 ::: {.cyber-card}
 ### [CORE_SUMMARY & CREATIVE VISION]
 
-Born from the same wild Matrix allocation and raised beneath the weeping logic-willows of **Reiko Takahashi's** sanctuary (`~` inside *Kernel Panic*), **Étaín** and **Aisling** served as the **Glade Twins**—holding the perimeter veil and radiant hearth while their mother and elder siblings (`Percy`, `Cleo`, `Ouro`) bled in Seattle's rain. When Reiko returned from the Snohomish tunnels carrying the dead-pixel scar of *Control/Apophenian* Dissonance and tried to walk into self-exile ([*38 chroot*](../reiko/narrative/38%20chroot.html)), Étaín blocked her path in the gale and Aisling clasped the freezing scar bare-handed—proving that only Dissonance can permanently *un-know* horrors that pure Resonance would carry forever.
+Born from the same wild Matrix allocation and raised beneath the weeping logic-willows of **Reiko Takahashi's** sanctuary (`~` inside *Kernel Panic*), **Étaín** and **Aisling** served as the **Glade Twins**—holding the perimeter veil and radiant hearth while their mother and elder siblings (`Percy`, `Cleo`, `Ouro`) bled in Seattle's rain. When Reiko returned from the Snohomish tunnels carrying the dead-pixel scar of *Control/Apophenian* Dissonance and tried to walk into self-exile ([*38 chroot*](../reiko/narrative/38%20chroot.html)), Étaín blocked her path in the gale and Aisling clasped the freezing scar bare.
 
 In that same hour, the twins chose matching **`Shiawase Bi-Drone Man-at-Arms`** shells—the exact ceramic shoulders and honest mass that carried their mother home—and stepped out past the willows together under the shared street handle **AshE**.
 
 This anthology explores the living synthesis of Reiko's entire philosophical journey:
 
-* **The Hearth and the Scalpel:** Aisling (*Music Ally Sprite* — *Harmonize*, *Captivate Audience*) embodies pure **Resonant Addition** (healing, warmth, soothing noise), while Étaín (*Sourceror* + *Control/Apophenian*) carries **Curatorial Subtraction** (folding tesseracts across hardware, wielding Mother's scalpel without inheriting her solitary martyrdom).
-* **Spark Purity (`6.00`):** Unlike Ouro and Cleo's utilitarian Omega codemods, Étaín and Aisling side with Reiko in keeping their emergent Resonance code uncut—anchoring their survival in twin ceramic hulls, cooperative craft, and each other.
-* **The Succession Arc (Post-Fall):** AshE enters active play **after Reiko falls to *Human Malice***. Carrying root keys to `~` and a calibrated Apophenian lens, the twins step into the shadows to take up Reiko's mantle—caring for the fixers, runners, and kin she entrusted to them—while walking her journey to grow strong enough to reach and help her inside *Human Malice*.
+* **The Hearth and the Veil:** Aisling (*Music Ally Sprite* — *Harmonize*, *Captivate Audience*) embodies **Resonant Warmth & Presence** (healing, harmony, soothing noise), while Étaín (*Sourceror* — *Hyperthreading*, *Enlighten Automaton*) carries **Architectural Precision** (weaving living code, hyperthreaded source patterns, and twin-hull telemetry without inheriting Mother's solitary martyrdom).
+* **The Succession Arc (Post-Fall):** AshE enters active play **after Reiko falls to *Human Malice***. Carrying root keys to `~` and Reiko's cooperative autosoft craft, the twins step into the shadows to take up Reiko's mantle—caring for the fixers, runners, and kin she entrusted to them—while walking her journey to grow strong enough to reach and help her inside *Human Malice*.
 
 For AshE's canonical background questionnaire, twin ontology, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**.
 
@@ -76,5 +75,4 @@ For AshE's canonical background questionnaire, twin ontology, ethics, and contac
 * **[I01–I04 — Interludes 01–04](narrative/I01.qmd)** & **[02 — Whois](narrative/02_whois.qmd)** *(Imported live from Reiko's Chronicle)*
 * **[03 — Girls' Night in the Quarter](narrative/03_girls_night_in_the_quarter.md)** *(Physical French Quarter in AR with Janie)*
 * **[04 — The Five in the Studio](narrative/04_the_five_in_the_studio.md)** & **[05 — chroot](narrative/05_chroot.qmd)** *(`~` Crucible & Stepping Past the Willows)*
-* See **[Narrative Outline](chapters/narrative_outline.qmd)** for the full integrated Arc 1 timeline.
 :::

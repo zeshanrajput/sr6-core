@@ -178,6 +178,16 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "• Game Effect: You must donate at least 1,000 nuyen per level of this quality every month. The donation cannot go to other members of your team, and you take a -2 dice pool modifier on Negotiation tests to increase pay for runs that help the needy.",
         "Sixth World Companion p.137",
     ),
+    "gear acquisition syndrome": (
+        "When the going gets tough, the tough go shopping, or so they say. Well, it's certainly what you say!\n"
+        "• Bonus: 5 Karma/level (max level 3)\n"
+        "• Game Effect: You must have at least one skill specialization or expertise to be eligible for this quality. "
+        "You are driven to purchase at least 1,000 nuyen per level of this quality in gear every month. "
+        "If you fail to keep up with this, you become anxious or sad. Until you can satisfy your need to shop, "
+        "you do not gain any bonus ranks from any skill specialization or expertise. "
+        "The amount you must spend per month doesn't increase if you fall behind.",
+        "Sixth World Companion p.137",
+    ),
     "elemental attack": (
         "Type: P | Action: Major | Range: LOS | Duration: Instant\n"
         "Make a ranged combat attack using Magic + Agility. "
@@ -387,6 +397,9 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
     ),
 }
 CANONICAL_COMPLEX_FORMS: Dict[str, Dict[str, Any]] = {
+    "attack attribution": {"fading": -1, "duration": "Sustained", "target": "Persona", "page": "Hack & Slash p.62"},
+    "sleaze attribution": {"fading": -1, "duration": "Sustained", "target": "Persona", "page": "Hack & Slash p.66"},
+    "hyperthreading": {"fading": 3, "duration": "Immediate", "target": "Persona", "page": "Hack & Slash p.131"},
     "puppeteer": {"fading": 5, "duration": "Sustained", "target": "Device", "page": "CRB p.190"},
     "diffusion": {"fading": 4, "duration": "Sustained", "target": "Device", "page": "CRB p.190"},
     "cleaner": {"fading": 2, "duration": "Permanent", "target": "Device", "page": "CRB p.190"},
@@ -964,7 +977,10 @@ def _parse_extra_purchases_matrix_and_gear(char_repo_path: Optional[str]) -> Dic
                 if clean_txt:
                     result["extra_gear"].append(_extract_gear_entry(clean_txt, "Electronics"))
 
-        elif any(k in current_section for k in ("matrix", "electronic", "commlink", "software")):
+        elif any(
+            k in current_section
+            for k in ("matrix", "electronic", "commlink", "software", "cyberprogram", "datasoft")
+        ):
             if is_top_bullet:
                 current_device = None
                 current_sub_group = ""
@@ -972,6 +988,12 @@ def _parse_extra_purchases_matrix_and_gear(char_repo_path: Optional[str]) -> Dic
                 low_txt = clean_txt.lower()
                 if "software library" in low_txt:
                     current_sub_group = "programs"
+                    continue
+                if "cyberprogram" in low_txt and "datasoft" not in low_txt:
+                    current_sub_group = "cyberprograms_inline"
+                    continue
+                if "datasoft" in low_txt or "linguasoft" in low_txt:
+                    current_sub_group = "datasofts"
                     continue
                 if "autosoft" in low_txt:
                     current_sub_group = "autosofts"
@@ -1021,6 +1043,36 @@ def _parse_extra_purchases_matrix_and_gear(char_repo_path: Optional[str]) -> Dic
                 if not sub_txt:
                     continue
                 sub_low = sub_txt.lower()
+                if current_sub_group == "datasofts":
+                    backticks = re.findall(r"`([^`]+)`", stripped)
+                    item_tok = (backticks[0] if backticks else sub_txt).strip()
+                    if "personal assistant" in item_tok.lower():
+                        result["programs"].append(
+                            {
+                                "name": item_tok,
+                                "page": "Hack & Slash p.58",
+                                "description": "Commlink App",
+                            }
+                        )
+                        result["commlink_apps"].append(
+                            {"name": item_tok, "page": "CRB/HS", "description": "Commlink App"}
+                        )
+                    continue
+                if current_sub_group == "cyberprograms_inline":
+                    rhs = re.split(r":\*?\s+", stripped, maxsplit=1)
+                    body = rhs[1] if len(rhs) > 1 else stripped
+                    body = re.sub(r"\*\([^)]*\)\*", "", body)
+                    for p_tok in re.findall(r"`([^`]+)`", body):
+                        p_name = p_tok.strip()
+                        if p_name and "¥" not in p_name:
+                            result["programs"].append(
+                                {
+                                    "name": p_name,
+                                    "page": "CRB / Hack & Slash",
+                                    "description": "Matrix Program",
+                                }
+                            )
+                    continue
                 if sub_low in ("basic programs", "hacking programs"):
                     if current_sub_group == "programs":
                         current_sub_group = "programs"
@@ -1338,6 +1390,10 @@ _PROGRAM_CATALOG: Dict[str, Tuple[str, str]] = {
     ),
     # Hacking Programs (CRB p.185)
     "armor": ("CRB p.185", "Grants +2 dice to resist Matrix damage."),
+    "directional shield": (
+        "Hack & Slash p.58",
+        "While on Full Matrix Defense, spend a Minor Anytime Action to add your Data Processing rating to a Matrix defense roll against an anticipated icon.",
+    ),
     "biofeedback": (
         "CRB p.185",
         "Inflicts Biofeedback damage (Stun vs Cold-Sim, Physical vs Hot-Sim) alongside Matrix damage.",
@@ -1618,6 +1674,11 @@ def build_roll20_payload(
 
     # 2. Attributes (`json.attributes`)
     is_ai = "ai" in metatype.lower()
+    _echoes_raw = char_data.get("meta_echoes") or char_data.get("echoes") or []
+    has_sprite_symbiosis = bool(char_data.get("sprite_powers")) or any(
+        "sprite symbiosis" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
+        for e in _echoes_raw
+    )
     _raw_w = char_data.get("weapons") or []
     _all_w = (_raw_w.get("ranged", []) + _raw_w.get("close_combat", []) + _raw_w.get("melee", [])) if isinstance(_raw_w, dict) else (_raw_w if isinstance(_raw_w, list) else [])
     has_red_fox = any(k in str(w.get("name", "")).lower() for w in _all_w if isinstance(w, dict) for k in ("red fox", "crimson wasp", "dual eye lasers", "eye beam"))
@@ -1635,7 +1696,7 @@ def build_roll20_payload(
     ]
     for r20_id, sub_name, attr_key, default_v in core_attr_map:
         _base, eff = _resolve_attribute_from_block(attrs_block, sub_name, attr_key, default_v)
-        if is_ai:
+        if is_ai and has_sprite_symbiosis:
             # Per Hack & Slash Matrix-to-Physical Equivalence table (AGI = DP 7, REA = Sleaze 9,
             # STR = Attack 7) and Reiko's inhabited Shiawase Man-at-Arms (Body 10 + 5 = 15)
             if r20_id == "BODY":
@@ -1775,7 +1836,77 @@ def build_roll20_payload(
             is_pos = bool(q.get("positive", True)) if isinstance(q, dict) else True
             _process_quality_entry(q, is_pos)
 
-    if is_ai:
+    # Compute active Living Persona stats once for non-Symbiosis AI (used by Qualities & Matrix Items)
+    ai_persona_stats: Optional[Dict[str, Any]] = None
+    if is_ai and not has_sprite_symbiosis:
+        _base_a = _parse_int(attrs_block.get("strength"), 1)
+        _base_s = _parse_int(attrs_block.get("reaction"), 1)
+        _base_d = _parse_int(attrs_block.get("agility"), 3)
+        _base_f = _parse_int(attrs_block.get("body"), 3)
+        _cf_blob = " ".join(str(cf.get("name", cf)).lower() for cf in (char_data.get("complex_forms") or []))
+        _prog_blob = " ".join(
+            str(p.get("name", p)).lower()
+            for p in ((char_data.get("programs") or []) + extra_purchases.get("programs", []))
+        )
+        _focus_r = next(
+            (
+                _parse_int(f.get("rating", f.get("force")), 0)
+                for f in ((char_data.get("synergies") or {}).get("foci") or [])
+                if isinstance(f, dict) and "resonance" in str(f.get("name", "")).lower()
+            ),
+            0,
+        )
+        _elec_sk = next(
+            (
+                _parse_int(s.get("rating"), 0)
+                for s in (char_data.get("skills") or [])
+                if isinstance(s, dict) and str(s.get("id") or s.get("name", "")).lower() == "electronics"
+            ),
+            0,
+        )
+        _cf_bh = (_elec_sk + res_eff + _focus_r) // 4
+        _atk_pre = _cf_bh if "attack attribution" in _cf_blob and _cf_bh > _base_a else _base_a
+        _slz_pre = _cf_bh if "sleaze attribution" in _cf_blob and _cf_bh > _base_s else _base_s
+        _dp_prog = 1 if "toolbox" in _prog_blob else 0
+        _fw_prog = 1 if "encryption" in _prog_blob else 0
+        _rem_res = res_eff
+        _atk_r = min(1, _rem_res); _rem_res -= _atk_r
+        _slz_r = min(1, _rem_res); _rem_res -= _slz_r
+        _dp_r = min(1, _rem_res); _rem_res -= _dp_r
+        _fw_r = min(3, 4, _rem_res); _rem_res -= _fw_r
+        if _rem_res > 0:
+            _add_f = min(4 - _fw_r, _rem_res); _fw_r += _add_f; _rem_res -= _add_f
+            _add_d = min(4 - _dp_r, _rem_res); _dp_r += _add_d; _rem_res -= _add_d
+            _add_s = min(4 - _slz_r, _rem_res); _slz_r += _add_s; _rem_res -= _add_s
+            _add_a = min(4 - _atk_r, _rem_res); _atk_r += _add_a; _rem_res -= _add_a
+        _atk_act = _atk_pre + _atk_r
+        _slz_act = _slz_pre + _slz_r
+        _dp_act = _base_d + _dp_prog + _dp_r
+        _fw_act = _base_f + _fw_prog + _fw_r
+        _pa_r = 6 if "personal assistant" in _prog_blob else 0
+        _pa_bh = _pa_r // 2
+        _dir_shield = _dp_act if "directional shield" in _prog_blob else 0
+        _has_armor_prog = "armor" in _prog_blob
+        ai_persona_stats = {
+            "base": (_base_a, _base_s, _base_d, _base_f),
+            "pre": (_atk_pre, _slz_pre, _base_d + _dp_prog, _base_f + _fw_prog),
+            "res_split": (_atk_r, _slz_r, _dp_r, _fw_r),
+            "active": (_atk_act, _slz_act, _dp_act, _fw_act),
+            "ar": _atk_act + _slz_act,
+            "dr": _dp_act + _fw_act,
+            "dr_armor": _dp_act + _fw_act + (2 if _has_armor_prog else 0),
+            "focus_r": _focus_r,
+            "pa_bh": _pa_bh,
+            "dir_shield": _dir_shield,
+            "has_armor": _has_armor_prog,
+            "has_encryption": bool(_fw_prog),
+            "has_toolbox": bool(_dp_prog),
+            "cf_bh": _cf_bh,
+            "std_def": _fw_act + res_eff + _focus_r,
+            "full_def": _fw_act + res_eff + _focus_r + _pa_bh + _dir_shield,
+        }
+
+    if is_ai and has_sprite_symbiosis:
         qualities_list.append(
             {
                 "name": "Network Benefits",
@@ -1818,6 +1949,31 @@ def build_roll20_payload(
                     f"• Standard Matrix Defense (All Matrix Actions, Complex Forms & Sprite Powers): {std_def_syn}d6 ({std_def_syn // 4} Bought Hits) = Firewall (9) + Natural Hacker Resonance ({res_v}) + Resonance Focus (+4) + Echo: Syntax Error (+{sub_g_val} Submersion Grade, Minor Anytime Action when aware; {unaware_def}d6 / {unaware_def // 4} Hits if surprised).\n"
                     f"• Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): {full_def_cyber}d6 ({full_def_cyber // 4} Bought Hits) = {std_def_syn}d6 Standard + Personal Assistant R6 (+3 Bought Hits; {std_def_syn + 3}d6 passive) + Directional Shield (+7 Active Data Processing, Minor Anytime Action).\n"
                     "• Biofeedback / Matrix Soak: Firewall (9) + Armor Program (+2) + Biofeedback Filter (+2 vs Biofeedback)."
+                ),
+            }
+        )
+    elif is_ai and ai_persona_stats is not None:
+        _ap = ai_persona_stats
+        _atk_a, _slz_a, _dp_a, _fw_a = _ap["active"]
+        _std_d = _ap["std_def"]
+        _full_d = _ap["full_def"]
+        _dr_line = (
+            f"{_ap['dr']} ({_ap['dr_armor']} w/ Armor program)"
+            if _ap["has_armor"]
+            else f"{_ap['dr']}"
+        )
+        qualities_list.append(
+            {
+                "name": "Matrix Defense Umbrella",
+                "choice": f"{_std_d}d6 Standard / {_full_d}d6 Full Defense (vs. Cybercombat & Res Spike)",
+                "positive": True,
+                "rating": "",
+                "page": "CRB p.180-181 / SRMG v2.4 p.32 / H&S p.57-58",
+                "description": (
+                    f"• Living Persona ASDF: {'/'.join(map(str, _ap['base']))} -> Attribution ({_ap['cf_bh']} BH) + Programs -> {'/'.join(map(str, _ap['active']))} (Matrix AR {_ap['ar']}, Matrix DR {_dr_line}).\n"
+                    f"• Standard Matrix Defense (All Matrix Actions, Complex Forms & Sprite Powers): {_std_d}d6 ({_std_d // 4} Bought Hits) = Firewall ({_fw_a}) + Natural Hacker Resonance ({res_eff}) + Resonance Focus (+{_ap['focus_r']}).\n"
+                    f"• Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): {_full_d}d6 ({_full_d // 4} Bought Hits) = {_std_d}d6 Standard + Personal Assistant R6 (+{_ap['pa_bh']} Bought Hits) + Directional Shield (+{_ap['dir_shield']} Data Processing, Minor Anytime Action).\n"
+                    f"• Matrix Soak: {_fw_a}d6 (Firewall only; Armor program adds +2 to Matrix DR)."
                 ),
             }
         )
@@ -2165,8 +2321,15 @@ def build_roll20_payload(
             armors_list.append(c_arm)
 
     # For Emergent Intelligence characters inhabiting the Shiawase Man-at-Arms, export
-    # the Man-At-Arms Base Armor (8) as Primary armor so Core DR calculates 15 + 8 = 23!
+    # the Man-At-Arms Base Armor (8) as Primary armor
     if is_ai and not armors_list:
+        _maa_arm_desc = (
+            "Shiawase Man-at-Arms Anthropomorphic Drone Chassis Base Armor (Armor 8). "
+            "Combines with Man-at-Arms Body 15 (Base 10 + 5 Increased Structural Integrity) for 23 Physical Defense Rating."
+            if has_sprite_symbiosis
+            else "Shiawase Bi-Drone Man-at-Arms Anthropomorphic Drone Chassis Base Armor (Armor 8). "
+            "Combines with stock Man-at-Arms Body 10 for 18 Physical Defense Rating (13-box single Condition Monitor; immune to non-electrical Stun <= 10)."
+        )
         armors_list.append(
             {
                 "name": "Man-At-Arms Base Armor",
@@ -2175,10 +2338,7 @@ def build_roll20_payload(
                 "isIgnored": False,
                 "primary": True,
                 "page": "Double Clutch p.140",
-                "description": (
-                    "Shiawase Man-at-Arms Anthropomorphic Drone Chassis Base Armor (Armor 8). "
-                    "Combines with Man-at-Arms Body 15 (Base 10 + 5 Increased Structural Integrity) for 23 Physical Defense Rating."
-                ),
+                "description": _maa_arm_desc,
                 "accessories": [],
             }
         )
@@ -2678,7 +2838,7 @@ def build_roll20_payload(
                 ),
             ]
             for mod_key, aug_entry in maa_chassis_entries:
-                if (mod_key in maa_mods_blob or not maa_mods_blob) and aug_entry["name"].lower() not in seen_augs:
+                if (mod_key in maa_mods_blob or (not maa_mods_blob and has_sprite_symbiosis)) and aug_entry["name"].lower() not in seen_augs:
                     seen_augs.add(aug_entry["name"].lower())
                     augmentations_list.append(aug_entry)
 
@@ -2730,8 +2890,13 @@ def build_roll20_payload(
             from sr6core.rules.vehicles import parse_vehicle_modifications, calculate_drone_action_pools
 
             v_prof = parse_vehicle_modifications(v, char_data=char_data)
-            if "man-at-arms" in vname.lower():
-                # Primary Inhabited Chassis via Override Sprite Power
+            has_reiko_maa_weapons = bool(char_data.get("sprite_powers")) or any(
+                "sprite symbiosis" in str(e.get("name", "")).lower()
+                for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
+                if isinstance(e, dict)
+            )
+            if "man-at-arms" in vname.lower() and has_reiko_maa_weapons:
+                # Primary Inhabited Chassis via Override Sprite Power (Reiko outfitted chassis)
                 vtype = "DRONE_MEDIUM"
                 body_val = v_prof["base_body"]
                 armor_val = v_prof["base_armor"]
@@ -2759,6 +2924,38 @@ def build_roll20_payload(
                     f"(Piloting {pools['piloting']['pool']}d6 [-1 Thresh], Gunnery {pools['gunnery']['pool']}d6 [{pools['gunnery']['pool'] + enl_delta}d6], "
                     f"Evasion {pools['evasion']['pool']}d6, Clearsight {pools['perception']['pool']}d6 [{pools['perception']['pool'] + enl_delta}d6], "
                     f"Stealth {pools['stealth']['pool']}d6)."
+                ).strip()
+            elif "man-at-arms" in vname.lower():
+                # Generic / Stock AI-Pilot Inhabited Man-at-Arms Chassis (e.g., AshE twin hulls)
+                vtype = "DRONE_MEDIUM"
+                body_val = v_prof["base_body"]
+                armor_val = v_prof["base_armor"]
+                pilot_val = res_eff or v_prof["base_pilot"]
+                sensor_val = v_prof["hardware_sensor"]
+                has_su = any("sensor upgrade" in str(q.get("name", q)).lower() for q in (char_data.get("qualities") or {}).get("positive", []))
+                aug_sen = sensor_val + (1 if has_su else 0)
+                enl_sen = aug_sen + sensor_val
+                auto_r = 9
+                po_b = 1 if any("pilot origins" in str(q.get("name", q)).lower() for q in (char_data.get("qualities") or {}).get("positive", [])) else 0
+                rf_b = next(
+                    (
+                        _parse_int(i.get("rating"), 4)
+                        for i in items_list
+                        if isinstance(i, dict) and "resonance focus" in str(i.get("name", "")).lower()
+                    ),
+                    4 if any(isinstance(m, dict) and "resonance focus" in str(m.get("name", "")).lower() for m in (char_data.get("modifiers") or [])) else 0,
+                )
+                acc_out = acc_out or [
+                    {"name": "Anthroform Cyberlimbs (Strength 3)"},
+                    {"name": "1x Factory Standard Weapon Mount (Right Arm)"},
+                    {"name": "3x Standard Hardpoints Total (10 Chassis / 10 Powertrain / 10 Electronics slots)"},
+                    {"name": f"Sensor Array (Hardware Rating {sensor_val} -> {aug_sen} w/ Sensor Upgrade, {enl_sen} Enlightened)"},
+                ]
+                desc_str = (
+                    f"{desc_str}\n"
+                    f"Double Clutch p. 117 | Anthroform Chassis (Body {body_val}, Armor {armor_val}, Physical DR {body_val + armor_val}, immune non-electrical Stun <= {body_val}).\n"
+                    f"Override Pilot: {pilot_val} ({pilot_val + rf_b} w/ Resonance Focus R{rf_b}) | Sensor: {sensor_val} HW -> {aug_sen} Passive ({enl_sen} Enlightened).\n"
+                    f"Étaín Override Pools (R{auto_r} Autosofts + Pilot Origins +{po_b} [-1 Thresh]): Piloting/Evasion/Stealth {auto_r + pilot_val + rf_b + po_b}d6, Perception/Targeting {auto_r + aug_sen + po_b}d6 ({auto_r + enl_sen + po_b}d6 Enlightened)."
                 ).strip()
             else:
                 hw_sen = v_prof["hardware_sensor"]
@@ -3589,12 +3786,12 @@ def build_roll20_payload(
     ecm_b = (
         2
         if any(
-            "ecm warrior" in str(a).lower()
+            "ecm warrior" in str(a).lower() or "m-toc" in str(md.get("name", "")).lower()
             for md in (char_data.get("matrix_devices") or char_data.get("matrixItems") or [])
             if isinstance(md, dict)
-            for a in (md.get("accessories") or [])
+            for a in ([md.get("name", "")] + list(md.get("accessories") or []))
         )
-        else (2 if is_ai else 0)
+        else 0
     )
     effective_res = res_eff or 9
     elec_cf_pool = elec_rat + cf_spec_b + effective_res + res_focus_b + taz_b
@@ -3629,34 +3826,30 @@ def build_roll20_payload(
 
         cf_infs = [str(x) for x in (cf.get("influences") or [])]
         if is_ai:
+            spec_str = f" + Complex Forms Spec (+{cf_spec_b})" if cf_spec_b else ""
             if cf_name.lower() == "cyber spike":
-                cf_infs.extend(
-                    [
-                        f"Electronics ({elec_rat}) + Complex Forms Spec (+{cf_spec_b}) + Resonance ({effective_res})",
-                        f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)",
-                        f"Taz Sprite Symbiosis (+{taz_b}d6)",
-                        f"Total Pool: {elec_cf_pool}d6 vs Body + Essence (ECM Warrior II N/A; Electronics test)",
-                    ]
-                )
+                cf_infs.append(f"Electronics ({elec_rat}){spec_str} + Resonance ({effective_res})")
+                if res_focus_b:
+                    cf_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
+                if taz_b:
+                    cf_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
+                cf_infs.append(f"Total Pool: {elec_cf_pool}d6 vs Body + Essence (ECM Warrior II N/A; Electronics test)")
             elif cf_name.lower() == "resonance spike":
-                cf_infs.extend(
-                    [
-                        f"Cracking ({crack_rat}) + Resonance ({effective_res})",
-                        f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)",
-                        f"Taz Sprite Symbiosis (+{taz_b}d6)",
-                        f"ECM Warrior II TacApp (+{ecm_b}d6 Offensive Cracking)",
-                        f"Total Pool: {crack_cf_pool}d6 vs Willpower + Firewall",
-                    ]
-                )
+                cf_infs.append(f"Cracking ({crack_rat}) + Resonance ({effective_res})")
+                if res_focus_b:
+                    cf_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
+                if taz_b:
+                    cf_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
+                if ecm_b:
+                    cf_infs.append(f"ECM Warrior II TacApp (+{ecm_b}d6 Offensive Cracking)")
+                cf_infs.append(f"Total Pool: {crack_cf_pool}d6 vs Willpower + Firewall")
             else:
-                cf_infs.extend(
-                    [
-                        f"Electronics ({elec_rat}) + Complex Forms Spec (+{cf_spec_b}) + Resonance ({effective_res})",
-                        f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)",
-                        f"Taz Sprite Symbiosis (+{taz_b}d6)",
-                        f"Total Pool: {elec_cf_pool}d6",
-                    ]
-                )
+                cf_infs.append(f"Electronics ({elec_rat}){spec_str} + Resonance ({effective_res})")
+                if res_focus_b:
+                    cf_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
+                if taz_b:
+                    cf_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
+                cf_infs.append(f"Total Pool: {elec_cf_pool}d6")
 
         pos_qual_blob = " ".join(
             str(q.get("name", q) if isinstance(q, dict) else q).lower()
@@ -3711,6 +3904,52 @@ def build_roll20_payload(
                 "influences": cf_infs,
             }
         )
+
+    # Add Hyperthreaded combo shortcuts on Matrix Tab for characters carrying Hyperthreading
+    if "hyperthreading" in seen_cfs:
+        ht_base_infs = [f"Electronics ({elec_rat}) + Resonance ({effective_res})"]
+        if res_focus_b:
+            ht_base_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
+        if taz_b:
+            ht_base_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
+        ht_base_infs.append(f"Total Pool: {elec_cf_pool}d6 (Sourceror -2 Fade, min 1)")
+
+        if "attack attribution" in seen_cfs and "sleaze attribution" in seen_cfs:
+            combo_atk_slz = "Hyperthreaded: Attack + Sleaze Attribution"
+            if combo_atk_slz.lower() not in seen_cfs:
+                seen_cfs.add(combo_atk_slz.lower())
+                complex_forms_list.append(
+                    {
+                        "name": combo_atk_slz,
+                        "duration": "Sustained",
+                        "fading": -1,
+                        "page": "Hack & Slash p.62, 66, 131",
+                        "description": (
+                            "Hyperthreaded combo (1 sustaining slot via Sourceror). Threads Attack Attribution + "
+                            "Sleaze Attribution simultaneously on Living Persona: raises both ATK & SLZ from 1 by "
+                            "hits on Electronics + Resonance (Sourceror reduces Fading by 2, min 1)."
+                        ),
+                        "influences": list(ht_base_infs),
+                    }
+                )
+        if "enlighten automaton" in seen_cfs:
+            combo_enl = "Hyperthreaded: Enlighten Automaton (x2)"
+            if combo_enl.lower() not in seen_cfs:
+                seen_cfs.add(combo_enl.lower())
+                complex_forms_list.append(
+                    {
+                        "name": combo_enl,
+                        "duration": "Sustained",
+                        "fading": -1,
+                        "page": "Hack & Slash p.64, 131",
+                        "description": (
+                            "Hyperthreaded combo (1 sustaining slot via Sourceror). Simultaneously boosts Sensor "
+                            "(2 -> 4) or Pilot on both twin Man-at-Arms chassis up to 2x base rating "
+                            "(1:1 per hit; Sourceror reduces Fading by 2, min 1)."
+                        ),
+                        "influences": list(ht_base_infs),
+                    }
+                )
 
     # Also export Symbiosed Sprite Powers into `json.complexForms` for AI / Sprite Symbiosis characters
     for sp_pow in char_data.get("sprite_powers") or []:
@@ -3820,7 +4059,7 @@ def build_roll20_payload(
     raw_matrix_devices = list(char_data.get("matrix_devices") or char_data.get("matrixItems") or [])
     raw_matrix_devices.extend(extra_purchases.get("matrix_devices", []))
 
-    if is_ai:
+    if is_ai and has_sprite_symbiosis:
         ai_matrix_devices = [
             {
                 "name": "Living Persona (r31-K0 / Pilot AI)",
@@ -3896,6 +4135,41 @@ def build_roll20_payload(
             },
         ]
         raw_matrix_devices = ai_matrix_devices + raw_matrix_devices
+    elif is_ai and ai_persona_stats is not None:
+        _ap = ai_persona_stats
+        _atk_a, _slz_a, _dp_a, _fw_a = _ap["active"]
+        _base_str = "/".join(map(str, _ap["base"]))
+        _split_str = "/".join(f"+{v}" for v in _ap["res_split"])
+        _act_str = "/".join(map(str, _ap["active"]))
+        _dr_txt = f"{_ap['dr']} ({_ap['dr_armor']} w/ Armor)" if _ap["has_armor"] else f"{_ap['dr']}"
+        _lp_accs = [
+            {
+                "name": f"{f.get('name')} (Bonded)" if "focus" in str(f.get("name", "")).lower() else str(f.get("name")),
+                "rating": _parse_int(f.get("rating", f.get("force")), 0),
+            }
+            for f in ((char_data.get("synergies") or {}).get("foci") or [])
+            if isinstance(f, dict) and f.get("name")
+        ]
+        raw_matrix_devices = [
+            {
+                "name": f"Living Persona ({street_name} / Pilot AI)",
+                "deviceRating": res_eff or 6,
+                "subType": "CYBERDECK",
+                "concurrentPrograms": res_eff or 6,
+                "attack": _atk_a,
+                "sleaze": _slz_a,
+                "dataProcessing": _dp_a,
+                "firewall": _fw_a,
+                "source": "CRB / Hack & Slash",
+                "page": "116, 124",
+                "description": (
+                    f"Emergent Intelligence Living Persona: Base ASDF {_base_str} raised by Attack/Sleaze Attribution ({_ap['cf_bh']} BH -> 4/4) "
+                    f"+ Toolbox (+1 DP) + Rigger Encryption (+1 FW) + Resonance {res_eff} ({_split_str}) = {_act_str}. "
+                    f"Matrix AR {_ap['ar']} ({_atk_a}+{_slz_a}), Matrix DR {_dr_txt}."
+                ),
+                "accessories": _lp_accs,
+            }
+        ] + raw_matrix_devices
 
     for idx, dev in enumerate(raw_matrix_devices):
         if not isinstance(dev, dict):
@@ -3920,7 +4194,11 @@ def build_roll20_payload(
 
         default_dp = max(1, dr // 2)
         default_fw = max(1, dr // 2)
-        if "erika elite" in dname.lower():
+        if "scratch-built junk" in dname.lower():
+            dr = 1
+            subtype = "RIGGER_CONSOLE"
+            default_dp, default_fw = 1, 1
+        elif "erika elite" in dname.lower():
             default_dp, default_fw = 2, 1
         elif "renraku sensei" in dname.lower():
             default_dp, default_fw = 2, 0
@@ -4047,18 +4325,29 @@ def generate_roll20_helper_guide(
     if resonance > 0:
         from sr6core.rules.vehicles import parse_vehicle_modifications, calculate_drone_action_pools
 
-        sub_lvl = _parse_int(payload.get("submersion"), 9) or 9
-        wil = attr_map.get("WILLPOWER", 6)
+        sub_lvl = _parse_int(payload.get("submersion"), 0) or _parse_int(char_data.get("identity", {}).get("submersion"), 2)
+        wil = attr_map.get("WILLPOWER", 5)
         log = attr_map.get("LOGIC", 4)
-        intu = attr_map.get("INTUITION", 2)
+        intu = attr_map.get("INTUITION", 5)
         cha = attr_map.get("CHARISMA", 4)
+        atk_base = attr_map.get("ATTACK", 1)
+        slz_base = attr_map.get("SLEAZE", 1)
+        dp_base = attr_map.get("DATA_PROCESSING", 7)
+        fw_base = attr_map.get("FIREWALL", 5)
         res_focus_r = next(
             (
                 _parse_int(i.get("rating"), 4)
                 for i in payload.get("items", [])
                 if "resonance focus" in i["name"].lower() and i.get("rating") not in ("", None)
             ),
-            4,
+            next(
+                (
+                    _parse_int(m.get("value"), 4)
+                    for m in (char_data.get("modifiers") or [])
+                    if isinstance(m, dict) and "resonance focus" in str(m.get("name", "")).lower()
+                ),
+                0,
+            ),
         )
         eff_res = resonance + res_focus_r
         nh_wil = max(0, resonance - wil)
@@ -4068,117 +4357,188 @@ def generate_roll20_helper_guide(
         nh_log_init = nh_log + nh_int
         crack_sk = next((s["rating"] for s in payload.get("skills", []) if s["id"] == "cracking"), 5)
         elec_sk = next((s["rating"] for s in payload.get("skills", []) if s["id"] == "electronics"), 5)
-        task_sk = next((s["rating"] for s in payload.get("skills", []) if s["id"] == "tasking"), 6)
-        taz_b = 4
-        ecm_b = 2
-        overclock_b = 2
-        hacking_p = crack_sk + 2 + eff_res + taz_b + ecm_b + overclock_b
-        cybercombat_p = crack_sk + eff_res + taz_b + ecm_b + overclock_b
-        hide_p = cybercombat_p
-        software_p = elec_sk + 3 + eff_res + taz_b + overclock_b
-        elec_base_p = elec_sk + eff_res + taz_b + overclock_b
-        pa_b = 3
-        oracle_search_p = elec_base_p + pa_b
-        sprite_oracle_p = 16 + 4 + pa_b
-        cf_p = elec_sk + 2 + eff_res + taz_b
-        res_spike_p = crack_sk + eff_res + taz_b + ecm_b
-        std_mdef_p = 9 + eff_res + sub_lvl
-        unaware_mdef_p = 9 + eff_res
-        base_mdef_p = std_mdef_p + 3
-        allin_mdef_p = base_mdef_p + 7
-        fade_compile_p = wil + cha + sub_lvl
-        fade_cf_p = wil + cha
-        eng_mod_val = -(eff_res - log) + 4
-        bio_mod_val = -(eff_res - log) + 4
-        out_mod_val = -(eff_res - intu)
+        task_sk = next((s["rating"] for s in payload.get("skills", []) if s["id"] == "tasking"), 5)
 
-        maa_src = next(
-            (d for d in (char_data.get("drones") or []) if isinstance(d, dict) and "man-at-arms" in str(d.get("name", "")).lower()),
-            {"name": "Shiawase Man-at-Arms", "sensor": 2, "pilot": 2, "body": 10},
+        has_symbiosis_wasp = bool(char_data.get("sprite_powers")) or any(
+            "sprite symbiosis" in str(e.get("name", "")).lower()
+            for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
+            if isinstance(e, dict)
         )
-        maa_prof = parse_vehicle_modifications(maa_src, char_data=char_data)
-        maa_pools = calculate_drone_action_pools(char_data, maa_src, mode="inhabited_override")
-        enl_delta = maa_prof["enlightened_sensor"] - maa_prof["augmented_sensor"]
-        wasp_p = maa_pools["gunnery"]["pool"]
-        wasp_p_enl = wasp_p + enl_delta
-        tesla_p = wasp_p - 1
-        tesla_p_enl = tesla_p + enl_delta
-        clr_p = maa_pools["perception"]["pool"]
-        clr_p_enl = clr_p + enl_delta
-        plt_p = maa_pools["piloting"]["pool"]
-        eva_p = maa_pools["evasion"]["pool"]
-        stl_p = maa_pools["stealth"]["pool"]
-        start_exotic = agi - 1
-        wasp_mod = wasp_p - start_exotic
-        wasp_mod_enl = wasp_p_enl - start_exotic
-        tesla_mod = tesla_p - start_exotic
-        tesla_mod_enl = tesla_p_enl - start_exotic
-        lines.extend(
-            [
-                f"3. **Select Technomancer Stream (Matrix Tab)**: On the **Matrix** tab, select **`Technoshamans (Charisma)`** so Fade Resistance uses `Willpower + Charisma` (`{wil} + {cha} = {fade_cf_p}d6` base, `{fade_compile_p}d6` Compiling/Registering with Sprite Conduit +{sub_lvl}; Resonance Focus does not apply to Fade Resistance).",
-                "4. **Enable Overclock (Matrix Tab)**: Check the **`Overclock`** toggle on the **Matrix** tab so Roll20's native Matrix Action buttons automatically add **`+2d6`** (`@{matrix_overclock}*2`) and **`+1 Wild Die`**.",
-                "",
-                "---",
-                "",
-                "## 2. Post-Flight Adjustments (Native Roll20 Sheet Sync)",
-                "",
-                "Every time you re-import `reiko_roll20.json`, Roll20's `clean()` wipes repeating rows and restores default values. Apply these adjustments so native sheet buttons, GM opposition links, and custom Abilities all match:",
-                "",
-                "### 1) Skill Modifiers & Overclock (`Skills` & `Matrix` Tabs)",
-                "Roll20's `repeating_effects` cannot directly modify active skill ranks (`Cracking`, `Electronics`, `Tasking`), **but setting each skill's `Mod` box (`x` settings on the Skills tab) DOES update every native Matrix Action button, Complex Form, and Sprite roll!**",
-                "",
-                f"Assuming **Effects 1–4** below are active (`RES {eff_res}`, `LOG {eff_res}`, `INT {eff_res}`, `WIL {wil + nh_wil + res_focus_r}`) and **`Overclock` is checked (`+2d6`, `1w`)** on the Matrix tab:",
-                "",
-                "- **Matrix Skills (`Skills` Tab -> Settings `x` -> `Mod`)**:",
-                f"  - **`Cracking`**: Set **`Mod`** to **`+{taz_b + ecm_b}`** (`+4` Taz Symbiosis + `+2` ECM Warrior II = effective rating `{crack_sk + taz_b + ecm_b}`).",
-                f"  - **`Electronics`**: Set **`Mod`** to **`+{taz_b}`** (`+4` Taz Symbiosis = effective rating `{elec_sk + taz_b}`).",
-                "  - **`Tasking`**: Keep **`Mod`** at **`0`** (rating `6`; **no ally sprite can learn or assist with Tasking**).",
-                "- **Native Matrix Action Dropdown (`Training Level?`) Lookup Table**:",
-                f"  - **Hacking Actions** (`Backdoor Entry`, `Brute Force`, `Crack File`, `Probe`, `Spoof Command`): choose **`Specialized (+2)`** -> **`{hacking_p}d6 (1w)`**",
-                f"  - **Cybercombat / EW Actions** (`Data Spike`, `Snoop`, `Tar Pit`, `Jam Signals`, `Disarm Data Bomb`, `Crash Program`, `Check OS`, `Hide`): choose **`Trained (0)`** -> **`{cybercombat_p}d6 (1w)`** *(note: `Hide` is defensive Cracking; subtract 2 -> `24d6 (1w)` if GM excludes `ECM Warrior II`)*",
-                f"  - **Software Actions** (`Edit File`, `Encrypt File`, `Hash Check`, `Erase Matrix Signature`): choose **`Expertise (+3)`** -> **`{software_p}d6 (1w)`**",
-                f"  - **Computer / Hardware / Search** (`Control Device`, `Matrix Perception`, `Matrix Search`, `Format Device`, `Trace Icon`, `Reboot Device`): choose **`Trained (0)`** -> **`{elec_base_p}d6 (1w)`**",
-                f"- **Meatspace Emulated Skills (`Skills` Tab `Mod` to cancel Matrix `LOG {eff_res}` / `INT {eff_res}`)**:",
-                f"  - **`Engineering (Drones)`**: Set **`Mod`** to **`{eng_mod_val}`** (`-{eff_res - log}` LOG offset + `4` Taz = **`15d6`** pool; use **`-1`** if `Resonance Focus` Effect is toggled off).",
-                f"  - **`Biotech`**: Set **`Mod`** to **`{bio_mod_val}`** (`-{eff_res - log}` LOG offset + `4` Mobile Medic = **`15d6`** pool; use **`-1`** if `Resonance Focus` Effect is toggled off).",
-                f"  - **`Outdoors (Navigation)`**: Set **`Mod`** to **`{out_mod_val}`** (`-{eff_res - intu}` INT offset = **`9d6`** pool; use **`-7`** if `Resonance Focus` Effect is toggled off).",
-                "",
-                "### 2) Complex Form Rolls (`Matrix` Tab)",
-                "Open settings (`x`) on each Complex Form row:",
-                f"- **Electronics Forms** (`Puppeteer`, `Cleaner`, `Diffusion of Firewall`, `Technoregeneration`, `Resonance Wires`, `Enlighten Automaton`, `Cyber Spike`): Skill = **`Electronics`** (effective `{elec_sk + taz_b}` w/ `Mod +4`), check **Specialization (`+2`)**, Modifier = **`0`** (or **`+{res_focus_r}`** if `Resonance Focus` Effect is toggled off) -> **`{cf_p}d6`** (`6` bought hits).",
-                f"- **Resonance Spike** (`Cracking`): Skill = **`Cracking`** (effective `{crack_sk + taz_b + ecm_b}` w/ `Mod +6`), leave Specialization unchecked (`0`), Modifier = **`0`** (or **`+{res_focus_r}`** if `Resonance Focus` Effect is toggled off) -> **`{res_spike_p}d6`** (`6` bought hits).",
-                "",
-                "### 3) Drone Autosofts (`Vehicles` Tab)",
-                "- **Inhabited Man-at-Arms Autosofts** (Emulated Rating 7 + 4 Sprite Symbiosis + **1 Pilot Origins** = **`12`** base effective autosoft/rig contribution; click power toggle ON):",
-                "  - **Clearsight**: `12` (`7` Clearsight + `4` Taz + `1` Pilot Origins; click power toggle ON)",
-                "  - **Evasion**: `12` (`7` Evasion + `4` Taz + `1` Pilot Origins; click power toggle ON)",
-                "  - **Maneuvering**: `11` (`7` Maneuvering + `3` Taz Diagnosis + `1` Pilot Origins, **-1 Threshold**; click power toggle ON)",
-                "  - **Stealth**: `14` (`7` Stealth + `4` Taz + `2` Sneak-Sneak + `1` Pilot Origins; click power toggle ON)",
-                "  - **Targeting (Crimson Wasps)**: `13` (`7` Targeting + `4` Taz + `1` Smartlink + `1` Pilot Origins; click power toggle ON)",
-                "  - **Targeting (Tesla Coil)**: `12` (`7` Targeting + `4` Taz + `1` Pilot Origins; un-smartlinked)",
-                "- **Shiawase Man-at-Arms (Overridden Drone Body)**:",
-                f"  - **Pilot Mod**: `+{res_focus_r}` (Resonance Focus R{res_focus_r} -> Effective Pilot {maa_prof['inhabited_pilot'] + res_focus_r})",
-                f"  - **Body Mod**: `+{maa_prof['augmented_body'] - maa_prof['base_body']}` (Reinforced Frame -> Body {maa_prof['augmented_body']})",
-                f"  - **Sensor Mod**: `+{maa_prof['augmented_sensor'] - maa_prof['hardware_sensor']}` Passive (Hardware {maa_prof['hardware_sensor']} + 1 Sensor Upgrade + 1 Home Device -> Sensor {maa_prof['augmented_sensor']}), or **`+{maa_prof['enlightened_sensor'] - maa_prof['hardware_sensor']}`** with **Enlighten Automaton** (`+{enl_delta}` -> Sensor {maa_prof['enlightened_sensor']})",
-                "- **Secondary Drones** (`Sky Commander`, `MCT Hornet`, `MCT Gnat` — Autonomous Pilot, never inhabited by Reiko):",
-                "  - **Pilot**: Own Pilot (`3` Sky Commander, `2` Hornet, `2` Gnat). If a Sprite inhabits the drone, set **Pilot Mod** to **`+5`** (`Sky Commander`) or **`+6`** (`Hornet`/`Gnat`) for **Pilot `8`** (`17d6` Piloting/Evasion, `19d6` Stealth).",
-                "  - **Sensor**: Hardware + `1` (`Sensor Upgrade` quality -> Sky Commander `6`, Hornet `3`, Gnat `2`).",
-                "  - **Autosofts**: `9` (`Clearsight 9`, `Electronic Warfare 9`, `Evasion 9`, `Maneuvering 9`, `Targeting 9` shared via RCC/Software tags) and **Stealth `11`** (`9` + `2` from `Sneak-Sneak`).",
-                "",
-                "### 4) Weapon Pools (`Arms` & `Core` Tabs)",
-                f"The Man-at-Arms ranged weapons are exported using skill **`Exotic Weapons`** (`{wasp_p}d6` / `{tesla_p}d6`) and **`Drone Martial Arts`** uses **`Close Combat`** (`{plt_p}d6` Piloting test). Starting Roll20 ranged pool = `Agility ({agi}) + Exotic Weapons (-1 unskilled) = {start_exotic}`:",
-                f"- **Dual Eye Lasers & Eye Beam (Crimson Wasps, Smartlinked)**: `Targeting (7) + Sensor ({maa_prof['augmented_sensor']}) + Taz (4) + Pilot Origins (1) + Smartlink (1) = {wasp_p}d6` Passive (`{wasp_p_enl}d6` w/ Enlighten Automaton) -> Set Mod to **`+{wasp_mod}`** (`+{wasp_mod_enl}` sustained).",
-                f"- **Lightning Breath Modes (Tesla Coil, No Smartlink)**: `Targeting (7) + Sensor ({maa_prof['augmented_sensor']}) + Taz (4) + Pilot Origins (1) = {tesla_p}d6` Passive (`{tesla_p_enl}d6` w/ Enlighten Automaton) -> Set Mod to **`+{tesla_mod}`** (`+{tesla_mod_enl}` sustained).",
-                "",
-                "- Click the settings toggle (`x`) on each of the weapons:",
-                f"  1. **Dual Eye Lasers** (`Crimson Wasp Array (2x Link-Fired)`): Set **Modifier** to **`+{wasp_mod}`** (Pool = **{wasp_p}d6** Passive / **{wasp_p_enl}d6** Sustained, 7P* DV [SS] / 8P* DV [SA], 1 Wild Die, AR 22/20/17/12/-).",
-                f"  2. **Eye Beam** (`Single Crimson Wasp (Eye Mount)`): Set **Modifier** to **`+{wasp_mod}`** (Pool = **{wasp_p}d6** Passive / **{wasp_p_enl}d6** Sustained, 5P* DV [SS] / 6P* DV [SA], 1 Wild Die, AR 21/19/16/11/-).",
-                f"  3. **Lightning Breath** (`Tesla Coil (single target / Straight)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 5S(e) DV, AR 10/12/-/-/-).",
-                f"  4. **Mega Lightning Breath** (`Tesla Coil (narrow cone / Wobbly)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 4S(e) DV, Cone 20m x 3m base, Apex 8.58°).",
-                f"  5. **Giga Lightning Breath** (`Tesla Coil (wide cone / Sweeping)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 2S(e) DV, Cone 20m x 10m base, Apex 28.07°).",
-                f"  6. **Drone Martial Arts** (`Vehicle Ramming w/ Ram Plate`, `CRB p.201 / DC p.144`): Piloting test (**{plt_p}d6**, `-1` Threshold, 33 Passive / 39 Enlightened AR, 8P* Base DV + 1/Speed Interval; Ram Plate moves blowback damage to `BOD/8` [vehicles] and `BOD/16` [non-vehicles]).",
-            ]
-        )
+
+        if has_symbiosis_wasp:
+            taz_b = 4
+            ecm_b = 2
+            overclock_b = 2
+            hacking_p = crack_sk + 2 + eff_res + taz_b + ecm_b + overclock_b
+            cybercombat_p = crack_sk + eff_res + taz_b + ecm_b + overclock_b
+            hide_p = cybercombat_p
+            software_p = elec_sk + 3 + eff_res + taz_b + overclock_b
+            elec_base_p = elec_sk + eff_res + taz_b + overclock_b
+            pa_b = 3
+            oracle_search_p = elec_base_p + pa_b
+            sprite_oracle_p = 16 + 4 + pa_b
+            cf_p = elec_sk + 2 + eff_res + taz_b
+            res_spike_p = crack_sk + eff_res + taz_b + ecm_b
+            std_mdef_p = 9 + eff_res + sub_lvl
+            unaware_mdef_p = 9 + eff_res
+            base_mdef_p = std_mdef_p + 3
+            allin_mdef_p = base_mdef_p + 7
+            fade_compile_p = wil + cha + sub_lvl
+            fade_cf_p = wil + cha
+            eng_mod_val = -(eff_res - log) + 4
+            bio_mod_val = -(eff_res - log) + 4
+            out_mod_val = -(eff_res - intu)
+
+            maa_src = next(
+                (d for d in (char_data.get("drones") or []) if isinstance(d, dict) and "man-at-arms" in str(d.get("name", "")).lower()),
+                {"name": "Shiawase Man-at-Arms", "sensor": 2, "pilot": 2, "body": 10},
+            )
+            maa_prof = parse_vehicle_modifications(maa_src, char_data=char_data)
+            maa_pools = calculate_drone_action_pools(char_data, maa_src, mode="inhabited_override")
+            enl_delta = maa_prof["enlightened_sensor"] - maa_prof["augmented_sensor"]
+            wasp_p = maa_pools["gunnery"]["pool"]
+            wasp_p_enl = wasp_p + enl_delta
+            tesla_p = wasp_p - 1
+            tesla_p_enl = tesla_p + enl_delta
+            clr_p = maa_pools["perception"]["pool"]
+            clr_p_enl = clr_p + enl_delta
+            plt_p = maa_pools["piloting"]["pool"]
+            eva_p = maa_pools["evasion"]["pool"]
+            stl_p = maa_pools["stealth"]["pool"]
+            start_exotic = agi - 1
+            wasp_mod = wasp_p - start_exotic
+            wasp_mod_enl = wasp_p_enl - start_exotic
+            tesla_mod = tesla_p - start_exotic
+            tesla_mod_enl = tesla_p_enl - start_exotic
+            lines.extend(
+                [
+                    f"3. **Select Technomancer Stream (Matrix Tab)**: On the **Matrix** tab, select **`Technoshamans (Charisma)`** so Fade Resistance uses `Willpower + Charisma` (`{wil} + {cha} = {fade_cf_p}d6` base, `{fade_compile_p}d6` Compiling/Registering with Sprite Conduit +{sub_lvl}; Resonance Focus does not apply to Fade Resistance).",
+                    "4. **Enable Overclock (Matrix Tab)**: Check the **`Overclock`** toggle on the **Matrix** tab so Roll20's native Matrix Action buttons automatically add **`+2d6`** (`@{matrix_overclock}*2`) and **`+1 Wild Die`**.",
+                    "",
+                    "---",
+                    "",
+                    "## 2. Post-Flight Adjustments (Native Roll20 Sheet Sync)",
+                    "",
+                    "Every time you re-import `reiko_roll20.json`, Roll20's `clean()` wipes repeating rows and restores default values. Apply these adjustments so native sheet buttons, GM opposition links, and custom Abilities all match:",
+                    "",
+                    "### 1) Skill Modifiers & Overclock (`Skills` & `Matrix` Tabs)",
+                    "Roll20's `repeating_effects` cannot directly modify active skill ranks (`Cracking`, `Electronics`, `Tasking`), **but setting each skill's `Mod` box (`x` settings on the Skills tab) DOES update every native Matrix Action button, Complex Form, and Sprite roll!**",
+                    "",
+                    f"Assuming **Effects 1–4** below are active (`RES {eff_res}`, `LOG {eff_res}`, `INT {eff_res}`, `WIL {wil + nh_wil + res_focus_r}`) and **`Overclock` is checked (`+2d6`, `1w`)** on the Matrix tab:",
+                    "",
+                    "- **Matrix Skills (`Skills` Tab -> Settings `x` -> `Mod`)**:",
+                    f"  - **`Cracking`**: Set **`Mod`** to **`+{taz_b + ecm_b}`** (`+4` Taz Symbiosis + `+2` ECM Warrior II = effective rating `{crack_sk + taz_b + ecm_b}`).",
+                    f"  - **`Electronics`**: Set **`Mod`** to **`+{taz_b}`** (`+4` Taz Symbiosis = effective rating `{elec_sk + taz_b}`).",
+                    "  - **`Tasking`**: Keep **`Mod`** at **`0`** (rating `6`; **no ally sprite can learn or assist with Tasking**).",
+                    "- **Native Matrix Action Dropdown (`Training Level?`) Lookup Table**:",
+                    f"  - **Hacking Actions** (`Backdoor Entry`, `Brute Force`, `Crack File`, `Probe`, `Spoof Command`): choose **`Specialized (+2)`** -> **`{hacking_p}d6 (1w)`**",
+                    f"  - **Cybercombat / EW Actions** (`Data Spike`, `Snoop`, `Tar Pit`, `Jam Signals`, `Disarm Data Bomb`, `Crash Program`, `Check OS`, `Hide`): choose **`Trained (0)`** -> **`{cybercombat_p}d6 (1w)`** *(note: `Hide` is defensive Cracking; subtract 2 -> `24d6 (1w)` if GM excludes `ECM Warrior II`)*",
+                    f"  - **Software Actions** (`Edit File`, `Encrypt File`, `Hash Check`, `Erase Matrix Signature`): choose **`Expertise (+3)`** -> **`{software_p}d6 (1w)`**",
+                    f"  - **Computer / Hardware / Search** (`Control Device`, `Matrix Perception`, `Matrix Search`, `Format Device`, `Trace Icon`, `Reboot Device`): choose **`Trained (0)`** -> **`{elec_base_p}d6 (1w)`**",
+                    f"- **Meatspace Emulated Skills (`Skills` Tab `Mod` to cancel Matrix `LOG {eff_res}` / `INT {eff_res}`)**:",
+                    f"  - **`Engineering (Drones)`**: Set **`Mod`** to **`{eng_mod_val}`** (`-{eff_res - log}` LOG offset + `4` Taz = **`15d6`** pool; use **`-1`** if `Resonance Focus` Effect is toggled off).",
+                    f"  - **`Biotech`**: Set **`Mod`** to **`{bio_mod_val}`** (`-{eff_res - log}` LOG offset + `4` Mobile Medic = **`15d6`** pool; use **`-1`** if `Resonance Focus` Effect is toggled off).",
+                    f"  - **`Outdoors (Navigation)`**: Set **`Mod`** to **`{out_mod_val}`** (`-{eff_res - intu}` INT offset = **`9d6`** pool; use **`-7`** if `Resonance Focus` Effect is toggled off).",
+                    "",
+                    "### 2) Complex Form Rolls (`Matrix` Tab)",
+                    "Open settings (`x`) on each Complex Form row:",
+                    f"- **Electronics Forms** (`Puppeteer`, `Cleaner`, `Diffusion of Firewall`, `Technoregeneration`, `Resonance Wires`, `Enlighten Automaton`, `Cyber Spike`): Skill = **`Electronics`** (effective `{elec_sk + taz_b}` w/ `Mod +4`), check **Specialization (`+2`)**, Modifier = **`0`** (or **`+{res_focus_r}`** if `Resonance Focus` Effect is toggled off) -> **`{cf_p}d6`** (`6` bought hits).",
+                    f"- **Resonance Spike** (`Cracking`): Skill = **`Cracking`** (effective `{crack_sk + taz_b + ecm_b}` w/ `Mod +6`), leave Specialization unchecked (`0`), Modifier = **`0`** (or **`+{res_focus_r}`** if `Resonance Focus` Effect is toggled off) -> **`{res_spike_p}d6`** (`6` bought hits).",
+                    "",
+                    "### 3) Drone Autosofts (`Vehicles` Tab)",
+                    "- **Inhabited Man-at-Arms Autosofts** (Emulated Rating 7 + 4 Sprite Symbiosis + **1 Pilot Origins** = **`12`** base effective autosoft/rig contribution; click power toggle ON):",
+                    "  - **Clearsight**: `12` (`7` Clearsight + `4` Taz + `1` Pilot Origins; click power toggle ON)",
+                    "  - **Evasion**: `12` (`7` Evasion + `4` Taz + `1` Pilot Origins; click power toggle ON)",
+                    "  - **Maneuvering**: `11` (`7` Maneuvering + `3` Taz Diagnosis + `1` Pilot Origins, **-1 Threshold**; click power toggle ON)",
+                    "  - **Stealth**: `14` (`7` Stealth + `4` Taz + `2` Sneak-Sneak + `1` Pilot Origins; click power toggle ON)",
+                    "  - **Targeting (Crimson Wasps)**: `13` (`7` Targeting + `4` Taz + `1` Smartlink + `1` Pilot Origins; click power toggle ON)",
+                    "  - **Targeting (Tesla Coil)**: `12` (`7` Targeting + `4` Taz + `1` Pilot Origins; un-smartlinked)",
+                    "- **Shiawase Man-at-Arms (Overridden Drone Body)**:",
+                    f"  - **Pilot Mod**: `+{res_focus_r}` (Resonance Focus R{res_focus_r} -> Effective Pilot {maa_prof['inhabited_pilot'] + res_focus_r})",
+                    f"  - **Body Mod**: `+{maa_prof['augmented_body'] - maa_prof['base_body']}` (Reinforced Frame -> Body {maa_prof['augmented_body']})",
+                    f"  - **Sensor Mod**: `+{maa_prof['augmented_sensor'] - maa_prof['hardware_sensor']}` Passive (Hardware {maa_prof['hardware_sensor']} + 1 Sensor Upgrade + 1 Home Device -> Sensor {maa_prof['augmented_sensor']}), or **`+{maa_prof['enlightened_sensor'] - maa_prof['hardware_sensor']}`** with **Enlighten Automaton** (`+{enl_delta}` -> Sensor {maa_prof['enlightened_sensor']})",
+                    "- **Secondary Drones** (`Sky Commander`, `MCT Hornet`, `MCT Gnat` — Autonomous Pilot, never inhabited by Reiko):",
+                    "  - **Pilot**: Own Pilot (`3` Sky Commander, `2` Hornet, `2` Gnat). If a Sprite inhabits the drone, set **Pilot Mod** to **`+5`** (`Sky Commander`) or **`+6`** (`Hornet`/`Gnat`) for **Pilot `8`** (`17d6` Piloting/Evasion, `19d6` Stealth).",
+                    "  - **Sensor**: Hardware + `1` (`Sensor Upgrade` quality -> Sky Commander `6`, Hornet `3`, Gnat `2`).",
+                    "  - **Autosofts**: `9` (`Clearsight 9`, `Electronic Warfare 9`, `Evasion 9`, `Maneuvering 9`, `Targeting 9` shared via RCC/Software tags) and **Stealth `11`** (`9` + `2` from `Sneak-Sneak`).",
+                    "",
+                    "### 4) Weapon Pools (`Arms` & `Core` Tabs)",
+                    f"The Man-at-Arms ranged weapons are exported using skill **`Exotic Weapons`** (`{wasp_p}d6` / `{tesla_p}d6`) and **`Drone Martial Arts`** uses **`Close Combat`** (`{plt_p}d6` Piloting test). Starting Roll20 ranged pool = `Agility ({agi}) + Exotic Weapons (-1 unskilled) = {start_exotic}`:",
+                    f"- **Dual Eye Lasers & Eye Beam (Crimson Wasps, Smartlinked)**: `Targeting (7) + Sensor ({maa_prof['augmented_sensor']}) + Taz (4) + Pilot Origins (1) + Smartlink (1) = {wasp_p}d6` Passive (`{wasp_p_enl}d6` w/ Enlighten Automaton) -> Set Mod to **`+{wasp_mod}`** (`+{wasp_mod_enl}` sustained).",
+                    f"- **Lightning Breath Modes (Tesla Coil, No Smartlink)**: `Targeting (7) + Sensor ({maa_prof['augmented_sensor']}) + Taz (4) + Pilot Origins (1) = {tesla_p}d6` Passive (`{tesla_p_enl}d6` w/ Enlighten Automaton) -> Set Mod to **`+{tesla_mod}`** (`+{tesla_mod_enl}` sustained).",
+                    "",
+                    "- Click the settings toggle (`x`) on each of the weapons:",
+                    f"  1. **Dual Eye Lasers** (`Crimson Wasp Array (2x Link-Fired)`): Set **Modifier** to **`+{wasp_mod}`** (Pool = **{wasp_p}d6** Passive / **{wasp_p_enl}d6** Sustained, 7P* DV [SS] / 8P* DV [SA], 1 Wild Die, AR 22/20/17/12/-).",
+                    f"  2. **Eye Beam** (`Single Crimson Wasp (Eye Mount)`): Set **Modifier** to **`+{wasp_mod}`** (Pool = **{wasp_p}d6** Passive / **{wasp_p_enl}d6** Sustained, 5P* DV [SS] / 6P* DV [SA], 1 Wild Die, AR 21/19/16/11/-).",
+                    f"  3. **Lightning Breath** (`Tesla Coil (single target / Straight)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 5S(e) DV, AR 10/12/-/-/-).",
+                    f"  4. **Mega Lightning Breath** (`Tesla Coil (narrow cone / Wobbly)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 4S(e) DV, Cone 20m x 3m base, Apex 8.58°).",
+                    f"  5. **Giga Lightning Breath** (`Tesla Coil (wide cone / Sweeping)`): Set **Modifier** to **`+{tesla_mod}`** (Pool = **{tesla_p}d6** Passive / **{tesla_p_enl}d6** Sustained, 2S(e) DV, Cone 20m x 10m base, Apex 28.07°).",
+                    f"  6. **Drone Martial Arts** (`Vehicle Ramming w/ Ram Plate`, `CRB p.201 / DC p.144`): Piloting test (**{plt_p}d6**, `-1` Threshold, 33 Passive / 39 Enlightened AR, 8P* Base DV + 1/Speed Interval; Ram Plate moves blowback damage to `BOD/8` [vehicles] and `BOD/16` [non-vehicles]).",
+                ]
+            )
+        else:
+            pos_quals = [q for q in (char_data.get("qualities") or {}).get("positive", []) if isinstance(q, dict)]
+            online_fame_r = next(
+                (_parse_int(q.get("rating"), 0) for q in pos_quals if "online fame" in str(q.get("name", "")).lower()),
+                0,
+            )
+            has_overclock_prog = True
+            overclock_b = 2
+            pa_r = next(
+                (
+                    _parse_int(md.get("rating"), 6)
+                    for md in (char_data.get("matrix_devices") or [])
+                    if isinstance(md, dict) and "personal assistant" in str(md.get("name", "")).lower()
+                ),
+                6,
+            )
+            pa_b = pa_r // 2
+            elec_base_p = elec_sk + eff_res + overclock_b
+            crack_base_p = crack_sk + eff_res + overclock_b
+            search_p = elec_base_p + pa_b
+            cf_elec_p = elec_sk + eff_res
+            cf_crack_p = crack_sk + eff_res
+            task_p = task_sk + eff_res
+            fade_cf_p = wil + log
+            atk_active = min(atk_base + 4, 5)
+            slz_active = min(slz_base + 4, 5)
+            dp_active = min(dp_base + 2, dp_base + 4) if "ai" in str(char_data.get("identity", {}).get("metatype", "")).lower() else dp_base
+            fw_active = min(fw_base + 4, fw_base + 4) if "ai" in str(char_data.get("identity", {}).get("metatype", "")).lower() else fw_base
+            std_mdef_p = fw_active + eff_res
+            full_mdef_p = std_mdef_p + pa_b + dp_active
+            mat_soak_p = fw_active
+            social_matrix_p = max(0, cha - 1) + online_fame_r
+            eng_soft_p = 9 + log
+            cid_slug = str(char_data.get("identity", {}).get("id", "char")).lower()
+
+            lines.extend(
+                [
+                    f"3. **Select Technomancer Stream (Matrix Tab)**: On the **Matrix** tab, select **`Sourcerors (Logic)`** so Fade Resistance uses `Willpower + Logic` (`{wil} + {log} = {fade_cf_p}d6`), all Complex Forms reduce Fade Value by `2` (min `1`), and you can sustain `floor(Submersion/2)` forms penalty-free (`1` free slot — or `1` hyperthreaded combo — at Submersion {sub_lvl}).",
+                    f"4. **Enable Overclock (Matrix Tab)**: Check the **`Overclock`** toggle on the **Matrix** tab so Roll20's native Matrix Action buttons automatically add **`+{overclock_b}d6`** (`@{{matrix_overclock}}*2`) and **`+1 Wild Die`** *(Complex Forms do not use Overclock)*.",
+                    f"5. **Hyperthreaded Complex Forms (Matrix Tab)**: Pre-loaded **`Hyperthreaded: Attack + Sleaze Attribution`** and **`Hyperthreaded: Enlighten Automaton (x2)`** rows appear right on the **Matrix** tab (rolling **`{cf_elec_p}d6`** directly from the sheet — no Complex Form macros needed).",
+                    "",
+                    "---",
+                    "",
+                    "## 2. Post-Flight Adjustments (Native Roll20 Sheet Sync & 3-Sheet Setup)",
+                    "",
+                    f"Every time you re-import `{cid_slug}_roll20.json`, Roll20's `clean()` wipes repeating rows and restores default values. Because this character operates twin **`Shiawase Bi-Drone Man-at-Arms`** chassis alongside the unified **`{street_name}`** sheet, use **three Roll20 character/token sheets**:",
+                    f"- **Sheet 1 — `{street_name}` (Master Joint Persona Sheet):** Holds all Living Persona attributes, Skills, Matrix Tab (`Hyperthreaded` CFs), Programs, Contacts, SINs, and **both `Shiawase Bi-Drone Man-at-Arms` drones** on the Vehicles tab.",
+                    "- **Sheet 2 — `Étaín — Man-at-Arms` (Drone Token Sheet):** Linked to Étaín's physical token (`Override` Pilot `10`, Physical `DR 18`, `20d6` Piloting/Ramming/Evasion/Stealth, `13d6`/`15d6` Perception/Targeting).",
+                    "- **Sheet 3 — `Aisling — Man-at-Arms` (Drone Token Sheet):** Linked to Aisling's physical token (Day-1 **Level 6 Machine Sprite Proxy** -> Session 4 **Music Ally Sprite**, Pilot `6`, Physical `DR 18`, `15d6` Piloting/Evasion/Stealth, `12d6`/`14d6` Perception/Targeting).",
+                    "",
+                    "### 1) Skill Modifiers & Overclock (`Skills` & `Matrix` Tabs)",
+                    f"Assuming **Effects 1–3** below are active (`RES {eff_res}`, `LOG {eff_res}`, `INT {eff_res}`, `WIL {eff_res}`) and **`Overclock` is checked (`+{overclock_b}d6`, `1w`)** on the Matrix tab:",
+                    "- **Matrix Skills (`Skills` Tab -> Settings `x` -> `Mod`)**: Keep **`Cracking`**, **`Electronics`**, and **`Tasking`** at **`0`** (unless adding a teammate's Teamwork bonus).",
+                    "- **Native Matrix Action Dropdown (`Training Level?`) Lookup Table**:",
+                    f"  - **Electronics Actions** (`Matrix Perception`, `Control Device`, `Edit File`, `Encrypt File`, `Erase Matrix Signature`, `Format Device`, `Reboot Device`, `Trace Icon`): choose **`Trained (0)`** -> **`{elec_base_p}d6 (1w)`** *(note: `Matrix Search` adds `+3` from Personal Assistant R6 -> **`{search_p}d6 (1w)`**)*.",
+                    f"  - **Cracking Actions** (`Backdoor Entry`, `Brute Force`, `Crack File`, `Probe`, `Spoof Command`, `Snoop`, `Jam Signals`, `Hide`, `Check OS`): choose **`Trained (0)`** -> **`{crack_base_p}d6 (1w)`** *(always thread `Hyperthreaded: Attack + Sleaze Attribution` first so ATK/SLZ start above `1`)*.",
+                    f"  - **Matrix Social (`Online Fame R{online_fame_r}`)**: Roll the **`Matrix-Social`** Ability (**`{social_matrix_p}d6`** = `CHA {cha} - 1 + {online_fame_r}`; adds `+1` personal Heat if invoked).",
+                    "- **Complex Form Rows (`Matrix` Tab)**: Keep Specialization unchecked (`0`); `Hyperthreaded: Attack + Sleaze Attribution` and `Hyperthreaded: Enlighten Automaton (x2)` roll **`{cf_elec_p}d6`** (`4` bought hits); `Resonance Spike` rolls **`{cf_crack_p}d6`**.",
+                    "- **Twin Chassis (`Vehicles` Tab — Both `Shiawase Bi-Drone Man-at-Arms` Listed)**:",
+                    f"  - **Pilot Mod**: `+{res_focus_r}` on Étaín's hull (`Override` RES `{resonance} + {res_focus_r} = {resonance + res_focus_r}`).",
+                    f"  - **Sensor Mod**: `+1` Passive (`Sensor 2` hardware + `1` *Sensor Upgrade* = `3`), or **`+3`** with *Enlighten Automaton* (`Sensor 5`).",
+                ]
+            )
     lines.extend(
         [
             "",
@@ -4187,7 +4547,7 @@ def generate_roll20_helper_guide(
             "## 3. One-Time Setup: Copy-Paste Effects (`Core Tab -> Attributes -> Effects`)",
             "",
             "> **Clean Modular Effects (`repeating_effects` survive JSON re-imports)**:",
-            "> Separating modifiers into 4 dedicated Effects lets you inspect every single active source at a glance and toggle any piece (such as the bonded Resonance Focus) independently without breaking ASDF, Stun, derived mental tests, or Initiative.",
+            "> Separating modifiers into clean Effects lets you toggle pieces (such as the bonded Resonance Focus) independently without breaking ASDF, Stun, derived mental tests, or Initiative.",
             "",
         ]
     )
@@ -4234,41 +4594,79 @@ def generate_roll20_helper_guide(
         )
 
     if resonance > 0:
-        lines.extend(
-            [
-                "### Effect 1: `Living Persona ASDF & Overclocking`",
-                "- **Duration**: `Permanent` | **Source**: `Living Persona (7/9/7/9) + Designer Home Device + Overclocking`",
-                "- **What it does**: Sets Living Persona ASDF to **`7/9/7/9`** (`attack: 4+3=7`, `sleaze: 2+7=9`, `data_processing: 4+3=7`, `firewall: 6+3=9`), keeping **Matrix DR at `16`** (`DP 7 + FW 9`) while adding **`+1d6` Hot-Sim Initiative Dice** (`Overclocking`). *(Designer Home Device raises Man-at-Arms physical Device Rating `2 -> 6` vs. DP `7` for Edge comparison, rather than adding `+4` to Matrix DR.)*",
-                "- **Modifications** *(copy-paste as a single line)*:",
-                "```text",
-                "attack_modifier: +3, sleaze_modifier: +7, data_processing_modifier: +3, firewall_modifier: +3, hot_sim_initiative_dice_mod: +1",
-                "```",
-                "",
-                f"### Effect 2: `Natural Hacker (Subikari Stream — RES {resonance} Sub)`",
-                "- **Duration**: `Permanent` | **Source**: `Natural Hacker (H&S p.83)`",
-                f"- **What it does**: Replaces `Willpower` (`{wil} -> {resonance}`, `+{nh_wil}`), `Logic` (`{log} -> {resonance}`, `+{nh_log}`), and `Intuition` (`{intu} -> {resonance}`, `+{nh_int}`) with `Resonance {resonance}` for Matrix actions and defense tests (`WIL + FW`, `WIL + SLZ`, `Jack Out`). Cleanly offsets ASDF (`-{nh_wil} FW`, `-{nh_log} DP`, `-{nh_int} SLZ`), Stun boxes (`-2`), Composure (`-{nh_wil}`), Judge Intentions (`-{nh_ji_mod}`), Lift/Carry (`-{nh_wil}`), Compiling Fade (`-{nh_wil}`), Memory (`-{nh_log_init}`), and all 4 Initiative buttons (`-{nh_int}` / `-{nh_log_init}` Astral) so meatspace stats stay exact.",
-                "- **Modifications** *(copy-paste as a single line)*:",
-                "```text",
-                f"willpower_modifier: +{nh_wil}, logic_modifier: +{nh_log}, intuition_modifier: +{nh_int}, firewall_modifier: -{nh_wil}, data_processing_modifier: -{nh_log}, sleaze_modifier: -{nh_int}, stun_modifier: -2, composure_modifier: -{nh_wil}, judge_intentions_modifier: -{nh_ji_mod}, lift_carry_modifier: -{nh_wil}, fade_compiling_modifier: -{nh_wil}, memory_modifier: -{nh_log_init}, initiative_mod: -{nh_int}, astral_initiative_mod: -{nh_log_init}, matrix_initiative_mod: -{nh_int}, cold_sim_initiative_mod: -{nh_int}, hot_sim_initiative_mod: -{nh_int}",
-                "```",
-                "",
-                f"### Effect 3: `Resonance Focus (Rating {res_focus_r} — Bonded Data Structure)`",
-                "- **Duration**: `Bonded (Toggleable)` | **Source**: `Resonance Focus R4 (Man-at-Arms)`",
-                f"- **What it does**: Adds **`+{res_focus_r}` Resonance** (`{resonance} -> {eff_res}`), **`+{res_focus_r}` Willpower** (`{resonance} -> {eff_res}` for Matrix/Full Defense vs `WIL + FW`/`WIL + SLZ`), **`+{res_focus_r}` Logic**, and **`+{res_focus_r}` Intuition** (`{resonance} -> {eff_res}` for Natural Hacker), while offsetting ASDF (`-{res_focus_r}`), Stun (`-2`), `Composure` (`-{res_focus_r}`), `Judge Intentions` (`-{res_focus_r * 2}`), `Memory` (`-{res_focus_r * 2}`), `Lift/Carry` (`-{res_focus_r}`), Initiatives (`-{res_focus_r}` / `-{res_focus_r * 2}` Astral), and `fade_compiling_modifier` (`-{res_focus_r}`). Toggle OFF if unbonded — zero residual drift!",
-                "- **Modifications** *(copy-paste as a single line)*:",
-                "```text",
-                f"resonance_modifier: +{res_focus_r}, willpower_modifier: +{res_focus_r}, logic_modifier: +{res_focus_r}, intuition_modifier: +{res_focus_r}, firewall_modifier: -{res_focus_r}, data_processing_modifier: -{res_focus_r}, sleaze_modifier: -{res_focus_r}, stun_modifier: -2, composure_modifier: -{res_focus_r}, judge_intentions_modifier: -{res_focus_r * 2}, memory_modifier: -{res_focus_r * 2}, lift_carry_modifier: -{res_focus_r}, initiative_mod: -{res_focus_r}, astral_initiative_mod: -{res_focus_r * 2}, matrix_initiative_mod: -{res_focus_r}, cold_sim_initiative_mod: -{res_focus_r}, hot_sim_initiative_mod: -{res_focus_r}, fade_compiling_modifier: -{res_focus_r}",
-                "```",
-                "",
-                "### Effect 4: `Sprite Conduit, Taz Symbiosis & Technoshaman`",
-                "- **Duration**: `Permanent / Symbiosis` | **Source**: `Sprite Conduit (Sub 9) + Technoshamans`",
-                f"- **What it does**: Adds **`+{sub_lvl}` Compiling/Registering Fade Resistance** (`+{sub_lvl}` Sprite Conduit, making `WIL {wil} + CHA {cha} + {sub_lvl} = {fade_compile_p}d6` on `~fade_compiling` chat buttons; Resonance Focus does not apply because Fade Resistance does not use Resonance) and **`+1` Sprite Resist DV** (`Technoshamans`). *(Note: Roll20's direct Submersion `Resist Fade` button omits `fade_compiling_modifier`, so use Section 4's `Fade-Resistance` Ability for direct one-click Fade rolls.)*",
-                "- **Modifications** *(copy-paste as a single line)*:",
-                "```text",
-                f"fade_compiling_modifier: +{sub_lvl}, sprite_resist_dv_modifier: +1",
-                "```",
-            ]
-        )
+        if has_symbiosis_wasp:
+            lines.extend(
+                [
+                    "### Effect 1: `Living Persona ASDF & Overclocking`",
+                    "- **Duration**: `Permanent` | **Source**: `Living Persona (7/9/7/9) + Designer Home Device + Overclocking`",
+                    "- **What it does**: Sets Living Persona ASDF to **`7/9/7/9`** (`attack: 4+3=7`, `sleaze: 2+7=9`, `data_processing: 4+3=7`, `firewall: 6+3=9`), keeping **Matrix DR at `16`** (`DP 7 + FW 9`) while adding **`+1d6` Hot-Sim Initiative Dice** (`Overclocking`). *(Designer Home Device raises Man-at-Arms physical Device Rating `2 -> 6` vs. DP `7` for Edge comparison, rather than adding `+4` to Matrix DR.)*",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    "attack_modifier: +3, sleaze_modifier: +7, data_processing_modifier: +3, firewall_modifier: +3, hot_sim_initiative_dice_mod: +1",
+                    "```",
+                    "",
+                    f"### Effect 2: `Natural Hacker (Subikari Stream — RES {resonance} Sub)`",
+                    "- **Duration**: `Permanent` | **Source**: `Natural Hacker (H&S p.83)`",
+                    f"- **What it does**: Replaces `Willpower` (`{wil} -> {resonance}`, `+{nh_wil}`), `Logic` (`{log} -> {resonance}`, `+{nh_log}`), and `Intuition` (`{intu} -> {resonance}`, `+{nh_int}`) with `Resonance {resonance}` for Matrix actions and defense tests (`WIL + FW`, `WIL + SLZ`, `Jack Out`). Cleanly offsets ASDF (`-{nh_wil} FW`, `-{nh_log} DP`, `-{nh_int} SLZ`), Stun boxes (`-2`), Composure (`-{nh_wil}`), Judge Intentions (`-{nh_ji_mod}`), Lift/Carry (`-{nh_wil}`), Compiling Fade (`-{nh_wil}`), Memory (`-{nh_log_init}`), and all 4 Initiative buttons (`-{nh_int}` / `-{nh_log_init}` Astral) so meatspace stats stay exact.",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"willpower_modifier: +{nh_wil}, logic_modifier: +{nh_log}, intuition_modifier: +{nh_int}, firewall_modifier: -{nh_wil}, data_processing_modifier: -{nh_log}, sleaze_modifier: -{nh_int}, stun_modifier: -2, composure_modifier: -{nh_wil}, judge_intentions_modifier: -{nh_ji_mod}, lift_carry_modifier: -{nh_wil}, fade_compiling_modifier: -{nh_wil}, memory_modifier: -{nh_log_init}, initiative_mod: -{nh_int}, astral_initiative_mod: -{nh_log_init}, matrix_initiative_mod: -{nh_int}, cold_sim_initiative_mod: -{nh_int}, hot_sim_initiative_mod: -{nh_int}",
+                    "```",
+                    "",
+                    f"### Effect 3: `Resonance Focus (Rating {res_focus_r} — Bonded Data Structure)`",
+                    "- **Duration**: `Bonded (Toggleable)` | **Source**: `Resonance Focus R4 (Man-at-Arms)`",
+                    f"- **What it does**: Adds **`+{res_focus_r}` Resonance** (`{resonance} -> {eff_res}`), **`+{res_focus_r}` Willpower** (`{resonance} -> {eff_res}` for Matrix/Full Defense vs `WIL + FW`/`WIL + SLZ`), **`+{res_focus_r}` Logic**, and **`+{res_focus_r}` Intuition** (`{resonance} -> {eff_res}` for Natural Hacker), while offsetting ASDF (`-{res_focus_r}`), Stun (`-2`), `Composure` (`-{res_focus_r}`), `Judge Intentions` (`-{res_focus_r * 2}`), `Memory` (`-{res_focus_r * 2}`), `Lift/Carry` (`-{res_focus_r}`), Initiatives (`-{res_focus_r}` / `-{res_focus_r * 2}` Astral), and `fade_compiling_modifier` (`-{res_focus_r}`). Toggle OFF if unbonded — zero residual drift!",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"resonance_modifier: +{res_focus_r}, willpower_modifier: +{res_focus_r}, logic_modifier: +{res_focus_r}, intuition_modifier: +{res_focus_r}, firewall_modifier: -{res_focus_r}, data_processing_modifier: -{res_focus_r}, sleaze_modifier: -{res_focus_r}, stun_modifier: -2, composure_modifier: -{res_focus_r}, judge_intentions_modifier: -{res_focus_r * 2}, memory_modifier: -{res_focus_r * 2}, lift_carry_modifier: -{res_focus_r}, initiative_mod: -{res_focus_r}, astral_initiative_mod: -{res_focus_r * 2}, matrix_initiative_mod: -{res_focus_r}, cold_sim_initiative_mod: -{res_focus_r}, hot_sim_initiative_mod: -{res_focus_r}, fade_compiling_modifier: -{res_focus_r}",
+                    "```",
+                    "",
+                    "### Effect 4: `Sprite Conduit, Taz Symbiosis & Technoshaman`",
+                    "- **Duration**: `Permanent / Symbiosis` | **Source**: `Sprite Conduit (Sub 9) + Technoshamans`",
+                    f"- **What it does**: Adds **`+{sub_lvl}` Compiling/Registering Fade Resistance** (`+{sub_lvl}` Sprite Conduit, making `WIL {wil} + CHA {cha} + {sub_lvl} = {fade_compile_p}d6` on `~fade_compiling` chat buttons; Resonance Focus does not apply because Fade Resistance does not use Resonance) and **`+1` Sprite Resist DV** (`Technoshamans`). *(Note: Roll20's direct Submersion `Resist Fade` button omits `fade_compiling_modifier`, so use Section 4's `Fade-Resistance` Ability for direct one-click Fade rolls.)*",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"fade_compiling_modifier: +{sub_lvl}, sprite_resist_dv_modifier: +1",
+                    "```",
+                ]
+            )
+        else:
+            focus_effect_lines = []
+            if res_focus_r > 0:
+                focus_effect_lines = [
+                    "",
+                    f"### Effect 3: `Resonance Focus (Rating {res_focus_r} — Bonded Data Structure)`",
+                    "- **Duration**: `Bonded (Toggleable)` | **Source**: `Resonance Focus (H&S p.71)`",
+                    f"- **What it does**: Adds **`+{res_focus_r}` Resonance** (`{resonance} -> {eff_res}`), **`+{res_focus_r}` Willpower**, **`+{res_focus_r}` Logic**, and **`+{res_focus_r}` Intuition** (`{resonance} -> {eff_res}` via Natural Hacker) while cleanly offsetting ASDF (`-{res_focus_r}`), Stun (`-{res_focus_r // 2}`), Composure (`-{res_focus_r}`), Judge Intentions (`-{res_focus_r * 2}`), Memory (`-{res_focus_r * 2}`), Lift/Carry (`-{res_focus_r}`), Initiatives (`-{res_focus_r}` / `-{res_focus_r * 2}` Astral), and `fade_compiling_modifier` (`-{res_focus_r}`).",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"resonance_modifier: +{res_focus_r}, willpower_modifier: +{res_focus_r}, logic_modifier: +{res_focus_r}, intuition_modifier: +{res_focus_r}, firewall_modifier: -{res_focus_r}, data_processing_modifier: -{res_focus_r}, sleaze_modifier: -{res_focus_r}, stun_modifier: -{res_focus_r // 2}, composure_modifier: -{res_focus_r}, judge_intentions_modifier: -{res_focus_r * 2}, memory_modifier: -{res_focus_r * 2}, lift_carry_modifier: -{res_focus_r}, initiative_mod: -{res_focus_r}, astral_initiative_mod: -{res_focus_r * 2}, matrix_initiative_mod: -{res_focus_r}, cold_sim_initiative_mod: -{res_focus_r}, hot_sim_initiative_mod: -{res_focus_r}, fade_compiling_modifier: -{res_focus_r}",
+                    "```",
+                ]
+            atk_mod = atk_active - atk_base
+            slz_mod = slz_active - slz_base
+            dp_mod = dp_active - dp_base
+            fw_mod = fw_active - fw_base
+            lines.extend(
+                [
+                    "### Effect 1: `Living Persona ASDF & Overclocking`",
+                    f"- **Duration**: `Permanent` | **Source**: `Active {atk_active}/{slz_active}/{dp_active}/{fw_active} (Base {atk_base}/{slz_base}/{dp_base}/{fw_base} -> 4/4/7/5 Attributions -> 4/4/8/6 Toolbox + Rigger Encryption -> {atk_active}/{slz_active}/{dp_active}/{fw_active} w/ RES 1/1/1/3)`",
+                    f"- **What it does**: Applies **`+{atk_mod} ATK / +{slz_mod} SLZ / +{dp_mod} DP / +{fw_mod} FW`** (`{atk_base}/{slz_base}/{dp_base}/{fw_base} -> {atk_active}/{slz_active}/{dp_active}/{fw_active}`, Matrix **DR {dp_active + fw_active}** / **{dp_active + fw_active + 2} w/ Armor**) plus **`+1d6` Hot-Sim Initiative Dice** (`Overclocking`, `14 + 5D6`). *(Toggle ATK/SLZ `+4` off only if dropping Hyperthreaded Attributions.)*",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"attack_modifier: +{atk_mod}, sleaze_modifier: +{slz_mod}, data_processing_modifier: +{dp_mod}, firewall_modifier: +{fw_mod}, hot_sim_initiative_dice_mod: +1",
+                    "```",
+                    "",
+                    f"### Effect 2: `Natural Hacker (Sourcerors — RES {resonance} Sub)`",
+                    "- **Duration**: `Permanent` | **Source**: `Natural Hacker (H&S p.80)`",
+                    f"- **What it does**: Replaces `Willpower` (`{wil} -> {resonance}`, `+{nh_wil}`), `Logic` (`{log} -> {resonance}`, `+{nh_log}`), and `Intuition` (`{intu} -> {resonance}`, `+{nh_int}`) with `Resonance {resonance}` for Matrix actions & defense while offsetting ASDF (`-{nh_wil} FW`, `-{nh_log} DP`, `-{nh_int} SLZ`), Stun (`-1`), Composure (`-{nh_wil}`), Judge Intentions (`-{nh_ji_mod}`), Lift/Carry (`-{nh_wil}`), Compiling Fade (`-{nh_wil}`), Memory (`-{nh_log_init}`), and Initiatives (`-{nh_int}` / `-{nh_log_init}` Astral).",
+                    "- **Modifications** *(copy-paste as a single line)*:",
+                    "```text",
+                    f"willpower_modifier: +{nh_wil}, logic_modifier: +{nh_log}, intuition_modifier: +{nh_int}, firewall_modifier: -{nh_wil}, data_processing_modifier: -{nh_log}, sleaze_modifier: -{nh_int}, stun_modifier: -1, composure_modifier: -{nh_wil}, judge_intentions_modifier: -{nh_ji_mod}, lift_carry_modifier: -{nh_wil}, fade_compiling_modifier: -{nh_wil}, memory_modifier: -{nh_log_init}, initiative_mod: -{nh_int}, astral_initiative_mod: -{nh_log_init}, matrix_initiative_mod: -{nh_int}, cold_sim_initiative_mod: -{nh_int}, hot_sim_initiative_mod: -{nh_int}",
+                    "```",
+                    *focus_effect_lines,
+                ]
+            )
 
     c_ref = street_name
     lines.extend(
@@ -4422,348 +4820,674 @@ def generate_roll20_helper_guide(
             )
 
     if resonance > 0:
-        compile_p = task_sk + 2 + eff_res
-        compile_link_p = compile_p + 2
-        register_p = compile_p
-        ew_q = (
-            f"?{{EW Action?"
-            f"|Snoop ({cybercombat_p}d6 + 1w),{cybercombat_p}"
-            f"|Jam Signals ({cybercombat_p}d6 + 1w),{cybercombat_p}"
-            f"|Hide w/ ECM II ({cybercombat_p}d6 + 1w),{cybercombat_p}"
-            f"|Hide Defensive ({cybercombat_p - 2}d6 + 1w),{cybercombat_p - 2}"
-            f"|Check Overwatch Score ({cybercombat_p - 2}d6 + 1w),{cybercombat_p - 2}"
-            f"}}"
-        )
-        oracle_q = (
-            f"?{{Oracle Searcher?"
-            f"|Yuriko ({oracle_search_p}d6 -> {oracle_search_p - 1}d6 + 1w),1"
-            f"|Level 8 Sprite ({sprite_oracle_p}d6 -> {sprite_oracle_p - 1}d6),0"
-            f"}}"
-        )
-        oracle_delta = oracle_search_p - sprite_oracle_p
-        task_q = (
-            f"?{{Tasking Action?"
-            f"|Compile Sprite ({compile_link_p}d6 w/ +2 Resonance Link),2"
-            f"|Register Sprite ({register_p}d6),0"
-            f"}}"
-        )
-        fade_q = (
-            f"?{{Fade Type?"
-            f"|Compiling / Registering ({fade_compile_p}d6 w/ Conduit +{sub_lvl}),{fade_compile_p}"
-            f"|Complex Form Threading ({fade_cf_p}d6 = WIL + CHA),{fade_cf_p}"
-            f"}}"
-        )
-        mdef_q = (
-            f"?{{Defense Mode?"
-            f"|Full Matrix Defense vs. Cybercombat & Res Spike ({allin_mdef_p}d6 -> 10 Bought Hits),{allin_mdef_p}"
-            f"|Cybercombat Defense w/ Syntax Error + PA R6 ({base_mdef_p}d6 -> 8 Bought Hits),{base_mdef_p}"
-            f"|Standard Matrix Defense w/ Syntax Error ({std_mdef_p}d6 -> 7 Bought Hits),{std_mdef_p}"
-            f"|Unaware Standard Matrix Defense ({unaware_mdef_p}d6 -> 5 Bought Hits),{unaware_mdef_p}"
-            f"|Matrix Soak: FW + Armor (11d6 / 13d6 vs Biofeedback),11"
-            f"}}"
-        )
-        meat_q = (
-            f"?{{Meatspace Skill?"
-            f"|Engineering: Drones (15d6),15"
-            f"|Biotech: First Aid & Mobile Medic (15d6),15"
-            f"|Outdoors: Navigation (9d6),9"
-            f"}}"
-        )
+        if has_symbiosis_wasp:
+            compile_p = task_sk + 2 + eff_res
+            compile_link_p = compile_p + 2
+            register_p = compile_p
+            ew_q = (
+                f"?{{EW Action?"
+                f"|Snoop ({cybercombat_p}d6 + 1w),{cybercombat_p}"
+                f"|Jam Signals ({cybercombat_p}d6 + 1w),{cybercombat_p}"
+                f"|Hide w/ ECM II ({cybercombat_p}d6 + 1w),{cybercombat_p}"
+                f"|Hide Defensive ({cybercombat_p - 2}d6 + 1w),{cybercombat_p - 2}"
+                f"|Check Overwatch Score ({cybercombat_p - 2}d6 + 1w),{cybercombat_p - 2}"
+                f"}}"
+            )
+            oracle_q = (
+                f"?{{Oracle Searcher?"
+                f"|Yuriko ({oracle_search_p}d6 -> {oracle_search_p - 1}d6 + 1w),1"
+                f"|Level 8 Sprite ({sprite_oracle_p}d6 -> {sprite_oracle_p - 1}d6),0"
+                f"}}"
+            )
+            oracle_delta = oracle_search_p - sprite_oracle_p
+            task_q = (
+                f"?{{Tasking Action?"
+                f"|Compile Sprite ({compile_link_p}d6 w/ +2 Resonance Link),2"
+                f"|Register Sprite ({register_p}d6),0"
+                f"}}"
+            )
+            fade_q = (
+                f"?{{Fade Type?"
+                f"|Compiling / Registering ({fade_compile_p}d6 w/ Conduit +{sub_lvl}),{fade_compile_p}"
+                f"|Complex Form Threading ({fade_cf_p}d6 = WIL + CHA),{fade_cf_p}"
+                f"}}"
+            )
+            mdef_q = (
+                f"?{{Defense Mode?"
+                f"|Full Matrix Defense vs. Cybercombat & Res Spike ({allin_mdef_p}d6 -> 10 Bought Hits),{allin_mdef_p}"
+                f"|Cybercombat Defense w/ Syntax Error + PA R6 ({base_mdef_p}d6 -> 8 Bought Hits),{base_mdef_p}"
+                f"|Standard Matrix Defense w/ Syntax Error ({std_mdef_p}d6 -> 7 Bought Hits),{std_mdef_p}"
+                f"|Unaware Standard Matrix Defense ({unaware_mdef_p}d6 -> 5 Bought Hits),{unaware_mdef_p}"
+                f"|Matrix Soak: FW + Armor (11d6 / 13d6 vs Biofeedback),11"
+                f"}}"
+            )
+            meat_q = (
+                f"?{{Meatspace Skill?"
+                f"|Engineering: Drones (15d6),15"
+                f"|Biotech: First Aid & Mobile Medic (15d6),15"
+                f"|Outdoors: Navigation (9d6),9"
+                f"}}"
+            )
 
-        lines.extend(
-            [
-                "",
-                "### Yuriko's Active Roll20 Macros",
-                "",
-                f"### `Erase-Matrix-Signature` (`{software_p}d6 [1w]`)",
-                "```text",
-                _r20_ability(
-                    base="Erase Matrix Signature (Software Expertise)",
-                    pool_expr=f"{software_p}",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(Legal), Major Action, CRB p.181. Scrubs a Matrix signature (1 hit erases standard signature; complex forms/sprites require hits > Rating).",
-                    tip=f"Pool {software_p}d6 ({software_p - 1}d6 + 1w): Electronics ({elec_sk}) + Software Expertise (+3) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
-                    opp="Threshold (Signature Rating)",
-                ),
-                "```",
-                "",
-                f"### `Cleaner` (`{cf_p}d6` Complex Form — Reduce OS & Autoroll Fade)",
-                "```text",
-                _r20_ability(
-                    base="Cleaner (Complex Form — Reduce OS)",
-                    pool_expr=f"{cf_p}",
-                    wild_die=False,
-                    overclock=False,
-                    fade=2,
-                    desc="(Complex Form), Permanent, Fade 2, CRB p.190. Each hit reduces your Overwatch Score by 1.",
-                    tip=f"Pool {cf_p}d6: Electronics ({elec_sk}) + Complex Forms Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}). Fade 2.",
-                ),
-                _r20_ability(
-                    base="Resist Fade: Cleaner (Fade 2)",
-                    pool_expr=f"{fade_cf_p}",
-                    wild_die=False,
-                    overclock=False,
-                    include_wounds=False,
-                    desc=f"Fade DV 2 (Drain: Stun damage if hits < 2). Technoshamans: WIL ({wil}) + CHA ({cha}) = {fade_cf_p}d6 (ignores wound penalties).",
-                ),
-                "```",
-                "",
-                f"### `Electronics-Computer` (`{elec_base_p}d6 [1w]`: Matrix Perception | Control Device | Threat Analysis | Trace Icon)",
-                "```text",
-                _r20_ability(
-                    base="Electronics-Computer: ?{Computer Action?|Matrix Perception|Control Device|Threat Analysis|Trace Icon}",
-                    pool_expr=f"{elec_base_p}",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184).",
-                    tip=f"Pool {elec_base_p}d6 ({elec_base_p - 1}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
-                    opp="Perception/Trace: [Willpower + Sleaze](~selected|matrixresist_w_s) | Control Device: [Willpower + Firewall](~selected|matrixresist_w_f)",
-                ),
-                "```",
-                "",
-                f"### `Electronics-Hardware` (`{elec_base_p}d6 [1w]`: Squelch | Subvert Infrastructure | Jack Out)",
-                "```text",
-                _r20_ability(
-                    base="Electronics-Hardware: ?{Hardware Action?|Squelch|Subvert Infrastructure|Jack Out}",
-                    pool_expr=f"{elec_base_p}",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(H&S p.31 / CRB p.182). Squelch (Minor, Outsider): blocks transmissions for Net Hits min | Subvert Infrastructure (Major sustain, Admin): control 1 group of similar slaved simple devices per net hit | Jack Out (Major vs Logic+Attack if link-locked).",
-                    tip=f"Pool {elec_base_p}d6 ({elec_base_p - 1}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
-                    opp="Squelch: [Intuition + Sleaze](~selected|matrixresist_int_s) / [Sleaze x2](~selected|matrixresist_s_s) | Subvert: [Willpower + Firewall](~selected|matrixresist_w_f)",
-                ),
-                "```",
-                "",
-                f"### `Electronics-Software` (`{software_p}d6 [1w]`: Edit File | Encrypt File | Hash Check | Format Device | Reboot Device | Disarm Data Bomb)",
-                "```text",
-                _r20_ability(
-                    base="Electronics-Software: ?{Software Action?|Edit File|Encrypt File|Hash Check|Format Device|Reboot Device|Disarm Data Bomb}",
-                    pool_expr=f"{software_p}",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(CRB p.181-183 / H&S p.30). Edit File (+2 AR w/ Edit) | Encrypt File (+1 FW/Thresh) | Hash Check (Minor) | Format Device (Admin) | Reboot Device (Admin) | Disarm Data Bomb vs Rating x2.",
-                    tip=f"Pool {software_p}d6 ({software_p - 1}d6 + 1w): Electronics ({elec_sk}) + Software Expertise (+3) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
-                    opp="Edit: [Intuition + Firewall](~selected|matrixresist_int_f) | Format/Reboot: [Willpower + Firewall](~selected|matrixresist_w_f)",
-                ),
-                "```",
-                "",
-                f"### `Cracking-ElecWar` (`{cybercombat_p}d6 [1w]` w/ ECM II / `{cybercombat_p - 2}d6 [1w]` Defensive: Snoop | Jam Signals | Hide | Check OS)",
-                "```text",
-                _r20_ability(
-                    base=f"Cracking-ElecWar ({cybercombat_p}d6 Snoop/Jam/Hide | {cybercombat_p - 2}d6 Defensive)",
-                    pool_expr=ew_q,
-                    dice_count_expr=f"({ew_q})-1",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(CRB p.180-184). Snoop (Major, intercept comms) | Jam Signals (Major, area noise) | Hide (Minor, evasive concealment) | Check Overwatch Score (Minor, Legal).",
-                    tip=f"Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w) = {cybercombat_p - 2}d6 (+2 ECM Warrior II = {cybercombat_p}d6).",
-                    opp="Snoop: [Willpower + Firewall](~selected|matrixresist_w_f) | Hide: [Intuition + DP](~selected|matrixresist_int_dp) / [DP + Sleaze](~selected|matrixresist_dp_s)",
-                ),
-                "```",
-                "",
-                f"### `Cracking-Hacking` (`{hacking_p}d6 [1w]`: Backdoor Entry | Known Exploit Backdoor Entry | Probe | Brute Force | Crack File | Spoof Command)",
-                "```text",
-                _r20_ability(
-                    base="Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}",
-                    pool_expr=f"{hacking_p}",
-                    wild_die=True,
-                    overclock=True,
-                    desc="(Illegal), AR 16. Backdoor/Probe/Brute Force (Major/Extended, Admin/User access) | Known Exploit Backdoor (H&S p.30: no prior Probe, cannot gain/spend Edge, target +1 Edge) | Crack File | Spoof Command (Major vs DP+FW).",
-                    tip=f"Pool {hacking_p}d6 ({hacking_p - 1}d6 + 1w): Cracking ({crack_sk}) + Hacking Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + ECM Warrior II (+{ecm_b}) + Overclock (+{overclock_b}, 1w).",
-                    opp="Backdoor/Probe/Brute: [Willpower + Firewall](~selected|matrixresist_w_f) | Spoof: [DP + Firewall](~selected|matrixresist_dp_f)",
-                ),
-                "```",
-                "",
-                f"### `Oracle` (Combined `Oracle-Search` [{oracle_search_p}d6 -> {oracle_search_p - 1}d6 w/ 1w] & `Oracle-Sprites` [{sprite_oracle_p}d6 -> {sprite_oracle_p - 1}d6])",
-                "```text",
-                (
-                    f"@{{gm_toggle}} &{{template:rolls-computed}}"
-                    f"{{{{header=@{{character_name}}}}}}"
-                    f"{{{{base=Oracle Search — Major Action 1/2 (1 Combat Round)}}}}"
-                    f"{{{{dicepool=[[{sprite_oracle_p}+{oracle_delta}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})]]}}}}"
-                    f"{{{{dice=[[({sprite_oracle_p}+{oracle_delta - 1}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}}))d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
-                    f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}{{{{wound=[[@{{wounds_toggle}}]]}}}}{{{{edge=[[@{{edge_toggle}}]]}}}}"
-                    f"{{{{wilddie=[[{oracle_q}*(1+@{{wild_die}})]]}}}}"
-                    f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
-                    f"{{{{overclock=[[2*{oracle_q}]]}}}}"
-                    f"{{{{desc=(Legal), Extended Search Interval 1 (10 min base; 1 Major Action w/ Oracle R4), CRB p.183.}}}}"
-                    f"{{{{tip=Yuriko: {oracle_search_p}d6 ({oracle_search_p - 1}d6+1w = Elec {elec_sk}+RES {resonance}+Focus {res_focus_r}+Taz {taz_b}+Overclock {overclock_b}+PA {pa_b}) | Level 8 Sprite: {sprite_oracle_p}d6 (L8 x2 + Oracle 4 + PA {pa_b}).}}}}"
-                    f"{{{{opp=Availability / Obscurity Threshold}}}}"
-                ),
-                (
-                    f"@{{gm_toggle}} &{{template:rolls-computed}}"
-                    f"{{{{header=@{{character_name}}}}}}"
-                    f"{{{{base=Oracle Search — Major Action 2/2 (-1d6 Decay)}}}}"
-                    f"{{{{dicepool=[[{sprite_oracle_p - 1}+{oracle_delta}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})]]}}}}"
-                    f"{{{{dice=[[({sprite_oracle_p - 1}+{oracle_delta - 1}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}}))d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
-                    f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}{{{{wound=[[@{{wounds_toggle}}]]}}}}{{{{edge=[[@{{edge_toggle}}]]}}}}"
-                    f"{{{{wilddie=[[{oracle_q}*(1+@{{wild_die}})]]}}}}"
-                    f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
-                    f"{{{{overclock=[[2*{oracle_q}]]}}}}"
-                    f"{{{{desc=(Legal), Extended Search Interval 2 (completes 1 Combat Round / 2 Major Actions, -1d6 cumulative decay), CRB p.183.}}}}"
-                    f"{{{{opp=Availability / Obscurity Threshold}}}}"
-                ),
-                "```",
-                "",
-                "---",
-                "",
-                "### Reference Abilities (Defense, Tasking, Drone & Weapons)",
-                "",
-                f"### `Compile-Register-Sprite` (`{compile_link_p}d6` Compiling w/ Resonance Link | `{register_p}d6` Registering)",
-                "```text",
-                _r20_ability(
-                    base=f"Tasking (Compile {compile_link_p}d6 | Register {register_p}d6)",
-                    pool_expr=f"{compile_p}+{task_q}",
-                    wild_die=False,
-                    overclock=False,
-                    desc="Level ?{Level?|8} Sprite. Technoshamans: -2 Fade Value (+1 Service if Compiling >= 1 hit).",
-                    tip=f"Tasking ({task_sk}) + Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) = {compile_p}d6 (+2 Resonance Link when Compiling = {compile_link_p}d6). No ally sprite can learn or assist with Tasking.",
-                    opp="Sprite Resistance (Level / Level x2)",
-                ),
-                "```",
-                "",
-                f"### `Fade-Resistance` (`{fade_compile_p}d6` Compiling/Registering | `{fade_cf_p}d6` Complex Form Threading)",
-                "```text",
-                _r20_ability(
-                    base=f"Resist Fade (Compiling {fade_compile_p}d6 | Complex Form {fade_cf_p}d6)",
-                    pool_expr=fade_q,
-                    wild_die=False,
-                    overclock=False,
-                    include_wounds=False,
-                    desc="Fade Resistance ignores Wound modifiers (Resonance Focus does not apply). Technoshamans: -2 Fade Value on Compiling/Decompiling.",
-                    tip=f"Compiling/Registering = WIL ({wil}) + CHA ({cha}) + Sprite Conduit (+{sub_lvl}) = {fade_compile_p}d6. Complex Form Threading = WIL ({wil}) + CHA ({cha}) = {fade_cf_p}d6.",
-                ),
-                "```",
-                "",
-                f"### `Matrix-Defense` (`{std_mdef_p}d6` Standard w/ Syntax Error | `{allin_mdef_p}d6` Full Defense vs. Cybercombat & Res Spike | `11d6` Soak)",
-                "```text",
-                _r20_ability(
-                    base="Matrix Defense Umbrella",
-                    pool_expr=mdef_q,
-                    wild_die=False,
-                    overclock=False,
-                    desc=f"All Matrix Defenses ({std_mdef_p}d6 = 7 BH w/ Syntax Error +{sub_lvl}; {unaware_mdef_p}d6 unaware): FW 9 + RES {eff_res} + Syntax Error {sub_lvl}. Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): {allin_mdef_p}d6 (10 BH) = +{pa_b} PA R6 + 7 Directional Shield DP ({base_mdef_p}d6 passive w/ PA R6). Soak: FW 9 + Armor 2 (+2 Biofeedback Filter).",
-                ),
-                "```",
-                "",
-                f"### `Death-Mark` (`{res_spike_p}d6` Sprite Power — Offensive Cracking vs Intuition + Firewall)",
-                "```text",
-                _r20_ability(
-                    base="Sprite Power: Death Mark (Cracking + RES)",
-                    pool_expr=f"{res_spike_p}",
-                    wild_die=False,
-                    overclock=False,
-                    desc="Sustained Sprite Power (Offensive Cracking).",
-                    tip=f"Pool {res_spike_p}d6: Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + ECM Warrior II (+{ecm_b}).",
-                    opp="[Intuition + Firewall](~selected|matrixresist_int_f)",
-                ),
-                "```",
-                "",
-                f"### Drone Perception / Clearsight (`{clr_p}d6` Passive / `{clr_p_enl}d6` Sustained — `-1` Threshold)",
-                "```text",
-                _r20_ability(
-                    base="Drone Perception (Clearsight + Sensor)",
-                    pool_expr=f"{clr_p}",
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc=f"{clr_p}d6 Passive ({clr_p_enl}d6 w/ +{enl_delta} Enlighten Automaton), -1 Threshold via Pilot Origins.",
-                    tip=f"Clearsight (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1).",
-                ),
-                "```",
-                "",
-                f"### Drone Piloting / Maneuvering & `Drone Martial Arts` (`{plt_p}d6` — `-1` Threshold, `33/39` AR, `8P*` DV)",
-                "```text",
-                _r20_ability(
-                    base="Drone Martial Arts / Piloting (Maneuvering + Pilot/RES)",
-                    pool_expr=f"{plt_p}",
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc=f"CRB p.201 / DC p.144. Vehicle Ramming w/ Ram Plate (-1 Threshold; Effective Handling 3). AR 33 Passive / 39 Enlightened, Base DV 8P* (+1/Speed Interval). Ram Plate moves blowback damage to BOD/8 (vehicles) and BOD/16 (non-vehicles).",
-                    tip=f"Maneuvering (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Diagnosis (+3) + Pilot Origins (+1).",
-                ),
-                "```",
-                "",
-                f"### Drone Evasion (`{eva_p}d6` Defense Test)",
-                "```text",
-                _r20_ability(
-                    base="Drone Evasion (Evasion + Pilot/RES)",
-                    pool_expr=f"{eva_p}",
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc="Add +4 Defense Dice for Full Defense or Dodge.",
-                    tip=f"Evasion (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Symbiosis (+4) + Pilot Origins (+1).",
-                ),
-                "```",
-                "",
-                f"### Drone Stealth (`{stl_p}d6` — `-1` Threshold)",
-                "```text",
-                _r20_ability(
-                    base="Drone Stealth (Stealth + Pilot/RES)",
-                    pool_expr=f"{stl_p}",
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc="-1 Threshold via Pilot Origins.",
-                    tip=f"Stealth (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Symbiosis (+4) + Sneak-Sneak (+2) + Pilot Origins (+1).",
-                ),
-                "```",
-                "",
-                f"### `Dual Eye Lasers` (`{wasp_p}d6` Passive / `{wasp_p_enl}d6` Sustained — 1 Wild Die, 7P* SS / 8P* SA)",
-                "```text",
-                _r20_ability(
-                    base="Dual Eye Lasers",
-                    pool_expr=f"{wasp_p}",
-                    wild_die=True,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc="FS 44 / DC 143. Dual Crimson Wasps (Crimson Wasp Array, 2x Link-Fired). Mode: SS/SA, Damage: 7P* (SS) / 8P* (SA), AR: 22/20/17/12/- (SS) or 21/19/16/11/- (SA), Ammo: 30(c). 1 Wild Die; -2P at Medium range.",
-                    tip=f"FS 44 / DC 143 / SRMG 51. {wasp_p}d6 Passive ({wasp_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1) + Smartlink (+1).",
-                ),
-                "```",
-                "",
-                f"### `Eye Beam` (`{wasp_p}d6` Passive / `{wasp_p_enl}d6` Sustained — 1 Wild Die, 5P* SS / 6P* SA)",
-                "```text",
-                _r20_ability(
-                    base="Eye Beam",
-                    pool_expr=f"{wasp_p}",
-                    wild_die=True,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc="FS 44. Single Crimson Wasp (Eye Mount). Mode: SS/SA, Damage: 5P* (SS) / 6P* (SA), AR: 21/19/16/11/- (SS) or 20/18/15/10/- (SA), Ammo: 30(c). Independent Eye Mount; 1 Wild Die; -2P at Medium range.",
-                    tip=f"FS 44 / SRMG 51. {wasp_p}d6 Passive ({wasp_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1) + Smartlink (+1).",
-                ),
-                "```",
-                "",
-                f"### `Lightning Breath` / `Mega Lightning Breath` / `Giga Lightning Breath` (`{tesla_p}d6` Passive / `{tesla_p_enl}d6` Sustained)",
-                "```text",
-                _r20_ability(
-                    base="?{Lightning Mode?|Lightning Breath — Straight (5S(e) AR 10/12)|Mega Lightning Breath — Wobbly Cone (4S(e) AR 12/14)|Giga Lightning Breath — Sweeping Cone (2S(e) AR 14/16)}",
-                    pool_expr=f"{tesla_p}",
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc="BS 49 / SR6 117. Tesla Coil (Straight 20m line / Wobbly narrow cone 3m base 8.58° / Sweeping wide cone 10m base 28.07°, may toggle Wild Die).",
-                    tip=f"{tesla_p}d6 Passive ({tesla_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1).",
-                ),
-                "```",
-                "",
-                "### Engineering: Drones (`15d6`), Biotech (`15d6`) & Outdoors: Navigation (`9d6`) — Meatspace Emulated Skills",
-                "```text",
-                _r20_ability(
-                    base="Meatspace Emulated Skill (Engineering 15d6 | Biotech 15d6 | Outdoors 9d6)",
-                    pool_expr=meat_q,
-                    wild_die=False,
-                    overclock=False,
-                    gm_whisper=False,
-                    desc=f"Uses Real Logic ({log}) / Real Intuition ({intu}) instead of Natural Hacker. Engineering = LOG {log} + 5 + Spec 2 + Taz 4 = 15d6; Biotech = LOG {log} + 7 + Mobile Medic 4 = 15d6; Outdoors = INT {intu} + 5 + Spec 2 = 9d6.",
-                ),
-                "```",
-            ]
-        )
+            lines.extend(
+                [
+                    "",
+                    "### Yuriko's Active Roll20 Macros",
+                    "",
+                    f"### `Erase-Matrix-Signature` (`{software_p}d6 [1w]`)",
+                    "```text",
+                    _r20_ability(
+                        base="Erase Matrix Signature (Software Expertise)",
+                        pool_expr=f"{software_p}",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(Legal), Major Action, CRB p.181. Scrubs a Matrix signature (1 hit erases standard signature; complex forms/sprites require hits > Rating).",
+                        tip=f"Pool {software_p}d6 ({software_p - 1}d6 + 1w): Electronics ({elec_sk}) + Software Expertise (+3) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Threshold (Signature Rating)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Cleaner` (`{cf_p}d6` Complex Form — Reduce OS & Autoroll Fade)",
+                    "```text",
+                    _r20_ability(
+                        base="Cleaner (Complex Form — Reduce OS)",
+                        pool_expr=f"{cf_p}",
+                        wild_die=False,
+                        overclock=False,
+                        fade=2,
+                        desc="(Complex Form), Permanent, Fade 2, CRB p.190. Each hit reduces your Overwatch Score by 1.",
+                        tip=f"Pool {cf_p}d6: Electronics ({elec_sk}) + Complex Forms Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}). Fade 2.",
+                    ),
+                    _r20_ability(
+                        base="Resist Fade: Cleaner (Fade 2)",
+                        pool_expr=f"{fade_cf_p}",
+                        wild_die=False,
+                        overclock=False,
+                        include_wounds=False,
+                        desc=f"Fade DV 2 (Drain: Stun damage if hits < 2). Technoshamans: WIL ({wil}) + CHA ({cha}) = {fade_cf_p}d6 (ignores wound penalties).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Computer` (`{elec_base_p}d6 [1w]`: Matrix Perception | Control Device | Threat Analysis | Trace Icon)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Computer: ?{Computer Action?|Matrix Perception|Control Device|Threat Analysis|Trace Icon}",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184).",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - 1}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Perception/Trace: [Willpower + Sleaze](~selected|matrixresist_w_s) | Control Device: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Hardware` (`{elec_base_p}d6 [1w]`: Squelch | Subvert Infrastructure | Jack Out)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Hardware: ?{Hardware Action?|Squelch|Subvert Infrastructure|Jack Out}",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(H&S p.31 / CRB p.182). Squelch (Minor, Outsider): blocks transmissions for Net Hits min | Subvert Infrastructure (Major sustain, Admin): control 1 group of similar slaved simple devices per net hit | Jack Out (Major vs Logic+Attack if link-locked).",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - 1}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Squelch: [Intuition + Sleaze](~selected|matrixresist_int_s) / [Sleaze x2](~selected|matrixresist_s_s) | Subvert: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Software` (`{software_p}d6 [1w]`: Edit File | Encrypt File | Hash Check | Format Device | Reboot Device | Disarm Data Bomb)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Software: ?{Software Action?|Edit File|Encrypt File|Hash Check|Format Device|Reboot Device|Disarm Data Bomb}",
+                        pool_expr=f"{software_p}",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(CRB p.181-183 / H&S p.30). Edit File (+2 AR w/ Edit) | Encrypt File (+1 FW/Thresh) | Hash Check (Minor) | Format Device (Admin) | Reboot Device (Admin) | Disarm Data Bomb vs Rating x2.",
+                        tip=f"Pool {software_p}d6 ({software_p - 1}d6 + 1w): Electronics ({elec_sk}) + Software Expertise (+3) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Edit: [Intuition + Firewall](~selected|matrixresist_int_f) | Format/Reboot: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Cracking-ElecWar` (`{cybercombat_p}d6 [1w]` w/ ECM II / `{cybercombat_p - 2}d6 [1w]` Defensive: Snoop | Jam Signals | Hide | Check OS)",
+                    "```text",
+                    _r20_ability(
+                        base=f"Cracking-ElecWar ({cybercombat_p}d6 Snoop/Jam/Hide | {cybercombat_p - 2}d6 Defensive)",
+                        pool_expr=ew_q,
+                        dice_count_expr=f"({ew_q})-1",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(CRB p.180-184). Snoop (Major, intercept comms) | Jam Signals (Major, area noise) | Hide (Minor, evasive concealment) | Check Overwatch Score (Minor, Legal).",
+                        tip=f"Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + Overclock (+{overclock_b}, 1w) = {cybercombat_p - 2}d6 (+2 ECM Warrior II = {cybercombat_p}d6).",
+                        opp="Snoop: [Willpower + Firewall](~selected|matrixresist_w_f) | Hide: [Intuition + DP](~selected|matrixresist_int_dp) / [DP + Sleaze](~selected|matrixresist_dp_s)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Cracking-Hacking` (`{hacking_p}d6 [1w]`: Backdoor Entry | Known Exploit Backdoor Entry | Probe | Brute Force | Crack File | Spoof Command)",
+                    "```text",
+                    _r20_ability(
+                        base="Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}",
+                        pool_expr=f"{hacking_p}",
+                        wild_die=True,
+                        overclock=True,
+                        desc="(Illegal), AR 16. Backdoor/Probe/Brute Force (Major/Extended, Admin/User access) | Known Exploit Backdoor (H&S p.30: no prior Probe, cannot gain/spend Edge, target +1 Edge) | Crack File | Spoof Command (Major vs DP+FW).",
+                        tip=f"Pool {hacking_p}d6 ({hacking_p - 1}d6 + 1w): Cracking ({crack_sk}) + Hacking Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + ECM Warrior II (+{ecm_b}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Backdoor/Probe/Brute: [Willpower + Firewall](~selected|matrixresist_w_f) | Spoof: [DP + Firewall](~selected|matrixresist_dp_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Oracle` (Combined `Oracle-Search` [{oracle_search_p}d6 -> {oracle_search_p - 1}d6 w/ 1w] & `Oracle-Sprites` [{sprite_oracle_p}d6 -> {sprite_oracle_p - 1}d6])",
+                    "```text",
+                    (
+                        f"@{{gm_toggle}} &{{template:rolls-computed}}"
+                        f"{{{{header=@{{character_name}}}}}}"
+                        f"{{{{base=Oracle Search — Major Action 1/2 (1 Combat Round)}}}}"
+                        f"{{{{dicepool=[[{sprite_oracle_p}+{oracle_delta}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})]]}}}}"
+                        f"{{{{dice=[[({sprite_oracle_p}+{oracle_delta - 1}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}}))d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                        f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}{{{{wound=[[@{{wounds_toggle}}]]}}}}{{{{edge=[[@{{edge_toggle}}]]}}}}"
+                        f"{{{{wilddie=[[{oracle_q}*(1+@{{wild_die}})]]}}}}"
+                        f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
+                        f"{{{{overclock=[[2*{oracle_q}]]}}}}"
+                        f"{{{{desc=(Legal), Extended Search Interval 1 (10 min base; 1 Major Action w/ Oracle R4), CRB p.183.}}}}"
+                        f"{{{{tip=Yuriko: {oracle_search_p}d6 ({oracle_search_p - 1}d6+1w = Elec {elec_sk}+RES {resonance}+Focus {res_focus_r}+Taz {taz_b}+Overclock {overclock_b}+PA {pa_b}) | Level 8 Sprite: {sprite_oracle_p}d6 (L8 x2 + Oracle 4 + PA {pa_b}).}}}}"
+                        f"{{{{opp=Availability / Obscurity Threshold}}}}"
+                    ),
+                    (
+                        f"@{{gm_toggle}} &{{template:rolls-computed}}"
+                        f"{{{{header=@{{character_name}}}}}}"
+                        f"{{{{base=Oracle Search — Major Action 2/2 (-1d6 Decay)}}}}"
+                        f"{{{{dicepool=[[{sprite_oracle_p - 1}+{oracle_delta}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})]]}}}}"
+                        f"{{{{dice=[[({sprite_oracle_p - 1}+{oracle_delta - 1}*{oracle_q}+{oracle_q}*(@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}}))d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                        f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}{{{{wound=[[@{{wounds_toggle}}]]}}}}{{{{edge=[[@{{edge_toggle}}]]}}}}"
+                        f"{{{{wilddie=[[{oracle_q}*(1+@{{wild_die}})]]}}}}"
+                        f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
+                        f"{{{{overclock=[[2*{oracle_q}]]}}}}"
+                        f"{{{{desc=(Legal), Extended Search Interval 2 (completes 1 Combat Round / 2 Major Actions, -1d6 cumulative decay), CRB p.183.}}}}"
+                        f"{{{{opp=Availability / Obscurity Threshold}}}}"
+                    ),
+                    "```",
+                    "",
+                    "---",
+                    "",
+                    "### Reference Abilities (Defense, Tasking, Drone & Weapons)",
+                    "",
+                    f"### `Compile-Register-Sprite` (`{compile_link_p}d6` Compiling w/ Resonance Link | `{register_p}d6` Registering)",
+                    "```text",
+                    _r20_ability(
+                        base=f"Tasking (Compile {compile_link_p}d6 | Register {register_p}d6)",
+                        pool_expr=f"{compile_p}+{task_q}",
+                        wild_die=False,
+                        overclock=False,
+                        desc="Level ?{Level?|8} Sprite. Technoshamans: -2 Fade Value (+1 Service if Compiling >= 1 hit).",
+                        tip=f"Tasking ({task_sk}) + Spec (+2) + RES ({resonance}) + Focus (+{res_focus_r}) = {compile_p}d6 (+2 Resonance Link when Compiling = {compile_link_p}d6). No ally sprite can learn or assist with Tasking.",
+                        opp="Sprite Resistance (Level / Level x2)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Fade-Resistance` (`{fade_compile_p}d6` Compiling/Registering | `{fade_cf_p}d6` Complex Form Threading)",
+                    "```text",
+                    _r20_ability(
+                        base=f"Resist Fade (Compiling {fade_compile_p}d6 | Complex Form {fade_cf_p}d6)",
+                        pool_expr=fade_q,
+                        wild_die=False,
+                        overclock=False,
+                        include_wounds=False,
+                        desc="Fade Resistance ignores Wound modifiers (Resonance Focus does not apply). Technoshamans: -2 Fade Value on Compiling/Decompiling.",
+                        tip=f"Compiling/Registering = WIL ({wil}) + CHA ({cha}) + Sprite Conduit (+{sub_lvl}) = {fade_compile_p}d6. Complex Form Threading = WIL ({wil}) + CHA ({cha}) = {fade_cf_p}d6.",
+                    ),
+                    "```",
+                    "",
+                    f"### `Matrix-Defense` (`{std_mdef_p}d6` Standard w/ Syntax Error | `{allin_mdef_p}d6` Full Defense vs. Cybercombat & Res Spike | `11d6` Soak)",
+                    "```text",
+                    _r20_ability(
+                        base="Matrix Defense Umbrella",
+                        pool_expr=mdef_q,
+                        wild_die=False,
+                        overclock=False,
+                        desc=f"All Matrix Defenses ({std_mdef_p}d6 = 7 BH w/ Syntax Error +{sub_lvl}; {unaware_mdef_p}d6 unaware): FW 9 + RES {eff_res} + Syntax Error {sub_lvl}. Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): {allin_mdef_p}d6 (10 BH) = +{pa_b} PA R6 + 7 Directional Shield DP ({base_mdef_p}d6 passive w/ PA R6). Soak: FW 9 + Armor 2 (+2 Biofeedback Filter).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Death-Mark` (`{res_spike_p}d6` Sprite Power — Offensive Cracking vs Intuition + Firewall)",
+                    "```text",
+                    _r20_ability(
+                        base="Sprite Power: Death Mark (Cracking + RES)",
+                        pool_expr=f"{res_spike_p}",
+                        wild_die=False,
+                        overclock=False,
+                        desc="Sustained Sprite Power (Offensive Cracking).",
+                        tip=f"Pool {res_spike_p}d6: Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Taz (+{taz_b}) + ECM Warrior II (+{ecm_b}).",
+                        opp="[Intuition + Firewall](~selected|matrixresist_int_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### Drone Perception / Clearsight (`{clr_p}d6` Passive / `{clr_p_enl}d6` Sustained — `-1` Threshold)",
+                    "```text",
+                    _r20_ability(
+                        base="Drone Perception (Clearsight + Sensor)",
+                        pool_expr=f"{clr_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc=f"{clr_p}d6 Passive ({clr_p_enl}d6 w/ +{enl_delta} Enlighten Automaton), -1 Threshold via Pilot Origins.",
+                        tip=f"Clearsight (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### Drone Piloting / Maneuvering & `Drone Martial Arts` (`{plt_p}d6` — `-1` Threshold, `33/39` AR, `8P*` DV)",
+                    "```text",
+                    _r20_ability(
+                        base="Drone Martial Arts / Piloting (Maneuvering + Pilot/RES)",
+                        pool_expr=f"{plt_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc=f"CRB p.201 / DC p.144. Vehicle Ramming w/ Ram Plate (-1 Threshold; Effective Handling 3). AR 33 Passive / 39 Enlightened, Base DV 8P* (+1/Speed Interval). Ram Plate moves blowback damage to BOD/8 (vehicles) and BOD/16 (non-vehicles).",
+                        tip=f"Maneuvering (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Diagnosis (+3) + Pilot Origins (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### Drone Evasion (`{eva_p}d6` Defense Test)",
+                    "```text",
+                    _r20_ability(
+                        base="Drone Evasion (Evasion + Pilot/RES)",
+                        pool_expr=f"{eva_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Add +4 Defense Dice for Full Defense or Dodge.",
+                        tip=f"Evasion (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Symbiosis (+4) + Pilot Origins (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### Drone Stealth (`{stl_p}d6` — `-1` Threshold)",
+                    "```text",
+                    _r20_ability(
+                        base="Drone Stealth (Stealth + Pilot/RES)",
+                        pool_expr=f"{stl_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="-1 Threshold via Pilot Origins.",
+                        tip=f"Stealth (7) + Pilot/RES ({maa_prof['inhabited_pilot']}) + Focus (+{res_focus_r}) + Taz Symbiosis (+4) + Sneak-Sneak (+2) + Pilot Origins (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Dual Eye Lasers` (`{wasp_p}d6` Passive / `{wasp_p_enl}d6` Sustained — 1 Wild Die, 7P* SS / 8P* SA)",
+                    "```text",
+                    _r20_ability(
+                        base="Dual Eye Lasers",
+                        pool_expr=f"{wasp_p}",
+                        wild_die=True,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="FS 44 / DC 143. Dual Crimson Wasps (Crimson Wasp Array, 2x Link-Fired). Mode: SS/SA, Damage: 7P* (SS) / 8P* (SA), AR: 22/20/17/12/- (SS) or 21/19/16/11/- (SA), Ammo: 30(c). 1 Wild Die; -2P at Medium range.",
+                        tip=f"FS 44 / DC 143 / SRMG 51. {wasp_p}d6 Passive ({wasp_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1) + Smartlink (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Eye Beam` (`{wasp_p}d6` Passive / `{wasp_p_enl}d6` Sustained — 1 Wild Die, 5P* SS / 6P* SA)",
+                    "```text",
+                    _r20_ability(
+                        base="Eye Beam",
+                        pool_expr=f"{wasp_p}",
+                        wild_die=True,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="FS 44. Single Crimson Wasp (Eye Mount). Mode: SS/SA, Damage: 5P* (SS) / 6P* (SA), AR: 21/19/16/11/- (SS) or 20/18/15/10/- (SA), Ammo: 30(c). Independent Eye Mount; 1 Wild Die; -2P at Medium range.",
+                        tip=f"FS 44 / SRMG 51. {wasp_p}d6 Passive ({wasp_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1) + Smartlink (+1).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Lightning Breath` / `Mega Lightning Breath` / `Giga Lightning Breath` (`{tesla_p}d6` Passive / `{tesla_p_enl}d6` Sustained)",
+                    "```text",
+                    _r20_ability(
+                        base="?{Lightning Mode?|Lightning Breath — Straight (5S(e) AR 10/12)|Mega Lightning Breath — Wobbly Cone (4S(e) AR 12/14)|Giga Lightning Breath — Sweeping Cone (2S(e) AR 14/16)}",
+                        pool_expr=f"{tesla_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="BS 49 / SR6 117. Tesla Coil (Straight 20m line / Wobbly narrow cone 3m base 8.58° / Sweeping wide cone 10m base 28.07°, may toggle Wild Die).",
+                        tip=f"{tesla_p}d6 Passive ({tesla_p_enl}d6 w/ +{enl_delta} Enlighten Automaton): Targeting (7) + Sensor ({maa_prof['augmented_sensor']}/{maa_prof['enlightened_sensor']}) + Taz (+4) + Pilot Origins (+1).",
+                    ),
+                    "```",
+                    "",
+                    "### Engineering: Drones (`15d6`), Biotech (`15d6`) & Outdoors: Navigation (`9d6`) — Meatspace Emulated Skills",
+                    "```text",
+                    _r20_ability(
+                        base="Meatspace Emulated Skill (Engineering 15d6 | Biotech 15d6 | Outdoors 9d6)",
+                        pool_expr=meat_q,
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc=f"Uses Real Logic ({log}) / Real Intuition ({intu}) instead of Natural Hacker. Engineering = LOG {log} + 5 + Spec 2 + Taz 4 = 15d6; Biotech = LOG {log} + 7 + Mobile Medic 4 = 15d6; Outdoors = INT {intu} + 5 + Spec 2 = 9d6.",
+                    ),
+                    "```",
+                ]
+            )
+        else:
+            mdef_q = (
+                f"?{{Defense Mode?"
+                f"|Full Matrix Defense w/ PA R{pa_r} + Directional Shield DP {dp_active} ({full_mdef_p}d6 -> {full_mdef_p // 4} BH),{full_mdef_p}"
+                f"|Standard Matrix Defense ({std_mdef_p}d6 -> {std_mdef_p // 4} BH),{std_mdef_p}"
+                f"|Matrix Soak: Firewall Only ({mat_soak_p}d6 -> {mat_soak_p // 4} BH),{mat_soak_p}"
+                f"}}"
+            )
+            etain_sen = 3
+            etain_sen_enl = 5
+            etain_pilot_p = 9 + eff_res + 1
+            etain_sen_p = 9 + etain_sen + 1
+            etain_sen_enl_p = 9 + etain_sen_enl + 1
+            etain_perc_q = (
+                f"?{{Mode?"
+                f"|Clearsight Perception ({etain_sen_p}d6 — -1 Thresh),{etain_sen_p}"
+                f"|Clearsight Enlightened ({etain_sen_enl_p}d6 — -1 Thresh),{etain_sen_enl_p}"
+                f"|Targeting: Close Combat / Handheld ({etain_sen_p}d6),{etain_sen_p}"
+                f"|Targeting Enlightened ({etain_sen_enl_p}d6),{etain_sen_enl_p}"
+                f"}}"
+            )
+            proxy_pilot = 6
+            proxy_pilot_p = 9 + proxy_pilot
+            proxy_sen_p = 9 + etain_sen
+            proxy_sen_enl_p = 9 + etain_sen_enl
+            proxy_perc_q = (
+                f"?{{Mode?"
+                f"|Clearsight Perception ({proxy_sen_p}d6),{proxy_sen_p}"
+                f"|Clearsight Enlightened ({proxy_sen_enl_p}d6),{proxy_sen_enl_p}"
+                f"|Targeting: Close Combat / Handheld ({proxy_sen_p}d6),{proxy_sen_p}"
+                f"|Targeting Enlightened ({proxy_sen_enl_p}d6),{proxy_sen_enl_p}"
+                f"}}"
+            )
+            lines.extend(
+                [
+                    "",
+                    f"### {street_name} Main Sheet — Joint Persona Abilities *(Matrix Tab covers Hyperthreaded Complex Forms)*",
+                    "",
+                    f"### `Erase-Matrix-Signature` (`{elec_base_p}d6 [1w]`)",
+                    "```text",
+                    _r20_ability(
+                        base="Erase Matrix Signature",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(Legal), Major Action, CRB p.181. Scrubs a Matrix signature (1 hit erases standard signature; complex forms/sprites require hits > Rating).",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - overclock_b // 2}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Threshold (Signature Rating)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Computer` (`{elec_base_p}d6 [1w]`: Matrix Perception | Control Device | Threat Analysis | Trace Icon)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Computer: ?{Computer Action?|Matrix Perception|Control Device|Threat Analysis|Trace Icon}",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184).",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - overclock_b // 2}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Perception/Trace: [Willpower + Sleaze](~selected|matrixresist_w_s) | Control Device: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Hardware` (`{elec_base_p}d6 [1w]`: Squelch | Subvert Infrastructure | Jack Out)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Hardware: ?{Hardware Action?|Squelch|Subvert Infrastructure|Jack Out}",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(H&S p.31 / CRB p.182). Squelch (Minor, Outsider) | Subvert Infrastructure (Major sustain, Admin) | Jack Out (Major vs Logic+Attack if link-locked).",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - overclock_b // 2}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Squelch: [Intuition + Sleaze](~selected|matrixresist_int_s) / [Sleaze x2](~selected|matrixresist_s_s) | Subvert: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Electronics-Software` (`{elec_base_p}d6 [1w]`: Edit File | Encrypt File | Hash Check | Format Device | Reboot Device | Disarm Data Bomb)",
+                    "```text",
+                    _r20_ability(
+                        base="Electronics-Software: ?{Software Action?|Edit File|Encrypt File|Hash Check|Format Device|Reboot Device|Disarm Data Bomb}",
+                        pool_expr=f"{elec_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(CRB p.181-183 / H&S p.30). Edit File | Encrypt File (+1 FW/Thresh) | Hash Check (Minor) | Format Device (Admin) | Reboot Device (Admin) | Disarm Data Bomb vs Rating x2.",
+                        tip=f"Pool {elec_base_p}d6 ({elec_base_p - overclock_b // 2}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Edit: [Intuition + Firewall](~selected|matrixresist_int_f) | Format/Reboot: [Willpower + Firewall](~selected|matrixresist_w_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Matrix-Search` (`{search_p}d6 [1w]` w/ Personal Assistant R{pa_r})",
+                    "```text",
+                    _r20_ability(
+                        base="Matrix Search (w/ Personal Assistant R6)",
+                        pool_expr=f"{search_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(Legal), Extended 10 min, CRB p.183. Adds +3 from Personal Assistant R6.",
+                        tip=f"Pool {search_p}d6 ({search_p - overclock_b // 2}d6 + 1w): Electronics ({elec_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w) + PA (+{pa_b}).",
+                        opp="Obscurity Threshold",
+                    ),
+                    "```",
+                    "",
+                    f"### `Cracking-ElecWar` (`{crack_base_p}d6 [1w]`: Snoop | Jam Signals | Hide | Check OS)",
+                    "```text",
+                    _r20_ability(
+                        base="Cracking-ElecWar: ?{EW Action?|Snoop|Jam Signals|Hide|Check Overwatch Score}",
+                        pool_expr=f"{crack_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(CRB p.180-184). Snoop (Major, intercept comms) | Jam Signals (Major, area noise) | Hide (Minor, evasive concealment) | Check Overwatch Score (Minor, Legal).",
+                        tip=f"Pool {crack_base_p}d6 ({crack_base_p - overclock_b // 2}d6 + 1w): Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Snoop: [Willpower + Firewall](~selected|matrixresist_w_f) | Hide: [Intuition + DP](~selected|matrixresist_int_dp)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Cracking-Hacking` (`{crack_base_p}d6 [1w]`: Backdoor Entry | Known Exploit | Probe | Brute Force | Crack File | Spoof Command)",
+                    "```text",
+                    _r20_ability(
+                        base="Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}",
+                        pool_expr=f"{crack_base_p}",
+                        wild_die=has_overclock_prog,
+                        overclock=has_overclock_prog,
+                        desc="(Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first!",
+                        tip=f"Pool {crack_base_p}d6 ({crack_base_p - overclock_b // 2}d6 + 1w): Cracking ({crack_sk}) + RES ({resonance}) + Focus (+{res_focus_r}) + Overclock (+{overclock_b}, 1w).",
+                        opp="Backdoor/Probe/Brute: [Willpower + Firewall](~selected|matrixresist_w_f) | Spoof: [DP + Firewall](~selected|matrixresist_dp_f)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Compile-Register-Sprite` (`{task_p}d6` — Level 6 Machine Sprite Default)",
+                    "```text",
+                    _r20_ability(
+                        base="Tasking: ?{Tasking Action?|Compile Level 6 Machine Sprite|Register Sprite}",
+                        pool_expr=f"{task_p}",
+                        wild_die=False,
+                        overclock=False,
+                        desc="Level ?{Level?|6} Machine Sprite (Twin Hull B proxy until Session 4 Aisling bond).",
+                        tip=f"Pool {task_p}d6: Tasking ({task_sk}) + RES ({resonance}) + Focus (+{res_focus_r}).",
+                        opp="Sprite Resistance (Level / Level x2)",
+                    ),
+                    "```",
+                    "",
+                    f"### `Fade-Resistance` (`{fade_cf_p}d6` = WIL {wil} + LOG {log})",
+                    "```text",
+                    _r20_ability(
+                        base=f"Resist Fade (Sourcerors WIL + LOG = {fade_cf_p}d6)",
+                        pool_expr=f"{fade_cf_p}",
+                        wild_die=False,
+                        overclock=False,
+                        include_wounds=False,
+                        desc="Fade Resistance ignores Wound penalties; Resonance Focus does not apply. Sourceror reduces all Complex Form Fade Values by 2 (min 1).",
+                        tip=f"Pool {fade_cf_p}d6: Willpower ({wil}) + Logic ({log}).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Matrix-Defense` (`{std_mdef_p}d6` Standard | `{full_mdef_p}d6` Full Defense | `{mat_soak_p}d6` Soak)",
+                    "```text",
+                    _r20_ability(
+                        base="Matrix Defense Umbrella",
+                        pool_expr=mdef_q,
+                        wild_die=False,
+                        overclock=False,
+                        desc=f"Matrix DR {dp_active + fw_active} ({dp_active + fw_active + 2} w/ Armor). Standard ({std_mdef_p}d6 -> {std_mdef_p // 4} BH): FW {fw_active} + RES {eff_res}. Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): +{pa_b} PA R{pa_r} + Directional Shield DP {dp_active} ({full_mdef_p}d6 -> {full_mdef_p // 4} BH). Matrix Soak: Firewall {fw_active} only = {mat_soak_p}d6 (Armor adds +2 DR, +P-ICE Spines retaliation!).",
+                    ),
+                    "```",
+                    "",
+                    f"### `Matrix-Social` (`{social_matrix_p}d6` — Online Fame R{online_fame_r})",
+                    "```text",
+                    _r20_ability(
+                        base="Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}",
+                        pool_expr=f"{social_matrix_p}",
+                        wild_die=False,
+                        overclock=False,
+                        desc=f"Hack & Slash p.83. CHA ({cha}) - 1 (unskilled) + Online Fame R{online_fame_r} (+{online_fame_r}) = {social_matrix_p}d6 while in the Matrix (#NotAGunAdept). Note: Invoking Online Fame during a run adds +1 personal Heat at run's end.",
+                        opp="NPC Willpower + Charisma",
+                    ),
+                    "```",
+                    "",
+                    f"### `Engineering-Drones` (`{eng_soft_p}d6` — Soft Engineering R9 + Real LOG {log})",
+                    "```text",
+                    _r20_ability(
+                        base="Engineering: Industrial Mechanic (Drones — DIY Repairs & Mods)",
+                        pool_expr=f"{eng_soft_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc=f"Uses Real Logic ({log}) instead of Natural Hacker. Soft Engineering [Industrial Mechanic] (R9) + LOG ({log}) = {eng_soft_p}d6. Supports Gear Acquisition Syndrome (R3 — Drones) & 50% DIY Double Clutch mods.",
+                    ),
+                    "```",
+                    "",
+                    "---",
+                    "",
+                    "## 5. Separate Drone Token Sheets — `Étaín — Man-at-Arms` & `Aisling — Man-at-Arms`",
+                    "",
+                    "> Create two lightweight Roll20 sheets (`Étaín — Man-at-Arms` and `Aisling — Man-at-Arms`), link each to its map token, and paste these Token Action Abilities under **Attributes & Abilities**:",
+                    "",
+                    f"### Sheet 2: `Étaín — Man-at-Arms` (`Override` Pilot {resonance + res_focus_r}, Sensor {etain_sen}/{etain_sen_enl}, Body 10, Armor 8, DR 18)",
+                    "",
+                    f"#### `Drone-Piloting-Ramming` (`{etain_pilot_p}d6` — `-1` Threshold, Ram AR 13 / 5P)",
+                    "```text",
+                    _r20_ability(
+                        base="Étaín Man-at-Arms: Piloting / Drone Ramming",
+                        pool_expr=f"{etain_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="CRB p.201. Maneuvering R9 + Override Pilot 10 (RES 6 + Focus 4) + Pilot Origins 1 = 20d6 (-1 Threshold; Handling 3 -> 2). Ramming AR 13 (Pilot 10 + Sensor 3; 15 w/ Enlighten), Base DV 5P (+1/Speed Interval).",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Drone-Evasion` (`{etain_pilot_p}d6` — Add `+4` for Full Defense)",
+                    "```text",
+                    _r20_ability(
+                        base="Étaín Man-at-Arms: Evasion",
+                        pool_expr=f"{etain_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Evasion R9 + Override Pilot 10 + Pilot Origins 1 = 20d6 (add +4 -> 24d6 for Full Defense / Dodge).",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Drone-Stealth` (`{etain_pilot_p}d6` — `-1` Threshold)",
+                    "```text",
+                    _r20_ability(
+                        base="Étaín Man-at-Arms: Stealth",
+                        pool_expr=f"{etain_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Stealth R9 + Override Pilot 10 + Pilot Origins 1 = 20d6 (-1 Threshold via Pilot Origins).",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Drone-Perception-Targeting` (`{etain_sen_p}d6` Passive / `{etain_sen_enl_p}d6` Enlightened)",
+                    "```text",
+                    _r20_ability(
+                        base="Étaín Man-at-Arms: Clearsight / Targeting",
+                        pool_expr=etain_perc_q,
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Autosoft R9 + Sensor 3 (2 HW + 1 Sensor Upgrade) + Pilot Origins 1 = 13d6 (15d6 w/ Enlighten Automaton Sensor 5). -1 Threshold via Pilot Origins.",
+                    ),
+                    "```",
+                    "",
+                    "#### `Drone-Physical-Soak` (`10d6` — Physical DR 18, Stun <= 10 Immune)",
+                    "```text",
+                    _r20_ability(
+                        base="Étaín Man-at-Arms: Physical Soak (DR 18)",
+                        pool_expr="10",
+                        wild_die=False,
+                        overclock=False,
+                        include_wounds=False,
+                        gm_whisper=False,
+                        desc="Body 10 + Armor 8 = Physical DR 18. Single Condition Monitor (13 boxes; immune to non-electrical Stun <= 10, CRB p.197).",
+                    ),
+                    "```",
+                    "",
+                    "---",
+                    "",
+                    f"### Sheet 3: `Aisling — Man-at-Arms` (`Day-1 L6 Machine Sprite Proxy -> Session 4 Ally Sprite`, Pilot {proxy_pilot}, Sensor {etain_sen}/{etain_sen_enl}, Body 10, Armor 8, DR 18)",
+                    "",
+                    f"#### `Proxy-Piloting-Ramming` (`{proxy_pilot_p}d6` — Ram AR 9 / 5P)",
+                    "```text",
+                    _r20_ability(
+                        base="Aisling Man-at-Arms (Proxy): Piloting / Ramming",
+                        pool_expr=f"{proxy_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Maneuvering R9 + Sprite Override Pilot 6 = 15d6. Ramming AR 9 (Pilot 6 + Sensor 3), Base DV 5P (+1/Speed Interval).",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Proxy-Evasion` (`{proxy_pilot_p}d6` — Add `+4` for Full Defense)",
+                    "```text",
+                    _r20_ability(
+                        base="Aisling Man-at-Arms (Proxy): Evasion",
+                        pool_expr=f"{proxy_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Evasion R9 + Sprite Override Pilot 6 = 15d6 (add +4 -> 19d6 for Full Defense).",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Proxy-Stealth` (`{proxy_pilot_p}d6`)",
+                    "```text",
+                    _r20_ability(
+                        base="Aisling Man-at-Arms (Proxy): Stealth",
+                        pool_expr=f"{proxy_pilot_p}",
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Stealth R9 + Sprite Override Pilot 6 = 15d6.",
+                    ),
+                    "```",
+                    "",
+                    f"#### `Proxy-Perception-Targeting` (`{proxy_sen_p}d6` Passive / `{proxy_sen_enl_p}d6` Enlightened)",
+                    "```text",
+                    _r20_ability(
+                        base="Aisling Man-at-Arms (Proxy): Clearsight / Targeting",
+                        pool_expr=proxy_perc_q,
+                        wild_die=False,
+                        overclock=False,
+                        gm_whisper=False,
+                        desc="Autosoft R9 + Sensor 3 (2 HW + 1 Sensor Upgrade) = 12d6 (14d6 w/ Enlighten Automaton Sensor 5).",
+                    ),
+                    "```",
+                    "",
+                    "#### `Proxy-Diagnostics-Soak` (`12d6` Engineering/Diagnostics | `10d6` Physical Soak / DR 18)",
+                    "```text",
+                    _r20_ability(
+                        base="Aisling Man-at-Arms (Proxy): ?{Test?|Diagnostics / Engineering (12d6),12|Physical Soak DR 18 (10d6),10}",
+                        pool_expr="?{Test?|Diagnostics / Engineering (12d6),12|Physical Soak DR 18 (10d6),10}",
+                        wild_die=False,
+                        overclock=False,
+                        include_wounds=False,
+                        gm_whisper=False,
+                        desc="Level 6 Machine Sprite: Level x2 = 12d6 Engineering/Gunnery/Diagnostics; Chassis Body 10 + Armor 8 = Physical DR 18 (10d6 Soak, immune non-electrical Stun <= 10).",
+                    ),
+                    "```",
+                ]
+            )
     return "\n".join(lines) + "\n"
 
 
