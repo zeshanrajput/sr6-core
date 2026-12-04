@@ -96,6 +96,7 @@ def test_generate_lab_scorecard_markdown(tmp_path):
     out_file = tmp_path / "scorecard.md"
     md = generate_lab_scorecard_markdown(output_path=out_file)
     assert out_file.exists()
+    assert "`RETIRED`" in md
     for name in ["Ouro", "Venn", "AshE", "MAD Dalek", "Velvet", "Yuriko Star"]:
         assert name in md
     for cid in ["ouro", "venn", "AshE", "mad_dalek", "velvet", "reiko"]:

@@ -74,8 +74,8 @@ arc_chronology:
     mechanical_state: "Resonance 9 / Submersion 9; Sprite Link, innate Technoshaman Hybrid Sprites, & Echo: Syntax Error; Dissonant Technomancer (Control / Apophenian); shared circuit Fading absorption; vector thrust refit"
 
   arc_5_the_healer_apotheosis:
-    chapters: "38 – 41"
-    narrative_state: "Post-SRM 2081-04, CMP 2083-08 (Burma / Darkest Jungle), & SMH 2081-01 (Drek the Halls); curing self-exile at the Glade border with Aisling & Étaín (38 chroot); transmuting Gold Math and Martyrdom into Clinical Composure & Chiyo's Filter during Ouro's Skill Driver surgery (39 modprobe); reframing the left-wrist dead pixel from parasitic hive to frontier triage ward with Cleo, releasing Cleo's Mississippi kill-switch, and lifting the brood's hardware mortgage via 4Gurds profits (40 lsof); walking through Seattle Christmas snow with a grown Percival to Brynne's door while perceiving raw nous in meatspace (41 Snowflake)"
+    chapters: "38 – 42"
+    narrative_state: "Post-SRM 2081-04, CMP 2083-08 (Burma / Darkest Jungle), & SMH 2081-01 (Drek the Halls); curing self-exile at the Glade border with Aisling & Étaín (38 chroot); transmuting Gold Math and Martyrdom into Clinical Composure & Chiyo's Filter during Ouro's Skill Driver surgery (39 modprobe); reframing the left-wrist dead pixel from parasitic hive to frontier triage ward with Cleo, releasing Cleo's Mississippi kill-switch, and lifting the brood's hardware mortgage via 4Gurds profits (40 lsof); walking through Seattle Christmas snow with a grown Percival to Brynne's door while perceiving raw nous in meatspace (41 Snowflake); handing root keys of ~ and the Oracle to her grown children, offering Taz his final choice, and stepping into Human Malice to retire (42 init)"
     expressivity: "Grounded maternal candor, earned vulnerability with digital kin, surgical steadiness without dissociation"
     cognitive_bias: "Moving from solitary jailer/martyr toward clinical healer; recognizing Dissonant subtraction as the scalpel that permanently un-knows abominations and vents necrotic slag rather than absorbing it; accepting occupational wear (first Naypyidaw core notch) while trusting sovereign children to walk ahead"
     visual_palette: "Sapphire moss, weeping fractal willows, point-zero slate, grease-and-solvent Redmond bay concrete, brass calipers, amber skill drivers, matte-black carbon-ceramic panels, Oracle armillary sphere copper-and-ochre models"
@@ -145,6 +145,7 @@ chapter_tiers:
       - "17 Sheets (Housekeeping Drone Observation)"
       - "23 Tea with a Ghost (Affectionate Jax Reunion & Warmth)"
       - "41 Snowflake (Seattle Christmas Walk-and-Talk with Percival & Brynne's Door)"
+      - "42 init (Epilogue — Transfer of the Keys, Taz's Choice & Entering Human Malice)"
 ```
 
 ---

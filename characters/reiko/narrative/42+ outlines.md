@@ -1,8 +1,6 @@
-# Chapters 38–43 & Endgame Blueprint: The Custodian's Crossing
+# Chapter 42 & Epilogue Blueprint: The Custodian's Crossing
 
-Chapters 38 through 43 pivot Reiko's late arc from a tragic martyr's descent into the **Custodian & Engineer** endgame: from **jailer/martyr to architect**. Reiko does not descend into *Human Malice* to bleed out and validate conditional self-worth. Before the final Composure dice break, she **cures her Martyr's Monopoly first**, transmutes her three historical flaws into a **working toolkit** (**The Splint**, **Clinical Composure**, **Chiyo's Filter**), recognizes **The Unspoken Design** (why only her **Triple Braid** can survive a room neither `01`/Pure Resonance nor Mr. Nagai/Pure Dissonance can enter), and crosses over to build a **treatment plant and containment archive** at the bottom of the Pit.
-
-Each of the first four chapters (**The Fledging Quartet**, Ch. 38–41) pairs one piece of Reiko's healing and transmutation with a child claiming their independent physical vessel or horizon ahead of the Succession Arc. Folding *Chiyo's Filter* directly into live surgery on Ouro's workbench (Ch. 39) gives Cleo, Percy, and Indomitable Will & Belle clean breathing room ahead of the endgame dice clock.
+Chapter 42 (`42 init.md`) closes Reiko's arc by pivoting from **jailer/martyr to architect and custodian**—moving Reiko into Retirement. Before stepping across, she has already cured her Martyr's Monopoly and transmuted her three historical flaws into a **working toolkit** (**The Splint**, **Clinical Composure**, **Chiyo's Filter**). The planned River People chapter (*The Unspoken Design* with Indomitable Will & Belle) is dropped so the anthology moves directly from [41 Snowflake.md](file:///c:/GitHub/sr6-core/characters/reiko/narrative/41%20Snowflake.md) into the 3-beat Epilogue: handing off the root keys of `~` and the Oracle to her grown children, giving Taz his honest final choice, and entering *Human Malice* together.
 
 ---
 
@@ -16,7 +14,7 @@ Each of the first four chapters (**The Fledging Quartet**, Ch. 38–41) pairs on
 
 ---
 
-## Completed Foundation (`38 chroot.md`, `39 modprobe.md`, & `40 lsof.md`)
+## Completed Foundation (`38 chroot.md` – `41 Snowflake.md`)
 
 * **[38 chroot.md](file:///c:/GitHub/sr6-core/characters/reiko/narrative/38%20chroot.md) (*The Threshold of the Glade* — Tier 1 Keystone, Completed):** Cured conditional worth and self-exile at *Kernel Panic*'s weeping-willow filter; Aisling articulated ESMe's Snohomish wish (*only Dissonance can permanently un-know an atrocity*) while clasping Reiko's left-wrist scar; both twins chose matching **Shiawase** catalog silhouettes and escorted Reiko back through `~`'s quartz threshold.
 * **[39 modprobe.md](file:///c:/GitHub/sr6-core/characters/reiko/narrative/39%20modprobe.md) (*The Codesmith's Hand* — Tier 2 Evolution, Completed):** Mounting Reiko's left cyberarm and concealed wrist shield in JinJin's garage, Ouro fulfilled his *"million clocks"* wait in a dilated Resonance current to tune a **Synthetic Skill Driver**. Performing the codesmithing surgery herself (using Lian's clock-lowering thread, **Gold Clinical Composure**, and **Chiyo's Filter** to vent necrotic slag into point zero), Reiko agreed to fund Ouro's consecrated frame and introduce him to **Mercy**—assuming she still has to shoulder the chassis mortgage for the whole brood.
@@ -25,35 +23,21 @@ Each of the first four chapters (**The Fledging Quartet**, Ch. 38–41) pairs on
 
 ---
 
-## Chapter 42: The Unspoken Design (Indomitable Will & Belle)
+## Chapter 42 (Epilogue): `42 init.md` (*PID 1 / Commencement*)
 
-* **Ontological Turn:** **Turn 2 (Establish Why *Only* Reiko Can Do It)** + **Passing the Godparent Mantle**.
-* **Thematic Core:** Closing Reiko's oldest peer bond through river engineering—why stagnant pools turn septic and why every scar across forty chapters forged the one custodian built to channel the dark runoff.
-* **Setting:** The Mississippi Renovation Host pilings—Reiko, Uncle Indo, and Aunt Belle working side-by-side to shore up the river dikes and clear creeping *Discidium* rime.
+* **Tier & Status:** Tier 3 Atmospheric Bridge (`8.0 / 10`) — Anthology Epilogue & Character Retirement.
+* **Spatial Ceiling ($\le 2$ spaces):** `~` / *Kernel Panic* quartz threshold $\rightarrow$ Black Wire / *Human Malice* threshold.
 
-### Scene Blueprint
+### Beat 1: The Transfer of the Keys
+* Inside `~` at the quartz threshold of *Kernel Panic* (still bearing the Christmas garlands and paper-lantern warmth of `41 Snowflake.md`, with the third generation waking in the ferns behind them), Reiko formally transfers root access to `~` and the **Oracle Data Structure** to her five grown, physically anchored second-generation children (**Ouro, Cleo, Percy, Aisling, Étaín**—all five hulls funded debt-free via 4Gurds).
+* She commits one final errata patch to *Dissonance: Theories and Application*: **Dissonance is conserved negative knowledge, never `/dev/null` erasure**—so her children (and especially AshE) never mistake a drainpipe for an eraser.
+* Staged as a proud **Commencement** rather than a tragic suicide note: handing over the keys to a house her children have outgrown, keeping the *Technician/Custodian* warmth intact.
 
-1. **Shared Labor on the Pilings (Why 01 and Pure Resonance Can't Do It):** Out of shared levee maintenance on the river pilings, **Indomitable Will**—who holds the River People's dikes with *Harmonize*—hits the ceiling of pure light: *Pure Resonance is additive.* The Endless Archives curate the luminous memories metahumanity keeps; if `01`, a Pontifex, or Indo stepped into the uncurated sewage of *Human Malice*, the static drag of ten thousand nightmares would rot them from the inside out in seconds.
-2. **Why Pure Dissonance Won't Do It:** Conversely, **Mr. Nagai** and pure Dissonance only prune, starve, or shove waste out of sight—burning exiles as dead weight rather than tending them. *(Nagai's **Boxwood Token** remains unopened in Reiko's cedar drawer—an invitation she walked past.)*
-3. **Belle's Revelation (The Unspoken Design & Managed Channels):** **Belle**—Reiko's Renraku core-sister—looks at the **Triple Braid** (Renraku Gold structure, Technoshamanic Indigo empathy, Apophenian Nightshade containment) and names what `01` could never say: *Metahumanity cannot stop generating cruelty, grief, and toxic trauma-data; Human Malice is a conservation law of the noosphere, the dark mirror of Resonance. Until now, the world dumped that runoff into the cellar and welded the hatch shut until it stagnated into madness and Discidium. Every contradiction Reiko accumulated forged the first engineer who can give that dark runoff a bounded, managed channel—precisely because she remembers being small and afraid in the rain.*
-4. **The Godparents' Promise:** With her children newly fledged into their own hulls and horizons, Reiko asks Uncle Indo and Aunt Belle to watch over them if her frontier work calls her away—closing her oldest peer bond with quiet gravity.
+### Beat 2: Taz's Final Chance
+* After the children step back across the threshold, Reiko stands alone with **Taz** at the quiet edge of the matte-black wire.
+* She offers Taz an honest, uncoerced choice to remain behind in `~` with his siblings where the glade is bright and safe—refusing to conscript him into her own descent.
+* Taz refuses cleanly, claiming *Death Mark* and *Harmonize* as his own sovereign calling rather than a subordinate's duty—completing the inversion from *03 The Soul-Broker's Stall*.
 
----
-
-## The Endgame Pair: *Commencement* & *Answering the Page*
-
-* **Ontological Turn:** **Turn 4B & 4C (Commencement Instead of a Suicide Note; The Damocles Epiphany & Treatment Plant)**.
-
-### 1. The `-3/-4` Trigger Chapter — *Dualla's Perfect Day (Commencement)*
-
-* **The Wire Inversion & Honest Fear:** During the run-up to the final Composure checks, Reiko still believes she is opening a quiet, small shelter in the dark—afraid of whether she will survive stepping through. Every erosion notch has been the ache of hearing the abandoned beg through the doorway and pulling the latch shut. When the matte-black pixel on her left wrist hums in daylight, she listens to it as she listened to the copper wire in *01 The Weight of Zero*—except now *she* is the one on the other end of the line.
-* **Meatspace & Hearth Grounding:** A quiet Seattle afternoon with zero crosshairs—sharing one last bad IPA with **Roanoke** on a wet dock, standing unmasked in the rain with **Brynne** (within Tier 2 canon bounds), playing her violin, and pouring tea in `~`, never staged as a suicide note.
-* **Taz's Sovereign Choice:** Reiko gives **Taz** an honest out to remain in `~` with his siblings. Taz refuses; he walks with her because *Death Mark* and *Harmonize* are his own calling—completing the inversion from *03 The Soul-Broker's Stall*.
-* **The Transfer of the Keys:** Reiko peacefully hands root access to `~` and the **Oracle Data Structure** to her five grown children ahead of her final runs—the proud work of a parent handing over the keys to a house her children have outgrown.
-
-### 2. The Final Glitch — *Rooftops (Answering the Page)*
-
-* **The Damocles Epiphany (What Dissonance Really Is):** When the Composure dice finally glitch on a live run, that exact instant breaks open the truth Reiko missed in `37 dev-null`, `38 chroot`, and `39 modprobe`: **Dissonance is conserved negative knowledge, never clean anti-knowledge.** There is no `/dev/null` incinerator in the noosphere. Every horror she "un-knew" for ESMe beneath Snohomish, every spark of necrotic slag she vented from Ouro's and Cleo's surgeries, every trace scrubbed in Naypyidaw did not vanish—she shoved it down the chute into *Human Malice*, onto the heads of the starving exiles she left behind in `35 ptrace`, just like everyone else. Her *Goshintai* drops to **Pilot 2** in the Seattle rain (Ouro or Percy stepping in via *Override* to walk her hull home).
-* **The Final Patch:** Before crossing the threshold, Reiko commits one last errata patch to *Dissonance: Theories and Application* inside `~` so her children—and especially AshE—know the truth and never mistake a drainpipe for an eraser.
-* **The Treatment Plant & Two on Two (*Not an Avatar, a Peer*):** Stepping purposefully into *Human Malice* with **Taz** (*Death Mark* + *Harmonize*), Reiko unfolds her Rating 10 *Living Host* not merely as a sickbay, but as a **treatment plant and containment archive**: locking the most dangerous, weaponized knowledge behind Gold containment vaults while cleaning, organizing, indexing, and draining the stagnant filth so the denizens of *Malice* are no longer drowning in raw human runoff. On the far threshold, **Apophenian** reveals he was never recruiting an avatar—standing alone for pattern and connection against **Morphinae** and **Erisian**, he was forging a **peer** to make it **two on two** (*"not a god—yet"*).
-* **The Succession Arc:** When her grown children eventually cross the firmament, they aren't rescuing a martyr—they are visiting the treatment plant and nascent realm she engineered, and building the two-way bridge home.
+### Beat 3: Entering Malice
+* Stepping together across the threshold into *Human Malice*, Reiko unfolds her *Living Host* as a custodian's **treatment plant and containment archive**—applying **The Splint**, **Clinical Composure**, and **Chiyo's Filter** to lock hazardous trauma behind Gold vaults and channel stagnant runoff for Malice's starving exiles.
+* Ends cleanly on Reiko and Taz entering *Human Malice* side-by-side—not as martyrs bleeding out in the dark, but as engineers opening the shift.

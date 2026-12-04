@@ -116,7 +116,7 @@ def _get_character_log_path(char_info: Dict[str, Any]) -> Optional[str]:
 def match_mission(query: str, char_ids: Optional[List[str]] = None, active_only: bool = True) -> Dict[str, Any]:
     """
     Checks an announced mission against character portfolios.
-    By default, checks active campaign runners (reiko, velvet), ignoring lab incubator prototypes.
+    By default, checks active campaign runners and excludes retired characters and lab prototypes.
     """
     norm_id = normalize_mission_code(query)
     mission_rec = get_mission_record(norm_id) or get_mission_record(query)
@@ -128,7 +128,7 @@ def match_mission(query: str, char_ids: Optional[List[str]] = None, active_only:
     elif active_only:
         target_chars = {
             k: v for k, v in all_chars.items()
-            if v.get("config", {}).get("status") == "active" or "lab" not in str(v.get("repo_dir", "")).lower()
+            if v.get("config", {}).get("status", "prototype" if "lab" in str(v.get("repo_dir", "")).lower() else "active") == "active"
         }
     else:
         target_chars = all_chars

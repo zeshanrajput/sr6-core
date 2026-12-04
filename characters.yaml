@@ -6,7 +6,7 @@ characters:
     name: "Reiko"
     repo: "characters/reiko"
     master_yaml: "reiko_master.yaml"
-    status: "active"
+    status: "retired"
     role: "Technoshaman AI / Hacker"
     metatype: "AI-Pilot AI"
     stream: "Technoshamans"

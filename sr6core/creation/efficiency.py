@@ -1165,10 +1165,11 @@ def generate_lab_scorecard_markdown(output_path: Optional[Path] = None) -> str:
         except Exception:
             continue
 
-    # Sort Lab prototypes first (by Session-4 TEK desc), then Active references (by Session-4 TEK desc)
+    # Sort Lab prototypes first, then Active runners, then Retired portfolios (by Session-4 TEK desc)
+    status_order = {"prototype": 0, "active": 1, "retired": 2}
     rows.sort(
         key=lambda r: (
-            0 if r["_cfg"].get("status", "prototype") != "active" else 1,
+            status_order.get(r["_cfg"].get("status", "prototype"), 0),
             -r.get("session4", {}).get("tek", r["tek"]),
         )
     )
@@ -1192,7 +1193,12 @@ def generate_lab_scorecard_markdown(output_path: Optional[Path] = None) -> str:
         cid = r["_cid"]
         cfg = r["_cfg"]
         status_raw = cfg.get("status", "prototype")
-        badge = "`<LAB>`" if status_raw != "active" else "`ACTIVE`"
+        if status_raw == "active":
+            badge = "`ACTIVE`"
+        elif status_raw == "retired":
+            badge = "`RETIRED`"
+        else:
+            badge = "`<LAB>`"
         role = cfg.get("role", r["metatype"])
         obs = r["obs"]
         s4 = r["session4"]

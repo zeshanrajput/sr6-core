@@ -46,6 +46,7 @@ def render_campaign_roadmap(char_id: str) -> str:
 
     cinfo = all_chars[char_id]
     name = cinfo.get("name", char_id)
+    is_retired = cinfo.get("config", {}).get("status") == "retired"
     avail = get_available_missions(char_id)
     runway = calculate_runway(char_id)
 
@@ -65,6 +66,12 @@ def render_campaign_roadmap(char_id: str) -> str:
     h = []
     h.append("<div class='campaign-roadmap-container my-4'>")
 
+    retired_badge = (
+        "<span class='badge me-2' style='background: rgba(167, 139, 250, 0.14); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.45); font-size: 0.85rem; padding: 0.45rem 0.7rem;'>RETIRED // ARCHIVED</span>"
+        if is_retired
+        else ""
+    )
+
     # 1. Macro Telemetry Banner
     h.append(f"""
     <div class='card mb-4' style='background: #0b0e14; border: 1px solid #1e293b; border-top: 3px solid #00f0ff; box-shadow: 0 4px 20px rgba(0, 240, 255, 0.08);'>
@@ -79,7 +86,7 @@ def render_campaign_roadmap(char_id: str) -> str:
             </p>
           </div>
           <div class='col-md-5 text-md-end mt-3 mt-md-0'>
-            <span class='badge' style='background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid #00f0ff; font-size: 0.95rem; padding: 0.5rem 0.8rem;'>
+            {retired_badge}<span class='badge' style='background: rgba(0, 240, 255, 0.15); color: #00f0ff; border: 1px solid #00f0ff; font-size: 0.95rem; padding: 0.5rem 0.8rem;'>
               {played_count} / {total_missions} MISSIONS COMPLETED ({pct}%)
             </span>
           </div>

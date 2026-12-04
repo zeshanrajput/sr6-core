@@ -71,6 +71,7 @@ book:
         - narrative/39 modprobe.md
         - narrative/40 lsof.md
         - narrative/41 Snowflake.md
+        - narrative/42 init.md
     - part: "Inter-Session Interludes"
       chapters:
         - narrative/I01.md
