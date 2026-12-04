@@ -528,12 +528,15 @@ def _build_sin_license_lines(compiled_sins: List[Dict[str, Any]], lifetime_nuyen
     return licenses_str, padded[0], padded[1], padded[2]
 
 
-def _compute_unarmed_summary(attrs_dict: Dict[str, Any], bundle_attrs: Dict[str, Any], modifiers: List[Dict[str, Any]]) -> str:
-    """Derive Unarmed DV and Attack Rating (including Bone Density / Neuromuscular bonuses)."""
-    rea_v = attrs_dict.get("REA", {}).get("buffed", bundle_attrs.get("reaction", 1))
-    str_v = attrs_dict.get("STR", {}).get("buffed", bundle_attrs.get("strength", 1))
-    ar_val = int(str_v) + int(rea_v)
-
+def _compute_unarmed_summary(
+    attrs_dict: Dict[str, Any],
+    bundle_attrs: Dict[str, Any],
+    modifiers: List[Dict[str, Any]],
+    is_ai: bool = False,
+    asdf: Optional[Dict[str, Any]] = None,
+    vehicles: Optional[List[Dict[str, Any]]] = None,
+) -> str:
+    """Derive Unarmed DV and Attack Rating (including Bone Density, Neuromuscular, or AI Anthrodrone chassis)."""
     base_dv = 2
     dmg_type = "S"
     additive_dv = 0
@@ -550,6 +553,28 @@ def _compute_unarmed_summary(attrs_dict: Dict[str, Any], bundle_attrs: Dict[str,
                         dmg_type = "P"
                 else:
                     additive_dv += int(val)
+
+    if is_ai and vehicles:
+        pv = vehicles[0]
+        pv_name = str(pv.get("name", "")).lower()
+        chassis_str = 3 if "man-at-arms" in pv_name or "man_at_arms" in pv_name else (2 if "butler" in pv_name else 1)
+        for item in list(pv.get("stock_equipment") or []) + list(pv.get("modifications") or []):
+            m_str = re.search(r'\b(?:STR|Strength)\s*(\d+)', str(item), re.IGNORECASE)
+            if m_str:
+                chassis_str = int(m_str.group(1))
+                break
+        slz_v = int((asdf or {}).get("sleaze", attrs_dict.get("SLZ", {}).get("buffed", 1)))
+        ar_val = chassis_str + slz_v
+        has_aisling_twin = any("aisling" in str(v.get("name", "")).lower() for v in vehicles[1:])
+        if has_aisling_twin:
+            # Twin chassis piloted by Level 6 Machine Sprite proxy (ASDF 7/6/9/8 -> SLZ 6)
+            twin_ar = chassis_str + 6
+            return f"AR {ar_val} (Aisling {twin_ar}) / {base_dv + additive_dv}{dmg_type}"
+        return f"AR {ar_val} / {base_dv + additive_dv}{dmg_type}"
+
+    rea_v = attrs_dict.get("REA", {}).get("buffed", bundle_attrs.get("reaction", 1))
+    str_v = attrs_dict.get("STR", {}).get("buffed", bundle_attrs.get("strength", 1))
+    ar_val = int(str_v) + int(rea_v)
     return f"AR {ar_val} / {base_dv + additive_dv}{dmg_type}"
 
 
@@ -751,18 +776,25 @@ def build_pdf_field_map(
     init_obj = bundle.get("initiative", {})
     init_modes = init_obj.get("modes", {}) if isinstance(init_obj, dict) else {}
     phys_mode = init_modes.get("physical") or init_modes.get(init_obj.get("default_mode", "vr_hotsim"), {})
-    phys_init_str = f"{phys_mode.get('score', 5)} + {phys_mode.get('dice_str', '1d6')}" if phys_mode else "-"
-    if phys_mode and "physical" not in init_modes and phys_mode.get("name"):
-        phys_init_str += " (VR)"
+    if phys_mode:
+        dice_disp = str(phys_mode.get("dice_str", "1d6")).upper() if is_ai else phys_mode.get("dice_str", "1d6")
+        phys_init_str = f"{phys_mode.get('score', 5)} + {dice_disp}"
+        if "physical" not in init_modes and phys_mode.get("name"):
+            phys_init_str += " (VR)"
+    else:
+        phys_init_str = "-"
 
     mat_init_raw = _clean_pdf_text(bundle.get("matrix", {}).get("matrix_initiative", "-"))
-    mat_init_str = (
-        re.sub(r"\s*\([^\)]*Overclock[^\)]*\)", " (VR)", mat_init_raw)
-        .replace("(Hot-Sim VR)", "VR")
-        .replace("(AR)", "AR")
-        .replace(" + ", "+")
-        .replace(" / ", "/")
-    )
+    if is_ai and phys_mode:
+        mat_init_str = phys_init_str
+    else:
+        mat_init_str = (
+            re.sub(r"\s*\([^\)]*Overclock[^\)]*\)", " (VR)", mat_init_raw)
+            .replace("(Hot-Sim VR)", "VR")
+            .replace("(AR)", "AR")
+            .replace(" + ", "+")
+            .replace(" / ", "/")
+        )
 
     mag_val = bundle_attrs.get("magic", 0)
     mortype_low = str(raw_identity.get("mortype", "")).lower()
@@ -798,7 +830,42 @@ def build_pdf_field_map(
         primary_armor_rtg = "0"
         def_rating_str = str(bod_b)
 
+    asdf = bundle.get("matrix", {}).get("asdf", {})
+    unarmed_summary = _compute_unarmed_summary(
+        attr_dict,
+        bundle_attrs,
+        char_data.get("modifiers", []),
+        is_ai=is_ai,
+        asdf=asdf,
+        vehicles=vehicles,
+    )
+
     ranged_txt, melee_txt, primary_w_fields = _build_weapons_texts(bundle.get("weapons", []))
+    if is_ai and primary_v and not melee_txt:
+        v_bod = int(primary_v.get("body", 10))
+        ram_dv = (v_bod + 1) // 2
+        v_pilot = int(primary_v.get("pilot", 1))
+        v_sens = int(primary_v.get("sensor", primary_v.get("hardware_sensor", 2)))
+        etain_ram_ar = v_pilot + v_sens
+        has_aisling_twin = any("aisling" in str(v.get("name", "")).lower() for v in vehicles[1:])
+        if has_aisling_twin:
+            twin_v = next(v for v in vehicles[1:] if "aisling" in str(v.get("name", "")).lower())
+            has_su = any("sensor upgrade" in str(q.get("name", q) if isinstance(q, dict) else q).lower() for q in char_data.get("qualities", {}).get("positive", []))
+            twin_sens = int(twin_v.get("base_sensor", 2)) + (1 if has_su else 0)
+            aisling_ram_ar = 6 + twin_sens
+            ram_ar_str = f"{etain_ram_ar} (Aisling {aisling_ram_ar})"
+        else:
+            ram_ar_str = str(etain_ram_ar)
+
+        v_short = "Man-at-Arms" if "man-at-arms" in str(primary_v.get("name", "")).lower() else _clean_pdf_text(primary_v.get("name", "Drone"))
+        primary_w_fields["Primary Melee Weapon"] = f"Drone Ramming ({v_short})"
+        primary_w_fields["Primary Melee Stats"] = f"DV {ram_dv}P | AR {ram_ar_str}"
+        unarmed_ar_only = unarmed_summary.split("/")[0].strip()
+        unarmed_dv_only = unarmed_summary.split("/")[1].strip() if "/" in unarmed_summary else "2S"
+        melee_txt = (
+            f"Unarmed (Anthro Cyberlimbs STR 3) | DV {unarmed_dv_only} | {unarmed_ar_only}\n"
+            f"Drone Ramming (BOD/2) | DV {ram_dv}P | AR {ram_ar_str}"
+        )
 
     armor_lines = []
     for a in armors:
@@ -831,13 +898,19 @@ def build_pdf_field_map(
         aug_lines.append(f"Nanohive Rating {nh.get('rating', 6)} ({nh.get('max_volume', 18)} Max NV, {nh.get('replenish_rate', '')})")
     if not aug_lines and is_ai and primary_v and primary_v.get("modifications"):
         aug_lines.extend(_format_chassis_mod_lines(primary_v.get("modifications", [])))
+    elif not aug_lines and is_ai and primary_v and primary_v.get("stock_equipment"):
+        aug_lines.append(f"Stock Kit ({_clean_pdf_text(primary_v.get('name', 'Drone'))}):")
+        aug_lines.extend(f"  * {_clean_pdf_text(eq)}" for eq in primary_v.get("stock_equipment", []))
 
     gear_lines = []
+    soft_tag_qty = 0
     for g in bundle.get("gear_items", []):
         if str(g.get("category", "")).lower() == "autosoft":
             continue
         g_name = _clean_pdf_text(g.get("name", "Gear"))
         qty = g.get("qty", 1)
+        if "software tag" in g_name.lower() and qty:
+            soft_tag_qty += int(qty)
         qty_s = f"{qty}x " if qty and int(qty) > 1 and not re.match(r"^\s*\d+\s*x\b", g_name, re.I) else ""
         rtg = g.get("rating")
         has_rtg = rtg is not None and (f"rating {rtg}" in g_name.lower() or bool(re.search(rf"\bR{rtg}\b", g_name)))
@@ -846,19 +919,37 @@ def build_pdf_field_map(
     for md in bundle.get("matrix_devices", []):
         md_qty = int(md.get("qty") or 1)
         md_qty_s = f"{md_qty}x " if md_qty > 1 else ""
-        gear_lines.append(f"{md_qty_s}[Commlink] {_clean_pdf_text(md.get('name', 'Device'))} (DR {md.get('rating', 3)})")
+        md_name = _clean_pdf_text(md.get("name", "Device"))
+        md_type = str(md.get("device_type", "RCC" if "rcc" in md_name.lower() else "Commlink"))
+        md_rtg = md.get("device_rating", md.get("rating", 3))
+        if md_type.upper() == "RCC":
+            md_dp = md.get("data_processing", 3)
+            md_fw = md.get("firewall", 2)
+            slot_s = f"{md_dp}+{soft_tag_qty} Slots" if soft_tag_qty else f"{md_dp} Slots"
+            gear_lines.append(f"{md_qty_s}[RCC] {md_name} (DR {md_rtg}, DP {md_dp}, FW {md_fw}, {slot_s})")
+        else:
+            gear_lines.append(f"{md_qty_s}[Commlink] {md_name} (DR {md_rtg})")
     for extra_v in vehicles[1:]:
         v_qty = int(extra_v.get("qty") or extra_v.get("quantity") or 1)
         v_qty_s = f"{v_qty}x " if v_qty > 1 else ""
+        ev_name = _clean_pdf_text(extra_v.get("name", "Drone"))
+        if is_ai and "aisling" in ev_name.lower():
+            has_su = any("sensor upgrade" in str(q.get("name", q) if isinstance(q, dict) else q).lower() for q in char_data.get("qualities", {}).get("positive", []))
+            ev_pilot = _format_val(extra_v.get("base_pilot"), 6)
+            ev_sens_val = int(extra_v.get("base_sensor", 2)) + (1 if has_su else 0)
+            ev_sens = _format_val(extra_v.get("base_sensor"), ev_sens_val)
+        else:
+            ev_pilot = _format_val(extra_v.get("base_pilot"), extra_v.get("pilot"))
+            ev_sens = _format_val(extra_v.get("hardware_sensor", extra_v.get("base_sensor")), extra_v.get("enlightened_sensor", extra_v.get("sensor")))
         gear_lines.append(
-            f"{v_qty_s}[Drone] {_clean_pdf_text(extra_v.get('name', 'Drone'))} "
+            f"{v_qty_s}[Drone] {ev_name} "
             f"(H:{extra_v.get('handling', '-')} "
             f"AC:{extra_v.get('accel', '-')} "
             f"SP:{extra_v.get('speed', '-')} "
             f"B:{_format_val(extra_v.get('base_body'), extra_v.get('body'))} "
             f"A:{_format_val(extra_v.get('base_armor'), extra_v.get('armor'))} "
-            f"P:{_format_val(extra_v.get('base_pilot'), extra_v.get('pilot'))} "
-            f"S:{_format_val(extra_v.get('hardware_sensor', extra_v.get('base_sensor')), extra_v.get('enlightened_sensor', extra_v.get('sensor')))})"
+            f"P:{ev_pilot} "
+            f"S:{ev_sens})"
         )
 
     cf_spell_txt, other_abs_txt = _build_powers_and_spells_texts(bundle, raw_identity, char_data)
@@ -871,7 +962,6 @@ def build_pdf_field_map(
         if lifestyles else ""
     )
 
-    asdf = bundle.get("matrix", {}).get("asdf", {})
     matrix_devs = bundle.get("matrix_devices", [])
     matrix_cm = derived.get("matrix_boxes")
     if bundle.get("identity", {}).get("is_ai") or bundle_attrs.get("resonance", 0) > 0:
@@ -881,11 +971,19 @@ def build_pdf_field_map(
         cm_sfx = f", CM {matrix_cm}" if (is_ai and matrix_cm) else ""
         lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx})"
         if matrix_devs:
-            d0_name = _clean_pdf_text(matrix_devs[0].get("name", "Commlink"))
+            d0 = matrix_devs[0]
+            d0_name = _clean_pdf_text(d0.get("name", "Commlink"))
+            d0_type = str(d0.get("device_type", "RCC" if "rcc" in d0_name.lower() else "Commlink"))
             if "m-toc" in d0_name.lower():
                 lp_label += f" | {d0_name} (Edge/+1 Smartgun AR)"
+            elif d0_type.upper() == "RCC":
+                d0_rtg = d0.get("device_rating", d0.get("rating", 1))
+                d0_dp = d0.get("data_processing", 3)
+                d0_fw = d0.get("firewall", 2)
+                slot_s = f"{d0_dp}+{soft_tag_qty}" if soft_tag_qty else f"{d0_dp}"
+                lp_label += f" | {d0_name} (DR{d0_rtg}, DP{d0_dp}/FW{d0_fw}, {slot_s} Slots)"
             else:
-                lp_label += f" | {d0_name} DR{matrix_devs[0].get('rating', '')}"
+                lp_label += f" | {d0_name} DR{d0.get('rating', '')}"
         devices_dr_str = lp_label
     elif matrix_devs:
         devices_dr_str = ", ".join(f"{_clean_pdf_text(d.get('name', 'Device'))} (DR {d.get('rating', 1)})" for d in matrix_devs[:3])
@@ -981,7 +1079,7 @@ def build_pdf_field_map(
         "LiftCarry": str(derived.get("lift_carry", "")),
         "Movement": "Drone Chassis" if is_ai else "10/15/+1",
         "Defense Rating": def_rating_str,
-        "Unarmed": _compute_unarmed_summary(attr_dict, bundle_attrs, char_data.get("modifiers", [])),
+        "Unarmed": unarmed_summary,
         "Primary Armor": primary_armor_name,
         "Rating": primary_armor_rtg,
         "Primary Ranged Weapon": primary_w_fields.get("Primary Ranged Weapon", ""),

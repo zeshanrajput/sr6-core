@@ -137,3 +137,32 @@ def test_fillable_pdf_velvet_and_venn(char_manager, tmp_path):
     assert n_vals["Essence"] == "0.49"
     assert "Synthetic Cyberarm" in n_vals["Augmentations"]
     assert "[Monad]" in n_vals["Adept Powers or Other Abilities"]
+
+
+def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
+    ashe_pdf = tmp_path / "AshE_sheet.pdf"
+    char_manager.export_character("AshE", fmt="pdf", output_path=str(ashe_pdf))
+    a_pages, a_vals, _ = _read_pdf_widgets(str(ashe_pdf))
+    assert a_pages == 2
+    assert a_vals["Agility"] == "DP: 9"
+    assert a_vals["Body"] == "FW: 9"
+    assert a_vals["Reaction"] == "SLZ: 5"
+    assert a_vals["Strength"] == "ATT: 5"
+    assert a_vals["Initiative"] == "14 + 4D6 (VR)"
+    assert a_vals["Matrix Initiative"] == "14 + 4D6 (VR)"
+    assert a_vals["Unarmed"] == "AR 8 (Aisling 9) / 2S"
+    assert a_vals["Primary Melee Weapon"] == "Drone Ramming (Man-at-Arms)"
+    assert a_vals["Primary Melee Stats"] == "DV 5P | AR 14 (Aisling 9)"
+    assert "Unarmed (Anthro Cyberlimbs STR 3) | DV 2S | AR 8 (Aisling 9)" in a_vals["Melee Weapons"]
+    assert "Drone Ramming (BOD/2) | DV 5P | AR 14 (Aisling 9)" in a_vals["Melee Weapons"]
+    assert "Scratch-Built Junk RCC (DR1, DP3/FW2, 3+10 Slots)" in a_vals["Devices/DR"]
+    progs_all = " ".join(a_vals.get(f"Programs {i}", "") for i in range(1, 5))
+    assert "Encryption" in progs_all and "CRB" not in progs_all
+    assert "Nexus Protocol" in progs_all and "000" not in progs_all
+    assert "Anthroform Cyberlimbs (STR 3)" in a_vals["Augmentations"]
+    assert "16x Narcoject" in a_vals["Gear"]
+    assert "4x Stun Grenade" in a_vals["Gear"]
+    assert "Coding Shop" in a_vals["Gear"]
+    assert "PLT:20d6" in a_vals["Notes"]
+    assert "Taz" not in a_vals["Notes"]
+    assert "Sneak" not in a_vals["Notes"]

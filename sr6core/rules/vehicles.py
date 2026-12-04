@@ -214,7 +214,12 @@ def parse_vehicle_modifications(drone_dict: Dict[str, Any], char_data: Optional[
 
     if is_home_device:
         inhabited_body = aug_body  # Home Device tuning shifted from Body to Sensor (+1 SEN)
-        inhabited_pilot = res + designer_pilot_bonus
+        focus_mods = ModifierEngine.get_focus_modifiers(char_data, "resonance") if char_data else []
+        focus_bonus = sum(fm.value for fm in focus_mods)
+        if has_designer:
+            inhabited_pilot = res + designer_pilot_bonus
+        else:
+            inhabited_pilot = res + focus_bonus
         if has_designer:
             notes_list.append("Designer Quality (+1 Pilot, 2 Noise Reduction on Home Device)")
         notes_list.append("Home Device Tuning (+1 SEN)")
@@ -1113,8 +1118,29 @@ def calculate_drone_action_pools(
     focus_mods = ModifierEngine.get_focus_modifiers(char_data, "resonance") if is_home_device else []
     focus_bonus = sum(fm.value for fm in focus_mods)
     companion_mods = ModifierEngine.get_companion_modifiers(char_data, "cracking")
-    taz_symbiosis = sum(cm.value for cm in companion_mods) if companion_mods else 4
-    taz_diagnosis = 3
+    taz_symbiosis = sum(cm.value for cm in companion_mods)
+    diag_mods = ModifierEngine.get_companion_modifiers(char_data, "piloting")
+    taz_diagnosis = sum(dm.value for dm in diag_mods)
+    comp_label = companion_mods[0].source if companion_mods else "Companion"
+
+    # Check if Sneak-Sneak TacApp / Tactical Soft is actually owned (or legacy companion fixture)
+    raw_devs = char_data.get("matrix_devices", [])
+    if isinstance(raw_devs, dict):
+        raw_devs = raw_devs.get("commlinks", [])
+    dev_accs = [
+        str(acc).lower()
+        for dev in (raw_devs if isinstance(raw_devs, list) else [])
+        if isinstance(dev, dict)
+        for acc in (dev.get("accessories") or [])
+    ]
+    prog_strs = [
+        str(p.get("name", p) if isinstance(p, dict) else p).lower()
+        for p in (char_data.get("programs", []) + char_data.get("software", []))
+    ]
+    has_sneak_soft = any("sneak-sneak" in s or "tactical soft" in s for s in dev_accs + prog_strs) or bool(
+        (char_data.get("synergies") or {}).get("companions")
+    )
+    sneak_bonus = 2 if has_sneak_soft else 0
 
     # Check for declared 'other' modifiers targeting targeting autosofts (e.g. Smartlink wireless bonus)
     targeting_other_bonus = 0
@@ -1137,49 +1163,53 @@ def calculate_drone_action_pools(
     enlighten_bonus = drone_profile["enlightened_sensor"] - drone_profile["augmented_sensor"]
 
     if mode == "inhabited_override" and is_home_device:
-        # Mode 1: Inhabited Override (Reiko Primary)
-        # Pilot replaced with Resonance + Designer Quality (+1). Because test involves Resonance, Resonance Focus (+4) applies.
+        # Mode 1: Inhabited Override
+        # Pilot replaced with Resonance + Designer Quality (+1). Resonance Focus (+4) adds to Resonance-linked tests.
         # Pilot Origins grants Control Rig R1 equivalent (+1 dice pool to all inhabited vehicle/drone tests, -1 threshold).
+        sym_seg = f" + {comp_label} Symbiosis {taz_symbiosis}" if taz_symbiosis > 0 else ""
+        diag_seg = f" + {comp_label} Diagnosis {taz_diagnosis}" if taz_diagnosis > 0 else ""
+        focus_seg = f" + Focus {focus_bonus}" if focus_bonus > 0 else ""
+        sneak_seg = f" + Tactical Soft Sneak-Sneak {sneak_bonus}" if sneak_bonus > 0 else ""
+
         piloting_pool = active_d + inhabited_pilot + focus_bonus + taz_diagnosis + pilot_origins_bonus
-        piloting_breakdown = f"Maneuvering {active_d} + Pilot/RES {inhabited_pilot} + Focus {focus_bonus} + Taz Diagnosis {taz_diagnosis}{po_str} = {piloting_pool}d6{thresh_note}"
+        piloting_breakdown = f"Maneuvering {active_d} + Pilot/RES {inhabited_pilot}{focus_seg}{diag_seg}{po_str} = {piloting_pool}d6{thresh_note}"
 
         gunnery_pool = active_d + sensor_val + taz_symbiosis + pilot_origins_bonus + targeting_other_bonus
         enlighten_g_note = f" ({gunnery_pool + enlighten_bonus}d6 with Enlighten Automaton sustained)" if (has_enlighten and is_home_device and enlighten_bonus > 0) else ""
-        gunnery_breakdown = f"Targeting {active_d} + Sensor {sensor_val} + Taz Symbiosis {taz_symbiosis}{po_str}{other_gunnery_str} = {gunnery_pool}d6{enlighten_g_note}"
+        gunnery_breakdown = f"Targeting {active_d} + Sensor {sensor_val}{sym_seg}{po_str}{other_gunnery_str} = {gunnery_pool}d6{enlighten_g_note}"
 
         evasion_pool = active_d + inhabited_pilot + focus_bonus + taz_symbiosis + pilot_origins_bonus
-        evasion_breakdown = f"Evasion {active_d} + Pilot/RES {inhabited_pilot} + Focus {focus_bonus} + Taz Symbiosis {taz_symbiosis}{po_str} = {evasion_pool}d6"
+        evasion_breakdown = f"Evasion {active_d} + Pilot/RES {inhabited_pilot}{focus_seg}{sym_seg}{po_str} = {evasion_pool}d6"
 
         perception_pool = active_d + sensor_val + taz_symbiosis + pilot_origins_bonus
         enlighten_p_note = f" ({perception_pool + enlighten_bonus}d6 with Enlighten Automaton sustained)" if (has_enlighten and is_home_device and enlighten_bonus > 0) else ""
-        perception_breakdown = f"Clearsight {active_d} + Sensor {sensor_val} + Taz Symbiosis {taz_symbiosis}{po_str} = {perception_pool}d6{enlighten_p_note}"
+        perception_breakdown = f"Clearsight {active_d} + Sensor {sensor_val}{sym_seg}{po_str} = {perception_pool}d6{enlighten_p_note}"
 
-        stealth_pool = active_d + inhabited_pilot + focus_bonus + taz_symbiosis + 2 + pilot_origins_bonus
-        stealth_breakdown = f"Stealth {active_d} + Pilot/RES {inhabited_pilot} + Focus {focus_bonus} + Taz Symbiosis {taz_symbiosis} + Tactical Soft Sneak-Sneak 2{po_str} = {stealth_pool}d6"
+        stealth_pool = active_d + inhabited_pilot + focus_bonus + taz_symbiosis + sneak_bonus + pilot_origins_bonus
+        stealth_breakdown = f"Stealth {active_d} + Pilot/RES {inhabited_pilot}{focus_seg}{sym_seg}{sneak_seg}{po_str} = {stealth_pool}d6"
 
     elif mode == "remote_ar":
         # Mode 2: Remote AR Control (AI Physical attributes mapped to ASDF)
-        # Piloting: Maneuvering (7) + Sleaze (9) + Taz Diagnosis (3) = 19d6
-        piloting_pool = active_d + active_s + taz_diagnosis
-        piloting_breakdown = f"Maneuvering {active_d} + Sleaze/REA {active_s} + Taz Diagnosis {taz_diagnosis} = {piloting_pool}d6"
+        sym_seg = f" + {comp_label} Symbiosis {taz_symbiosis}" if taz_symbiosis > 0 else ""
+        diag_seg = f" + {comp_label} Diagnosis {taz_diagnosis}" if taz_diagnosis > 0 else ""
+        sneak_seg = f" + Tactical Soft {sneak_bonus}" if sneak_bonus > 0 else ""
 
-        # Gunnery/Targeting: Targeting (7) + Sensor + Taz Symbiosis (4) + Other Modifiers
+        piloting_pool = active_d + active_s + taz_diagnosis
+        piloting_breakdown = f"Maneuvering {active_d} + Sleaze/REA {active_s}{diag_seg} = {piloting_pool}d6"
+
         gunnery_pool = active_d + sensor_val + taz_symbiosis + targeting_other_bonus
         enlighten_g_note = f" ({gunnery_pool + enlighten_bonus}d6 with Enlighten Automaton sustained)" if (has_enlighten and is_home_device and enlighten_bonus > 0) else ""
-        gunnery_breakdown = f"Targeting {active_d} + Sensor {sensor_val} + Taz Symbiosis {taz_symbiosis}{other_gunnery_str} = {gunnery_pool}d6{enlighten_g_note}"
+        gunnery_breakdown = f"Targeting {active_d} + Sensor {sensor_val}{sym_seg}{other_gunnery_str} = {gunnery_pool}d6{enlighten_g_note}"
 
-        # Evasion: Evasion (7) + Sleaze/REA (9) + Taz Symbiosis (4) = 20d6
         evasion_pool = active_d + active_s + taz_symbiosis
-        evasion_breakdown = f"Evasion {active_d} + Sleaze/REA {active_s} + Taz Symbiosis {taz_symbiosis} = {evasion_pool}d6"
+        evasion_breakdown = f"Evasion {active_d} + Sleaze/REA {active_s}{sym_seg} = {evasion_pool}d6"
 
-        # Perception: Clearsight (7) + Sensor + Taz Symbiosis (4)
         perception_pool = active_d + sensor_val + taz_symbiosis
         enlighten_p_note = f" ({perception_pool + enlighten_bonus}d6 with Enlighten Automaton sustained)" if (has_enlighten and is_home_device and enlighten_bonus > 0) else ""
-        perception_breakdown = f"Clearsight {active_d} + Sensor {sensor_val} + Taz Symbiosis {taz_symbiosis} = {perception_pool}d6{enlighten_p_note}"
+        perception_breakdown = f"Clearsight {active_d} + Sensor {sensor_val}{sym_seg} = {perception_pool}d6{enlighten_p_note}"
 
-        # Stealth: Stealth (7) + Data Proc/AGI (7) + Taz Symbiosis (4) + Sneak-Sneak (2) = 20d6
-        stealth_pool = active_d + active_d + taz_symbiosis + 2
-        stealth_breakdown = f"Stealth {active_d} + Data Proc/AGI {active_d} + Taz Symbiosis {taz_symbiosis} + Tactical Soft 2 = {stealth_pool}d6"
+        stealth_pool = active_d + active_d + taz_symbiosis + sneak_bonus
+        stealth_breakdown = f"Stealth {active_d} + Data Proc/AGI {active_d}{sym_seg}{sneak_seg} = {stealth_pool}d6"
 
     elif mode == "sprite_override":
         # Mode: Sprite Override (Level 7 Companion / Registered Sprite)
