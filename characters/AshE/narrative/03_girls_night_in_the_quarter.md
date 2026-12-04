@@ -2,6 +2,52 @@
 
 <audio controls src="audio/03_girls_night_in_the_quarter.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+::: {.callout-note icon=false}
+## 🎬 Bourbon Street Concept Reel & Keyframes
+```{=html}
+<div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; margin-bottom: 12px;">
+  <div style="flex: 0 1 320px; text-align: center;">
+    <video controls playsinline preload="metadata" style="max-width: 320px; width: 100%; border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);">
+      <source src="../media/bourbon_test_360p_scored.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div style="flex: 1 1 260px; min-width: 220px;">
+    <p style="margin-bottom: 8px;">Early scored motion study from the <em>Girls' Night in the Quarter</em> video experiments—testing Janie's Bourbon Street lamppost stand, Aisling's indigo harmonic puddle ripples, and Étaín's gold telemetry in the rain.</p>
+    <p style="margin-bottom: 0; font-size: 0.92em;"><a href="../chapters/visual_spec.html#motion-study-bourbon-street-prototype-girls-night-in-the-quarter">View full Visual Spec &amp; Motion Study →</a></p>
+  </div>
+</div>
+```
+
+<details style="margin-top: 8px;">
+<summary style="cursor: pointer; font-weight: 700;">🎞️ Storyboard Keyframes (`Shot 01–04`)</summary>
+
+::: {.grid}
+
+::: {.g-col-6 .g-col-md-3}
+![Shot 01 — Janie at the Lamppost](../images/shot01_janie_lamppost.webp){width="100%"}
+*Shot 01: Lamppost & beignets*
+:::
+
+::: {.g-col-6 .g-col-md-3}
+![Shot 02 — Aisling's Hum](../images/shot02_aisling_hum.webp){width="100%"}
+*Shot 02: Pastel-indigo harmony*
+:::
+
+::: {.g-col-6 .g-col-md-3}
+![Shot 03 — Puddle Spin](../images/shot03_puddle_spin.webp){width="100%"}
+*Shot 03: Violet AR puddle rings*
+:::
+
+::: {.g-col-6 .g-col-md-3}
+![Shot 04 — Étaín's Awe](../images/shot04_etain_awe.webp){width="100%"}
+*Shot 04: Solar-gold awe in rain*
+:::
+
+:::
+
+</details>
+:::
+
 Aisling hummed a clean, textbook scale into the creek bank, braiding pastel-indigo pathways through Uncle Indo's cedar pilings until the wood stopped shivering. A spreading blight of corrupted data, *Discidium*, was gnawing away at Foundation hosts. Their mother Reiko and Uncle Indo were on the porch gazebo hunting a cure, little Taz curled at her boots. Beside her in an auburn crown braid and slate-indigo vest, Étaín skipped another flat stone across the water for eleven-year-old Janie, steering the chatter whenever silence threatened. Across their twin thread, Aisling felt Étaín covering for the dread stiffening her shoulders.
 
 Janie stood apart from the other technomancer kids splashing down the creek, all raised in comfortable houses, none guessing what an empty cupboard or leaky ceiling felt like. Months ago, she had woken starving and alone in a flooded Lower Ninth Ward room and tried to drown herself just to stay in the weightless music before runners pulled her to an uptown group house. An oil-slick speck of Dissonance, the Matrix's sour opposite to living light, still lodged beneath her ribs. Weeks back, Aisling's clean note had brushed that scar and filled Janie's chest with curdled grease. Ever since, Aisling kept half a step of daylight between them.
