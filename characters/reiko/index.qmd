@@ -25,7 +25,7 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 * **VTT Alias:** Yuriko Star v9
 * **Metatype:** AI-Pilot AI (*Hack & Slash* p. 116)
 * **Resonance Stream:** Technoshaman (*SR6 Core* p. 190)
-* **System Status:** ONLINE // RESONANT
+* **System Status:** RETIRED // HUMAN MALICE
 :::
 
 ::: {.g-col-6 .cyber-card}

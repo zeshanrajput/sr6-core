@@ -950,8 +950,9 @@ def main():
         if args.subcommand == "list" or not args.subcommand:
             print("\n=== Configured SR6 Character Portfolios ===")
             for char in cm.list_characters():
-                status_str = "EXISTS" if char["exists"] else "MISSING"
-                print(f"- [{char['id']}] {char['name']} | Metatype: {char['metatype']} | Role: {char['role']} | Status: {status_str}")
+                portfolio_status = str(char.get("status", "active")).upper()
+                exists_str = "EXISTS" if char["exists"] else "MISSING"
+                print(f"- [{char['id']}] {char['name']} | Metatype: {char['metatype']} | Role: {char['role']} | Status: {portfolio_status} ({exists_str})")
             print()
 
         elif args.subcommand == "show":

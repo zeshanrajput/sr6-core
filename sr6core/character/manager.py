@@ -228,6 +228,7 @@ class CharacterManager:
                 "name": info.get("name"),
                 "metatype": identity.get("metatype") or cfg.get("metatype", "Unknown"),
                 "role": cfg.get("role", "N/A"),
+                "status": cfg.get("status", "active"),
                 "exists": info.get("exists", False),
                 "path": info.get("path")
             })

@@ -46,16 +46,22 @@ def test_canonical_mission_registry():
 
 
 def test_table_matchmaker():
-    # Velvet played SRM 2081-01, Reiko has not
+    # Velvet played SRM 2081-01; Reiko is retired and excluded from active-only matchmaking by default
     res_01 = match_mission("SRM 2081-01")
     assert res_01["characters"]["velvet"]["available"] is False
     assert res_01["characters"]["velvet"]["status"] == "ALREADY PLAYED"
-    assert res_01["characters"]["reiko"]["available"] is True
-    assert res_01["characters"]["reiko"]["status"] == "AVAILABLE"
+    assert "reiko" not in res_01["characters"]
+
+    # Explicit query and active_only=False still include retired characters
+    res_reiko_01 = match_mission("SRM 2081-01", char_ids=["reiko"])
+    assert res_reiko_01["characters"]["reiko"]["available"] is True
+    assert res_reiko_01["characters"]["reiko"]["status"] == "AVAILABLE"
+    res_all_01 = match_mission("SRM 2081-01", active_only=False)
+    assert "reiko" in res_all_01["characters"]
 
     # SRM 2081-14 is available for active runners
     res_14 = match_mission("2081-14")
-    assert res_14["characters"]["reiko"]["available"] is True
+    assert "reiko" not in res_14["characters"]  # Retired characters excluded by default
     assert res_14["characters"]["velvet"]["available"] is True
     assert "venn" not in res_14["characters"]  # Lab prototypes excluded by default
 

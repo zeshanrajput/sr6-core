@@ -15,7 +15,7 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 | **MAD Dalek** (`mad_dalek`) | `<LAB>` Mystic Adept Decker | **4/4 → 4/4** | **17 → 17** | **1,756** (17.56x) | **1,861** (18.61x, +105k) | Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Force 4 Sorcery Qi Focus (14d6 Spellcasting / 19d6 Drain), ¥21.6k banked toward Power Focus R3 | **PASS** (`5K`, `¥3,575`) |
 | **AshE (Étaín & Aisling)** (`AshE`) | `ACTIVE` AI-Pilot Technomancer (Twin PC + Ally Sprite) | **1/4 → 3/4** | **8 → 15** | **2,124** (21.24x) | **2,434** (24.34x, +310k) | Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY | **PASS** (`2K`, `¥3,210`) |
 | **Velvet** (`velvet`) | `ACTIVE` Mystic Adept Face / Shaman | **2/4 → 2/4** | **13 → 13** | **1,653** (16.53x) | **1,698** (16.98x, +45k) | Baseline +28 Karma / +30,000¥ advancement projection | **PASS** (`0K`, `¥4,025`) |
-| **Yuriko Star** (`reiko`) | `ACTIVE` Technoshaman AI / Hacker | **2/4 → 2/4** | **10 → 10** | **1,371** (13.71x) | **1,485** (14.85x, +114k) | Baseline +28 Karma / +30,000¥ advancement projection | **FAIL** (`11K`, `¥90,000`) |
+| **Yuriko Star** (`reiko`) | `RETIRED` Technoshaman AI / Hacker | **2/4 → 2/4** | **10 → 10** | **1,371** (13.71x) | **1,485** (14.85x, +114k) | Baseline +28 Karma / +30,000¥ advancement projection | **FAIL** (`11K`, `¥90,000`) |
 
 ---
 
