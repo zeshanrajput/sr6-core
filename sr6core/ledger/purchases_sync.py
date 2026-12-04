@@ -14,14 +14,13 @@ from sr6core.character.manager import CharacterManager
 class PurchasesSyncEngine:
     @staticmethod
     def clean_item_text(line: str) -> str:
-        """Strips markdown asterisks, whitespace, backticks, and Quarto `{python} ...` code from line."""
+        """Strips markdown asterisks, whitespace, backtick delimiters, and Quarto `{python} ...` code from line."""
         # Strip inline backtick code containing python or inc expressions
         cleaned = re.sub(r'`\s*\{?python[^\`]*\}?\s*`', '', line)
         cleaned = re.sub(r'\{python[^\}]*\}', '', cleaned)
         cleaned = re.sub(r'`\s*inc(_many)?[^\`]*`', '', cleaned)
-        cleaned = re.sub(r'`[^`]*`', '', cleaned)
         cleaned = re.sub(r'inc(_many)?\([^\)]*\)', '', cleaned)
-        # Strip any remaining backticks
+        # Strip remaining backtick delimiters while preserving the text inside
         cleaned = re.sub(r'`+', '', cleaned)
         # Strip bold/italic markdown
         cleaned = re.sub(r'\*+', '', cleaned)
@@ -54,6 +53,7 @@ class PurchasesSyncEngine:
         current_drone = None
         current_sub_category = None
         current_sin = None
+        in_lifestyle = False
 
         drone_mods: Dict[str, List[str]] = {}
         drone_quantities: Dict[str, int] = {}
@@ -61,11 +61,12 @@ class PurchasesSyncEngine:
         programs: List[str] = []
         commlink_apps: List[str] = []
         activesofts: List[Dict[str, Any]] = []
-        gear_items: List[str] = []
+        gear_items: List[Any] = []
         matrix_devices: List[Dict[str, Any]] = []
         current_device = None
         sins: List[Dict[str, Any]] = []
         licenses: List[Dict[str, Any]] = []
+        lifestyles: List[Dict[str, Any]] = []
         qualities: List[Dict[str, Any]] = []
         combat_items: List[str] = []
 
@@ -86,17 +87,24 @@ class PurchasesSyncEngine:
                 header = stripped.replace('### ', '').strip().lower()
                 if 'vehicle' in header or 'drone' in header:
                     current_section = 'vehicles'
-                elif 'matrix' in header or 'software' in header:
+                elif 'rcc' in header or 'data structure' in header or 'workshop' in header:
+                    current_section = 'rcc_and_workshops'
+                elif 'autosoft' in header:
+                    current_section = 'autosofts_sec'
+                elif any(k in header for k in ('matrix', 'software', 'datasoft', 'cyberprogram', 'program')):
                     current_section = 'matrix'
                 elif 'combat' in header:
                     current_section = 'combat'
-                elif 'sin' in header or 'license' in header:
+                elif any(k in header for k in ('sin', 'license', 'identity', 'lifestyle')):
                     current_section = 'sins'
+                elif any(k in header for k in ('supplies', 'gear', 'electronics')):
+                    current_section = 'supplies'
                 else:
                     current_section = header
                 current_drone = None
                 current_sub_category = None
                 current_sin = None
+                in_lifestyle = False
                 continue
 
             # In Vehicles & Drones section
@@ -134,10 +142,57 @@ class PurchasesSyncEngine:
                         drone_mods[current_drone].append(norm_mod)
 
             # In Matrix & Software section
+            elif current_section == 'rcc_and_workshops':
+                if raw_line.startswith('* ') or (raw_line.startswith('- ') and not raw_line.startswith('  -')):
+                    item_text = cls.clean_item_text(stripped)
+                    if not item_text:
+                        continue
+                    # Keep item label before ':' if followed by price/book note
+                    label = item_text.split(':', 1)[0].strip() if ':' in item_text else item_text
+                    if 'rcc' in label.lower():
+                        is_junk = 'scratch-built junk' in label.lower()
+                        m_rat = re.search(r'(?:Rating|R|Device Rating)\s*(\d+)', item_text, re.IGNORECASE)
+                        dev_rat = 1 if is_junk else (int(m_rat.group(1)) if m_rat else 1)
+                        dev_entry = {
+                            "name": label,
+                            "device_type": "RCC",
+                            "rating": dev_rat,
+                            "device_rating": dev_rat,
+                            "qty": 1,
+                            "accessories": [],
+                        }
+                        if is_junk:
+                            dev_entry["data_processing"] = 3
+                            dev_entry["firewall"] = 2
+                        matrix_devices.append(dev_entry)
+                        current_device = dev_entry
+                    else:
+                        m_qty = re.search(r'[×x]\s*(\d+)', label, re.IGNORECASE)
+                        qty_val = int(m_qty.group(1)) if m_qty else 1
+                        clean_label = re.sub(r'\s*\([×x]\s*\d+\)\s*', '', label, flags=re.IGNORECASE).strip()
+                        clean_label = re.sub(r'\s+[×x]\s*\d+\b', '', clean_label, flags=re.IGNORECASE).strip()
+                        m_rtg = re.search(r'(?:Rating|R)\s*(\d+)', clean_label, re.IGNORECASE)
+                        g_entry: Dict[str, Any] = {"name": clean_label, "qty": qty_val}
+                        if m_rtg:
+                            g_entry["rating"] = int(m_rtg.group(1))
+                        gear_items.append(g_entry)
+
+            elif current_section == 'autosofts_sec':
+                if raw_line.startswith('  *') or raw_line.startswith('    *') or raw_line.startswith('  -'):
+                    item_name = cls.clean_item_text(stripped)
+                    if item_name and item_name not in autosofts:
+                        autosofts.append(item_name)
+
             elif current_section == 'matrix':
                 if (raw_line.startswith('* ') or raw_line.startswith('- ')) and not raw_line.startswith('  '):
                     low_stripped = stripped.lower()
-                    if 'autosoft' in low_stripped:
+                    if 'datasoft' in low_stripped or 'linguasoft' in low_stripped:
+                        current_sub_category = 'datasofts'
+                        current_device = None
+                    elif 'cyberprogram' in low_stripped:
+                        current_sub_category = 'cyberprograms'
+                        current_device = None
+                    elif 'autosoft' in low_stripped:
                         current_sub_category = 'autosofts'
                         current_device = None
                     elif 'program' in low_stripped:
@@ -184,6 +239,33 @@ class PurchasesSyncEngine:
                         item_name = cls.clean_item_text(stripped)
                         if item_name and item_name not in programs:
                             programs.append(item_name)
+                    elif current_sub_category == 'datasofts':
+                        item_text = cls.clean_item_text(stripped)
+                        label = re.sub(r'\s*\([^)]*¥[^)]*\)', '', item_text).strip()
+                        label = re.sub(r'\s+\d[\d,]*¥.*$', '', label).strip()
+                        if 'personal assistant' in label.lower():
+                            if label not in commlink_apps:
+                                commlink_apps.append(label)
+                        elif 'soft language' in item_text.lower():
+                            pass  # Already tracked as Linguasoft in knowledge_skills
+                        elif label:
+                            gear_items.append({"name": label, "qty": 1})
+                    elif current_sub_category == 'cyberprograms':
+                        item_text = cls.clean_item_text(stripped)
+                        # Formats: "Basic (240¥): Baby Monitor, Emulator, Signal Scrubber, Toolbox"
+                        # or "Rigger (250¥): Encryption (CRB, p. 198 — +1 Firewall)"
+                        # or "Specialty (1,500¥): Nexus Protocol (1,000¥), P-Ice Spines (500¥), MeFeed (0¥)"
+                        if re.match(r'^(Basic|Hacking|Rigger|Specialty)\b', item_text, re.IGNORECASE) and ':' in item_text:
+                            rhs = re.sub(r'\s*\([^)]*\)', '', item_text.split(':', 1)[1])
+                            for part in rhs.split(','):
+                                p_clean = part.strip()
+                                if p_clean and p_clean not in programs:
+                                    programs.append(p_clean)
+                        else:
+                            lhs = item_text.split(':', 1)[0] if ':' in item_text else item_text
+                            p_clean = re.sub(r'\s*\([^)]*\)', '', lhs).strip()
+                            if p_clean and p_clean not in programs:
+                                programs.append(p_clean)
                     elif current_sub_category == 'commlink_apps':
                         item_name = cls.clean_item_text(stripped)
                         if item_name and item_name not in commlink_apps:
@@ -204,13 +286,46 @@ class PurchasesSyncEngine:
                 if not item_cleaned:
                     continue
 
-                # Parse rating if present e.g. "Yuriko Star (R6)" -> rating: 6
-                rating_match = re.search(r'\((?:R|Rating\s*)(\d+)\)', item_cleaned, re.IGNORECASE)
+                if 'lifestyle' in item_cleaned.lower():
+                    life_head = item_cleaned.split(':', 1)[0].strip() if ':' in item_cleaned else item_cleaned
+                    life_name = re.sub(r'\s*\([^)]*\)', '', life_head).strip()
+                    comfort = "Low" if "low" in life_name.lower() else ("Middle" if "middle" in life_name.lower() else "Standard")
+                    lifestyles.append({"name": life_name, "comfort": comfort})
+                    in_lifestyle = True
+                    continue
+
+                if in_lifestyle and (raw_line.startswith('  *') or raw_line.startswith('    *') or raw_line.startswith('  -')):
+                    if lifestyles:
+                        lifestyles[-1]["notes"] = item_cleaned
+                    continue
+
+                if 'fake license' in item_cleaned.lower() or 'licenses' in item_cleaned.lower():
+                    in_lifestyle = False
+                    # e.g. "3× Fake Licenses (Rating 4 — Drone Ops, Software, Bodyguard): (2,400¥)"
+                    m_lic = re.search(r'\((?:R|Rating\s*)(\d+)\s*[—\-–:]\s*([^)]+)\)', item_cleaned, re.IGNORECASE)
+                    if m_lic:
+                        lic_rtg = int(m_lic.group(1))
+                        for raw_l in m_lic.group(2).split(','):
+                            ln = raw_l.strip()
+                            if ln:
+                                if 'license' not in ln.lower():
+                                    ln = f"{ln} License"
+                                licenses.append({
+                                    "name": ln,
+                                    "rating": lic_rtg,
+                                    "sin": current_sin or "Primary Fake SIN",
+                                })
+                        continue
+
+                # Parse rating if present e.g. "Yuriko Star (R6)" or "Primary Fake SIN (Rating 4): (10,000¥)"
+                sin_text = re.sub(r':\s*\([^)]*¥[^)]*\)\s*$', '', item_cleaned).strip()
+                rating_match = re.search(r'\((?:R|Rating\s*)(\d+)\)', sin_text, re.IGNORECASE)
                 rating_val = int(rating_match.group(1)) if rating_match else 1
-                name_clean = re.sub(r'\s*\((?:R|Rating\s*)\d+\)', '', item_cleaned, flags=re.IGNORECASE).strip()
+                name_clean = re.sub(r'\s*\((?:R|Rating\s*)\d+\)', '', sin_text, flags=re.IGNORECASE).strip()
 
                 if raw_line.startswith('* ') or (raw_line.startswith('- ') and not raw_line.startswith('  -')):
                     # Top-level SIN
+                    in_lifestyle = False
                     current_sin = name_clean
                     sins.append({
                         "name": name_clean,
@@ -223,6 +338,18 @@ class PurchasesSyncEngine:
                         "rating": rating_val,
                         "sin": current_sin or "Primary SIN"
                     })
+
+            elif current_section == 'supplies':
+                if raw_line.startswith('* ') or (raw_line.startswith('- ') and not raw_line.startswith('  -')):
+                    item_cleaned = cls.clean_item_text(stripped)
+                    if not item_cleaned:
+                        continue
+                    head_part = re.sub(r'\s*\([^)]*\)', '', item_cleaned).strip()
+                    m_qty = re.search(r'[×x]\s*(\d+)\b', head_part, re.IGNORECASE)
+                    qty_val = int(m_qty.group(1)) if m_qty else 1
+                    item_name = re.sub(r'\s*[×x]\s*\d+\b', '', head_part, flags=re.IGNORECASE).strip()
+                    if item_name:
+                        gear_items.append({"name": item_name, "qty": qty_val})
 
             # In Activesoft entries
             if 'activesoft' in stripped.lower() and ('* **' in raw_line or '- **' in raw_line or current_section == 'activesofts'):
@@ -312,6 +439,7 @@ class PurchasesSyncEngine:
             "matrix_devices": matrix_devices,
             "sins": sins,
             "licenses": licenses,
+            "lifestyles": lifestyles,
             "qualities": qualities,
             "combat_items": combat_items,
             "specializations": locals().get("specializations", []),

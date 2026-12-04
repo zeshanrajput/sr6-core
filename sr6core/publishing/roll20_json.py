@@ -1845,7 +1845,7 @@ def build_roll20_payload(
         _base_f = _parse_int(attrs_block.get("body"), 3)
         _cf_blob = " ".join(str(cf.get("name", cf)).lower() for cf in (char_data.get("complex_forms") or []))
         _prog_blob = " ".join(
-            str(p.get("name", p)).lower()
+            str(p.get("name", p) if isinstance(p, dict) else p).lower()
             for p in ((char_data.get("programs") or []) + extra_purchases.get("programs", []))
         )
         _focus_r = next(

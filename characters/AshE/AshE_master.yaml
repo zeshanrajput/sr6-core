@@ -165,6 +165,11 @@ drones:
   armor: 8
   pilot: 2
   sensor: 2
+  stock_equipment:
+  - Anthroform Cyberlimbs (STR 3)
+  - Right-Arm Standard Weapon Mount
+  - Fine Manipulation Hands
+  - Reinforced Endo-Frame & Armored Kevlar Plates
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -175,17 +180,99 @@ drones:
   armor: 8
   pilot: 2
   sensor: 2
+  stock_equipment:
+  - Anthroform Cyberlimbs (STR 3)
+  - Right-Arm Standard Weapon Mount
+  - Fine Manipulation Hands
+  - Reinforced Endo-Frame & Armored Kevlar Plates
 weapons: []
 armors: []
 matrix_devices:
 - name: Scratch-Built Junk RCC
-  ref: scratch_built_junk
-gear: []
+  device_type: RCC
+  rating: 1
+  device_rating: 1
+  qty: 1
+  accessories:
+  - Personal Assistant (R6)
+  data_processing: 3
+  firewall: 2
+programs:
+- Baby Monitor
+- Emulator
+- Signal Scrubber
+- Toolbox
+- Armor
+- Directional Shield
+- Fork
+- Hitchhiker
+- Overclock
+- Encryption
+- Nexus Protocol
+- P-Ice Spines
+- MeFeed
+lifestyles:
+- name: Low Lifestyle
+  comfort: Low
+  notes: Anchored to ~ (Kernel Panic sanctuary node) and Seattle hardware bay.
+gear:
+- name: Resonance Focus (Rating 4) Data Structure Hardware
+  qty: 1
+  rating: 4
+- name: Engineering [Industrial Mechanic] Shop & Toolkit
+  qty: 1
+- name: Coding Shop
+  qty: 1
+- name: Hardware / Electronic Parts & Software Tags
+  qty: 10
+- name: Mapsoft (Seattle & New Orleans)
+  qty: 1
+- name: Shopsoft (Drones, Weapons, Cyberware)
+  qty: 1
+- name: Narcoject
+  qty: 16
+- name: Stun Grenade
+  qty: 4
+- name: Clearsight (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Evasion (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Maneuvering [Shiawase Man-at-Arms] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Stealth [Shiawase Man-at-Arms] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Targeting [Close Combat / Handheld] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Soft Engineering [Industrial Mechanic] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
 cyberware: []
 activesofts: []
 sprite_powers: []
-sins: []
-licenses: []
+sins:
+- name: Primary Fake SIN
+  rating: 4
+licenses:
+- name: Drone Ops License
+  rating: 4
+  sin: Primary Fake SIN
+- name: Software License
+  rating: 4
+  sin: Primary Fake SIN
+- name: Bodyguard License
+  rating: 4
+  sin: Primary Fake SIN
 living_persona:
   asdf_bonuses:
     attack: 1
@@ -201,7 +288,7 @@ synergies:
     asdf_bonuses:
       attack: 4
       sleaze: 4
-      data_processing: 4
+      data_processing: 2
       firewall: 4
 exceptions:
 - id: hooder_karma_funding

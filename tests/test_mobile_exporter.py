@@ -119,13 +119,13 @@ def test_mobile_json_export_reiko():
     stun_cestas = [w for w in res["weapons"] if "stun" in w["name"].lower()]
     assert len(stun_cestas) == 0
 
-    # Verify Reiko's VR Hot-Sim Initiative with Overclocking Echo (+1 Score, +1d6 Dice -> 4d6)
+    # Verify Reiko's VR Hot-Sim Initiative with Overclocking Echo (+1d6 Dice -> 4d6)
     init = res.get("initiative")
     assert init is not None
     assert init["default_mode"] == "vr_hotsim"
     assert "vr_hotsim" in init["modes"]
     hotsim = init["modes"]["vr_hotsim"]
-    assert hotsim["score"] == 10  # DP (7) + INT (2) + Overclock (1)
+    assert hotsim["score"] == 9   # DP (7) + INT (2)
     assert hotsim["dice"] == 4   # 3d6 Hot-Sim + 1d6 Overclocking
     assert len(res["gear_items"]) > 0
 

@@ -175,10 +175,10 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
 
     if is_ai:
         # AI Metatypes have Matrix Attributes (Attack, Sleaze, Data Processing, Firewall) instead of Physical Attributes
-        base_att = 3
-        base_slz = 5
-        base_dp = 3
-        base_fw = 5
+        base_att = str_val
+        base_slz = rea
+        base_dp = agi
+        base_fw = bod
 
         att_val = asdf.get("attack", 7)
         slz_val = asdf.get("sleaze", 9)
@@ -972,6 +972,7 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             "sensor_str": aug_profile.get("sensor_str", str(aug_profile.get("augmented_sensor", sen))),
             "seats": seats,
             "modifications": mods,
+            "stock_equipment": item.get("stock_equipment", []),
             "profile_notes": aug_profile.get("notes", []),
             "mobility_str": aug_profile.get("mobility_str", ""),
             "rigged_pools": formatted_pools,
@@ -1101,17 +1102,22 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
     }
 
     if is_ai:
-        # Reiko: Technoshaman Living Persona VR Hot-Sim with Overclocking Echo (+1 Score, +1d6 Dice)
-        overclock_score = 1
-        overclock_dice = 1
-        hotsim_score = dp_val + int_val + overclock_score
+        # Living Persona VR Hot-Sim: DP + INT + 3D6 base, plus +1D6 from Overclocking Echo (SR6 Core p. 195)
+        echo_names = [
+            str(e.get("name", e)).lower()
+            for e in (char_data.get("meta_echoes", []) + char_data.get("echoes", []))
+        ]
+        has_overclock = any("overclock" in e for e in echo_names)
+        overclock_dice = 1 if has_overclock else 0
+        hotsim_score = dp_val + int_val
         hotsim_dice = 3 + overclock_dice
+        overclock_note = " + 1d6 Overclocking" if has_overclock else ""
         compiled_initiative["modes"]["vr_hotsim"] = {
             "name": "VR Hot-Sim",
             "score": hotsim_score,
             "dice": hotsim_dice,
             "dice_str": f"{hotsim_dice}d6",
-            "breakdown": f"DP ({dp_val}) + INT ({int_val}) + Overclocking Echo (+{overclock_score}) = {hotsim_score} + {hotsim_dice}d6 (3d6 Hot-Sim + 1d6 Echo)"
+            "breakdown": f"DP ({dp_val}) + INT ({int_val}) = {hotsim_score} + {hotsim_dice}d6 (3d6 Hot-Sim{overclock_note})"
         }
     elif is_velvet:
         # Velvet: Physical Initiative (Reaction + Intuition + 1d6), modified via Increase Reflexes spell
@@ -1169,12 +1175,15 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             d_rtg = d.get("device_rating", d.get("rating", 3))
             d_dp = d.get("data_processing", 2)
             d_fw = d.get("firewall", 2)
+            d_type = d.get("device_type", "RCC" if "rcc" in str(d_name).lower() else "Commlink")
             d_accs = d.get("accessories", [])
             d_notes = d.get("notes", "")
             d_qty = d.get("qty", 1)
             compiled_matrix_devices.append({
                 "name": d_name,
+                "device_type": d_type,
                 "rating": d_rtg,
+                "device_rating": d_rtg,
                 "data_processing": d_dp,
                 "firewall": d_fw,
                 "qty": d_qty,

@@ -261,20 +261,67 @@ def compile_character(char_id: str) -> Dict[str, Any]:
     living_persona = dict(existing_char.get("living_persona", {}))
     synergies = dict(existing_char.get("synergies", {}))
     if "ai" in str(identity.get("metatype", "")).lower() and attributes.get("resonance", 0) > 0:
-        # Digital Intelligence / Pilot AI point-buy base ASDF (3/5/3/5) + +4 Augmented Cap = 7/9/7/9
+        base_att = int(attributes.get("strength", 3))
+        base_slz = int(attributes.get("reaction", 5))
+        base_dp = int(attributes.get("agility", 3))
+        base_fw = int(attributes.get("body", 5))
         living_persona["asdf_bonuses"] = {
-            "attack": int(attributes.get("strength", 3)),
-            "sleaze": int(attributes.get("reaction", 5)),
-            "data_processing": int(attributes.get("agility", 3)),
-            "firewall": int(attributes.get("body", 5)),
+            "attack": base_att,
+            "sleaze": base_slz,
+            "data_processing": base_dp,
+            "firewall": base_fw,
         }
+
+        cf_names = {
+            str(cf.get("name", "")).lower()
+            for cf in totals.get("Complex_Forms", [])
+            if isinstance(cf, dict)
+        }
+        echo_names = {
+            str(e.get("name", e)).lower()
+            for e in totals.get("Echoes", [])
+        }
+        raw_progs = (
+            list(purchases_data.get("programs", []))
+            + list(existing_char.get("programs", []))
+            + list(existing_char.get("software", []))
+        )
+        prog_names = {
+            str(p.get("name", p) if isinstance(p, dict) else p).lower()
+            for p in raw_progs
+        }
+        has_infusion = any("infusion" in n for n in cf_names)
+        has_symbiosis = any("sprite symbiosis" in n for n in echo_names) or bool(synergies.get("companions"))
+
+        if has_infusion or has_symbiosis:
+            tuning_bonuses = {"attack": 4, "sleaze": 4, "data_processing": 4, "firewall": 4}
+        else:
+            tuning_bonuses = {"attack": 0, "sleaze": 0, "data_processing": 0, "firewall": 0}
+            if any("attack attribution" in n for n in cf_names):
+                tuning_bonuses["attack"] = min(4, max(0, 4 - base_att))
+            if any("sleaze attribution" in n for n in cf_names):
+                tuning_bonuses["sleaze"] = min(4, max(0, 4 - base_slz))
+            if any("toolbox" in n for n in prog_names):
+                tuning_bonuses["data_processing"] = min(4, tuning_bonuses["data_processing"] + 1)
+            if any("encryption" in n for n in prog_names):
+                tuning_bonuses["firewall"] = min(4, tuning_bonuses["firewall"] + 1)
+
+            rem_res = int(attributes.get("resonance", 0))
+            # Prioritize Firewall up to +4 cap, then distribute remaining Resonance points round-robin.
+            fw_add = min(rem_res, 4 - tuning_bonuses["firewall"])
+            tuning_bonuses["firewall"] += fw_add
+            rem_res -= fw_add
+            order = ("attack", "sleaze", "data_processing", "firewall")
+            while rem_res > 0 and any(tuning_bonuses[k] < 4 for k in order):
+                for k in order:
+                    if rem_res <= 0:
+                        break
+                    if tuning_bonuses[k] < 4:
+                        tuning_bonuses[k] += 1
+                        rem_res -= 1
+
         synergies["living_persona_network_tuning"] = {
-            "asdf_bonuses": {
-                "attack": 4,
-                "sleaze": 4,
-                "data_processing": 4,
-                "firewall": 4,
-            }
+            "asdf_bonuses": tuning_bonuses
         }
 
     drones_list = existing_char.get("drones", [])
@@ -313,6 +360,60 @@ def compile_character(char_id: str) -> Dict[str, Any]:
             },
         ]
 
+    for d in drones_list:
+        if isinstance(d, dict) and ("man-at-arms" in str(d.get("name", "")).lower() or "man_at_arms" in str(d.get("ref", "")).lower()):
+            if not d.get("modifications") and not d.get("stock_equipment"):
+                d["stock_equipment"] = [
+                    "Anthroform Cyberlimbs (STR 3)",
+                    "Right-Arm Standard Weapon Mount",
+                    "Fine Manipulation Hands",
+                    "Reinforced Endo-Frame & Armored Kevlar Plates",
+                ]
+
+    matrix_devices = purchases_data.get("matrix_devices") or existing_char.get("matrix_devices", [])
+    for md in matrix_devices:
+        if isinstance(md, dict) and "scratch-built junk" in str(md.get("name", "")).lower():
+            md.setdefault("device_type", "RCC")
+            md["rating"] = 1
+            md["device_rating"] = 1
+            md["data_processing"] = 3
+            md["firewall"] = 2
+
+    compiled_gear = list(existing_char.get("gear", []))
+    seen_gear = {
+        (g.get("name", "") if isinstance(g, dict) else str(g)).strip().lower()
+        for g in compiled_gear
+    }
+    if not compiled_gear:
+        for g in purchases_data.get("gear", []):
+            g_name = g.get("name", "") if isinstance(g, dict) else str(g)
+            if g_name.strip().lower() not in seen_gear:
+                compiled_gear.append(g if isinstance(g, dict) else {"name": g_name, "qty": 1})
+                seen_gear.add(g_name.strip().lower())
+        for a in purchases_data.get("autosofts", []):
+            a_name = a.get("name", "") if isinstance(a, dict) else str(a)
+            if a_name.strip().lower() not in seen_gear:
+                m_rtg = re.search(r'\bR(\d+)\b', a_name, re.IGNORECASE)
+                a_entry: Dict[str, Any] = {
+                    "name": a_name,
+                    "qty": 1,
+                    "category": "Autosoft",
+                }
+                if m_rtg:
+                    a_entry["rating"] = int(m_rtg.group(1))
+                compiled_gear.append(a_entry)
+                seen_gear.add(a_name.strip().lower())
+    if char_id == "velvet" and not compiled_gear:
+        compiled_gear = [
+            {"name": "Nanopaste Disguise Kit", "qty": 1},
+            {"name": "Nanocosmetics Kit", "qty": 1},
+            {"name": "Savior Medkit (Rating 6)", "qty": 1, "rating": 6},
+            {"name": "Contacts (Rating 3 w/ Flare Comp, Image Link, Thermo)", "rating": 3}
+        ]
+
+    compiled_programs = purchases_data.get("programs") or existing_char.get("programs", [])
+    compiled_lifestyles = purchases_data.get("lifestyles") or existing_char.get("lifestyles", [])
+
     # 5. Build master structure
     compiled: Dict[str, Any] = {
         "identity": identity,
@@ -333,13 +434,10 @@ def compile_character(char_id: str) -> Dict[str, Any]:
         "drones": drones_list,
         "weapons": existing_char.get("weapons", []),
         "armors": existing_char.get("armors", []),
-        "matrix_devices": purchases_data.get("matrix_devices") or existing_char.get("matrix_devices", []),
-        "gear": existing_char.get("gear", []) or [
-            {"name": "Nanopaste Disguise Kit", "qty": 1},
-            {"name": "Nanocosmetics Kit", "qty": 1},
-            {"name": "Savior Medkit (Rating 6)", "qty": 1, "rating": 6},
-            {"name": "Contacts (Rating 3 w/ Flare Comp, Image Link, Thermo)", "rating": 3}
-        ] if char_id == "velvet" else existing_char.get("gear", []),
+        "matrix_devices": matrix_devices,
+        "programs": compiled_programs,
+        "lifestyles": compiled_lifestyles,
+        "gear": compiled_gear,
         "cyberware": existing_char.get("cyberware", []),
         "activesofts": purchases_data.get("activesofts") or existing_char.get("activesofts", []),
         "sprite_powers": totals.get("Sprite_Powers", []) or existing_char.get("sprite_powers", []),
@@ -366,6 +464,10 @@ def compile_character(char_id: str) -> Dict[str, Any]:
         compiled.pop("meta_echoes", None)
     if not compiled.get("monad_abilities"):
         compiled.pop("monad_abilities", None)
+    if not compiled.get("programs"):
+        compiled.pop("programs", None)
+    if not compiled.get("lifestyles"):
+        compiled.pop("lifestyles", None)
 
     return compiled
 

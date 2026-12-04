@@ -821,11 +821,17 @@ class ModifierEngine:
         dp_val = asdf.get("data_processing", 7)
         # Personal Assistant Commlink App: rolls Rating x 2 (R6 -> 12 dice) and buys 3 hits for Full Matrix Defense
         pa_bonus = 3
-        focus_bonus = 4 if res > 0 else 0
-        sub_grade = int(identity.get("submersion", 0))
+        focus_mods = cls.get_focus_modifiers(char_data, "resonance")
+        focus_bonus = sum(fm.value for fm in focus_mods)
+        echo_names = [
+            str(e.get("name", e)).lower()
+            for e in (char_data.get("meta_echoes", []) + char_data.get("echoes", []))
+        ]
+        has_syntax_error = any("syntax error" in e for e in echo_names)
+        sub_grade = int(identity.get("submersion", 0)) if has_syntax_error else 0
 
         # Standard Matrix Defense (vs. ALL Matrix Actions, Complex Forms & Sprite Powers):
-        # Syntax Error (+Submersion Grade via Minor Anytime Action when aware, H&S p. 69) applies on any Matrix Defense test.
+        # Syntax Error (+Submersion Grade via Minor Anytime Action when aware, H&S p. 69) applies if Echo is owned.
         unaware_pool = res + fw + focus_bonus
         standard_pool = unaware_pool + sub_grade
         # Full Matrix Defense, Personal Assistant R6 (+3 Bought Hits), and Directional Shield (+DP)
@@ -833,8 +839,10 @@ class ModifierEngine:
         cybercombat_passive_pool = standard_pool + pa_bonus
         all_in_pool = cybercombat_passive_pool + dp_val
         effective_hits = all_in_pool // 4
+        syntax_seg = f" + Syntax Error {sub_grade}" if sub_grade > 0 else ""
+        syntax_title = f" (w/ Syntax Error +{sub_grade})" if sub_grade > 0 else ""
         breakdown = (
-            f"All Matrix Defenses (w/ Syntax Error +{sub_grade}): RES {res} + FW {fw} + Focus {focus_bonus} + Syntax Error {sub_grade} = {standard_pool}d6 ({standard_pool // 4} Hits; {unaware_pool}d6 unaware) | "
+            f"All Matrix Defenses{syntax_title}: RES {res} + FW {fw} + Focus {focus_bonus}{syntax_seg} = {standard_pool}d6 ({standard_pool // 4} Hits; {unaware_pool}d6 unaware) | "
             f"Full Matrix Defense (vs. Cybercombat & Resonance Spike only, SRMG p. 32): +{pa_bonus} PA R6 (+{dp_val} Directional Shield DP) = {all_in_pool}d6 ({effective_hits} Hits)"
         )
         return {
@@ -872,7 +880,17 @@ class ModifierEngine:
             dp = asdf.get("data_processing", 9)
             return f"{rea + int_val} + 3D6 (AR) / {dp + int_val} + 3D6 (Hot-Sim VR)"
 
-        return "10 + 4D6 (Hot-Sim VR / Overclock)"
+        asdf = cls.get_living_persona_asdf(char_data)
+        dp = int(asdf.get("data_processing", attrs.get("agility", 3)))
+        int_val = int(attrs.get("intuition", 2))
+        echo_names = [
+            str(e.get("name", e)).lower()
+            for e in (char_data.get("meta_echoes", []) + char_data.get("echoes", []))
+        ]
+        has_overclock = any("overclock" in e for e in echo_names)
+        dice = 4 if has_overclock else 3
+        sfx = "Hot-Sim VR / Overclock" if has_overclock else "Hot-Sim VR"
+        return f"{dp + int_val} + {dice}D6 ({sfx})"
 
     @classmethod
     def get_matrix_action_pools(cls, char_data: Dict[str, Any]) -> Dict[str, PoolOptimization]:
