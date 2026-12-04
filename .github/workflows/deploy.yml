@@ -66,11 +66,8 @@ jobs:
               velvet_*) cp "$f" "characters/velvet/narrative/audio/${fname#velvet_}" ;;
               venn_*)   cp "$f" "characters/lab/venn/narrative/audio/${fname#venn_}" ;;
               ashe_*|AshE_*) cp "$f" "characters/AshE/narrative/audio/${fname#*_}" ;;
-              *)
-                for c in reiko velvet lab/venn AshE; do
-                  [ -d "characters/$c/narrative/audio" ] && cp "$f" "characters/$c/narrative/audio/" 2>/dev/null || true
-                done
-                ;;
+              # Unprefixed .mp3 files remain in audio_downloads/ and are copied ONLY to the
+              # referencing character's narrative/audio/ by scripts/align_audio_assets.py.
             esac
           done
           uv run python scripts/align_audio_assets.py

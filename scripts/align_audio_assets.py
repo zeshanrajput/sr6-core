@@ -77,9 +77,13 @@ def align_audio_assets(repo_root: Path = None) -> int:
                                 audio_downloads_dir / dot_name,
                                 audio_downloads_dir / f"{char_id}_{decoded_name}",
                                 audio_downloads_dir / f"{char_id}_{dot_name}",
+                                audio_downloads_dir / f"{char_id.lower()}_{decoded_name}",
+                                audio_downloads_dir / f"{char_id.lower()}_{dot_name}",
                                 audio_dir / dot_name,
                                 audio_dir / f"{char_id}_{decoded_name}",
                                 audio_dir / f"{char_id}_{dot_name}",
+                                audio_dir / f"{char_id.lower()}_{decoded_name}",
+                                audio_dir / f"{char_id.lower()}_{dot_name}",
                             ]
 
                             resolved = False
