@@ -8,12 +8,12 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 2
-  lifetime_karma: 2
-  nuyen: 3410
-  lifetime_nuyen: 3410
-  heat: 0
-  submersion: 2
+  karma: 1
+  lifetime_karma: 11
+  nuyen: 1950
+  lifetime_nuyen: 10650
+  heat: 1
+  submersion: 3
 attributes:
   body: 5
   agility: 7
@@ -102,13 +102,14 @@ complex_forms:
   duration: Immediate
   target: Device/Persona/IC
   notes: Cracking + RES vs. WIL + FW; each net hit deals 1 unresisted Matrix damage.
-- name: Enlighten Automaton
-  ref: enlighten_automaton
+- name: Enhance Autosofts
+  ref: enhance_autosofts
   fading: Hits
   duration: Sustained
   target: Device
-  notes: Raises Pilot or Sensor up to 2x stock rating (1:1 per hit); scales with every
-    rank of Enhanced Sensors.
+  notes: Target a device capable of running an autosoft (Electronics + RES); for every
+    2 hits, add +1 bonus die to any test using an autosoft running on the device while
+    sustained (Hack & Slash p. 64).
 meta_echoes: &id001
 - name: 'Resonance Power: Override'
   ref: resonance_power:_override
@@ -116,6 +117,9 @@ meta_echoes: &id001
 - name: Overclocking
   ref: overclocking
   notes: ''
+- name: New Sprite Type
+  ref: new_sprite_type
+  grade: 3
 echoes: *id001
 knowledge_skills:
 - name: Mindspeech
@@ -144,16 +148,99 @@ knowledge_skills:
   rating: null
   notes: Reiko's thesis on Dissonance theory and containment
 contacts:
-- name: River People
-  connection: 7
-  loyalty: 8
-  role: NOLA MUG / Technomancer Network
-- name: Reiko Takahashi
-  connection: 5
-  loyalty: 4
-  role: EI Mentor & Mother
-reputation: {}
-total_reputation: 0
+  River People:
+    name: River People
+    canonical_name: River People
+    is_canonical: false
+    connection: 7
+    loyalty: 8
+    favors: 0
+    type: NOLA MUG / Technomancer Network
+    region: GEN
+    types:
+    - Matrix
+    - Law Enforcement
+    types_str: Matrix, Law Enforcement
+    description: Character Creation — Emergent Group
+    notes: Character Creation — Emergent Group
+    history:
+    - 'Character Creation — Emergent Group (Met: C7 L8)'
+  Cleo:
+    name: Cleo
+    canonical_name: Cleo
+    is_canonical: false
+    connection: 3
+    loyalty: 1
+    favors: 0
+    type: 'Street: Seattle Fixer / Oracle Legwork'
+    region: SEA
+    types:
+    - Street
+    - Criminal
+    types_str: Street, Criminal
+    description: Character Creation — Seattle Tilde CEO & Oracle legwork
+    notes: Character Creation — Seattle Tilde CEO & Oracle legwork
+    history:
+    - 'Character Creation — Seattle Tilde CEO & Oracle legwork (Met: C3 L1)'
+  Reiko Takahashi:
+    name: Reiko Takahashi
+    canonical_name: Reiko Takahashi
+    is_canonical: false
+    connection: 2
+    loyalty: 1
+    favors: 0
+    type: 'Matrix: EI Mentor, Mother & Primary Matrix Contact'
+    region: GEN
+    types:
+    - Matrix
+    types_str: Matrix
+    description: Character Creation — Sanctuary founder, cooperative autosoft author,
+      and primary Matrix contact
+    notes: Character Creation — Sanctuary founder, cooperative autosoft author, and
+      primary Matrix contact
+    history:
+    - 'Character Creation — Sanctuary founder, cooperative autosoft author, and primary
+      Matrix contact (Met: C2 L1)'
+  4Gurds:
+    name: 4Gurds
+    canonical_name: 4Gurds
+    is_canonical: false
+    connection: 1
+    loyalty: 1
+    favors: 0
+    type: 'Medical: Industrial Apothecary / Pharmaceuticals'
+    region: SEA
+    types:
+    - Matrix
+    - Medical
+    types_str: Matrix, Medical
+    description: Character Creation — Floor 281 apothecary
+    notes: Character Creation — Floor 281 apothecary
+    history:
+    - 'Character Creation — Floor 281 apothecary (Met: C1 L1)'
+  Ni Ni Xiaolu:
+    name: Ni Ni Xiaolu
+    canonical_name: Ni Ni Xiaolu
+    is_canonical: true
+    connection: 3
+    loyalty: 2
+    favors: 0
+    type: Triad Johnson
+    region: SEA
+    types:
+    - Criminal
+    types_str: Criminal
+    description: 'Uses: Getting jobs, drugs, street rumors, triads (Shadowrun Missions
+      Seattle) | Types: Criminal'
+    notes: 'Uses: Getting jobs, drugs, street rumors, triads (Shadowrun Missions Seattle)
+      | Types: Criminal'
+    history:
+    - 'SRM.2081.19 (Met: C3 L0, +3 FP)'
+    - Auto-Promoted to Loyalty 1 (-1 FP)
+    - Auto-Promoted to Loyalty 2 (-2 FP)
+reputation:
+  Seattle: 1
+total_reputation: 1
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
@@ -198,15 +285,20 @@ matrix_devices:
   data_processing: 3
   firewall: 2
 programs:
+- Autosoft Host
 - Baby Monitor
 - Emulator
 - Signal Scrubber
 - Toolbox
-- Armor
 - Directional Shield
+- Drone Master
 - Fork
 - Hitchhiker
 - Overclock
+- Quartermaster
+- Secret Agent
+- Special Agent
+- Armor
 - Encryption
 - Nexus Protocol
 - P-Ice Spines
@@ -216,6 +308,12 @@ lifestyles:
   comfort: Low
   notes: Anchored to ~ (Kernel Panic sanctuary node) and Seattle hardware bay.
 gear:
+- name: Keytar Rig — Rating 6 Cyberkit (Agent Box)
+  qty: 1
+  rating: 6
+- name: Agent Program (Rating 6 — Aisling)
+  qty: 1
+  rating: 6
 - name: Resonance Focus (Rating 4) Data Structure Hardware
   qty: 1
   rating: 4
@@ -229,10 +327,18 @@ gear:
   qty: 1
 - name: Shopsoft (Drones, Weapons, Cyberware)
   qty: 1
+- name: 'Activesoft: Influence (R6)'
+  qty: 1
 - name: Narcoject
-  qty: 16
+  qty: 20
+- name: Blight
+  qty: 4
 - name: Stun Grenade
   qty: 4
+- name: Parashield DART Pistol
+  qty: 2
+- name: Run Silent, Run Deep
+  qty: 1
 - name: Clearsight (R9)
   qty: 1
   category: Autosoft
@@ -249,11 +355,7 @@ gear:
   qty: 1
   category: Autosoft
   rating: 9
-- name: Targeting [Close Combat / Handheld] (R9)
-  qty: 1
-  category: Autosoft
-  rating: 9
-- name: Soft Engineering [Industrial Mechanic] (R9)
+- name: Targeting [Parashield DART Pistol] (R9)
   qty: 1
   category: Autosoft
   rating: 9
@@ -263,16 +365,7 @@ sprite_powers: []
 sins:
 - name: Primary Fake SIN
   rating: 4
-licenses:
-- name: Drone Ops License
-  rating: 4
-  sin: Primary Fake SIN
-- name: Software License
-  rating: 4
-  sin: Primary Fake SIN
-- name: Bodyguard License
-  rating: 4
-  sin: Primary Fake SIN
+licenses: []
 living_persona:
   asdf_bonuses:
     attack: 1

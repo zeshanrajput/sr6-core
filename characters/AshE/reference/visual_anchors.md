@@ -33,8 +33,10 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 
 ---
 
-## 2. Active Meatspace Hardware Anchors (Chargen Baseline)
+## 2. Active Meatspace Hardware Anchors (Post-SRM 2081-19)
 
-* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, matte ceramic-and-polymer shell, stock `Strength 3` articulated anthroform cyberlimbs, `1×` stock right-arm Standard Weapon Mount each).
-* **Current Disguise Tier:** Bare ceramic `RF 0` shells at chargen (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—update this section immediately as DIY mods land in `core/character_purchases.qmd`).
+* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, matte ceramic-and-polymer shell, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
+* **Keytar Agent Rig:** Custom synth-punk keytar case strapped across her anthroform frame, housing the hardwired **Scratch-Built Junk RCC** and **Rating 6 Cyberkit (Agent Box)**.
+* **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount—sleek, non-intimidating personal-defense dart projectors tucked cleanly along the right forearm.
+* **Current Disguise Tier:** Bare ceramic `RF 0` shells (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—update this section immediately as DIY mods land in `core/character_purchases.qmd`).
 * **Visual Distinction in Meatspace:** Subtle matte-indigo (`Aisling` / Frame B) and brushed solar-gold (`Étaín` / Frame A) trim accents along the collar seam and shoulder plates, mirroring Reiko's `1.4m` ceramic silhouette.

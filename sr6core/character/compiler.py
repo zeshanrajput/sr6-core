@@ -379,12 +379,19 @@ def compile_character(char_id: str) -> Dict[str, Any]:
             md["data_processing"] = 3
             md["firewall"] = 2
 
-    compiled_gear = list(existing_char.get("gear", []))
+    existing_gear = list(existing_char.get("gear", []))
+    has_enriched_gear_notes = any(isinstance(g, dict) and g.get("notes") for g in existing_gear)
+    should_rebuild_gear = (not existing_gear) or (
+        bool(purchases_data.get("gear"))
+        and not has_enriched_gear_notes
+        and char_id != "velvet"
+    )
+    compiled_gear: List[Any] = [] if should_rebuild_gear else existing_gear
     seen_gear = {
         (g.get("name", "") if isinstance(g, dict) else str(g)).strip().lower()
         for g in compiled_gear
     }
-    if not compiled_gear:
+    if should_rebuild_gear:
         for g in purchases_data.get("gear", []):
             g_name = g.get("name", "") if isinstance(g, dict) else str(g)
             if g_name.strip().lower() not in seen_gear:

@@ -139,7 +139,7 @@ def score_theater_pool(pool: int) -> Tuple[int, str]:
 
 def _extract_section_text(full_context: str, heading_regex: str) -> str:
     """Extracts markdown text under a level-2 heading matching heading_regex until the next ## heading."""
-    m = re.search(rf'##\s*{heading_regex}(.*?)(?:\n##\s|\Z)', full_context, re.DOTALL | re.IGNORECASE)
+    m = re.search(rf'(?:^|\n)#{{2,3}}[^\n]*{heading_regex}(.*?)(?:\n##\s|\Z)', full_context, re.DOTALL | re.IGNORECASE)
     return m.group(1) if m else ""
 
 

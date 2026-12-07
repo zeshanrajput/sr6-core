@@ -482,6 +482,7 @@ class RulesDB:
 
         tables = [
             ("ref_contacts", "srm_contact"),
+            ("ref_adversaries", "adversary"),
             ("ref_qualities", "quality"),
             ("ref_spells", "spell"),
             ("ref_complex_forms", "complex_form"),

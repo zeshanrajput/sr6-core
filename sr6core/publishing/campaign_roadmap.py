@@ -31,7 +31,8 @@ CMP_PACKS = [
     "Bad Blood",
     "The Price of Flesh",
     "K-Pocalypse",
-    "Denver War",
+    "Desert Wars",
+    "Chasing Fortune",
 ]
 
 
@@ -284,7 +285,7 @@ def render_campaign_roadmap(char_id: str) -> str:
     special_missions = []
     for arc_name, m_list in avail["arcs"].items():
         for m in m_list:
-            if m["type"] in ["PM", "SMH", "Special"] or "Prime" in m.get("arc", ""):
+            if m["type"] in ["PM", "SMH", "LOTS", "Special"] or "Prime" in m.get("arc", ""):
                 special_missions.append(m)
 
     if special_missions:

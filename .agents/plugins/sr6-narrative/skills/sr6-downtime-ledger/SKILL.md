@@ -1,7 +1,7 @@
 ---
 name: sr6-downtime-ledger
 description: Manage SR6 downtime advancement, purchases, session recaps, and ledgers.
-version: 1.2.0
+version: 1.3.0
 author: Zeshan Rajput (zeshanrajput), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -46,6 +46,9 @@ uv run sr6 rag search "<topic>" --compact
   2. `character_purchases.qmd`: Downtime purchases, attribute/skill increments, and gear acquisitions using `sr6core.log_engine` helpers.
   3. `character_log.qmd`: Mission-by-mission Karma/Nuyen awards, contact favor adjustments, downtime actions, and physical/stun state.
 - **NEVER edit `*_master.yaml` directly.** Master YAML is compiled from scratch via `uv run sr6 sync-all`.
+- **Chargen Contact Preservation (`compiler.py`):** If baseline chargen contacts were only listed as prose in `character_build.qmd` / `character_log.qmd` (not via `{python} contact(...)`), declare those chargen contacts with `{python} contact("Name", connection=C, loyalty=L, ...)` in `character_log.qmd` *before* adding new mission contacts—otherwise `compiler.py` overwrites `*_master.yaml` contacts with only the newly logged ones.
+- **Live `Ledger Totals` Placement:** Keep `## Ledger Totals` at the **bottom** of `character_log.qmd` (below all `mission(...)` and downtime calls), using `sum(state.get('Reputation', {}).values())` for Total Reputation and `state.get('Heat', 0)` for Heat so Quarto renders final post-session balances.
+- **Exporter & Telemetry Sync:** When session play reveals missing Echo/Sprite Power descriptions in the Roll20 exporter, update `sr6core/publishing/roll20_json.py` alongside `reference/mechanical_plan.md` before running `uv run sr6 sync-all`, `uv run sr6 characters audit <char_id>`, and `uv run sr6 char pressure <char_id>`.
 - **Deliver drop-in snippets in chat**: Provide ready-to-paste Python blocks for the user to inspect and commit.
 - **Evergreen Reference Coupling**:
   * *Hardware-Visual Coupling*: When recording physical gear/chassis modifications in `character_purchases.qmd` (weapons, propulsion, cyberlimbs, sensors, drone bays), immediately verify and update `reference/visual_anchors.md` to reflect new active hardware and purge obsolete equipment prompts.
@@ -111,23 +114,27 @@ It is essential not to conflate living expenses with community obligations:
 
 ---
 
-## The Tri-Source Session Ingestion Pipeline (Ideal State)
+## The Quad-Source Session Ingestion Pipeline (Ideal State)
 
-When recording and ingesting tabletop sessions into character logs, character purchases, and narrative chapters, strive for the **Tri-Source Ingestion Pipeline**:
+When recording and ingesting tabletop sessions into character logs, character purchases, VTT sheets, and narrative chapters, triangulate across all four sources:
 
-1. **Session Audio & Verbatim Transcript**:
-   - Store session audio in `characters/<char_id>/sessions/<session_id>/` (e.g. `characters/reiko/sessions/SRM_2083-16/stream_speech.mp3`). Audio binaries are gitignored.
-   - Run `uv run sr6 transcribe "<audio_path>" --char <char_id> --title "<title>"` (or `uv run sr6 session transcribe`) using CUDA GPU acceleration.
-   - Outputs `transcript.md` and `transcript.json` (tracked in Git).
-   - Use the transcript to capture verbatim dialogue, authentic roleplay moments, player improvisation, and table divergence from the written module.
-2. **Official Mission Document (Module / Ebook / Docx)**:
-   - Campaign source material (e.g., `SRM 2083-16 Crossfire Hurricane.docx`).
+1. **Session Video/Audio & Verbatim Transcript:**
+   - Store/extract session audio in `characters/<char_id>/sessions/<session_id>/stream_speech.mp3` (e.g. from `.mkv`/`.mp4` recordings in `C:\Users\zesha\Videos\`). Audio and video binaries are gitignored.
+   - Run the one-step ingestion wrapper (or `ffmpeg` + `uv run sr6 transcribe` manually):
+     ```bash
+     uv run sr6 session ingest "<video_or_audio_path>" --char <char_id> --mission <session_id> --title "<title>"
+     ```
+   - Outputs `transcript.md` and `transcript.json` (tracked in Git). Use the transcript to capture verbatim dialogue, authentic roleplay moments, player improvisation, and table divergence from the written module.
+2. **Official Mission Document (Module / Ebook / Docx):**
+   - Run `uv run sr6 missions get "<code_or_title>"` (and inspect the source `.docx` when exact NPC/location spellings are needed).
    - Supplies canonical scene backdrops, NPC motivations, original job parameters, paydata, and intended plot branches.
-3. **GM Reward Log & Chat Recap**:
-   - Post-game chat messages (Discord / VTT).
-   - Serves as the authoritative single source of truth for actual tabletop payout: base Karma, difficulty modifiers, net nuyen, split loot/gear, contact Favor Points (FP), and Heat/Reputation.
+3. **Roll20 Chat Archive (`roll20_chat_log.md`):**
+   - Delegate to the `browser` subagent (`https://app.roll20.net/campaigns/chatarchive/<campaign_id>`) to extract the complete chronological session chat log (timestamps, speakers, emotes, roll templates/hits, and GM notes; flag any hidden GM rolls).
+   - Save to `characters/<char_id>/sessions/<session_id>/roll20_chat_log.md` and link it alongside `transcript.md` in `character_log.qmd`.
+4. **GM Reward Log & Chat Recap:**
+   - Post-game chat messages (Discord / Roll20). Serves as the authoritative single source of truth for actual tabletop payout: base Karma, difficulty modifiers, net nuyen, split loot/gear, contact Favor Points (FP), Reputation, and Heat.
 
-*Note: Runners may not always have every component available for every session, but triangulation across all three sources represents the ideal state for generating grounded, accurate session logs and inter-session narrative prose.*
+*Note: Runners may not always have every component available for every session, but triangulation across all four sources represents the ideal state for generating grounded session logs, VTT audits, and inter-session narrative prose.*
 
 ---
 
@@ -155,6 +162,28 @@ Game Masters format recaps differently (bullet points, news broadcasts, inline p
      - *Contact Dynamics*: Relational friction or newly earned Favor Points with Tier B bespoke foils or Tier A campaign figures.
      - *Hardware & Karmic Mortgages*: Fresh bioware installations, cyberware lease rent, or initiation/submersion spiritual reckonings.
    - Deliver the story pitches formatted for direct insertion into `characters/<char_id>/reference/storyboard.md` (Story Queue table: Story ID, Central Premise, Thematic Vertical, Tier B Foil, Tabletop Mechanical Anchor).
+6. **Post-Session Performance Feedback & Automated Roll20 Pool-Mismatch Audit:**
+   - Cross-reference `transcript.md` and `roll20_chat_log.md` against `rules/rules_and_downtime.qmd` and `*_master.yaml` (including newly unlocked Echoes/Qualities such as *Sprite Conduit* for Compiling/Registering Fade) and write the complete debrief to **`characters/<char_id>/sessions/<session_id>/coaching_report.md`** (linked in `character_log.qmd`):
+     - **Scorecard:** Overall rating (`/10`) plus Tactical & Creative Play, Roleplay & Table Teamwork, and Mechanical & VTT Hygiene sub-scores.
+     - **Areas of Strength:** Cite specific high-impact table plays, teamwork loops, and character-voice moments from the transcript and chat log.
+     - **Automated VTT Roll & Rules Audit:** Compare every PC roll in `roll20_chat_log.md` against expected pools in `rules_and_downtime.qmd` to flag dice-pool anomalies (e.g., Fade/Drain inflation from Roll20 Effects, accidental Wild Dice, wrong Initiative button, or missing power descriptions), alongside post-session fixes and next-session priorities from `reference/mechanical_plan.md`.
+
+---
+
+## Roll20 VTT Sync Protocol (Hybrid Learn-First)
+
+When updating active Roll20 character sheets or tokens via remote debugging:
+
+1. **Delegate Exclusively to `browser` Subagent:**
+   - Never probe localhost debugging ports or run shell/curl scripts against Chrome. Use `invoke_subagent(TypeName="browser", ...)` to open the campaign table/VTT, and reuse the same `conversationId` via `send_message` for follow-up actions (such as retrieving the Chat Archive).
+2. **Learn-First (`doImport` vs. Targeted In-Place Edits):**
+   - Inspect the live Roll20 sheet first to capture any custom tweaks, macros, or fields not yet reflected in `*_roll20.json` / `roll20_json.py`.
+   - For **small deltas** (1–5 fields like Karma, Nuyen, Heat, Reputation, Submersion Grade, or 1–2 contacts/echoes), make targeted, in-place UI edits.
+   - For **larger updates** (new gear, drones, spells, complex forms, or multiple contacts) once `*_roll20.json` is verified clean and up to date, running Genesis `doImport` / `clean()` is faster and less token-intensive because `repeating_effects` and `Attributes & Abilities` survive `clean()`, requiring only a quick post-flight toggle check (`Enable Modifiers`, `Stream`, `Overclock`).
+3. **Sheet-Type Awareness (PC vs. Vehicle/Drone Token Sheets):**
+   - Vehicle/Drone sheets (`sheet_type: "vehicle"`) lack Echoes, Sprite Powers, and Qualities repeating sections. Add powers, macros, or reference abilities under `Attributes & Abilities → Abilities` with **Show as Token Action** checked (matching the main sheet's `&{template:rolls-computed}` format if present), or pause and confirm placement with the user when sections are empty.
+4. **Persist & Verify:**
+   - Blur/commit every edited field, verify values persist in Roll20's character state, leave unrequested sibling sheets untouched, and report exact field diffs back to the user.
 
 ---
 
@@ -177,9 +206,9 @@ In long-running campaigns, runners can acquire multiple specializations across s
 
 ## Post-Update Verification Checklist
 
-- [ ] All downtime actions adhere to 1 Major + 1 Minor (or 3 Minors) budget.
-- [ ] In-session downtime actions are astericked activities using bought hits.
-- [ ] Contact Favor Points and Connection/Loyalty math verified.
-- [ ] Run `uv run sr6 characters audit <char_id>` (must return PASS).
-- [ ] Run `uv run sr6 sync-all` to compile master YAML and regenerate exports.
-- [ ] Run `uv run pytest` to ensure no regression.
+- [ ] Audio extracted & transcribed to `sessions/<session_id>/transcript.md` (via `sr6 session ingest` or `ffmpeg` + `sr6 transcribe`); Roll20 chat archived to `sessions/<session_id>/roll20_chat_log.md`.
+- [ ] All downtime actions adhere to 1 Major + 1 Minor (or 3 Minors) budget and baseline chargen contacts are preserved.
+- [ ] `reference/mechanical_plan.md` (and `reference/visual_anchors.md` if hardware changed) updated.
+- [ ] Run `uv run sr6 sync-all`, `uv run sr6 characters audit <char_id>` (PASS), `uv run sr6 char pressure <char_id>`, and `uv run pytest`.
+- [ ] Roll20 VTT sheets/tokens updated (via Learn-First in-place edits or verified `doImport`) and verified persisted (if requested).
+- [ ] Deliver Writers' Room `storyboard.md` pitches and write the Post-Session Performance Feedback + VTT Roll Audit to `sessions/<session_id>/coaching_report.md`.
