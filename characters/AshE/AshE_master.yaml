@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 1
-  lifetime_karma: 11
-  nuyen: 1950
-  lifetime_nuyen: 10650
+  karma: 10
+  lifetime_karma: 20
+  nuyen: 200
+  lifetime_nuyen: 28900
   heat: 1
   submersion: 3
 attributes:
@@ -238,9 +238,29 @@ contacts:
     - 'SRM.2081.19 (Met: C3 L0, +3 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
     - Auto-Promoted to Loyalty 2 (-2 FP)
+  Donovan Pyke:
+    name: Donovan Pyke
+    canonical_name: Donovan Pyke
+    is_canonical: true
+    connection: 8
+    loyalty: 1
+    favors: 0
+    type: Shadow Chapters Leader
+    region: SEA
+    types:
+    - Corporate
+    - Magic
+    types_str: Corporate, Magic
+    description: 'Uses: Getting jobs, politics, Shadow Chapters (Shadowrun Missions
+      Seattle) | Types: Corporate, Magic (Not available after 2081-24)'
+    notes: 'Uses: Getting jobs, politics, Shadow Chapters (Shadowrun Missions Seattle)
+      | Types: Corporate, Magic (Not available after 2081-24)'
+    history:
+    - 'PM.2081.02 (Met: C8 L0, +1 FP)'
+    - Auto-Promoted to Loyalty 1 (-1 FP)
 reputation:
-  Seattle: 1
-total_reputation: 1
+  Seattle: 3
+total_reputation: 3
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
@@ -332,7 +352,7 @@ gear:
 - name: Narcoject
   qty: 20
 - name: Blight
-  qty: 4
+  qty: 2
 - name: Stun Grenade
   qty: 4
 - name: Parashield DART Pistol

@@ -35,7 +35,7 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 
 ## 2. Active Meatspace Hardware Anchors (Post-SRM 2081-19)
 
-* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, matte ceramic-and-polymer shell, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
+* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, sculpted synthetic skin shell [`Realistic Features R1`], retractable **Secondary Propulsion: Wheeled** skate/heel drive [`Accel 10, Speed 15/120`], stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
 * **Keytar Agent Rig:** Custom synth-punk keytar case strapped across her anthroform frame, housing the hardwired **Scratch-Built Junk RCC** and **Rating 6 Cyberkit (Agent Box)**.
 * **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount—sleek, non-intimidating personal-defense dart projectors tucked cleanly along the right forearm.
 * **Current Disguise Tier:** Bare ceramic `RF 0` shells (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—update this section immediately as DIY mods land in `core/character_purchases.qmd`).
