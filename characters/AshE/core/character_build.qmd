@@ -314,7 +314,7 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 ### 6. Tactical Supplies & Toxins
 
 * **20× Narcoject (Street-Cooked)** (`10` doses per twin chassis; *CRB* pp. 122, 257 / *Body Shop* p. 112 — Avail `4L`, Injection, Immediate, Power `15` Stun; `20 × 25¥` = **500¥**): `{python} inc('Nuyen', -500)`
-* **4× Blight (Street-Cooked)** (`2` doses per twin chassis; *Body Shop* pp. 112–113 — Avail `4I`, Injection, Immediate, Power `9` Stun vs. Drain Resistance, strips Magic/powers & blocks Edge; `4 × 125¥` = **500¥**): `{python} inc('Nuyen', -500)`
+* **2× Blight (Street-Cooked)** (`1` dose per twin chassis; *Body Shop* pp. 112–113 — Avail `4I`, Injection, Immediate, Power `9` Stun vs. Drain Resistance, strips Magic/powers & blocks Edge; `2 × 125¥` = **250¥**): `{python} inc('Nuyen', -250)`
 * **4× Stun Grenades** (`2` per twin chassis; *CRB*, p. 262 — Avail `4L`, `DV 10S / 8S / 6S`, Blast `15m`; `4 × 100¥` = **400¥**): `{python} inc('Nuyen', -400)`
 
 ---
@@ -388,7 +388,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 | **Submersion Grade** | **2** | *Resonance Power: Override*, *Overclocking* (MUG L8) | **Verified** |
 | **Contact Points** | `{python} Contact_Points` | 0 Remaining (24 Spent) | **Exact Match** |
 | **Customization Karma** | `{python} Karma` | 2 Karma carried into play (`0K` converted; toward *Fast Friend*) | **Rules Legal (<= 5)** |
-| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`650¥` remaining) | **Rules Legal** |
+| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`900¥` remaining) | **Rules Legal** |
 
 * **Astral**: 0d6 (Mundane / Digital Intelligence)
 * **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(`18d6`/`17d6` w/ `Overclock`, `5/5/9/9` active ASDF)*

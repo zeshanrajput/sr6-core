@@ -20,8 +20,9 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥650 | 6 CP Resources (Keytar R6 Cyberkit + Agent R6 + Influence R6 Activesoft) |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥900 | 6 CP Resources (Keytar R6 Cyberkit + Agent R6 + Influence R6 Activesoft) |
 | **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
+| **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke; 2 Minor Actions: DIY Twin Chassis Upgrades (`2× Secondary Propulsion: Wheeled` + `2× Realistic Features R1`, `-20,000¥`); banked 10 Karma toward *Fast Friend* (`16K`) |
 
 ---
 
@@ -52,6 +53,22 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * `Run Silent, Run Deep (R9)` (*Double Clutch*, p. 146 E-Soft): `{python} inc('Nuyen', -4500)` *(grants virtual Sleaze `9` while RCC PAN is running silent).*
 * **Post-Session Complex Form Purchase:**
   * `Enhance Autosofts` (*Hack & Slash*, p. 64): `{python} inc('Karma', -5)` `{python} complex_form('Enhance Autosofts', fading='Hits', duration='Sustained', target='Device', notes='Target a device capable of running an autosoft (Electronics + RES); for every 2 hits, add +1 bonus die to any test using an autosoft running on the device while sustained (Hack & Slash p. 64).')`
+
+---
+
+`{python} mission("PM.2081.02", date="2026-12-06", karma=9, nuyen=18000, rep={'Seattle': 2}, heat=0, gm="Medtec28", difficulty="Veteran", team="ArrogantNinja, Bast, Shades (Reggie), Mithral, La Lupa (connor2847)")`
+
+* **GM:** Medtec28 (`Prime Table`)
+* **Team:** ArrogantNinja, Bast, Shades (Reggie), Mithral, La Lupa (connor2847)
+* **Summary:** On **PM 2081-02: Nuclear Option**, **Aisling** debuted in the **Keytar Agent Rig** (`Mommy Said This Guy Is Mean` 12d6, `Helps Her Engineer Sister Out` 12d6 teamwork → 28d6/27d6 Engineering). AshE ran `Matrix Search` (`21d6`, 8 hits), `Hyperthreaded: Attack + Sleaze Attribution` (`20d6`, 7 hits), `Compiling L6 Crack Sprite` (`19d6`, 6 hits vs 3), `Resonance Spike` (`19d6`, 7 hits), and `Judge Intentions` (`23d6` w/ Edge 6, 10 hits) through the **Blue-Banded Samurai / MechaCham / Chrome Serpent** climax. True to Reiko/Yuriko & Bryn's lineage, Étaín and Aisling walked out rather than staying for lunch with **Donovan Pyke** (`9 Karma`, `18,000¥`, `+2 Seattle Reputation`, `0 Heat`, `+1 FP` Donovan Pyke).
+* **Contacts:**
+  * `{python} contact("Donovan Pyke", fp=1)`
+* **Downtime Actions (2 Minor Actions — Prime Mission):**
+  * *Minor Actions 1 & 2 — DIY Twin Chassis Modifications (50% Workshop Pricing, Double Clutch p. 120):*
+    * `2× Secondary Propulsion (Wheeled)` (`10,000¥` DIY): `{python} inc('Nuyen', -10000)`
+    * `2× Realistic Features (Rating 1)` (`10,000¥` DIY): `{python} inc('Nuyen', -10000)`
+* **Session Recording, Transcript, Roll20 Chat Log & Coaching Report:**
+  * Archived in `characters/AshE/sessions/PM_2081-02/transcript.md`, `characters/AshE/sessions/PM_2081-02/roll20_chat_log.md`, and `characters/AshE/sessions/PM_2081-02/coaching_report.md`.
 
 ---
 
