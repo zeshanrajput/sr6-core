@@ -24,7 +24,9 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
     """
     mgr = CharacterManager()
     chars = mgr.discover_characters()
-    char_info = chars.get(char_id.lower())
+    char_info = chars.get(char_id) or chars.get(char_id.lower()) or next(
+        (v for k, v in chars.items() if k.lower() == char_id.lower()), None
+    )
     
     if not char_info or not char_info.get("data"):
         raise ValueError(f"Character '{char_id}' not found in configured or discovered repositories.")

@@ -574,12 +574,21 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "type": "CMP",
         "region": "NOLA",
     },
+    "CMP.2083.13": {
+        "id": "CMP.2083.13",
+        "code": "CMP 2083-13",
+        "title": "General's Daughter",
+        "season": "2083",
+        "arc": "Desert Wars",
+        "type": "CMP",
+        "region": "DW",
+    },
     "CMP.2083.14": {
         "id": "CMP.2083.14",
         "code": "CMP 2083-14",
         "title": "A Day at the Beach",
         "season": "2083",
-        "arc": "Denver War",
+        "arc": "Desert Wars",
         "type": "CMP",
         "region": "DW",
     },
@@ -588,7 +597,7 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "code": "CMP 2083-15",
         "title": "By Land, Sea, and Hair",
         "season": "2083",
-        "arc": "Denver War",
+        "arc": "Desert Wars",
         "type": "CMP",
         "region": "DW",
     },
@@ -597,9 +606,45 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "code": "CMP 2083-16",
         "title": "War Never Changes",
         "season": "2083",
-        "arc": "Denver War",
+        "arc": "Desert Wars",
         "type": "CMP",
         "region": "DW",
+    },
+    "CMP.2083.21": {
+        "id": "CMP.2083.21",
+        "code": "CMP 2083-21",
+        "title": "Fortune Knocks Once",
+        "season": "2083",
+        "arc": "Chasing Fortune",
+        "type": "CMP",
+        "region": "INTL",
+    },
+    "CMP.2083.22": {
+        "id": "CMP.2083.22",
+        "code": "CMP 2083-22",
+        "title": "A Fortune in Cache",
+        "season": "2083",
+        "arc": "Chasing Fortune",
+        "type": "CMP",
+        "region": "INTL",
+    },
+    "CMP.2083.23": {
+        "id": "CMP.2083.23",
+        "code": "CMP 2083-23",
+        "title": "Through Fortune and Flame",
+        "season": "2083",
+        "arc": "Chasing Fortune",
+        "type": "CMP",
+        "region": "INTL",
+    },
+    "CMP.2083.24": {
+        "id": "CMP.2083.24",
+        "code": "CMP 2083-24",
+        "title": "Fortune at the Finish Line",
+        "season": "2083",
+        "arc": "Chasing Fortune",
+        "type": "CMP",
+        "region": "INTL",
     },
 
     # -------------------------------------------------------------
@@ -770,7 +815,7 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
     "SRM.2083.19": {
         "id": "SRM.2083.19",
         "code": "SRM 2083-19",
-        "title": "The Hallow Feast",
+        "title": "The Hollow Feast",
         "season": "2083",
         "arc": "New Orleans 2083",
         "type": "SRM",
@@ -780,6 +825,42 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "id": "SRM.2083.20",
         "code": "SRM 2083-20",
         "title": "The Fallacy of Plans",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "SRM",
+        "region": "NOLA",
+    },
+    "SRM.2083.21": {
+        "id": "SRM.2083.21",
+        "code": "SRM 2083-21",
+        "title": "Where the Sun Don't 'Shine",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "SRM",
+        "region": "NOLA",
+    },
+    "SRM.2083.22": {
+        "id": "SRM.2083.22",
+        "code": "SRM 2083-22",
+        "title": "Red Tide Revelations",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "SRM",
+        "region": "NOLA",
+    },
+    "SRM.2083.23": {
+        "id": "SRM.2083.23",
+        "code": "SRM 2083-23",
+        "title": "To Frag an Olympus Kid",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "SRM",
+        "region": "NOLA",
+    },
+    "SRM.2083.24": {
+        "id": "SRM.2083.24",
+        "code": "SRM 2083-24",
+        "title": "Prince of Tides",
         "season": "2083",
         "arc": "New Orleans 2083",
         "type": "SRM",
@@ -803,6 +884,15 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "type": "PM",
         "region": "NOLA",
     },
+    "PM.2083.03": {
+        "id": "PM.2083.03",
+        "code": "PM 2083-03",
+        "title": "Guilt",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "PM",
+        "region": "NOLA",
+    },
     "SMH.2083.01": {
         "id": "SMH.2083.01",
         "code": "SMH 2083-01",
@@ -820,6 +910,73 @@ CANONICAL_MISSIONS: Dict[str, Dict[str, Any]] = {
         "arc": "New Orleans 2083",
         "type": "SMH",
         "region": "NOLA",
+    },
+    "SMH.2083.03": {
+        "id": "SMH.2083.03",
+        "code": "SMH 2083-03",
+        "title": "Bourbon, Bullets, and Bayou",
+        "season": "2083",
+        "arc": "New Orleans 2083",
+        "type": "SMH",
+        "region": "NOLA",
+    },
+
+    # -------------------------------------------------------------
+    # Legends of the Shadows (LOTS)
+    # -------------------------------------------------------------
+    "LOTS.2083.01": {
+        "id": "LOTS.2083.01",
+        "code": "LOTS 2083-01",
+        "title": "White Takes Red",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "DIS",
+    },
+    "LOTS.2083.02": {
+        "id": "LOTS.2083.02",
+        "code": "LOTS 2083-02",
+        "title": "Captured Pawns",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "DIS",
+    },
+    "LOTS.2083.03": {
+        "id": "LOTS.2083.03",
+        "code": "LOTS 2083-03",
+        "title": "Nile Gambit: City Under the Sand",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "EGY",
+    },
+    "LOTS.2083.04": {
+        "id": "LOTS.2083.04",
+        "code": "LOTS 2083-04",
+        "title": "Nile Gambit: Cave of Shadows",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "EGY",
+    },
+    "LOTS.2083.05": {
+        "id": "LOTS.2083.05",
+        "code": "LOTS 2083-05",
+        "title": "Ares and the Adept",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "NOLA",
+    },
+    "LOTS.CR01": {
+        "id": "LOTS.CR01",
+        "code": "LOTS CR01",
+        "title": "Colloton's Revenge",
+        "season": "2083",
+        "arc": "Legends of the Shadows",
+        "type": "LOTS",
+        "region": "GEN",
     },
 }
 
@@ -851,6 +1008,8 @@ def normalize_mission_code(code_or_title: str) -> str:
         if "2083" in s or "nola" in s.lower():
             return "CMP.2083.FT"
         return "CMP.2081.FT"
+    if re.search(r"colloton|cat28mcr01", s, re.IGNORECASE):
+        return "LOTS.CR01"
 
     # Normalize punctuation: 'SRM 2081-01', 'srm.2081.01', 'SRM-2081-01'
     cleaned = re.sub(r"[\s\-_]+", ".", s).upper()
@@ -863,8 +1022,11 @@ def normalize_mission_code(code_or_title: str) -> str:
     # Handle Neo-Tokyo legacy numbering 'CMP.2020.05' -> 'CMP.2081.05'
     cleaned = re.sub(r"^CMP\.2020\.", "CMP.2081.", cleaned)
 
+    # Normalize 'LEGENDS.' prefix -> 'LOTS.'
+    cleaned = re.sub(r"^LEGENDS\.", "LOTS.", cleaned)
+
     parts = [p for p in cleaned.split(".") if p]
-    if len(parts) >= 3 and parts[0] in ["SRM", "CMP", "SMH", "PM"]:
+    if len(parts) >= 3 and parts[0] in ["SRM", "CMP", "SMH", "PM", "LOTS"]:
         norm_key = f"{parts[0]}.{parts[1]}.{parts[2]}"
         if norm_key in CANONICAL_MISSIONS:
             return norm_key
@@ -1000,7 +1162,7 @@ def scan_ebooks_files(ebooks_dir: Optional[str] = None) -> Dict[str, Dict[str, A
     if not root.exists():
         return {}
 
-    code_pattern = re.compile(r"(SRM|CMP|SMH|PM)[\s\._\-]?([0-9]{4})[\s\._\-]?([0-9]{2}|FT)", re.IGNORECASE)
+    code_pattern = re.compile(r"(SRM|CMP|SMH|PM|LOTS|LEGENDS)[\s\._\-]?([0-9]{4})[\s\._\-]?([0-9]{2}|FT)", re.IGNORECASE)
     file_map: Dict[str, Dict[str, Any]] = {}
 
     # 1. Walk regular files
@@ -1008,7 +1170,7 @@ def scan_ebooks_files(ebooks_dir: Optional[str] = None) -> Dict[str, Dict[str, A
         if not p.is_file():
             continue
         fname = p.name
-        is_handout = any(k in fname.lower() for k in ["handout", "map", "overview", "primer", "faq", "bestiary", "journal"])
+        is_handout = any(k in fname.lower() for k in ["handout", "map", "overview", "primer", "faq", "bestiary", "journal", "grayscale", "greyscale"])
         if is_handout:
             continue
 
@@ -1016,18 +1178,25 @@ def scan_ebooks_files(ebooks_dir: Optional[str] = None) -> Dict[str, Dict[str, A
             m = code_pattern.search(fname)
             if m:
                 mtype = m.group(1).upper()
+                if mtype == "LEGENDS":
+                    mtype = "LOTS"
                 season = m.group(2)
                 num = m.group(3).upper()
                 raw_code = f"{mtype}.{season}.{num}"
                 norm_code = normalize_mission_code(raw_code)
-                if norm_code in CANONICAL_MISSIONS:
-                    # Prefer docx over pdf for richer structure
-                    if norm_code not in file_map or (fname.endswith(".docx") and not file_map[norm_code]["path"].endswith(".docx")):
-                        file_map[norm_code] = {
-                            "path": str(p),
-                            "format": "docx" if fname.endswith(".docx") else "pdf",
-                            "in_zip": False
-                        }
+            elif re.search(r"cat28mcr01|collotons?_revenge", fname, re.IGNORECASE):
+                norm_code = "LOTS.CR01"
+            else:
+                norm_code = None
+
+            if norm_code and norm_code in CANONICAL_MISSIONS:
+                # Prefer docx over pdf for richer structure
+                if norm_code not in file_map or (fname.lower().endswith(".docx") and not file_map[norm_code]["path"].lower().endswith(".docx")):
+                    file_map[norm_code] = {
+                        "path": str(p),
+                        "format": "docx" if fname.lower().endswith(".docx") else "pdf",
+                        "in_zip": False
+                    }
 
     # 2. Walk zip files for nested docx missions
     for zp in root.rglob("*.zip"):
@@ -1038,6 +1207,8 @@ def scan_ebooks_files(ebooks_dir: Optional[str] = None) -> Dict[str, Dict[str, A
                         m = code_pattern.search(name)
                         if m:
                             mtype = m.group(1).upper()
+                            if mtype == "LEGENDS":
+                                mtype = "LOTS"
                             season = m.group(2)
                             num = m.group(3).upper()
                             norm_code = normalize_mission_code(f"{mtype}.{season}.{num}")

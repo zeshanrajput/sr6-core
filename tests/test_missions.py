@@ -28,15 +28,33 @@ def test_mission_code_normalization():
     assert normalize_mission_code("CMP 2081-09") == "CMP.2081.09"
     assert normalize_mission_code("Build-a-Runner") == "Build-A-Runner"
     assert normalize_mission_code("Top Chef - Seattle") == "CMP.2081.FT"
+    assert normalize_mission_code("SRM 2083-24") == "SRM.2083.24"
+    assert normalize_mission_code("CMP 2083-13") == "CMP.2083.13"
+    assert normalize_mission_code("CMP 2083-21") == "CMP.2083.21"
+    assert normalize_mission_code("PM 2083-03") == "PM.2083.03"
+    assert normalize_mission_code("SMH 2083-03") == "SMH.2083.03"
+    assert normalize_mission_code("LOTS 2083-01") == "LOTS.2083.01"
+    assert normalize_mission_code("Legends 2083-03") == "LOTS.2083.03"
+    assert normalize_mission_code("LOTS 2083-05") == "LOTS.2083.05"
+    assert normalize_mission_code("Colloton's Revenge") == "LOTS.CR01"
 
 
 def test_canonical_mission_registry():
-    assert len(CANONICAL_MISSIONS) >= 80
+    assert len(CANONICAL_MISSIONS) >= 103
     assert "SRM.2081.01" in CANONICAL_MISSIONS
     assert "SRM.2083.16" in CANONICAL_MISSIONS
+    assert "SRM.2083.24" in CANONICAL_MISSIONS
     assert "CMP.2081.09" in CANONICAL_MISSIONS
+    assert "CMP.2083.13" in CANONICAL_MISSIONS
+    assert "CMP.2083.21" in CANONICAL_MISSIONS
     assert "PM.2081.01" in CANONICAL_MISSIONS
+    assert "PM.2083.03" in CANONICAL_MISSIONS
     assert "SMH.2083.02" in CANONICAL_MISSIONS
+    assert "SMH.2083.03" in CANONICAL_MISSIONS
+    assert "LOTS.2083.01" in CANONICAL_MISSIONS
+    assert "LOTS.2083.03" in CANONICAL_MISSIONS
+    assert "LOTS.2083.05" in CANONICAL_MISSIONS
+    assert "LOTS.CR01" in CANONICAL_MISSIONS
 
     rec = get_mission_record("2081-14")
     assert rec is not None
@@ -119,9 +137,14 @@ def test_render_campaign_roadmap_html():
     assert "CAMPAIGN ROADMAP //" in html_reiko
     assert "SEATTLE 2081 CORE STORY ARC" in html_reiko
     assert "BLOOD DIAMONDS" in html_reiko
-    assert "DENVER WAR" in html_reiko
+    assert "DESERT WARS" in html_reiko
     assert "100% COMPLETE" in html_reiko
     assert "progress-bar" in html_reiko
+
+    rec_lots = get_mission_record("LOTS.CR01")
+    assert rec_lots is not None
+    assert rec_lots["title"] == "Colloton's Revenge"
+    assert rec_lots["arc"] == "Legends of the Shadows"
 
     html_velvet = render_campaign_roadmap("velvet")
     assert "CAMPAIGN ROADMAP //" in html_velvet

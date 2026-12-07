@@ -384,6 +384,14 @@ def main():
     s_down.add_argument("--output", "-o", type=str, default=".", help="Output directory")
     s_down.add_argument("--name", type=str, default=None, help="Filename stem")
 
+    s_ingest = session_sub.add_parser("ingest", help="Extract audio from video/audio and transcribe into character session folder")
+    s_ingest.add_argument("target", type=str, help="Path to session video (.mkv/.mp4) or audio file")
+    s_ingest.add_argument("--char", required=True, type=str, help="Character portfolio ID")
+    s_ingest.add_argument("--mission", required=True, type=str, help="Mission / session folder ID (e.g. SRM_2081-19)")
+    s_ingest.add_argument("--title", type=str, default=None, help="Session title")
+    s_ingest.add_argument("--model", type=str, default="small.en", help="Whisper model (default: small.en)")
+    s_ingest.add_argument("--device", type=str, choices=["cuda", "cpu"], default=None, help="Compute device")
+
     # db subcommand
     db_parser = subparsers.add_parser("db", help="Manage rules database & CommLink6 dataset imports")
     db_sub = db_parser.add_subparsers(dest="subcommand", help="Database action to perform")
@@ -1636,7 +1644,7 @@ def main():
             time.sleep(interval)
 
     elif args.command in ["transcribe", "session"]:
-        from sr6core.session import transcribe_session_audio, download_session_audio
+        from sr6core.session import transcribe_session_audio, download_session_audio, ingest_session_recording
         if args.command == "transcribe" or getattr(args, "subcommand", None) == "transcribe":
             transcribe_session_audio(
                 audio_path=args.target,
@@ -1645,6 +1653,15 @@ def main():
                 char_id=getattr(args, "char", None),
                 session_title=getattr(args, "title", None),
                 output_dir=getattr(args, "output", None)
+            )
+        elif getattr(args, "subcommand", None) == "ingest":
+            ingest_session_recording(
+                media_path=args.target,
+                char_id=args.char,
+                mission_id=args.mission,
+                title=getattr(args, "title", None),
+                model_size=args.model,
+                device=args.device,
             )
         elif getattr(args, "subcommand", None) == "download":
             download_session_audio(

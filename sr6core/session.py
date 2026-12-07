@@ -296,3 +296,65 @@ def download_session_audio(
         print(f"[Download] Successfully saved to: {mp3_path}")
 
     return str(mp3_path)
+
+
+VIDEO_EXTENSIONS = {".mkv", ".mp4", ".mov", ".webm", ".avi", ".flv"}
+
+
+def ingest_session_recording(
+    media_path: str,
+    char_id: str,
+    mission_id: str,
+    title: Optional[str] = None,
+    model_size: str = "small.en",
+    device: Optional[str] = None,
+    quiet: bool = False,
+) -> Dict[str, Any]:
+    """
+    Extracts audio (if given a video file) into characters/<char_id>/sessions/<mission_id>/stream_speech.mp3
+    and transcribes it into transcript.md and transcript.json using faster-whisper.
+    """
+    from sr6core.character.manager import CharacterManager
+
+    src_path = Path(media_path).expanduser().resolve()
+    if not src_path.exists():
+        raise FileNotFoundError(f"Media file not found: {src_path}")
+
+    cm = CharacterManager()
+    repo_dir = cm.get_character_repo_dir(char_id)
+    if not repo_dir:
+        repo_dir = str((Path(cm.github_root) / "characters" / char_id).resolve())
+
+    safe_mission = mission_id.strip().replace(" ", "_")
+    session_dir = Path(repo_dir) / "sessions" / safe_mission
+    session_dir.mkdir(parents=True, exist_ok=True)
+
+    target_mp3 = session_dir / "stream_speech.mp3"
+    if src_path.suffix.lower() in VIDEO_EXTENSIONS:
+        if not shutil.which("ffmpeg"):
+            raise RuntimeError("ffmpeg executable not found on PATH; cannot extract audio from video.")
+        if not quiet:
+            print(f"[Ingest] Extracting audio from {src_path.name} -> {target_mp3}")
+        cmd = [
+            "ffmpeg", "-y", "-i", str(src_path),
+            "-vn", "-acodec", "libmp3lame", "-q:a", "4", str(target_mp3),
+        ]
+        subprocess.run(cmd, check=True)
+        audio_input = str(target_mp3)
+    elif src_path.suffix.lower() == ".mp3":
+        if src_path != target_mp3.resolve():
+            shutil.copy2(src_path, target_mp3)
+        audio_input = str(target_mp3)
+    else:
+        audio_input = str(src_path)
+
+    effective_title = title or mission_id.replace("_", " ")
+    return transcribe_session_audio(
+        audio_path=audio_input,
+        model_size=model_size,
+        device=device,
+        output_dir=str(session_dir),
+        session_title=effective_title,
+        char_id=char_id,
+        quiet=quiet,
+    )

@@ -3,12 +3,55 @@
 ```{python}
 #| echo: false
 #| include: false
-from sr6core.character.ledger import init_character, state, print_contacts_summary
+from sr6core.character.ledger import (
+    init_character, state, print_contacts_summary,
+    mission, contact, submerge, work_for_the_people,
+    inc, inc_many, sprite_power, echo, add_sprite, complex_form
+)
 
 init_character("AshE")
 ```
 
 This ledger records complete campaign mission history, Karma earned and spent, liquid Nuyen balances, Submersion progression, reputation, and contact favor progressions for **AshE** (**Étaín & Aisling Takahashi**).
+
+---
+
+## Mission History
+
+| Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥650 | 6 CP Resources (Keytar R6 Cyberkit + Agent R6 + Influence R6 Activesoft) |
+| **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
+
+---
+
+## Contact Roster (Chargen Baseline)
+
+* `{python} contact("River People", connection=7, loyalty=8, type_name="NOLA MUG / Technomancer Network", notes="Character Creation — Emergent Group")`
+* `{python} contact("Cleo", connection=3, loyalty=1, type_name="Street: Seattle Fixer / Oracle Legwork", region="SEA", notes="Character Creation — Seattle Tilde CEO & Oracle legwork")`
+* `{python} contact("Reiko Takahashi", connection=2, loyalty=1, type_name="Matrix: EI Mentor, Mother & Primary Matrix Contact", notes="Character Creation — Sanctuary founder, cooperative autosoft author, and primary Matrix contact")`
+* `{python} contact("4Gurds", connection=1, loyalty=1, type_name="Medical: Industrial Apothecary / Pharmaceuticals", region="SEA", notes="Character Creation — Floor 281 apothecary")`
+
+---
+
+`{python} mission("SRM.2081.19", date="2026-12-05", karma=8, nuyen=10000, rep={'Seattle': 1}, heat=1, gm="CDT Agent Kira Capalu", difficulty="Veteran", team="Father Kenneth (Hibiki54), Keelhawl (Inirlan), La Lupa (Connor2847), Phoenix (Fire Wraith), Snow (Wyntr)")`
+
+* **GM:** CDT Agent Kira Capalu
+* **Team:** Father Kenneth (Hibiki54), Keelhawl (Inirlan), La Lupa (Connor2847), Phoenix (Fire Wraith), Snow (Wyntr)
+* **Summary:** Met **Ni Ni Xiaolu** in a dilapidated Redmond RV for a three-pronged false-flag contract against OmniStar subsidiaries (Lone Star, DocWagon, Manadyne), with Father Kenneth negotiating `-1` Heat reduction in lieu of extra pay. On the time-sensitive **Lone Star** ambush, the team intercepted **Chad Harper**'s armored prisoner transport non-lethally—Father Kenneth flipped the escort car with *Gale Force*, La Lupa disabled the Bulldog van's engine, Snow dropped the opposing mage and recon drone with gel rounds, Phoenix banished the hostile spirit, Keelhaul fed remote teamwork, and AshE broadcast *Threat Analysis* telemetry. Moving at night to the **DocWagon** biological samples warehouse on Portland & East 11th, AshE infiltrated the outer self-storage host and nested Level 5 DocWagon sub-host, subverted cameras, maglocks, and alarms so Snow could plant charges on the Ares ritual-link vault (while Father Kenneth drove patrolling guards away), and then **Étaín and Aisling** used **Override** directly on the HTR Ares Roadmaster's two **Steel Lynxes**, shooting the rigger's control-rig cable inside the vehicle for dump-shock and forcing the remaining troopers to surrender without fatalities. Finally, the team staged a loud, flashy fake extraction at **Manadyne** (*Dr. Emilia Donovan*), riding two firework-rigged "pony" drones (*Fluttershy* and *TwiSparks*) against the guard towers before retreating as planned. Ni Ni debriefed the crew at the **Golden Dragon** in Redmond (`8 Karma` [7 + 1 Veteran], `10,000¥` [4,000¥ + 4,000¥ + 2,000¥ Veteran], `+1 Seattle Reputation`, `+1 Heat` [Heat roll: Base +5, Bribes -4, Roll 4 + 5], `+3 FP` with Ni Ni Xiaolu).
+* **Contacts:**
+  * `{python} contact("Ni Ni Xiaolu", fp=3)`
+* **Downtime Actions (1 Major & 1 Minor):**
+  * *Major Action — Submersion Grade 3 (New Sprite Type):* `{python} submerge("New Sprite Type", group_loyalty=8)` *(River People MUG Loyalty 8: `10 + 3 - 8 = 5 Karma`; unlocks Modular, Music, Defender, Assassin, and Primal sprites per Hack & Slash pp. 64, 72–73).*
+  * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+* **In-Session Downtime (8 Hours — Zero Downtime Action Cost, Bought Hits):**
+  * `{python} add_sprite("Modular", 5, name="Aisling (Modular Proxy)", details="Override (swappable) | Electronics, Engineering, Cracking | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)", tasks=1)`
+  * `{python} add_sprite("Modular", 3, name="Modular Helper", details="Sustaining / Utility (swappable) | Electronics, Engineering, Cracking | 4/5/4/5 ASDF | Registered via bought hits (3 vs 1)", tasks=2)`
+* **Post-Session Hardware & Software Purchases (Zero Action Cost):**
+  * `2× Parashield DART Pistol` (`1,200¥`) + `2× Smartgun System (Internal)` (`1,000¥`): `{python} inc('Nuyen', -2200)` *(mounted in each twin's factory Right-Arm Standard Weapon Mount; variable Street-Cooked Narcoject / Blight load).*
+  * `Run Silent, Run Deep (R9)` (*Double Clutch*, p. 146 E-Soft): `{python} inc('Nuyen', -4500)` *(grants virtual Sleaze `9` while RCC PAN is running silent).*
+* **Post-Session Complex Form Purchase:**
+  * `Enhance Autosofts` (*Hack & Slash*, p. 64): `{python} inc('Karma', -5)` `{python} complex_form('Enhance Autosofts', fading='Hits', duration='Sustained', target='Device', notes='Target a device capable of running an autosoft (Electronics + RES); for every 2 hits, add +1 bonus die to any test using an autosoft running on the device while sustained (Hack & Slash p. 64).')`
 
 ---
 
@@ -20,21 +63,5 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Lifetime Nuyen Earned:** ¥`{python} f"{state['Lifetime_Nuyen']:,}"`
 * **Submersion Grade:** `{python} state.get('Submersion_Grade', 2)`
 * **Resonance:** `{python} state.get('Resonance', 6)`
-* **Total Reputation:** `{python} state.get('Total_Reputation', 0)`
-
----
-
-## Mission History
-
-| Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
-| :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥3,410 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enlighten Automaton*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
-
----
-
-## Contact Roster
-
-* **River People** *(NOLA MUG, Connection 7 / Loyalty 8)* — Childhood kin alongside Uncle Indo & Aunt Belle; enables MUG Decay Protocol (`-8K` $\rightarrow$ `-4K` floor on Submersions).
-* **Reiko Takahashi** *(EI Mentor & Mother, Connection 5 / Loyalty 4)* — Sanctuary founder, cooperative autosoft author, and Apophenian mentor.
-
-*(Active campaign contacts pending official table launch).*
+* **Current Heat:** `{python} state.get('Heat', 0)`
+* **Total Reputation:** `{python} sum(state.get('Reputation', {}).values())`

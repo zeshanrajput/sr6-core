@@ -266,22 +266,60 @@ class CyberwareStatBlock(BaseModel):
     source_ref: Optional[str] = None
 
 
+class NPCWeaponEntry(BaseModel):
+    """Structured weapon line on an NPC / Bestiary / Contact stat block."""
+    name: str
+    skill: str = "Firearms"
+    dv: str = ""
+    modes: str = ""
+    attack_ratings: str = ""
+    ammo: Optional[str] = None
+    notes: Optional[str] = None
+
+
 class NPCStatBlock(BaseModel):
-    """Structured representation of an NPC, Grunt, or Contact Stat Block."""
+    """Structured representation of an NPC, Grunt, Adversary, Critter, or Contact Stat Block."""
+    id: Optional[str] = None
     name: str
     archetype: Optional[str] = None
-    professional_rating: int = Field(ge=0, le=6, default=1)
+    entity_kind: str = "adversary"  # contact | grunt | adversary | critter | spirit | vehicle_drone | mission_npc
+    source_type: str = "core_rulebook"  # core_rulebook | bestiary | cast_of_shadows | contact | mission_scene | custom
+    season: Optional[str] = None  # e.g. "2081", "2083", "CRB"
+    category: Optional[str] = None  # e.g. "Corporate", "Gangs", "HTR", "Drones", "Critters"
+    location: Optional[str] = None  # e.g. "Seattle", "New Orleans"
+    mission_code: Optional[str] = None  # e.g. "SRM 2083-01"
+    folder_path: List[str] = Field(default_factory=list)
+    tags: List[str] = Field(default_factory=list)
+    metatype: Optional[str] = None
+    professional_rating: int = Field(ge=0, le=10, default=1)
+    connection: Optional[int] = Field(default=None, ge=1, le=12)
     attributes: AttributeBlock = Field(default_factory=AttributeBlock)
+    augmented_attributes: Dict[str, int] = Field(default_factory=dict)
+    essence: Optional[float] = None
+    magic: Optional[int] = None
+    resonance: Optional[int] = None
+    edge: Optional[int] = None
     initiative: str = "6 + 1D6"
+    actions: Optional[str] = None
+    movement: Optional[str] = None
     defense_rating: int = Field(ge=1, default=6)
     attack_rating: Optional[int] = Field(default=None, ge=0)
     condition_monitor: Dict[str, int] = Field(default_factory=lambda: {"physical": 10, "stun": 10})
+    alternate_modes: Dict[str, Dict[str, str]] = Field(default_factory=dict)
     skills: Dict[str, int] = Field(default_factory=dict)
+    specializations: Dict[str, str] = Field(default_factory=dict)
     qualities: List[str] = Field(default_factory=list)
     augmentations: List[str] = Field(default_factory=list)
-    weapons: List[str] = Field(default_factory=list)
+    spells: List[str] = Field(default_factory=list)
+    adept_powers: List[str] = Field(default_factory=list)
+    complex_forms: List[str] = Field(default_factory=list)
+    programs: List[str] = Field(default_factory=list)
+    critter_powers: List[str] = Field(default_factory=list)
+    weapons: List[Union[str, NPCWeaponEntry]] = Field(default_factory=list)
     armor: Optional[str] = None
     gear: List[str] = Field(default_factory=list)
+    bio: Optional[str] = None
+    notes: Optional[str] = None
     source_ref: Optional[str] = None
 
 

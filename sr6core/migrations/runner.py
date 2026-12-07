@@ -435,6 +435,9 @@ def _migration_003_srm_contacts_and_rulings(conn: sqlite3.Connection):
                 elif "seattle" in region_low or "2081" in source_low:
                     season = c.get("season") or "Season 10 (Seattle 2081)"
                     city = "Seattle"
+                elif "new orleans" in region_low or "2083" in source_low:
+                    season = c.get("season") or "Season 11 (New Orleans 2083)"
+                    city = "New Orleans"
                 else:
                     season = c.get("season") or "SRM Global / Special"
                 conn.execute(
@@ -519,12 +522,62 @@ def _migration_005_canonical_supplement_weapons(conn: sqlite3.Connection):
         conn.execute("DELETE FROM ref_gear WHERE id = ?", (w[0],))
 
 
+def _migration_006_adversaries_and_contact_enrichment(conn: sqlite3.Connection):
+    """
+    Create unified ref_adversaries table (Core Rulebooks, SRM Bestiaries, Cast of Shadows,
+    Critters, Spirits, Vehicles/Drones) with structured tagging for fast subset exports,
+    and enrich ref_contacts with optional statblock/folder/tag columns.
+    """
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS ref_adversaries (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            entity_kind TEXT DEFAULT 'adversary',
+            source_type TEXT DEFAULT 'core_rulebook',
+            season TEXT,
+            category TEXT,
+            location TEXT,
+            mission_code TEXT,
+            folder_path TEXT,
+            metatype TEXT,
+            professional_rating INTEGER DEFAULT 1,
+            defense_rating INTEGER DEFAULT 6,
+            initiative TEXT,
+            tags TEXT,
+            source TEXT,
+            statblock_json TEXT NOT NULL
+        )
+    """)
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_ref_adversaries_source_season ON ref_adversaries(source_type, season)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_ref_adversaries_kind ON ref_adversaries(entity_kind)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_ref_adversaries_category ON ref_adversaries(category)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_ref_adversaries_mission ON ref_adversaries(mission_code)")
+
+    for col, col_type in [
+        ("metatype", "TEXT"),
+        ("aliases", "TEXT"),
+        ("bio", "TEXT"),
+        ("gm_notes", "TEXT"),
+        ("tags", "TEXT"),
+        ("source_type", "TEXT DEFAULT 'contact'"),
+        ("folder_path", "TEXT"),
+        ("adversary_id", "TEXT"),
+        ("statblock_json", "TEXT"),
+    ]:
+        if not _table_has_column(conn, "ref_contacts", col):
+            try:
+                conn.execute(f"ALTER TABLE ref_contacts ADD COLUMN {col} {col_type}")
+            except Exception:
+                pass
+
+
 MIGRATIONS: List[Tuple[int, str, Callable[[sqlite3.Connection], None]]] = [
     (1, "001_core_rules", _migration_001_core_rules),
     (2, "002_gameplay_tables", _migration_002_gameplay_tables),
     (3, "003_srm_contacts_and_rulings", _migration_003_srm_contacts_and_rulings),
     (4, "004_rule_embeddings", _migration_004_rule_embeddings),
     (5, "005_canonical_supplement_weapons", _migration_005_canonical_supplement_weapons),
+    (6, "006_adversaries_and_contact_enrichment", _migration_006_adversaries_and_contact_enrichment),
 ]
 
 
