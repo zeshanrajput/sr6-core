@@ -191,13 +191,19 @@ Early scored video experiment and four vertical `9:16` storyboard keyframes test
 
 ## 5. Meatspace Hardware Coupling & Lineage Archive
 
-### Active Chargen Hardware Anchors
+### Active Meatspace Hardware Anchors (Post-PM 2081-02)
+
+::: {.cyber-card}
+![AshE — Très Chic (R2) & Wheeled Propulsion on the Seattle Neon Overpass](../images/ashe_neon_overpass_skates.webp){fig-align="center" width="100%"}
 
 Visual details for physical meatspace scenes are strictly coupled to [core/character_purchases.qmd](../core/character_purchases.qmd):
 
-* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, matte ceramic-and-polymer shell, stock `Strength 3` articulated anthroform cyberlimbs, `1×` stock right-arm Standard Weapon Mount each).
-* **Current Disguise Tier:** Bare ceramic `RF 0` shells at chargen (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—updated alongside DIY workshop mods).
-* **Meatspace Distinction:** Subtle **matte-indigo** (`Aisling` / Frame B) and **brushed solar-gold** (`Étaín` / Frame A) trim accents along the collar seam and shoulder plates, echoing Reiko's `1.4m` ceramic silhouette.
+* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
+* **Current Disguise Tier:** **`Realistic Features (Rating 1)`** sculpted synthetic skin shells (Perception Threshold `1` to recognize as artificial; no `Chameleon Coating` installed yet).
+* **Wheeled Propulsion (`Secondary Propulsion: Wheeled`):** Sculpted white-and-charcoal **step-in motorized dual-wheel inline skate rigs** (`Accel 10, Speed 15/120`) clipped cleanly onto each twin's footwear, with glowing **pastel-indigo** (`Aisling`) and **solar-gold** (`Étaín`) wheel hubs.
+* **High-Society Wardrobe (`Très Chic Rating 2` + Accessories):** Matching luxury motorsport-couture techwear gifted by Aunt Bee (`Bast`)—**Aisling** in a cropped pearl-white sculpted moto-jacket with pastel-indigo LED piping and matte-charcoal tech-leggings; **Étaín** in a tailored matte-charcoal and ivory asymmetrical racer vest-coat with solar-gold piping.
+* **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount.
+:::
 
 ### Chronological Lineage Archive (`~` Era → Succession Era)
 
