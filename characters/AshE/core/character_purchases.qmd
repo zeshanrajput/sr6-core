@@ -15,7 +15,7 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 * **2× Shiawase Bi-Drone Man-at-Arms (Medium Anthroform Drones):** *(Double Clutch, p. 117 — 9,000¥ total / 4,500¥ each)*
   * *Stats:* Handling `3/3` | Accel `5` | Speed `5/10` | **Body `10`** | **Armor `8`** (`DR 18`, Stun `≤10` immune) | Pilot `2` | Sensor `2` | Avail `3`.
   * *Stock Features:* Anthroform cyberlimbs (`Strength 3`), `1×` factory right-arm Standard Weapon Mount, `3×` Standard Hardpoints total, `10/10/10` mod slots (`Chassis / Powertrain / Electronics`).
-  * *Allocation:* Twin Frame A houses **Étaín** (`Override` Pilot `6` / `10` w/ Focus); Twin Frame B houses **Aisling**—running on **Day 1** as a **Rating 6 Agent** in the keytar-housed R6 Cyberkit hardwired to the Scratch-Built Junk RCC (`Drone Master` + `Autosoft Host` + `Influence R6` Activesoft) until she bonds permanently as a Music Ally Sprite at Submersion 4.
+  * *Allocation:* Twin Frame A houses **Étaín** (`Override` Pilot `6` / `10` w/ Focus); Twin Frame B houses a Day-1 **Level 6 Machine Sprite** until **Aisling** bonds permanently as a Music Ally Sprite at Submersion 4.
 
 ---
 
@@ -23,8 +23,6 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 * **Scratch-Built Junk RCC:** *(SR6 Core, p. 267 — 1,400¥)*
   * Device Rating `1` temporary network bridge until Submersion Grade 5 (*Living Network*) replaces it as PAN master for both twin chassis.
-* **Keytar Rig — Rating 6 Cyberkit (Agent Box):** *(Hack & Slash, p. 61 — 9,200¥, Avail 6I; hardwired to the Scratch-Built Junk RCC inside a custom synth-punk keytar case)*
-* **Agent Program (Rating 6 — Aisling):** *(Hack & Slash, pp. 59–60 — 9,000¥, Avail 6L; permanent owned copy)*
 * **Resonance Focus (Rating 4) Data Structure Hardware:** *(Hack & Slash, p. 71 — 20,000¥; bonded for 4 Karma)*
   * Adds `+4` dice to Resonance-linked tests, elevating effective Resonance from `6` to `10`.
 * **Engineering [Industrial Mechanic] Shop & Toolkit:** *(5,000¥ + 500¥ = 5,500¥)*
@@ -37,26 +35,27 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ### Autosofts
 
-* **5× Rating 9 Autosofts ($5 \times 4,500¥ = 22,500¥$):**
+* **7× Rating 9 Autosofts ($7 \times 4,500¥ = 31,500¥$):**
   * `Clearsight (R9)`
   * `Evasion (R9)`
   * `Maneuvering [Shiawase Man-at-Arms] (R9)`
   * `Stealth [Shiawase Man-at-Arms] (R9)`
   * `Targeting [Parashield DART Pistol] (R9)`
+  * `Engineering [Industrial Mechanic] (R9)`
+  * `Run Silent, Run Deep (R9)`
 
 ---
 
-### Datasofts, Skillsofts & Cyberprograms
+### Datasofts, Languages & Cyberprograms
 
-* **Datasofts, Skillsofts & Linguasofts (33,750¥):**
+* **Datasofts & Linguasofts (3,750¥):**
   * `Personal Assistant (R6)` *(600¥ — default Full Matrix Defense `+3` bought hits)*
   * `Mapsoft (Seattle & New Orleans)` *(2 * 100¥)*
   * `Shopsoft (Drones, Weapons, Cyberware)` *(3 * 150¥)*
-  * `Activesoft: Influence (R6)` *(CRB, p. 269 — 30,000¥, Avail 4; used by Aisling via Autosoft Host for 12d6 Influence)*
   * `Soft Language: English (R5)` *(2,500¥)*
-* **Cyberprograms (4,300¥):**
-  * *Basic (`5 * 60¥`):* `Autosoft Host`, `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`
-  * *Hacking (`8 * 250¥`):* `Directional Shield`, `Drone Master`, `Fork`, `Hitchhiker`, `Overclock`, `Quartermaster`, `Secret Agent`, `Special Agent (Electronics: Complex Forms)`
+* **Cyberprograms (3,240¥):**
+  * *Basic (`4 * 60¥`):* `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`
+  * *Hacking (`4 * 250¥`):* `Directional Shield`, `Fork`, `Hitchhiker`, `Overclock`
   * *Rigger (`2 * 250¥`):* `Armor` *(CRB, p. 198 — `+2 DR`, `+2d6` Matrix Damage Resistance in hot sim)*, `Encryption` *(CRB, p. 198 — `+1 Firewall`)*
   * *Specialty (`1,500¥`):* `Nexus Protocol` (`1,000¥`), `P-Ice Spines` (`500¥`), `MeFeed` (`0¥`)
 
@@ -73,7 +72,7 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Other Supplies
 
 * Narcoject (Street-Cooked) x20 *(CRB pp. 122, 257; Body Shop p. 112 — 10 doses per twin chassis; 25¥ each, 500¥)*
-* Blight (Street-Cooked) x2 *(Body Shop pp. 112–113 — 1 dose per twin chassis; 125¥ each, 250¥)*
+* Blight (Street-Cooked) x4 *(Body Shop pp. 112–113 — 2 doses per twin chassis; 125¥ each, 500¥)*
 * Stun Grenade x4 *(CRB p. 262 — 2 per twin chassis; 100¥ each, 400¥)*
 
 ---
@@ -81,7 +80,6 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Post-SRM 2081-19 Gear & Mounted Weapons
 
 * **Parashield DART Pistol x2** *(CRB pp. 258, 261; Double Clutch p. 142; SRMG v2.4 pp. 30, 51–53 — Mounted w/ Internal Smartgun in each twin's factory Right-Arm Standard Weapon Mount; DV 1P + Toxin, AR 13/14/12/—/—, 100-dart / 250-dart box mag, variable Narcoject/Blight load, +1d6 wireless Smartgun; 1,100¥ each, 2,200¥ total)*
-* **Run Silent, Run Deep (R9)** *(Double Clutch, p. 146 — 4,500¥, Avail 9I E-Soft; grants virtual Sleaze 9 while RCC PAN is running silent)*
 
 ---
 
@@ -89,3 +87,9 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 * **2× Secondary Propulsion (Wheeled)** *(Double Clutch, p. 139 — 5,000¥ DIY/hull, 10,000¥ total; `2` Powertrain slots each, `Accel 10`, `Speed 15/120`)*
 * **2× Realistic Features (Rating 1)** *(Double Clutch, p. 131 — 5,000¥ DIY/hull, 10,000¥ total; `1` Chassis slot each, Perception Threshold `1` to recognize as artificial)*
+
+---
+
+### Post-PM 2081-02 Qualities
+
+* **Fast Friend** *(Smooth Operations, p. 162 — 16 Karma post-chargen; new contacts start at Loyalty 2)*

@@ -20,9 +20,9 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥900 | 6 CP Resources (Keytar R6 Cyberkit + Agent R6 + Influence R6 Activesoft) |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥910 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enhance Autosofts*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
 | **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
-| **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke; 2 Minor Actions: DIY Twin Chassis Upgrades (`2× Secondary Propulsion: Wheeled` + `2× Realistic Features R1`, `-20,000¥`); banked 10 Karma toward *Fast Friend* (`16K`) |
+| **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke (L2 via *Fast Friend*); Minor 1: *Working for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Wheeled` + `2× Realistic Features R1`, `-20,000¥`); Quality: *Fast Friend* (`-16K`) |
 
 ---
 
@@ -48,11 +48,8 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **In-Session Downtime (8 Hours — Zero Downtime Action Cost, Bought Hits):**
   * `{python} add_sprite("Modular", 5, name="Aisling (Modular Proxy)", details="Override (swappable) | Electronics, Engineering, Cracking | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)", tasks=1)`
   * `{python} add_sprite("Modular", 3, name="Modular Helper", details="Sustaining / Utility (swappable) | Electronics, Engineering, Cracking | 4/5/4/5 ASDF | Registered via bought hits (3 vs 1)", tasks=2)`
-* **Post-Session Hardware & Software Purchases (Zero Action Cost):**
+* **Post-Session Hardware Purchases (Zero Action Cost — Factory Mounts):**
   * `2× Parashield DART Pistol` (`1,200¥`) + `2× Smartgun System (Internal)` (`1,000¥`): `{python} inc('Nuyen', -2200)` *(mounted in each twin's factory Right-Arm Standard Weapon Mount; variable Street-Cooked Narcoject / Blight load).*
-  * `Run Silent, Run Deep (R9)` (*Double Clutch*, p. 146 E-Soft): `{python} inc('Nuyen', -4500)` *(grants virtual Sleaze `9` while RCC PAN is running silent).*
-* **Post-Session Complex Form Purchase:**
-  * `Enhance Autosofts` (*Hack & Slash*, p. 64): `{python} inc('Karma', -5)` `{python} complex_form('Enhance Autosofts', fading='Hits', duration='Sustained', target='Device', notes='Target a device capable of running an autosoft (Electronics + RES); for every 2 hits, add +1 bonus die to any test using an autosoft running on the device while sustained (Hack & Slash p. 64).')`
 
 ---
 
@@ -62,11 +59,14 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Team:** ArrogantNinja, Bast, Shades (Reggie), Mithral, La Lupa (connor2847)
 * **Summary:** On **PM 2081-02: Nuclear Option**, **Aisling** debuted in the **Keytar Agent Rig** (`Mommy Said This Guy Is Mean` 12d6, `Helps Her Engineer Sister Out` 12d6 teamwork → 28d6/27d6 Engineering). AshE ran `Matrix Search` (`21d6`, 8 hits), `Hyperthreaded: Attack + Sleaze Attribution` (`20d6`, 7 hits), `Compiling L6 Crack Sprite` (`19d6`, 6 hits vs 3), `Resonance Spike` (`19d6`, 7 hits), and `Judge Intentions` (`23d6` w/ Edge 6, 10 hits) through the **Blue-Banded Samurai / MechaCham / Chrome Serpent** climax. True to Reiko/Yuriko & Bryn's lineage, Étaín and Aisling walked out rather than staying for lunch with **Donovan Pyke** (`9 Karma`, `18,000¥`, `+2 Seattle Reputation`, `0 Heat`, `+1 FP` Donovan Pyke).
 * **Contacts:**
-  * `{python} contact("Donovan Pyke", fp=1)`
+  * `{python} contact("Donovan Pyke", loyalty=2, fp=1)` *(starts at Loyalty 2 via `Fast Friend`)*
 * **Downtime Actions (2 Minor Actions — Prime Mission):**
-  * *Minor Actions 1 & 2 — DIY Twin Chassis Modifications (50% Workshop Pricing, Double Clutch p. 120):*
+  * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+  * *Minor Action 2 — DIY Twin Chassis Modifications (50% Workshop Pricing, Double Clutch p. 120):*
     * `2× Secondary Propulsion (Wheeled)` (`10,000¥` DIY): `{python} inc('Nuyen', -10000)`
     * `2× Realistic Features (Rating 1)` (`10,000¥` DIY): `{python} inc('Nuyen', -10000)`
+* **Post-Session Quality Purchase:**
+  * `Fast Friend` (*Smooth Operations*, p. 162 — `8K × 2 = 16 Karma`): `{python} inc('Karma', -16)` *(non-retroactive; all new contacts start at Loyalty 2).*
 * **Session Recording, Transcript, Roll20 Chat Log & Coaching Report:**
   * Archived in `characters/AshE/sessions/PM_2081-02/transcript.md`, `characters/AshE/sessions/PM_2081-02/roll20_chat_log.md`, and `characters/AshE/sessions/PM_2081-02/coaching_report.md`.
 

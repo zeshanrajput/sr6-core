@@ -190,8 +190,9 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
 ### 2f) Purchasing Resources with CP
 
 * All characters start with `{python} assign('Nuyen', 10000)` (10,000¥ free).
-* Purchase **6 CP of resources** at 20,000¥ per CP (*6WC*, p. 29):
-  * `{python} inc_many(('Nuyen', 120000), ('Character_Points', -6))` (130,000¥ resource budget; 0 Karma converted to nuyen)
+* Purchase **4 CP of resources** at 20,000¥ per CP (*6WC*, p. 29):
+  * `{python} inc_many(('Nuyen', 80000), ('Character_Points', -4))` (90,000¥ resource budget; 0 Karma converted to nuyen)
+* The final **2 CP** remaining are spent on a 5th Complex Form (*Enhance Autosofts*, *6WC* p. 29; recorded under Complex Forms in Step 4).
 
 | Step | Allocation | CP Spent | Remaining CP |
 |:---|:---|:---:|:---:|
@@ -200,7 +201,8 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
 | **Step 2c** | Special Adjustments (Edge +5, Resonance +4) | 36 | 54 |
 | **Step 2d** | Attributes (20 bought points @ 2 CP) | 40 | 14 |
 | **Step 2e** | Skills (4 bought points @ 2 CP: Electronics 6, Cracking 5, Tasking 5) | 8 | 6 |
-| **Step 2f** | Resources (6 CP @ 20,000¥ = 130,000¥) | 6 | **0** |
+| **Step 2f** | Resources (4 CP @ 20,000¥ = 90,000¥) | 4 | 2 |
+| **Step 4 (Bonus CF)** | Bonus Complex Form (*Enhance Autosofts*, 2 CP) | 2 | **0** |
 
 ---
 
@@ -221,7 +223,7 @@ Total CP spent on Skills: **8 CP** (4 points $\times$ 2 CP).
   * **Sprite Bane (Primal)** (*CRB*, p. 77): `{python} inc('Karma', 12)`
     * Primal sprites harbor deep hostility toward Reiko's rescued lineage.
   * **Gear Acquisition Syndrome (Rating 3)** *(Drones — Sixth World Companion, p. 137)*: `{python} inc('Karma', 15)`
-    * Compulsive hardware tinkering and acquisition focused on drones (`Engineering [Industrial Mechanic] Shop & Toolkit` and twin drone hardware satisfy the skill/tinker hook).
+    * Compulsive hardware tinkering and acquisition focused on drones (`Engineering [Industrial Mechanic] (R9)` counts toward the skill requirement).
 * **Inherent Metatype Traits (0 Slots):**
   * *Pilot Origins (Rating 1)* & *Sensor Upgrade* (*Hack & Slash*, p. 114).
 
@@ -255,14 +257,14 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
   * `{python} modifier("Resonance Focus", "attribute:resonance", 4, type="focus", rule_anchor="rules/rules_matrix.html#foci", notes="+4 dice to tests using RES")`
   * Elevates Étaín's effective Resonance dice pool from 6 to **10**.
 
-### Complex Forms (Karma — 4 at Chargen)
+### Complex Forms (Karma + Remaining 2 CP)
 
 * **Attack Attribution** (*Hack & Slash*, pp. 62–63): `{python} inc('Karma', -5)` `{python} complex_form('Attack Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Attack attribute equal to hits on Electronics + RES test.')`
 * **Sleaze Attribution** (*Hack & Slash*, pp. 66–67): `{python} inc('Karma', -5)` `{python} complex_form('Sleaze Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Sleaze attribute equal to hits on Electronics + RES test.')`
 * **Hyperthreading** (*Hack & Slash*, p. 131): `{python} inc('Karma', -5)` `{python} complex_form('Hyperthreading', fading=3, duration='Immediate', target='Persona', notes='Allows simultaneous threading and sustaining of multiple complex forms sharing target and level.')`
 * **Resonance Spike** (*CRB*, p. 190): `{python} inc('Karma', -5)` `{python} complex_form('Resonance Spike', fading=4, duration='Immediate', target='Device/Persona/IC', notes='Cracking + RES vs. WIL + FW; each net hit deals 1 unresisted Matrix damage.')`
 * **Enlighten Automaton** (*Hack & Slash*, p. 64): *(Deferred to post-chargen — see K4)*
-* **Enhance Autosofts** (*Hack & Slash*, p. 64): *(Deferred to post-SRM 2081-19 — 5 Karma)*
+* **Enhance Autosofts** (*Hack & Slash*, p. 64 — *2 CP Bonus Complex Form*): `{python} inc('Character_Points', -2)` `{python} complex_form('Enhance Autosofts', fading='Hits', duration='Sustained', target='Device', notes='Target a device capable of running an autosoft (Electronics + RES); for every 2 hits, add +1 bonus die to any test using an autosoft running on the device while sustained (Hack & Slash p. 64).')`
 
 ---
 
@@ -273,13 +275,11 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 * **2× Shiawase Bi-Drone Man-at-Arms Medium Anthro Drones** (`4,500¥ × 2` = **9,000¥**): `{python} inc('Nuyen', -9000)`
   * *Handling*: 3/3 | *Accel*: 5 | *Speed*: 5/10 | *Body*: 10 | *Armor*: 8 | *Pilot*: 2 | *Sensor*: 2 (`3` w/ *Sensor Upgrade*) | *Avail*: 3
   * *Stock Features*: `Anthroform cyberlimbs (Strength 3)`, `1× Standard Weapon Mount` (right arm), `3×` Standard Hardpoints total (`10/10/10` mod slots), stock **Body 10 / Armor 8** (`DR 18`, Stun `≤10` immune Day 1).
-  * One frame houses **Étaín**; the identical twin frame houses **Aisling**—running on **Day 1** as a **Rating 6 Agent** in the keytar-housed R6 Cyberkit hardwired to the Scratch-Built Junk RCC (`Drone Master` + `Autosoft Host` + `Influence R6` Activesoft) for immediate two-body Force Multiplication, before transitioning to a **Music Ally Sprite** via *Override* at Submersion 4.
+  * One frame houses **Étaín**; the identical twin frame houses **Aisling**—piloted on **Day 1** by a compiled **Level 6 Machine Sprite** (`15d6` Tasking; `Override` Pilot 6, `Engineering/Gunnery 12d6`, `Diagnostics`, `Stability`) for immediate two-body map Force Multiplication, then piloted permanently by **Aisling** via *Override* once bonded as a Music Ally Sprite at Submersion 4.
 
 ### 2. RCC, Data Structure & Workshops
 
 * **Scratch-Built Junk RCC** (*CRB*, p. 267): **1,400¥** `{python} inc('Nuyen', -1400)` *(DR 1 budget RCC bridge until Submersion 5 Living Network replaces it as PAN master for both twin chassis).*
-* **Keytar Rig — Rating 6 Cyberkit (Agent Box)** (*Hack & Slash*, p. 61, `Avail 6I`): **9,200¥** `{python} inc('Nuyen', -9200)` *(hardwired to the Scratch-Built Junk RCC inside a custom synth-punk keytar case).*
-* **Agent Program (Rating 6 — Aisling)** (*Hack & Slash*, pp. 59–60, `Avail 6L`): **9,000¥** `{python} inc('Nuyen', -9000)` *(permanent owned copy; `6` mental attributes, `6` Cracking/Electronics, `12d6` / `3` BH Teamwork).*
 * **Resonance Focus (Rating 4) Data Structure Hardware** (*H&S*, p. 71): **20,000¥** `{python} inc('Nuyen', -20000)`
 * **Engineering [Industrial Mechanic] Shop**: **5,000¥** `{python} inc('Nuyen', -5000)` + **Toolkit**: **500¥** `{python} inc('Nuyen', -500)`
 * **Coding Shop (*Hack & Slash*, p. 56)**: **500¥** `{python} inc('Nuyen', -500)` *(Avail 4L; supports single-session source-code encoding for Aisling's permanent sprite creation).*
@@ -287,20 +287,19 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 
 ### 3. Autosofts (Rating 9 via Reiko)
 
-* **5 Autosofts @ Rating 9 ($5 \times 4,500¥ = 22,500¥$)** `{python} inc('Nuyen', -4500 * 5)`:
-  * `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering [Shiawase Man-at-Arms] (R9)`, `Stealth [Shiawase Man-at-Arms] (R9)`, `Targeting [Parashield DART Pistol] (R9)`. *(`Run Silent, Run Deep (R9)` bought post-SRM 2081-19; `Engineering [Industrial Mechanic] (R9)`, `Biotech (R9)`, and `Soft Con / Performance (R9)` deferred.)*
+* **7 Autosofts @ Rating 9 ($7 \times 4,500¥ = 31,500¥$)** `{python} inc('Nuyen', -4500 * 7)`:
+  * `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering [Shiawase Man-at-Arms] (R9)`, `Stealth [Shiawase Man-at-Arms] (R9)`, `Targeting [Parashield DART Pistol] (R9)`, `Engineering [Industrial Mechanic] (R9)`, `Run Silent, Run Deep (R9)`. *(Deferred `Biotech (R9)` and `Soft Con / Performance (R9)` to post-chargen; skipped `Soft Influence` since they can reference Reiko's copy when programming Aisling's source code.)*
 
-### 4. Datasofts, Skillsofts & Cyberprograms
+### 4. Datasofts, Utilities & Cyberprograms
 
-* **Datasofts, Skillsofts & Language Autosofts (33,750¥)**:
+* **Datasofts & Language Autosofts (3,750¥)**:
   * Personal Assistant (R6): **600¥** `{python} inc('Nuyen', -600)`
   * Mapsoft (Seattle & New Orleans): **200¥** `{python} inc('Nuyen', -200)`
   * Shopsoft (Drones, Weapons, Cyberware): **450¥** `{python} inc('Nuyen', -450)`
-  * Activesoft: Influence (Rating 6) (*CRB*, p. 269, `Avail 4`): **30,000¥** `{python} inc('Nuyen', -30000)` *(slotted by Aisling via `Autosoft Host` for `12d6` / `3` BH full `Influence` skill)*
   * Soft Language: English (R5): **2,500¥** `{python} inc('Nuyen', -2500)`
-* **Cyberprograms (4,300¥)**:
-  * 5 Basic Programs (`Autosoft Host, Baby Monitor, Emulator, Signal Scrubber, Toolbox` @ 60¥ = **300¥**): `{python} inc('Nuyen', -300)`
-  * 8 Standard Hacking Programs (`Directional Shield, Drone Master, Fork, Hitchhiker, Overclock, Quartermaster, Secret Agent, Special Agent [Electronics: Complex Forms]` @ 250¥ = **2,000¥**): `{python} inc('Nuyen', -2000)`
+* **Cyberprograms (3,240¥)**:
+  * 4 Basic Programs (`Baby Monitor, Emulator, Signal Scrubber, Toolbox` @ 60¥ = **240¥**): `{python} inc('Nuyen', -240)`
+  * 4 Standard Hacking Programs (`Directional Shield, Fork, Hitchhiker, Overclock` @ 250¥ = **1,000¥**): `{python} inc('Nuyen', -1000)`
   * 2 Rigger Programs (`Armor` [*CRB*, p. 198 — `+2 DR`, `+2d6` hot-sim Matrix Soak], `Encryption` [*CRB*, p. 198 — `+1 Firewall`] @ 250¥ = **500¥**): `{python} inc('Nuyen', -500)`
   * `Nexus Protocol` (**1,000¥**): `{python} inc('Nuyen', -1000)`
   * `P-Ice Spines` (**500¥**): `{python} inc('Nuyen', -500)`
@@ -314,7 +313,7 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 ### 6. Tactical Supplies & Toxins
 
 * **20× Narcoject (Street-Cooked)** (`10` doses per twin chassis; *CRB* pp. 122, 257 / *Body Shop* p. 112 — Avail `4L`, Injection, Immediate, Power `15` Stun; `20 × 25¥` = **500¥**): `{python} inc('Nuyen', -500)`
-* **2× Blight (Street-Cooked)** (`1` dose per twin chassis; *Body Shop* pp. 112–113 — Avail `4I`, Injection, Immediate, Power `9` Stun vs. Drain Resistance, strips Magic/powers & blocks Edge; `2 × 125¥` = **250¥**): `{python} inc('Nuyen', -250)`
+* **4× Blight (Street-Cooked)** (`2` doses per twin chassis; *Body Shop* pp. 112–113 — Avail `4I`, Injection, Immediate, Power `9` Stun vs. Drain Resistance, strips Magic/powers & blocks Edge; `4 × 125¥` = **500¥**): `{python} inc('Nuyen', -500)`
 * **4× Stun Grenades** (`2` per twin chassis; *CRB*, p. 262 — Avail `4L`, `DV 10S / 8S / 6S`, Blast `15m`; `4 × 100¥` = **400¥**): `{python} inc('Nuyen', -400)`
 
 ---
@@ -388,7 +387,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 | **Submersion Grade** | **2** | *Resonance Power: Override*, *Overclocking* (MUG L8) | **Verified** |
 | **Contact Points** | `{python} Contact_Points` | 0 Remaining (24 Spent) | **Exact Match** |
 | **Customization Karma** | `{python} Karma` | 2 Karma carried into play (`0K` converted; toward *Fast Friend*) | **Rules Legal (<= 5)** |
-| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`900¥` remaining) | **Rules Legal** |
+| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit (`910¥` remaining) | **Rules Legal** |
 
 * **Astral**: 0d6 (Mundane / Digital Intelligence)
 * **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(`18d6`/`17d6` w/ `Overclock`, `5/5/9/9` active ASDF)*
