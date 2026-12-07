@@ -18,6 +18,7 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 > **Portfolio Showcase:** Surfaced with full layout, hardware coupling, and motion-study embeds in [chapters/visual_spec.qmd](../chapters/visual_spec.qmd).
 
 * `images/ashe_stage_hero.webp` — **Portfolio Hero Banner (16:9):** Photorealistic live concert banner of Aisling (stage left, Stratocaster with indigo LED inlays) and Étaín (stage right, retro keytar with amber-gold keys) performing together on stage under dual pastel-indigo and solar-gold rim lighting.
+* `images/ashe_neon_overpass_skates.webp` — **Post-PM 2081-02 Hardware & Wardrobe Anchor (16:9):** Photorealistic night-overpass action portrait of Aisling and Étaín carving hard side-by-side over a rain-slick Shadowrun Seattle skyline in Aunt Bee's **Très Chic (R2)** motorsport-couture techwear and step-in motorized dual-wheel skate rigs (pastel-indigo & solar-gold LED piping and glowing wheel hubs).
 * `images/ref_aisling.webp` — **Studio Turnaround Sheet (Aisling):** Dual-panel front and 3/4 studio reference sheet locking face geometry, cinnamon freckles, dark-ribbon copper pigtails, cream-and-apricot ribbed crossover knitwear, and pastel-indigo neck/hand circuit pathways.
 * `images/ref_etain.webp` — **Studio Turnaround Sheet (Étaín):** Dual-panel front and 3/4 studio reference sheet locking face geometry, auburn half-up crown braid, tailored slate-indigo vest over dark charcoal turtleneck, and solar-gold temple/neck/sleeve/hand circuit pathways.
 * `images/A&E-Glade.webp` — Aisling & Étaín together inside `~` (the Glade, ~14-year-old era).
@@ -33,10 +34,11 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 
 ---
 
-## 2. Active Meatspace Hardware Anchors (Post-SRM 2081-19)
+## 2. Active Meatspace Hardware Anchors (Post-PM 2081-02)
 
-* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, sculpted synthetic skin shell [`Realistic Features R1`], step-in motorized **rollerblades** (**Secondary Propulsion: Wheeled**, `Accel 10, Speed 15/120` — the twins step in and out of them to activate/deactivate), stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
-* **High-Society Wardrobe:** Matching **`Très Chic (Rating 2)`** outfits and accessories gifted by Aunt Bee (`Bast`) for meet/high-society scenes.
+* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
+* **Current Disguise Tier:** **`Realistic Features (Rating 1)`** sculpted synthetic skin shells (Perception Threshold `1` to recognize as artificial; no `Chameleon Coating` installed yet).
+* **Wheeled Propulsion (`Secondary Propulsion: Wheeled`):** Sculpted white-and-charcoal **step-in motorized dual-wheel inline skate rigs** (`Accel 10, Speed 15/120`) clipped cleanly onto each twin's footwear, with glowing **pastel-indigo** wheel hubs (`Aisling`) and **solar-gold** wheel hubs (`Étaín`). The twins step in and out of the rigs to activate/deactivate highway-speed skating.
+* **High-Society Wardrobe (`Très Chic Rating 2` + Accessories):** Matching luxury motorsport-couture techwear gifted by Aunt Bee (`Bast`) for high-society meets and `@AshE_Official` public appearances—**Aisling** in a cropped pearl-white sculpted moto-jacket with pastel-indigo LED piping, tailored matte-charcoal tech-leggings, and indigo-accented gloves; **Étaín** in a tailored matte-charcoal and ivory asymmetrical racer vest-coat over a dark mock-neck with crisp solar-gold piping, dark tailored tech-leggings, and gold-accented gloves.
 * **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount—sleek, non-intimidating personal-defense dart projectors tucked cleanly along the right forearm.
-* **Current Disguise Tier:** Bare ceramic `RF 0` shells (no `Realistic Features`, `Chameleon Coating`, or `Wheeled` propulsion installed yet—update this section immediately as DIY mods land in `core/character_purchases.qmd`).
-* **Visual Distinction in Meatspace:** Subtle matte-indigo (`Aisling` / Frame B) and brushed solar-gold (`Étaín` / Frame A) trim accents along the collar seam and shoulder plates, mirroring Reiko's `1.4m` ceramic silhouette.
+* **Visual Distinction in Meatspace:** Subtle matte-indigo (`Aisling` / Frame B) and brushed solar-gold (`Étaín` / Frame A) trim accents along the collar seam, LED piping, and skate hubs, mirroring Reiko's `1.4m` ceramic silhouette.
