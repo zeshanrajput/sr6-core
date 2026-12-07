@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 10
-  lifetime_karma: 20
-  nuyen: 200
-  lifetime_nuyen: 28900
+  karma: 0
+  lifetime_karma: 21
+  nuyen: 2710
+  lifetime_nuyen: 28910
   heat: 1
   submersion: 3
 attributes:
@@ -243,8 +243,8 @@ contacts:
     canonical_name: Donovan Pyke
     is_canonical: true
     connection: 8
-    loyalty: 1
-    favors: 0
+    loyalty: 2
+    favors: 1
     type: Shadow Chapters Leader
     region: SEA
     types:
@@ -256,8 +256,7 @@ contacts:
     notes: 'Uses: Getting jobs, politics, Shadow Chapters (Shadowrun Missions Seattle)
       | Types: Corporate, Magic (Not available after 2081-24)'
     history:
-    - 'PM.2081.02 (Met: C8 L0, +1 FP)'
-    - Auto-Promoted to Loyalty 1 (-1 FP)
+    - 'PM.2081.02 (Met: C8 L2, +1 FP)'
 reputation:
   Seattle: 3
 total_reputation: 3
@@ -305,19 +304,14 @@ matrix_devices:
   data_processing: 3
   firewall: 2
 programs:
-- Autosoft Host
 - Baby Monitor
 - Emulator
 - Signal Scrubber
 - Toolbox
 - Directional Shield
-- Drone Master
 - Fork
 - Hitchhiker
 - Overclock
-- Quartermaster
-- Secret Agent
-- Special Agent
 - Armor
 - Encryption
 - Nexus Protocol
@@ -328,12 +322,6 @@ lifestyles:
   comfort: Low
   notes: Anchored to ~ (Kernel Panic sanctuary node) and Seattle hardware bay.
 gear:
-- name: Keytar Rig — Rating 6 Cyberkit (Agent Box)
-  qty: 1
-  rating: 6
-- name: Agent Program (Rating 6 — Aisling)
-  qty: 1
-  rating: 6
 - name: Resonance Focus (Rating 4) Data Structure Hardware
   qty: 1
   rating: 4
@@ -347,18 +335,14 @@ gear:
   qty: 1
 - name: Shopsoft (Drones, Weapons, Cyberware)
   qty: 1
-- name: 'Activesoft: Influence (R6)'
-  qty: 1
 - name: Narcoject
   qty: 20
 - name: Blight
-  qty: 2
+  qty: 4
 - name: Stun Grenade
   qty: 4
 - name: Parashield DART Pistol
   qty: 2
-- name: Run Silent, Run Deep
-  qty: 1
 - name: Clearsight (R9)
   qty: 1
   category: Autosoft
@@ -376,6 +360,14 @@ gear:
   category: Autosoft
   rating: 9
 - name: Targeting [Parashield DART Pistol] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Engineering [Industrial Mechanic] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Run Silent, Run Deep (R9)
   qty: 1
   category: Autosoft
   rating: 9
