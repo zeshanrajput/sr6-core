@@ -7,52 +7,48 @@
 
 ---
 
-## 1. Overall Score: **7.8 / 10** *(Mechanical: `7.5 / 10` | Roleplay: `8.0 / 10`)*
+## 1. Overall Score: **8.5 / 10** *(Mechanical: `8.2 / 10` | Roleplay: `8.8 / 10`)*
 
-AshE's Prime Table debut had standout Matrix execution, great twin voice, and class-act OOC sportsmanship—alongside a dramatic climax where silent comms led to AshE taking a friendly `14P` rifle shot and a `16P` frag grenade to protect **Cham**.
+AshE's Prime Table debut had standout Matrix execution, great twin voice, and class-act anti-metagaming sportsmanship—alongside a tight action-economy squeeze where spending both Majors (`Judge Intentions`, `Hyperthreaded Resonance Spike ×2`) and the Minor (`Move` into the pit) left `0` Minor Actions to warn the team before Mithral's `16P` frag grenade.
 
 ---
 
-## 2. Mechanical Coaching (`7.5 / 10`)
+## 2. Mechanical Coaching (`8.2 / 10`)
 
 ### What Went Well
 1. **Dominant Matrix & Resonance Execution:** `Matrix Search` (`21d6`, 8 hits), `Matrix Perception` (`18d6`, 8 hits & 5 hits), `Hyperthreaded: Attack + Sleaze Attribution` (`20d6`, 7 hits; `9d6` Fade → 6 hits), and `Resonance Spike` (`19d6`, 7 hits; `9d6` Fade → 3 hits) all landed cleanly with minimal drain.
 2. **Clutch Teamwork & Engineering:** Coordinated `12d6` Teamwork into `28d6` / `27d6` (`12` hits) Extended Engineering, plus `Compiling Level 6 Crack Sprite` (`19d6`, 6 hits vs. 3) to keep Matrix pressure up.
 3. **Smart Pre-Edge `Judge Intentions` (`23d6`, 10 hits):** Revealed the critical tactical truth—**Cham** didn't want to kill the team, he just wanted to escape and remain hidden.
-4. **Creative Terrain Control:** Hyperthreading two `Resonance Spikes` into the floor (`7` hits each) to drop MechaCham out of line-of-fire was a great non-standard use of Resonance.
+4. **Creative Terrain Control + Anytime `Protect the Principal`:** Hyperthreading two `Resonance Spikes` into the floor (`7` hits each) to drop MechaCham out of line-of-fire and spending an Anytime Edge Action on `Protect the Principal` (`10P` taken) were both sharp, rules-legal plays *(note: `Threat Analysis` was ruled disallowed for this mission by GM Medtec28 in Round 1 of the prior fight)*.
 
 ### What Went Poorly
-1. **Unilateral Dive into a Killbox (`10P` + `16P` Frag):** After taking **`10P`** via `Protect the Principal` (`Body 12d6`, 4 hits vs. `14` damage), jumping into the pit alone with Cham left AshE at `3` boxes remaining—where Mithral's `16P` frag grenade immediately fragmented both twins (`4`-hour `WIL x2` recovery).
-2. **Missed `Threat Analysis` & `Override` Action Economy:** Unlike SRM 2081-19, `Threat Analysis` wasn't broadcast to buff the team's Defense pools, and the twin `Parashield DART Pistols` / `Override` (`20d6`) sat idle during the fight.
-3. **Under-Using the `20+` Communal Edge Pool:** The table had `20–26` Edge sitting in the communal pool during the climax—spending `2`–`4` Edge on `Full Defense` or `Soak` rerolls could have kept a twin standing.
-4. **Infiltration Stealth Gap (`2` hits on Aisling):** Relying on a `15d6` Stealth roll without `Run Silent, Run Deep` / `Chameleon Coating` left the twins exposed during the sneak-in (`"We're sorry! We'll get better..."`).
+1. **Action-Economy Squeeze (`Move` vs. `Send Message`):** Spending Major #1 (`Judge Intentions`), Major #2 (`Resonance Spike ×2`), and Minor #1 (`Move` into the pit) left **zero Minor Actions** for `Send Message`—trapping AshE in the pit at `3` boxes remaining without being able to warn the team.
+2. **Under-Using the `20+` Communal Edge Pool:** The table had `20–26` Edge sitting in the communal pool during the climax—spending `2`–`4` Edge on `Full Defense` or `Soak` rerolls could have kept a twin standing.
+3. **Infiltration Stealth Gap (`2` hits on Aisling):** Relying on a `15d6` Stealth roll without `Run Silent, Run Deep` / `Chameleon Coating` left the twins exposed during the sneak-in (`"We're sorry! We'll get better..."`).
 
 ### Ideas to Improve Next Time
-1. **Never Interpose Without Calling Your Exit Plan:** Before spending Edge on `Protect the Principal`, know your remaining boxes (`13` total, no Stun overflow) and either `Full Defense` or keep `1` twin out of blast radius.
-2. **Open Combats with `Threat Analysis` (`18d6 [1w]`):** Giving `5` teammates `+6` to `+8` Defense dice is massive on a Veteran Prime table.
-3. **Leverage Your New `2× Secondary Propulsion: Wheeled` (`Accel 10, Speed 15/120`):** Use the `120m` top speed to kite melee/grenade threats or reposition between cover instead of sitting at `5/10` walk speed.
-4. **Use the New `Matrix-Stealth` Macro (`22d6` / `19d6`):** Now that `Run Silent, Run Deep (R9)` is restored at chargen, run silent proactively on infiltration scenes.
+1. **Action-Economy Ordering on NPC Rescues:** Under a strict-RAW GM, spend your final Minor Action on `Send Message` *before* moving into the pit—let Cham drop, warn the team, then descend next turn.
+2. **Tap the Communal Edge Pool on Lethal Soak/Defense:** When sitting at `3` boxes with `20+` communal Edge available, spend it to survive.
+3. **Keep `Transcendent Network` High on the Submersion Roadmap:** Its bonus Minor Action on `Send Message` (*SRMG* M-TOC rules) directly solves this exact action-economy bottleneck.
+4. **Leverage `2× Wheeled` (`15/120`) + `Matrix-Stealth` (`22d6`/`19d6`):** Use `120m` top speed to reposition and run silent proactively on infiltration scenes.
 
 ---
 
-## 3. Roleplay Coaching (`8.0 / 10`)
+## 3. Roleplay Coaching (`8.8 / 10`)
 
 ### What Went Well
 1. **Unmistakable Twin Voice & Charm:** Lines like *"We're babies"*, *"drones are people too"*, *"We said so!"*, and *"Mommy said this guy is mean"* gave Étaín and Aisling immediate table presence and drew genuine investment from the party (including Aunt Bee tossing `5,000¥` toward outfits!).
 2. **Principled AI Solidarity (Cham):** Recognizing Cham as a fellow AI—and quietly helping him reform/escape (`[8:24PM] "Yep, and the girls will help. =)"`)—was deeply in-character for Reiko's daughters.
 3. **Walking Out on Donovan Pyke's Lunch:** Refusing the `+500¥` lunch bonus because of Yuriko/Bryn's history with Pyke showed real character integrity over easy nuyen.
-4. **Top-Tier OOC Sportsmanship:** When Mithral apologized (`"@Wardoctor - very sorry. Was not expecting this"`), your immediate `"Please don't worry about it!!"` kept the table warm and drama-free.
+4. **Honorable Anti-Metagaming & OOC Sportsmanship:** Refusing to talk out-of-turn once Mithral committed to the frag grenade—letting him play his Renraku/AI trauma cleanly—and immediately reassuring him OOC (`"Please don't worry about it!!"`) was top-tier table etiquette.
 
 ### What Went Poorly
-1. **Zero In-Character Communication Before Interposing:** As the transcript noted (`[03:52:16] "I don't think Ash has told you anything"`), the team had **no idea** Cham wasn't hostile or that AshE was trying to save him—so Mithral and Shades reasonably treated the pit as an enemy Deus-fragment target.
-2. **Mixed Signals on *"Isolate It Away from the Squishies"*:** Framing the floor-collapse as *"so I can take care of it afterwards"* sounded like *"I'm finishing the boss off down there"*, which accidentally invited Mithral's frag grenade follow-up.
-3. **Silent Mid-Combat Beats:** The 3-minute gap between `Judge Intentions` (`7:42PM`) and `Protect the Principal` (`7:48PM`) left teammates guessing about AshE's intent until bullets were already flying.
+1. **Framing *"Isolate It Away from the Squishies"*:** Describing the floor-collapse as *"so I can take care of it afterwards"* sounded like *"I'm finishing the boss off down there"*, which accidentally invited Mithral's frag grenade follow-up.
 
 ### Ideas to Improve Next Time
-1. **One-Line Comms Callout Before Pivoting:** A quick DNI message (`"Wait—he's not Deus, he's just scared and wants to leave, don't shoot!"`) gives teammates a chance to react *before* they pull triggers.
-2. **Quick OOC Check-In on PvP Friction:** When your character's loyalties clash with a teammate's Renraku/AI trauma, a 5-second OOC heads-up (*"Heads up, the twins are going to try to shield the AI"*) turns accidental friendly fire into collaborative drama.
-3. **Lean Into `Fast Friend` (`L2` Contacts):** Now that `Fast Friend` is active (`Donovan Pyke C8/L2`), use the twins' innocent, disarming `#NotAGunAdept` persona to build Loyalty 2+ allies fast—and let them *explain* their weird AI empathy to the crew!
-4. **Follow Up on Cham's 24-Hour Escape Hook:** You already planted the seed with Medtec28 (`"Yep, and the girls will help"`): a short inter-session beat or downtime follow-up with Cham could turn him into a recurring ally.
+1. **Signal Intent Clearly in Your Turn Description:** Even without `Send Message`, framing the action as *"dropping him so he stops fighting"* rather than *"taking care of him"* keeps teammates aligned.
+2. **Lean Into `Fast Friend` (`L2` Contacts):** Now that `Fast Friend` is active (`Donovan Pyke C8/L2`), use the twins' disarming `#NotAGunAdept` persona to build Loyalty 2+ allies fast.
+3. **Follow Up on Cham's 24-Hour Escape Hook:** You already planted the seed with Medtec28 (`"Yep, and the girls will help"`): a short inter-session beat or downtime follow-up with Cham could turn him into a recurring ally.
 
 ---
 
