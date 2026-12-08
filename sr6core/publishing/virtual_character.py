@@ -1,0 +1,443 @@
+"""
+Virtual Character & Split-Sheet Builder for Roll20 Exports.
+
+Discovers `*_character_build.qmd` virtual character definitions in a portfolio's
+`core/` directory and splits a shared dossier into two self-contained Roll20 PC
+dossiers (e.g., Étaín + Aisling) without hardcoded character IDs.
+"""
+
+import copy
+import glob
+import os
+import re
+from typing import Any, Dict, List, Tuple
+import yaml
+
+from sr6core.publishing.autosoft_router import (
+    classify_and_route_autosofts,
+    is_autosoft_or_routed_soft,
+)
+
+
+def discover_virtual_builds(char_repo_path: str) -> List[Dict[str, Any]]:
+    """Scan `<char_repo_path>/core/*_character_build.qmd` for `virtual_character: true`."""
+    if not char_repo_path or not os.path.isdir(char_repo_path):
+        return []
+    core_dir = os.path.join(char_repo_path, "core")
+    if not os.path.isdir(core_dir):
+        return []
+
+    configs: List[Dict[str, Any]] = []
+    for path in sorted(glob.glob(os.path.join(core_dir, "*_character_build.qmd"))):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read()
+        except Exception:
+            continue
+        if not text.startswith("---"):
+            continue
+        end_idx = text.find("---", 3)
+        if end_idx == -1:
+            continue
+        try:
+            fm = yaml.safe_load(text[3:end_idx])
+        except Exception:
+            continue
+        if isinstance(fm, dict) and fm.get("virtual_character") is True:
+            fm["_source_path"] = path
+            configs.append(fm)
+    return configs
+
+
+def _filter_programs(programs: List[Any], exclude_names: List[str]) -> List[Any]:
+    excl_low = {e.strip().lower() for e in exclude_names if e}
+    out = []
+    for p in programs or []:
+        pname = p.get("name", "") if isinstance(p, dict) else str(p)
+        if pname.strip().lower() in excl_low:
+            continue
+        out.append(p)
+    return out
+
+
+def _split_shared_gear(
+    gear_list: List[Any],
+    split_names: List[str],
+    *,
+    is_virtual: bool,
+    carries_rcc: bool,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """
+    Partition shared gear between primary and virtual sheets:
+    - Routed autosofts/datasofts/linguasofts are stripped from Gear.
+    - `Parashield DART Pistol` is extracted to Weapons (1 per sheet).
+    - `Software Tags` stays with whichever sheet carries the RCC.
+    - `split_names` items are divided evenly (e.g. 20 Narcoject -> 10 each, 4 Blight -> 2 each).
+    """
+    split_low = [s.lower() for s in split_names]
+    out_gear: List[Dict[str, Any]] = []
+    dart_pistol_qty = 0
+
+    for item in gear_list or []:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        low = name.lower()
+        cat = str(item.get("category") or "")
+
+        if is_autosoft_or_routed_soft(name, cat):
+            continue
+        if "software tags" in low:
+            if carries_rcc:
+                # Carried on RCC accessories; do not duplicate in loose Gear
+                continue
+            continue
+
+        if "parashield dart pistol" in low:
+            dart_pistol_qty = 1
+            continue
+
+        if "très chic" in low or "tres chic" in low:
+            # Routed to Armor tab (0 Armor, +2 Social Rating)
+            continue
+
+        is_split = any(sk in low for sk in split_low)
+        if is_split:
+            qty = int(item.get("qty") or item.get("count") or 1)
+            half_qty = max(1, qty // 2)
+            clone = copy.deepcopy(item)
+            clone["qty"] = half_qty
+            out_gear.append(clone)
+        elif not is_virtual:
+            out_gear.append(copy.deepcopy(item))
+
+    return out_gear, dart_pistol_qty
+
+
+def _build_dart_pistol_weapon(
+    targeting_rating: int,
+    sensor_rating: int,
+    *,
+    pilot_origins_bonus: int,
+    enlightened_sensor: int,
+    label_owner: str,
+) -> Dict[str, Any]:
+    pool = targeting_rating + sensor_rating + pilot_origins_bonus + 1  # +1 Internal Smartgun
+    enl_pool = targeting_rating + enlightened_sensor + pilot_origins_bonus + 1
+    po_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
+    return {
+        "name": "Parashield DART Pistol",
+        "skill": "firearms",
+        "damage": "1P*",
+        "attackRating": "13/14/12/-/-",
+        "modes": "SA",
+        "ammunition": "100-dart / 250-dart box mag",
+        "page": "CRB pp.258, 261 / Double Clutch p.142",
+        "wifi": ["Internal Smartgun (+1d6)"],
+        "accessories": [
+            "Internal Smartgun",
+            "Right-Arm Standard Weapon Mount",
+            f"Targeting [Parashield DART Pistol] (R{targeting_rating})",
+        ],
+        "description": (
+            f"Mounted in {label_owner}'s Man-at-Arms factory Right-Arm Standard Weapon Mount. "
+            f"Override Targeting Pool: {pool}d6 ({enl_pool}d6 w/ Enlighten Automaton Sensor {enlightened_sensor}) = "
+            f"Targeting (R{targeting_rating}) + Sensor ({sensor_rating}){po_txt} + Smartgun (+1). "
+            f"Loads Street-Cooked Narcoject (Power 15S) or Blight (Power 9S vs Drain Resistance)."
+        ),
+    }
+
+
+def _build_melee_weapons(
+    owner_name: str,
+    pilot_rating: int,
+    sensor_rating: int,
+    pilot_origins_bonus: int,
+    enlightened_sensor: int,
+) -> List[Dict[str, Any]]:
+    ram_pool = 9 + pilot_rating + pilot_origins_bonus
+    ram_ar = pilot_rating + sensor_rating
+    ram_ar_enl = pilot_rating + enlightened_sensor
+    po_txt = f" + Pilot Origins (+{pilot_origins_bonus}, -1 Thresh)" if pilot_origins_bonus else ""
+    return [
+        {
+            "name": "Unarmed",
+            "skill": "close_combat",
+            "damage": "2S",
+            "attackRating": "5/-/-/-/-",
+            "page": "CRB p.109",
+            "wifi": [],
+            "accessories": [],
+            "description": f"{owner_name}'s Man-at-Arms anthroform cyberlimbs (STR 3) unarmed strike.",
+        },
+        {
+            "name": "Drone Ramming (Man-at-Arms)",
+            "skill": "close_combat",
+            "damage": "5P (+1/Speed Int)",
+            "attackRating": f"{ram_ar}/-/-/-/-",
+            "page": "CRB p.201",
+            "wifi": [],
+            "accessories": [],
+            "description": (
+                f"CRB p.201. {owner_name} Man-at-Arms Ramming Pool: {ram_pool}d6 "
+                f"(Maneuvering R9 + Override Pilot {pilot_rating}{po_txt}). "
+                f"Ramming AR {ram_ar} ({ram_ar_enl} w/ Enlighten Automaton Sensor {enlightened_sensor}), "
+                f"Base DV 5P (Body 10 / 2, +1 per Speed Interval)."
+            ),
+        },
+    ]
+
+
+def build_split_character_dossiers(
+    parent_data: Dict[str, Any],
+    virtual_cfg: Dict[str, Any],
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Split a joint AI+Sprite dossier into `(primary_char_data, virtual_char_data)`."""
+    split_rules = virtual_cfg.get("split_rules") or {}
+    sprite_cfg = virtual_cfg.get("sprite") or {}
+    v_ident = virtual_cfg.get("identity") or {}
+
+    primary_id = str(virtual_cfg.get("primary_sheet_id") or "etain").lower()
+    primary_name = str(virtual_cfg.get("primary_sheet_name") or "Étaín")
+    virtual_id = str(v_ident.get("id") or "aisling").lower()
+    virtual_name = str(v_ident.get("name") or "Aisling")
+
+    exclude_progs = list(split_rules.get("roll20_exclude_programs") or ["Overclock"])
+    split_gear_names = list(split_rules.get("split_gear_items") or [])
+    primary_drone_match = str(split_rules.get("primary_drone_match") or primary_name).lower()
+    virtual_drone_match = str(split_rules.get("drone_match") or virtual_name).lower()
+    virtual_carries_rcc = bool(split_rules.get("carries_rcc", True))
+
+    # Classify all network autosofts once from parent_data
+    routed = classify_and_route_autosofts(
+        parent_data.get("gear") or [],
+        parent_data.get("autosofts") or [],
+        parent_data.get("knowledge_skills") or [],
+    )
+    targeting_r = routed.weapon_targeting.get("parashield dart pistol", routed.weapon_targeting.get("default", 9))
+
+    # ── 1. Primary Sheet (Étaín) ──────────────────────────────────────────────
+    primary = copy.deepcopy(parent_data)
+    p_ident = primary.setdefault("identity", {})
+    p_ident["id"] = primary_id
+    p_ident["name"] = primary_name
+    p_ident["handle"] = primary_name
+    p_ident["real_name"] = f"Takahashi {primary_name}"
+
+    primary["programs"] = _filter_programs(primary.get("programs") or [], exclude_progs)
+    primary["commlink_apps"] = [{"name": "Personal Assistant (R6)"}]
+    primary["drones"] = [
+        d for d in (primary.get("drones") or [])
+        if isinstance(d, dict) and primary_drone_match in str(d.get("name") or "").lower()
+    ]
+    for pd in primary["drones"]:
+        pd["name"] = "Shiawase Man-At-Arms"
+    if virtual_carries_rcc:
+        primary["matrix_devices"] = [
+            md for md in (primary.get("matrix_devices") or [])
+            if isinstance(md, dict) and str(md.get("device_type") or "").upper() != "RCC" and "rcc" not in str(md.get("name") or "").lower()
+        ]
+    p_gear, p_dart = _split_shared_gear(
+        parent_data.get("gear") or [],
+        split_gear_names,
+        is_virtual=False,
+        carries_rcc=not virtual_carries_rcc,
+    )
+    primary["gear"] = p_gear
+    p_res = int((primary.get("attributes") or {}).get("resonance") or 6)
+    p_focus = 4 if any("resonance focus" in str(m.get("name", "")).lower() for m in (primary.get("modifiers") or [])) else 0
+    p_melee = _build_melee_weapons(primary_name, p_res + p_focus, 3, 1, 5)
+    primary["weapons"] = {
+        "ranged": (
+            [
+                _build_dart_pistol_weapon(
+                    targeting_r, 3, pilot_origins_bonus=1, enlightened_sensor=5, label_owner=primary_name
+                )
+            ]
+            if p_dart
+            else []
+        ),
+        "close_combat": p_melee,
+    }
+    _tres_chic_armor = {
+        "name": "Très Chic (Rating 2)",
+        "rating": 0,
+        "social_rating": 4,
+        "primary": False,
+        "isIgnored": False,
+        "source": "Smooth Operations / SRMG v2.4",
+        "page": "115-116",
+        "description": "High-fashion clothing (Rating 2) + matching Très Chic Accessories (+2) = +4 effective Social Rating (0 Armor Rating).",
+        "accessories": ["Très Chic Accessories"],
+    }
+    if not primary.get("armors"):
+        primary["armors"] = [
+            {
+                "name": "Man-At-Arms Base Armor",
+                "rating": 8,
+                "primary": True,
+                "source": "Double Clutch",
+                "page": "140",
+            },
+            copy.deepcopy(_tres_chic_armor),
+        ]
+
+    primary["_use_indexed_autosofts"] = True
+    primary["_routed_autosofts"] = routed
+    primary["_roll20_disable_overclock"] = "overclock" in {e.lower() for e in exclude_progs}
+    primary["_split_role"] = "primary"
+
+    # ── 2. Virtual Sheet (Aisling) ────────────────────────────────────────────
+    level = int(sprite_cfg.get("level") or 6)
+    atk = level + 1
+    slz = level + 2
+    dp = level + 1
+    fw = level + 2
+
+    v_drones = [
+        copy.deepcopy(d) for d in (parent_data.get("drones") or [])
+        if isinstance(d, dict) and virtual_drone_match in str(d.get("name") or "").lower()
+    ]
+    for vd in v_drones:
+        vd["pilot"] = level
+        vd["name"] = "Shiawase Man-At-Arms"
+
+    v_gear, v_dart = _split_shared_gear(
+        parent_data.get("gear") or [],
+        split_gear_names,
+        is_virtual=True,
+        carries_rcc=virtual_carries_rcc,
+    )
+
+    shared_pos_names = [s.lower() for s in (split_rules.get("shared_positive_qualities") or [])]
+    p_quals = parent_data.get("qualities") or {}
+    v_pos_quals = [
+        {
+            "name": f"Modular Sprite (Level {level})",
+            "notes": "Hack & Slash p.73. Possesses 1 active sprite power at a time (Override default); swap power via 1 Task + Major Action.",
+        },
+        {
+            "name": "Override Pilot",
+            "notes": "CRB p.194. Uses Level (6) as inhabited Man-at-Arms Pilot rating.",
+        },
+    ]
+    for pq in p_quals.get("positive") or []:
+        if isinstance(pq, dict):
+            pq_name = str(pq.get("name") or "")
+            if any(spn in pq_name.lower() for spn in shared_pos_names):
+                if not any(existing.get("name", "").lower() == pq_name.lower() for existing in v_pos_quals):
+                    v_pos_quals.append(copy.deepcopy(pq))
+    v_neg_quals = (
+        copy.deepcopy(p_quals.get("negative") or [])
+        if split_rules.get("share_all_negative_qualities", False)
+        else []
+    )
+    v_po_b = 1 if any("pilot origins" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0
+
+    v_ranged = []
+    if v_dart:
+        v_ranged.append(
+            _build_dart_pistol_weapon(
+                targeting_r, 3, pilot_origins_bonus=v_po_b, enlightened_sensor=5, label_owner=virtual_name
+            )
+        )
+    v_melee = _build_melee_weapons(virtual_name, level, 3, v_po_b, 5)
+
+    rcc_devices = []
+    if virtual_carries_rcc:
+        for md in parent_data.get("matrix_devices") or []:
+            if isinstance(md, dict) and (str(md.get("device_type") or "").upper() == "RCC" or "rcc" in str(md.get("name") or "").lower()):
+                rcc_copy = copy.deepcopy(md)
+                accs = list(rcc_copy.get("accessories") or [])
+                if split_rules.get("rcc_carries_software_tags", True):
+                    accs.append("Software Tags (×10)")
+                rcc_copy["accessories"] = accs
+                rcc_devices.append(rcc_copy)
+
+    stubbed_powers = list(sprite_cfg.get("stubbed_powers") or ["Override", "Phantom", "Harmonize", "Death Mark", "Diagnostics"])
+    active_power = str(sprite_cfg.get("active_power") or "Override")
+
+    virtual: Dict[str, Any] = {
+        "identity": {
+            "id": virtual_id,
+            "name": virtual_name,
+            "handle": virtual_name,
+            "real_name": str(v_ident.get("real_name") or f"Takahashi {virtual_name}"),
+            "metatype": str(v_ident.get("metatype") or f"Modular Sprite (Level {level} — AI Sheet Adaptation)"),
+            "stream": "Modular Sprite",
+            "gender": str(v_ident.get("gender") or "FEMALE"),
+            "age": str(v_ident.get("age") or "~ 1"),
+            "system": "shadowrun6e",
+            "karma": 0,
+            "lifetime_karma": 0,
+            "nuyen": 0,
+            "lifetime_nuyen": 0,
+            "heat": p_ident.get("heat", 0),
+        },
+        "attributes": {
+            "body": fw,
+            "agility": dp,
+            "reaction": slz,
+            "strength": atk,
+            "willpower": level,
+            "logic": level,
+            "intuition": level,
+            "charisma": level,
+            "edge": 0,
+            "magic": 0,
+            "resonance": level,
+            "essence": 6.0,
+        },
+        "qualities": {
+            "positive": v_pos_quals,
+            "negative": v_neg_quals,
+        },
+        "skills": [
+            {"name": "Electronics", "id": "electronics", "rating": level, "attribute": "Resonance"},
+            {"name": "Cracking", "id": "cracking", "rating": level, "attribute": "Resonance"},
+            {"name": "Engineering", "id": "engineering", "rating": level, "attribute": "Logic"},
+        ],
+        "knowledge_skills": copy.deepcopy(parent_data.get("knowledge_skills") or []),
+        "contacts": copy.deepcopy(parent_data.get("contacts") or {}),
+        "drones": v_drones,
+        "vehicles": [],
+        "weapons": {"ranged": v_ranged, "close_combat": v_melee},
+        "armors": [
+            {
+                "name": "Man-At-Arms Base Armor",
+                "rating": 8,
+                "primary": True,
+                "source": "Double Clutch",
+                "page": "140",
+            },
+            {
+                "name": "Très Chic (Rating 2)",
+                "rating": 0,
+                "social_rating": 4,
+                "primary": False,
+                "isIgnored": False,
+                "source": "Smooth Operations / SRMG v2.4",
+                "page": "115-116",
+                "description": "High-fashion clothing (Rating 2) + matching Très Chic Accessories (+2) = +4 effective Social Rating (0 Armor Rating).",
+                "accessories": ["Très Chic Accessories"],
+            },
+        ],
+        "matrix_devices": rcc_devices,
+        "programs": [],
+        "lifestyles": [],
+        "gear": v_gear,
+        "sins": copy.deepcopy(parent_data.get("sins") or []),
+        "licenses": [],
+        "sprite_powers": [
+            {"name": p, "active": (p.lower() == active_power.lower())} for p in stubbed_powers
+        ],
+        "_is_virtual_sprite": True,
+        "_sprite_level": level,
+        "_sprite_asdf": (atk, slz, dp, fw),
+        "_use_indexed_autosofts": True,
+        "_routed_autosofts": routed,
+        "_roll20_disable_overclock": True,
+        "_split_role": "virtual",
+    }
+
+    return primary, virtual

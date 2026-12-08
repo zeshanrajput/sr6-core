@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 0
-  lifetime_karma: 21
-  nuyen: 2710
-  lifetime_nuyen: 28910
+  karma: 7
+  lifetime_karma: 28
+  nuyen: 2210
+  lifetime_nuyen: 39410
   heat: 1
   submersion: 3
 attributes:
@@ -42,6 +42,10 @@ qualities:
     karma: 0
   - name: Sensor Upgrade
     ref: sensor_upgrade
+    karma: 0
+  - name: Fast Friend
+    ref: fast_friend
+    choice: ''
     karma: 0
   negative:
   - name: Hooder
@@ -257,9 +261,27 @@ contacts:
       | Types: Corporate, Magic (Not available after 2081-24)'
     history:
     - 'PM.2081.02 (Met: C8 L2, +1 FP)'
+  Piotr Krolik:
+    name: Piotr Krolik
+    canonical_name: Piotr Krolik
+    is_canonical: false
+    connection: 4
+    loyalty: 2
+    favors: 0
+    type: 'Organized Crime: Vory Lieutenant'
+    region: NOLA
+    types:
+    - Criminal
+    - Street
+    types_str: Criminal, Street
+    description: SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend
+    notes: SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend
+    history:
+    - 'SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend (Met: C4 L2)'
 reputation:
   Seattle: 3
-total_reputation: 3
+  Vory: -2
+total_reputation: 1
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
@@ -276,6 +298,11 @@ drones:
   - Right-Arm Standard Weapon Mount
   - Fine Manipulation Hands
   - Reinforced Endo-Frame & Armored Kevlar Plates
+  modifications:
+  - Secondary Propulsion (Wheeled) (Double Clutch, p. 139 — 5,000¥ DIY/hull, 10,000¥
+    total; 2 Powertrain slots each, Accel 10, Speed 15/120)
+  - Realistic Features (Rating 1) (Double Clutch, p. 131 — 5,000¥ DIY/hull, 10,000¥
+    total; 1 Chassis slot each, Perception Threshold 1 to recognize as artificial)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -291,6 +318,11 @@ drones:
   - Right-Arm Standard Weapon Mount
   - Fine Manipulation Hands
   - Reinforced Endo-Frame & Armored Kevlar Plates
+  modifications:
+  - Secondary Propulsion (Wheeled) (Double Clutch, p. 139 — 5,000¥ DIY/hull, 10,000¥
+    total; 2 Powertrain slots each, Accel 10, Speed 15/120)
+  - Realistic Features (Rating 1) (Double Clutch, p. 131 — 5,000¥ DIY/hull, 10,000¥
+    total; 1 Chassis slot each, Perception Threshold 1 to recognize as artificial)
 weapons: []
 armors: []
 matrix_devices:
@@ -370,6 +402,16 @@ gear:
   category: Autosoft
   rating: 9
 - name: Run Silent, Run Deep (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Con [Performance] (R9) Autosoft (CRB, p. 269; Double Clutch, p. 113 — 500¥
+    × 9 = 4,500¥ via Reiko; 19d6 Override performance pool)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Close Combat (R9) Autosoft (CRB, p. 269; Double Clutch, p. 113 — 500¥ × 9
+    = 4,500¥ via Reiko; Man-at-Arms unarmed close combat)
   qty: 1
   category: Autosoft
   rating: 9

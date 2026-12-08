@@ -2,8 +2,10 @@
 
 ::: {.callout-note}
 ### Character Views & Exports
-* 📄 **Official Fillable PDF Sheet**: [Download AshE_sheet.pdf](../output/pdf/AshE_sheet.pdf){.btn .btn-primary target="_blank"}
-* 🎲 **Roll20 Genesis JSON**: [ashe_roll20.json](../output/roll20/ashe_roll20.json)
+* 📄 **Official Fillable PDF Sheet (Étaín)**: [Download etain_sheet.pdf](../output/pdf/etain_sheet.pdf){.btn .btn-primary target="_blank"}
+* 📄 **Official Fillable PDF Sheet (Aisling)**: [Download aisling_sheet.pdf](../output/pdf/aisling_sheet.pdf){.btn .btn-primary target="_blank"}
+* 🎲 **Roll20 Genesis JSON (Étaín)**: [etain_roll20.json](../output/roll20/etain_roll20.json)
+* 🎲 **Roll20 Genesis JSON (Aisling)**: [aisling_roll20.json](../output/roll20/aisling_roll20.json)
 :::
 
 ## Official Fillable PDF Character Sheet

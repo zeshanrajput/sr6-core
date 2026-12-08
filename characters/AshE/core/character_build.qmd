@@ -10,6 +10,8 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
+roll20_exclude_programs:
+  - "Overclock"
 ---
 
 # Character Creation (Point Buy)
@@ -21,8 +23,10 @@ Graduated from the **[Character Lab](../../lab/index.html)** for active tabletop
 
 ::: {.callout-tip icon=false}
 ## 🎲 At-the-Table Companion Tools
-* 📄 **Official Fillable PDF Sheet**: [Download PDF Sheet](../output/pdf/AshE_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossier)*
-* 🎲 **Roll20 Genesis JSON**: [Download Roll20 JSON](../output/roll20/ashe_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payload)*
+* 📄 **Official Fillable PDF Sheet (Étaín)**: [Download etain_sheet.pdf](../output/pdf/etain_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossier)*
+* 📄 **Official Fillable PDF Sheet (Aisling)**: [Download aisling_sheet.pdf](../output/pdf/aisling_sheet.pdf){.btn .btn-primary target="_blank"} *(Virtual PC fillable character dossier)*
+* 🎲 **Roll20 Genesis JSON (Étaín)**: [Download Étaín JSON](../output/roll20/etain_roll20.json){.btn .btn-outline-secondary target="_blank"} *(Primary PC VTT import payload)*
+* 🎲 **Roll20 Genesis JSON (Aisling)**: [Download Aisling JSON](../output/roll20/aisling_roll20.json){.btn .btn-outline-secondary target="_blank"} *(Virtual PC VTT import payload)*
 :::
 
 ```{python}

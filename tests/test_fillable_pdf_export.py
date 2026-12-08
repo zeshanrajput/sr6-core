@@ -159,8 +159,14 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     progs_all = " ".join(a_vals.get(f"Programs {i}", "") for i in range(1, 5))
     assert "Encryption" in progs_all and "CRB" not in progs_all
     assert "Nexus Protocol" in progs_all and "000" not in progs_all
-    assert "Anthroform Cyberlimbs (STR 3)" in a_vals["Augmentations"]
-    assert "16x Narcoject" in a_vals["Gear"]
+    assert "Secondary Propulsion (Wheeled)" in a_vals["Augmentations"]
+    assert "Realistic Features (Rating 1)" in a_vals["Augmentations"]
+
+    # Verify split PDF export produces both etain_sheet.pdf and aisling_sheet.pdf
+    from pathlib import Path
+    assert Path("characters/AshE/output/pdf/etain_sheet.pdf").stat().st_size > 100_000
+    assert Path("characters/AshE/output/pdf/aisling_sheet.pdf").stat().st_size > 100_000
+    assert "20x Narcoject" in a_vals["Gear"]
     assert "4x Stun Grenade" in a_vals["Gear"]
     assert "Coding Shop" in a_vals["Gear"]
     assert "PLT:20d6" in a_vals["Notes"]

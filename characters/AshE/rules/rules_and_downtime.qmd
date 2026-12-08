@@ -38,9 +38,9 @@ TASK = 5
 This chapter documents the underlying rules, citations, and stacking legality behind AshE's pools.
 
 Exported tabletop sheets and VTT payloads:
-* 📄 **[Official Fillable PDF Sheet (AshE_sheet.pdf)](../output/pdf/AshE_sheet.pdf)**
-* 🎲 **[Roll20 Genesis JSON (ashe_roll20.json)](../output/roll20/ashe_roll20.json)**
-* 📜 **[Roll20 3-Sheet Setup, Effects & Macros Guide (ashe_roll20_macros.md)](../output/roll20/ashe_roll20_macros.md)**
+* 📄 **[Official Fillable PDF Sheets — Étaín (etain_sheet.pdf)](../output/pdf/etain_sheet.pdf)** | **[Aisling (aisling_sheet.pdf)](../output/pdf/aisling_sheet.pdf)**
+* 🎲 **[Roll20 Genesis JSON — Étaín (etain_roll20.json)](../output/roll20/etain_roll20.json)** | **[Aisling (aisling_roll20.json)](../output/roll20/aisling_roll20.json)**
+* 📜 **[Roll20 Macros & Effects — Étaín (etain_roll20_macros.md)](../output/roll20/etain_roll20_macros.md)** | **[Aisling (aisling_roll20_macros.md)](../output/roll20/aisling_roll20_macros.md)**
 :::
 
 ---
