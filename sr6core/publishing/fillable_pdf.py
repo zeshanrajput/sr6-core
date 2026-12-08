@@ -377,7 +377,7 @@ def _build_qualities_text(qualities_data: Any) -> str:
 def _build_contacts_text(contacts: List[Dict[str, Any]]) -> str:
     """Format contacts with Connection, Loyalty, and Favor Points (`FP`) for the Page 1 box."""
     lines: List[str] = []
-    for c in contacts:
+    for c in sorted(contacts, key=lambda x: str(x.get("name") or "").lower()):
         name = _clean_pdf_text(c.get("name", "Contact"))
         conn = c.get("connection", 1)
         loy = c.get("loyalty", 1)
@@ -1187,6 +1187,39 @@ def export_fillable_pdf(
         Absolute path to the generated fillable PDF file.
     """
     resolved_repo = _resolve_repo_path(char_data, char_repo_path)
+    if resolved_repo and not output_path and not char_data.get("_split_role"):
+        from sr6core.publishing.virtual_character import (
+            build_split_character_dossiers,
+            discover_virtual_builds,
+        )
+
+        virtual_configs = discover_virtual_builds(resolved_repo)
+        if virtual_configs:
+            primary_data, virtual_data = build_split_character_dossiers(char_data, virtual_configs[0])
+            p_id = str((primary_data.get("identity") or {}).get("id") or "primary").lower()
+            v_id = str((virtual_data.get("identity") or {}).get("id") or "virtual").lower()
+            pdf_dir = os.path.join(resolved_repo, "output", "pdf")
+            p_pdf = export_fillable_pdf(
+                primary_data,
+                char_repo_path=resolved_repo,
+                output_path=os.path.join(pdf_dir, f"{p_id}_sheet.pdf"),
+                template_path=template_path,
+            )
+            export_fillable_pdf(
+                virtual_data,
+                char_repo_path=resolved_repo,
+                output_path=os.path.join(pdf_dir, f"{v_id}_sheet.pdf"),
+                template_path=template_path,
+            )
+            raw_cid = str((char_data.get("identity") or {}).get("id") or os.path.basename(resolved_repo))
+            stale_pdf = os.path.join(pdf_dir, f"{raw_cid}_sheet.pdf")
+            if os.path.isfile(stale_pdf) and os.path.abspath(stale_pdf) != os.path.abspath(p_pdf):
+                try:
+                    os.remove(stale_pdf)
+                except Exception:
+                    pass
+            return p_pdf
+
     raw_ident = char_data.get("identity", {}) if isinstance(char_data.get("identity"), dict) else {}
     char_id = (
         raw_ident.get("id")

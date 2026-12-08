@@ -21,6 +21,7 @@ book:
     - part: "Core Character"
       chapters:
         - core/character_build.qmd
+        - core/aisling_character_build.qmd
         - chapters/character_sheet.qmd
         - core/character_log.qmd
         - core/character_purchases.qmd

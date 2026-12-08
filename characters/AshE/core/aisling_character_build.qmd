@@ -1,0 +1,180 @@
+---
+title: "Aisling — Virtual PC Build (Level 6 Modular Sprite)"
+virtual_character: true
+parent_id: AshE
+primary_sheet_id: etain
+primary_sheet_name: "Étaín"
+identity:
+  id: aisling
+  name: "Aisling"
+  handle: "Aisling"
+  real_name: "Takahashi Aisling"
+  metatype: "Modular Sprite (Level 6 — AI Sheet Adaptation)"
+  gender: FEMALE
+  age: "~ 1"
+  system: shadowrun6e
+sprite:
+  type: Modular
+  level: 6
+  active_power: Override
+  stubbed_powers:
+    - Override
+    - Phantom
+    - Harmonize
+    - Death Mark
+    - Diagnostics
+split_rules:
+  drone_match: "Aisling"
+  primary_drone_match: "Étaín"
+  carries_rcc: true
+  rcc_carries_software_tags: true
+  split_gear_items:
+    - "Narcoject"
+    - "Blight"
+    - "Stun Grenade"
+    - "Parashield DART Pistol"
+    - "Très Chic"
+  roll20_exclude_programs:
+    - "Overclock"
+  shared_positive_qualities:
+    - "Pilot Origins"
+    - "Sensor Upgrade"
+    - "Fast Friend"
+    - "Online Fame"
+  share_all_negative_qualities: true
+  run_silent_formula:
+    primary: "resonance_focus_dp"
+    virtual: "sleaze_esoft"
+---
+
+# Aisling — Virtual PC Build (Level 6 Modular Sprite)
+
+::: {.callout-note icon=false}
+## ⚡ Virtual PC Sheet Derivation // Level 6 Modular Sprite + AI Sheet Adaptation
+This document provides an auditable "character generation" derivation for **Aisling** as a standalone Roll20 PC sheet (`aisling_roll20.json` + `aisling_roll20_macros.md`), paired with **Étaín** (`etain_roll20.json` + `etain_roll20_macros.md`). Aisling is modeled as a **Level 6 Modular Sprite** (*Hack & Slash*, p. 73) with **Override** active and standard **AI Sheet Adaptations** (*Hack & Slash*, pp. 114–120).
+:::
+
+```{python}
+#| echo: false
+#| include: false
+Level = 6
+Resonance = 0
+Attack = 0
+Sleaze = 0
+Data_Processing = 0
+Firewall = 0
+
+Willpower = 0
+Logic = 0
+Intuition = 0
+Charisma = 0
+Edge = 0
+
+Body = 0
+Agility = 0
+Reaction = 0
+Strength = 0
+
+Electronics = 0
+Cracking = 0
+Engineering = 0
+
+def assign(name, value):
+    globals()[name] = value
+    return f"{name} = {value}"
+
+def inc(name, amount=1):
+    globals()[name] += amount
+    op = "+=" if amount >= 0 else "-="
+    return f"{name} {op} {abs(amount)}"
+```
+
+---
+
+## Step 1: Base Modular Sprite (Level 6, *Hack & Slash* p. 73)
+
+A **Level 6 Modular Sprite** (*Hack & Slash*, p. 73) defines Resonance, Matrix attributes, and Matrix Initiative:
+
+* **Level:** `{python} assign('Level', 6)`
+* **Resonance (`L`):** `{python} assign('Resonance', Level)`
+* **Attack (`L + 1`):** `{python} assign('Attack', Level + 1)`
+* **Sleaze (`L + 2`):** `{python} assign('Sleaze', Level + 2)`
+* **Data Processing (`L + 1`):** `{python} assign('Data_Processing', Level + 1)`
+* **Firewall (`L + 2`):** `{python} assign('Firewall', Level + 2)`
+* **Matrix Initiative:** `(L × 2) + 1 + 4D6` = **`13 + 4D6`**
+
+---
+
+## Step 2: Mental Attributes (= Level)
+
+Sprites derive their Mental attributes directly from their **Level (`6`)**:
+
+* **Willpower:** `{python} assign('Willpower', Level)`
+* **Logic:** `{python} assign('Logic', Level)`
+* **Intuition:** `{python} assign('Intuition', Level)`
+* **Charisma:** `{python} assign('Charisma', Level)`
+* **Edge:** `{python} assign('Edge', 0)`
+
+---
+
+## Step 3: AI Sheet Adaptations (Matrix $\rightarrow$ Physical)
+
+Applying the standard **AI Sheet Adaptation** (*Hack & Slash*, pp. 114–120), Aisling's Matrix attributes map to her virtual Physical attributes:
+
+* **Body ($\leftarrow$ Firewall):** `{python} assign('Body', Firewall)`
+* **Agility ($\leftarrow$ Data Processing):** `{python} assign('Agility', Data_Processing)`
+* **Reaction ($\leftarrow$ Sleaze):** `{python} assign('Reaction', Sleaze)`
+* **Strength ($\leftarrow$ Attack):** `{python} assign('Strength', Attack)`
+
+---
+
+## Step 4: Base Sprite Skills (= Level)
+
+Modular Sprites possess three native skills at **Rating = Level (`6`)** (*Hack & Slash*, p. 73):
+
+* **Electronics:** `{python} assign('Electronics', Level)` (`12d6` with Resonance `6`)
+* **Cracking:** `{python} assign('Cracking', Level)` (`12d6` with Resonance `6`)
+* **Engineering:** `{python} assign('Engineering', Level)` (`12d6` native; `15d6` with `Engineering [Industrial Mechanic] (R9)`)
+
+---
+
+## Step 5: Modular Sprite Powers (Stubbed)
+
+A **Modular Sprite** has **one active sprite power** at a time and may swap it for any other sprite power at the cost of **1 Task + 1 Major Action** (*Hack & Slash*, p. 73). The five powers commonly used by Aisling are stubbed on her Matrix tab:
+
+1. **`Override` (Active Default — `12d6`):** *CRB* p. 194. `Electronics (6) + Level (6)` vs. `Device Rating + Firewall`. Substitutes `Level (6)` as the inhabited `Shiawase Bi-Drone Man-at-Arms` Pilot rating.
+2. **`Phantom` (`12d6`):** *CRB* p. 194. `Electronics (6) + Resonance (6)` sets the threshold for Matrix Perception tests to spot a concealed persona or device.
+3. **`Harmonize` (`15d6`):** *Hack & Slash* p. 74. `Con [Performance] (9) + Resonance (6)` reduces Matrix noise within 100m by hits (even unnegatable noise), adds hits to healing/repair tests, and heals 1 box/round for sprites/AIs.
+4. **`Death Mark` (`12d6`):** *Hack & Slash* p. 74. `Cracking (6) + Resonance (6)` vs. `Intuition + Firewall`. Link-locks VR target, inflicts biofeedback equal to Matrix damage, and adds net hits as extra direct damage.
+5. **`Diagnostics` (`12d6`):** *CRB* p. 194. `Electronics (6) + Level (6)` grants `+1` die per hit to Electronics, Engineering, or Piloting/repair tests on an assisted device.
+
+---
+
+## Step 6: Network Autosofts, Chassis Augmentations & Inventory Split
+
+* **Network Autosoft Routing:** As an `Override` pilot on the network, Aisling has access to all network autosofts:
+  * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)` (plus `Pilot Origins +1` / `-1` Threshold).
+  * *Weapons Tab (`Parashield DART Pistol` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 3 + Pilot Origins 1 + Smartgun 1 = 14d6`, `16d6` Enlightened), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `9`, `16d6` `-1` Thresh).
+  * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`6 + 9 = 15d6`), `Con [Performance] (R9)` (`6 + 9 = 15d6`).
+  * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`.
+  * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`17d6`** (`Sleaze 8 + Run Silent, Run Deep 9`).
+* **Chassis Augmentations (`0.0` Essence):** `Secondary Propulsion (Wheeled)` (`Accel 10, Speed 15/120`), `Realistic Features (Rating 1)`.
+* **Inventory & RCC Custody:**
+  * Carries **`Scratch-Built Junk RCC`** (`DR 1, DP 3, FW 2`) + **`Software Tags (×10)`** + `Personal Assistant (R6)` (so Étaín can legally emulate software if they lose connection).
+  * Carries her half of shared tactical supplies: `1× Parashield DART Pistol` (mounted), `10× Narcoject`, `2× Blight`, `2× Stun Grenade`, `1× Très Chic + Accessories`.
+  * **No `Overclock`:** Removed from both sheets and all macros (kept owned in `character_purchases.qmd` solely for SRM downtime Matrix purchasing).
+
+---
+
+## Final Operational Pools
+
+| Pool / Stat | Formula | Value |
+| :--- | :--- | :---: |
+| **Sprite Persona ASDF** | `L+1 / L+2 / L+1 / L+2` | **`7 / 8 / 7 / 8`** (AR `15`, DR `15`) |
+| **Matrix Defense** | `Firewall (8) + Resonance (6)` | **`14d6`** (`3` BH) \| Soak **`8d6`** |
+| **Run Silent, Run Deep** | `Sleaze (8) + E-Soft (9)` | **`17d6`** (`4` BH) |
+| **Electronics / Cracking / Tasking** | `Skill (6) + Resonance (6)` | **`12d6`** (`15d6` Matrix Search w/ PA R6) |
+| **Man-at-Arms Piloting / Evasion / Stealth** | `Autosoft (9) + Override Pilot (6) + Pilot Origins (1)` | **`16d6`** (`-1` Thresh) |
+| **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (3) + Pilot Origins (1) [+1 Smartgun]` | **`13d6` / `14d6`** (`15d6`/`16d6` Enlightened) |
+| **Con [Performance] / Engineering [Ind. Mech.]** | `Attribute (6) + Autosoft (9)` | **`15d6`** |
+| **Man-at-Arms Physical Soak** | `Body (10) + Armor (8)` | **`10d6`** (`DR 18`, Stun $\le 10$ immune) |

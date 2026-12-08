@@ -99,3 +99,10 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Post-PM 2081-02 Gifted Gear
 
 * **2× Très Chic (Rating 2) + 2× Très Chic Accessories** *(Smooth Operations, pp. 115–116; SRMG v2.4, pp. 72–73 — 2,000¥ + 400¥ each = 4,800¥ total, gifted by Bast/"Aunt Bee" during PM 2081-02 [0¥ cost to AshE]; +2 Social Rating in matching social environment, +1 elsewhere)*
+
+---
+
+### Post-SMH 2083-02 Autosofts
+
+* **Con [Performance] (R9) Autosoft** *(CRB, p. 269; Double Clutch, p. 113 — `500¥ × 9 = 4,500¥` via Reiko; 19d6 Override performance pool)*
+* **Close Combat (R9) Autosoft** *(CRB, p. 269; Double Clutch, p. 113 — `500¥ × 9 = 4,500¥` via Reiko; Man-at-Arms unarmed close combat)*

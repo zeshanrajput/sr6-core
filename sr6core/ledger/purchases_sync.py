@@ -56,6 +56,7 @@ class PurchasesSyncEngine:
         in_lifestyle = False
 
         drone_mods: Dict[str, List[str]] = {}
+        shared_drone_mods: List[str] = []
         drone_quantities: Dict[str, int] = {}
         autosofts: List[str] = []
         programs: List[str] = []
@@ -87,6 +88,8 @@ class PurchasesSyncEngine:
                 header = stripped.replace('### ', '').strip().lower()
                 if 'vehicle' in header or 'drone' in header:
                     current_section = 'vehicles'
+                elif 'chassis' in header or 'modifications' in header:
+                    current_section = 'chassis_mods'
                 elif 'rcc' in header or 'data structure' in header or 'workshop' in header:
                     current_section = 'rcc_and_workshops'
                 elif 'autosoft' in header:
@@ -177,11 +180,21 @@ class PurchasesSyncEngine:
                             g_entry["rating"] = int(m_rtg.group(1))
                         gear_items.append(g_entry)
 
+            elif current_section == 'chassis_mods':
+                if raw_line.startswith('* ') or raw_line.startswith('- '):
+                    mod_text = cls.clean_item_text(stripped)
+                    if mod_text:
+                        norm_mod = re.sub(r'^\d+\s*[×x]\s*', '', mod_text).strip()
+                        norm_mod = re.sub(r':$', '', norm_mod).strip()
+                        if norm_mod and norm_mod not in shared_drone_mods:
+                            shared_drone_mods.append(norm_mod)
+
             elif current_section == 'autosofts_sec':
-                if raw_line.startswith('  *') or raw_line.startswith('    *') or raw_line.startswith('  -'):
+                if raw_line.startswith('  *') or raw_line.startswith('    *') or raw_line.startswith('  -') or raw_line.startswith('* ') or raw_line.startswith('- '):
                     item_name = cls.clean_item_text(stripped)
-                    if item_name and item_name not in autosofts:
-                        autosofts.append(item_name)
+                    if item_name and not re.match(r'^\d+\s*[×x]\s*rating\s+\d+\s+autosofts', item_name, re.IGNORECASE):
+                        if item_name not in autosofts:
+                            autosofts.append(item_name)
 
             elif current_section == 'matrix':
                 if (raw_line.startswith('* ') or raw_line.startswith('- ')) and not raw_line.startswith('  '):
@@ -404,7 +417,7 @@ class PurchasesSyncEngine:
                         "choice": choice,
                         "karma": 20
                     })
-            elif current_section in ['qualities', 'qualities & mentor spirits']:
+            elif current_section and 'qualities' in current_section:
                 if raw_line.startswith('* ') or raw_line.startswith('- '):
                     m_title = re.search(r'\*\*\s*([^*]+?)\s*\*\*', stripped)
                     if m_title:
@@ -430,6 +443,7 @@ class PurchasesSyncEngine:
 
         return {
             "drone_modifications": drone_mods,
+            "shared_drone_mods": shared_drone_mods,
             "drone_quantities": drone_quantities,
             "autosofts": autosofts,
             "programs": programs,
@@ -541,6 +555,7 @@ class PurchasesSyncEngine:
         # 1. Sync Drone Modifications & Quantities
         drones = data.get("drones", []) + data.get("vehicles", [])
         parsed_drones = parsed.get("drone_modifications", {})
+        shared_mods = parsed.get("shared_drone_mods", [])
         parsed_drone_qtys = parsed.get("drone_quantities", {})
 
         for d in drones:
@@ -551,8 +566,15 @@ class PurchasesSyncEngine:
             matched_mods = None
             for p_name, p_mods in parsed_drones.items():
                 if p_name.lower() in d_name.lower() or d_name.lower() in p_name.lower():
-                    matched_mods = p_mods
+                    matched_mods = list(p_mods)
                     break
+
+            if shared_mods and "man-at-arms" in d_name.lower():
+                if matched_mods is None:
+                    matched_mods = list(d.get("modifications", []))
+                for sm in shared_mods:
+                    if sm not in matched_mods:
+                        matched_mods.append(sm)
 
             if matched_mods is not None and len(matched_mods) > 0:
                 old_mods = list(d.get("modifications", []))

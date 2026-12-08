@@ -23,6 +23,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥910 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enhance Autosofts*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
 | **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
 | **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke (L2 via *Fast Friend*); Minor 1: *Working for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Wheeled` + `2× Realistic Features R1`, `-20,000¥`); Quality: *Fast Friend* (`-16K`) |
+| **2026-12-07** | *SMH 2083-02: Egg Hunt at the Jackalope Ranch* | Raven2049 | 6 | ¥10,500 | `-2` Vory Rep, `0` Heat, `Piotr Krolik` (Vory LT, C4/L2 via *Fast Friend*); Software: `Con [Performance] (R9)` (`-4,500¥`); *Minor 1: Work for the People (`-2,000¥`, `+1K`), Minor 2: Register Sprites* |
 
 ---
 
@@ -67,8 +68,22 @@ This ledger records complete campaign mission history, Karma earned and spent, l
     * `2× Realistic Features (Rating 1)` (`10,000¥` DIY): `{python} inc('Nuyen', -10000)`
 * **Post-Session Quality Purchase:**
   * `Fast Friend` (*Smooth Operations*, p. 162 — `8K × 2 = 16 Karma`): `{python} inc('Karma', -16)` *(non-retroactive; all new contacts start at Loyalty 2).*
-* **Session Recording, Transcript, Roll20 Chat Log & Coaching Report:**
-  * Archived in `characters/AshE/sessions/PM_2081-02/transcript.md`, `characters/AshE/sessions/PM_2081-02/roll20_chat_log.md`, and `characters/AshE/sessions/PM_2081-02/coaching_report.md`.
+
+---
+
+`{python} mission("SMH.2083.02", date="2026-12-07", karma=6, nuyen=10500, rep={'Vory': -2}, heat=0, gm="Raven2049", team="Ninja (ArrogantNinja), La Lupa (Connor2847), Jolthead (Jolthead), Colman Jones (Silicon Mage), Snow (Wyntr)")`
+
+* **GM:** Raven2049
+* **Team:** Ninja (ArrogantNinja), La Lupa (Connor2847), Jolthead (Jolthead), Colman Jones (Silicon Mage), Snow (Wyntr)
+* **Summary:** Met Vory Lieutenant **Piotr Krolik** for mani-pedis and a contract to steal three Fabergé eggs from pornography magnate **Harvey Herzog** during his annual Easter party at the **Jackalope Ranch** in New Orleans. AshE ran Matrix legwork to locate the eggs in the main hall and study, then infiltrated the Ranch host—hyperthreading *Attack + Sleaze Attribution*, chasing the **White Jackalope** emergent lifeform (`Trace Icon` 9/6/7 hits), disarming a Data Bomb (4 hits), cracking encrypted files (5 hits), and subverting Ranch infrastructure (9/7 hits) while editing the caterer/staff clearance files (3 hits) so the crew could slip inside.
+* **Contacts:**
+  * `{python} contact("Piotr Krolik", connection=4, loyalty=2, type_name="Organized Crime: Vory Lieutenant", region="NOLA", notes="SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend")`
+* **Downtime Actions (2 Minor Actions — Holiday Mission):**
+  * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+  * *Minor Action 2 — Register Sprites (one level 5, one level 3)
+* **Post-Session Software Purchases (Zero Action Cost):**
+  * `Con [Performance] (R9) Autosoft` (`4,500¥`): `{python} inc('Nuyen', -4500)` *(acquired via Reiko; used at the Jackalope Ranch party).*
+  * `Close Combat (R9) Autosoft` (`4,500¥`): `{python} inc('Nuyen', -4500)` *(acquired via Reiko; Man-at-Arms unarmed close combat).*
 
 ---
 
