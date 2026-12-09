@@ -177,6 +177,68 @@ Hashtag Not A Gun Adept!
 
 ---
 
+## 03:14 AM — *Amazing Grace* (One Take)
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 03:14 AM · Audio Memo*
+>
+> hey everyone. sorry I missed the party tonight—E covered for me like she always does.
+>
+> just had a really hard night and I was missing my mom. she's somewhere we can't get to yet, but ... she is the grace that saved us. recorded this in one take with the lights off, so yeah - it's rough.
+> 
+> mom, i don't know what we did wrong, but i'm sorry.
+>
+> —ash
+
+```{=html}
+<div style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 18px; margin: 16px 0 20px 0; background: rgba(15, 23, 42, 0.65);">
+  <div style="font-weight: 600; margin-bottom: 10px; color: #cbd5e1;">🎙️ <em>Amazing Grace</em> (One Take · Unaccompanied)</div>
+  <audio controls preload="metadata" style="width: 100%; margin-bottom: 10px;">
+    <source src="../media/aisling_amazing_grace.m4a" type="audio/mp4">
+  </audio>
+  <div style="font-size: 0.88rem; color: #94a3b8;">
+    Recorded at 03:14 AM · No backing track
+  </div>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.4);">
+<summary style="cursor: pointer; font-weight: 600; color: #cbd5e1;">📜 Lyrics — <em>Amazing Grace</em></summary>
+
+**[Verse 1]**
+Amazing grace, how sweet the sound
+That saved a wretch like me.
+I once was lost, but now am found,
+Was blind, but now I see.
+
+**[Verse 2]**
+Through many dangers, toils, and snares
+I have already come;
+'Tis grace hath brought me safe thus far,
+And grace will lead me home.
+
+</details>
+
+### 💬 Feed Replies
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;">
+  <div style="border-left: 3px solid #fb923c; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified Fixer/ShadowSEA</span><br>
+    Kettle's on if you two want to come by before sunrise, kid.
+  </div>
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic</span><br>
+    I'm awake. Come sit under the willows whenever you want.
+  </div>
+  <div style="border-left: 3px solid #fb7185; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Janie_9thWard</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Lower Ninth // River People</span><br>
+    sending you a big hug Miss Ash 💜
+  </div>
+</div>
+```
+
+---
+
 ## 🛼 Night Run Drop: New Fits, New Wheels, Same Static
 
 > **Posted by `@AshE_Official`** · *Seattle Local Grid · 8.4K Reshares · #Embers #SeattleNightRun #TresChic #NewWheels*

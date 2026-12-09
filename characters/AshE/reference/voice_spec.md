@@ -41,6 +41,7 @@ Their distinction mirrors the bioluminescent circuitry in [visual_anchors.md](vi
 * **Twin Mindspeech (*Null Value*):** Non-acoustic, instantaneous ideational syntax shared between the sisters (and with Reiko/kin). Carried on top of their Resonance Link, it runs playful, overlapping, and half-finished because each sister already feels the other's next beat.
 * **Twin Shorthand (`Ash` & `E`):** In close, urgent, or affectionate sister-to-sister beats, Étaín calls Aisling **`Ash`** and Aisling calls Étaín **`E`**—mirroring their joint handle **`AshE`**—while reserving full names (`Aisling`, `Étaín`) for room-wide or formal address.
 * **Acoustic Execution:** Speaking aloud to metahumans runs their **English R5 Linguasoft** through their `Shiawase Man-at-Arms` audio diaphragms—rendered naturally and expressively (especially by Aisling), with only the faintest warm ceramic resonance when the room goes dead quiet.
+* **Singing Voice Casting (`@AshE_Official`):** Singing vocals use **Synthesizer V Studio Basic** (see `.agents/skills/ashe-vocal-production/SKILL.md`): **Eleanor Forte AI Lite** for Aisling (lower register `D3–D4` for raw, haunting intimacy) and **SOLARIA AI Lite** for Étaín / brighter pop / harmonies, mastered via `process_aisling_vocal.py` (`diaphragm_warm` or `cyberpunk`).
 
 ---
 
