@@ -1,0 +1,353 @@
+# Roll20 Chat Archive — SMH 2083-02 (2026-12-07)
+
+- [2026-12-07 5:13PM] **Colman Jones** *(Roll)*: Colman Jones | Influence + Charisma +2 | Dicepool: 21 | Hits: 9 | + | +4s | Rerolls | - | Spec: Leadership, Negotiation | +2 to Leadership and Gain 1 Edge from Command Presence | Gain 1 Edge from Empathy on all social tests with astral and living beings
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Spirit of Guardian Force 6 | Dicepool: 21 | Hits: 10 | + | +4s | Rerolls | - | Spirit Resist
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Force 6 Spirit | Summoning Resist | Dicepool: 12 | Hits: 5 | + | +4s | Rerolls | - | Resist Drain
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Drain | Dicepool: 22 | Hits: 5 | + | +4s | Rerolls | -
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Jolthead | Wingman (Detection Magic) | None | Dicepool: 16 | Hits: 4 | + | +4s | Rerolls | - | Drain: 3 | Smooth Operations 110
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Jolthead | Stunbolt (Combat Magic) | Magic AR: 22 | Direct Combat | Dicepool: 16 | Hits: 4 | + | +4s | Rerolls | - | Drain: 3 | Core Rulebook 134
+- [2026-12-07 5:24PM] **Jolthead** *(Roll)*: Jolthead | Sorcery + Magic +2 | Dicepool: 18 | Hits: 5 | + | +4s | Rerolls | - | Spec: Spellcasting | Power focus
+- [2026-12-07 5:46PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring Spirit of Plant Force 6 | Dicepool: 19 | Hits: 6 | + | Rerolls | - | Spirit Resist
+- [2026-12-07 5:46PM] **Ninja** *(Roll)*: Force 6 Spirit | Summoning Resist | Dicepool: 12 | Hits: 2 | + | Rerolls | - | Resist Drain
+- [2026-12-07 5:46PM] **Ninja** *(Roll)*: rolling 3d6>5(5+2+6)=2 Successes
+- [2026-12-07 5:46PM] **Jolthead** *(Roll)*: rolling 3d6>5(5+3+1)=1 Success
+- [2026-12-07 5:46PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring + Magic +2 | Dicepool: 25 | |Modifier (7)| | Hits: 9 | + | +4s | Rerolls | - | 1 Wild Dice![4] | Spec: Summoning | Spirit Bane, Power focus
+- [2026-12-07 5:46PM] **Ninja** *(Roll)*: rolling 12d6>5(1+3+1+1+5+3+3+6+5+4+3+5)=4 Successes
+- [2026-12-07 5:47PM] **La Lupa**: I feel like I know this answer but does anyone have a mtoc?
+- [2026-12-07 5:47PM] **Ninja**: F6 Great Form Plant Spirit channeled, 8 tasks
+- [2026-12-07 5:47PM] *Ninja AshE whistles innocently.*
+- [2026-12-07 5:48PM] **Colman Jones**: M-TOC Mark III, when we form a network together.
+- [2026-12-07 5:48PM] *Colman Jones La Lupa will put 4 edge into the mtoc once we meet up*
+- [2026-12-07 5:49PM] **Jolthead**: Charm and Wingmn, Coleman?
+- [2026-12-07 5:50PM] **Ninja**: Increase Charisma?
+- [2026-12-07 5:50PM] **Colman Jones**: I have a quickened +4 cha already.
+- [2026-12-07 5:50PM] **Ninja**: I will support
+- [2026-12-07 5:50PM] **Raven2049 (GM)**: spoiler: its a cadbury creme egg
+- [2026-12-07 5:50PM] *Raven2049 (GM) Snow purrs in enjoyment from the spa treatment*
+- [2026-12-07 5:51PM] **Jolthead** *(Roll)*: Jolthead | Influence + Charisma +2 | Dicepool: 19 | |Edge (5)| | Hits: 8 | + | +4s | Rerolls | - | Spec: Negotiation
+- [2026-12-07 5:52PM] **Colman Jones** *(Roll)*: Colman Jones | Influence + Charisma +2 | Dicepool: 47 | |Modifier (7)| | |Edge (5)| | Hits: 19 | + | +4s | Rerolls | - | Spec: Leadership, Negotiation | +2 to Leadership and Gain 1 Edge from Command Presence | Gain 1 Edge from Empathy on all social tests with astral and living beings
+- [2026-12-07 5:52PM] **Colman Jones** *(Roll)*: Colman Jones | Rerolling 28 Dice | Dicepool: 28 | Hits: 8
+- [2026-12-07 5:53PM] **Jolthead**: (Things you don't see everyday: Dicepool: 47)
+- [2026-12-07 5:54PM] **Ninja**: (Last time I played with Colman, it was only 45)
+- [2026-12-07 5:55PM] **Raven2049 (GM)** *(Roll)*: rolling 9d6>5(4+6+4+6+5+5+2+1+4)=4 Successes
+- [2026-12-07 5:55PM] **Colman Jones**: It's 21 dice, 7 for the assist, 5 edge, and 6's explode.
+- [2026-12-07 5:55PM] *Colman Jones La Lupa looks at Snow and smiles*
+- [2026-12-07 5:59PM] **Jolthead**: Fly Speed of 90 ... you know, things.
+- [2026-12-07 5:59PM] **Jolthead**: (I am not Veteran level sneaky by the dice, but by the magic)
+- [2026-12-07 5:59PM] *Jolthead Snow glances at La Lupa and shudders, somehow she has become even less of a person*
+- [2026-12-07 6:01PM] **La Lupa**: I get 14 dice for stealth which may or not be good for vet
+- [2026-12-07 6:01PM] **Ninja**: (Sensor sneak, Silence, Concealment 7,)
+- [2026-12-07 6:03PM] **AshE** *(Roll)*: AshE | Matrix Search (w/ Personal Assistant R6) | Dicepool: 21 | |Overclock (2)| | Hits: 9 | 1 Wild Dice![6] | (Legal), Extended 10 min, CRB p.183. Adds +3 from Personal Assistant R6. | Pool 21d6 (20d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w) + PA (+3). | Obscurity Threshold
+- [2026-12-07 6:04PM] **Raven2049 (GM)**: Harvey Herzog
+- [2026-12-07 6:06PM] **Ninja** *(Roll)*: ArrogantNinja | Le  Tigre | Loyalty3 | Connection5 | Epoch Model | +2 Loyalty added for Candle in the Dark Quality | Roll Loyalty | Roll Connections
+- [2026-12-07 6:11PM] **AshE** *(Roll)*: AshE | Matrix Search (w/ Personal Assistant R6) | Dicepool: 21 | |Overclock (2)| | Hits: 7 | 1 Wild Dice![6] | (Legal), Extended 10 min, CRB p.183. Adds +3 from Personal Assistant R6. | Pool 21d6 (20d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w) + PA (+3). | Obscurity Threshold
+- [2026-12-07 6:11PM] **AshE**: searching on the eggs.
+- [2026-12-07 6:15PM] **Colman Jones** *(Roll)*: Colman Jones | Jolene Price | Loyalty4 | Connection7 | Dragon's Voice, Type Corporate, Street | Roll Loyalty | Roll Connections
+- [2026-12-07 6:15PM] **Snow**: how should we get the rest of us in? caterers?
+- [2026-12-07 6:22PM] **Ninja**: I like caterers.
+- [2026-12-07 6:22PM] *Ninja La Lupa mentions she has a contact with a cookie business.*
+- [2026-12-07 6:23PM] **Ninja**: COOKIES
+- [2026-12-07 6:24PM] **Raven2049 (GM)**: PIOTR KROLIK
+- [2026-12-07 6:24PM] **AshE** *(Roll)*: AshE | Matrix Search (w/ Personal Assistant R6) | Dicepool: 21 | |Overclock (2)| | Hits: 5 | 1 Wild Dice![4] | (Legal), Extended 10 min, CRB p.183. Adds +3 from Personal Assistant R6. | Pool 21d6 (20d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w) + PA (+3). | Obscurity Threshold
+- [2026-12-07 6:24PM] **AshE** *(Roll)*: rolling 16d6>5(2+3+3+4+5+4+3+2+1+3+4+6+4+6+4+4)=3 Successes
+- [2026-12-07 6:24PM] **AshE** *(Roll)*: AshE | Electronics-Computer: Matrix Perception | Dicepool: 18 | |Overclock (2)| | Hits: 4 | 1 Wild Dice![1] | (Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184). | Pool 18d6 (17d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Perception/Trace: Willpower + Sleaze | Control Device: Willpower + Firewall
+- [2026-12-07 6:24PM] **AshE** *(Roll)*: AshE | Electronics-Computer: Matrix Perception | Dicepool: 18 | |Overclock (2)| | Hits: 6 | 1 Wild Dice![2] | (Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184). | Pool 18d6 (17d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Perception/Trace: Willpower + Sleaze | Control Device: Willpower + Firewall
+- [2026-12-07 6:24PM] *AshE Snow is too young to view content on this host*
+- [2026-12-07 6:34PM] **Raven2049 (GM)**: LOL
+- [2026-12-07 6:37PM] **Colman Jones**: I can assist you (or anyone) who needs it using Inspire Competence.  I buy hits for +5 dice and 1 edge.  Let me know if you want my help.
+- [2026-12-07 6:37PM] **AshE**: copy that.
+- [2026-12-07 6:39PM] **Ninja** *(Roll)*: ArrogantNinja | Perception + Intuition | Dicepool: 8 | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 6:39PM] **Snow** *(Roll)*: Snow | Perception + Intuition | Dicepool: 6 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 6:39PM] **Colman Jones** *(Roll)*: Colman Jones | Perception + Intuition | Dicepool: 11 | Hits: 7 | + | +4s | Rerolls | - | 1 Wild Dice![5]
+- [2026-12-07 6:39PM] **La Lupa** *(Roll)*: La Lupa | Perception + Intuition | Dicepool: 9 | Hits: 3 | + | +4s | Rerolls | - | Cyberware overdrive: Add the attention coprocessor’s rating to a Perception test. One of these dice must be a wild die. BS38. .
+- [2026-12-07 6:39PM] **Jolthead** *(Roll)*: Jolthead | Perception + Intuition +2 | Dicepool: 14 | Hits: 5 | + | +4s | Rerolls | - | Spec: Visual | Eagle
+- [2026-12-07 6:39PM] **AshE** *(Roll)*: AshE | Intuition + 0 [None] | Dicepool: 19 | |Modifier (5)| | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 6:39PM] **AshE**: Eggs: main hall, study
+- [2026-12-07 6:41PM] **Colman Jones**: Wild die working for me.
+- [2026-12-07 6:42PM] **Ninja**: Guard spirit power on everyone from channeled spirit
+- [2026-12-07 6:42PM] **AshE** *(Roll)*: AshE | Cracking-Hacking: Probe | Dicepool: 26 | |Modifier (9)| | |Overclock (2)| | Hits: 7 | 1 Wild Dice![3] | (Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first! | Pool 17d6 (16d6 + 1w): Cracking (5) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Backdoor/Probe/Brute: Willpower + Firewall | Spoof: DP + Firewall
+- [2026-12-07 6:43PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(3+2+3+3+1+1+5+6+5+5+1+3+1+5+5+5)=7 Successes
+- [2026-12-07 6:44PM] **AshE** *(Roll)*: AshE | Cracking-Hacking: Probe | Dicepool: 25 | |Modifier (8)| | |Overclock (2)| | Hits: 7 | 1 Wild Dice![4] | (Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first! | Pool 17d6 (16d6 + 1w): Cracking (5) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Backdoor/Probe/Brute: Willpower + Firewall | Spoof: DP + Firewall
+- [2026-12-07 6:45PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(2+4+4+1+5+2+5+4+2+5+2+6+1+4+3+5)=5 Successes
+- [2026-12-07 6:45PM] **AshE** *(Roll)*: AshE | Cracking-Hacking: Probe | Dicepool: 24 | |Modifier (7)| | |Overclock (2)| | Hits: 7 | 1 Wild Dice![5] | (Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first! | Pool 17d6 (16d6 + 1w): Cracking (5) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Backdoor/Probe/Brute: Willpower + Firewall | Spoof: DP + Firewall
+- [2026-12-07 6:45PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(3+1+1+1+6+6+5+4+6+1+3+1+1+2+6+5)=6 Successes
+- [2026-12-07 6:46PM] **AshE** *(Roll)*: AshE | Complex Form Hyperthreaded: Attack + Sleaze Attribution | Dicepool: 16 | Hits: 6 | + | +4s | Rerolls | - | Hack & Slash p.62, 66, 131 | Hyperthreaded combo (1 sustaining slot via Sourceror). Threads Attack Attribution + Sleaze Attribution simultaneously on Living Persona: raises both ATK & SLZ from 1 by hits on Electronics + Resonance (Sourceror reduces Fading by 2, min 1). | Influenced By: Electronics (6) + Resonance (6), Resonance Focus R4 (+4d6), Total Pool: 16d6 (Sourceror -2 Fade, min 1)
+- [2026-12-07 6:46PM] **AshE** *(Roll)*: AshE | Resist Fade (Sourcerors WIL 5 + LOG 4 = 9d6) | Dicepool: 9 | Hits: 2 | Sourceror Stream (WIL 5 + LOG 4 = 9d6). Ignores Wound penalties; Resonance Focus does not apply. Sourceror reduces Complex Form Fade by 2 (min 1).
+- [2026-12-07 6:46PM] **AshE** *(Roll)*: AshE | Cracking-Hacking: Backdoor Entry | Dicepool: 28 | |Modifier (11)| | |Overclock (2)| | Hits: 8 | 1 Wild Dice![1] | (Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first! | Pool 17d6 (16d6 + 1w): Cracking (5) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Backdoor/Probe/Brute: Willpower + Firewall | Spoof: DP + Firewall
+- [2026-12-07 6:47PM] **Ninja**: Colman, is there any attribute I could buff to change that to 24 dice?
+- [2026-12-07 6:48PM] **Colman Jones**: Charisma is already +4, and I already have +3 on leadership, I just need to buy myself another +1 on my skill.
+- [2026-12-07 6:48PM] **Ninja**: Gotcha
+- [2026-12-07 6:48PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(5+2+2+4+3+3+5+5+5+6+1+2+6+4+5+4)=7 Successes
+- [2026-12-07 6:50PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring + Magic +2 | Dicepool: 18 | Hits: 7 | + | +4s | Rerolls | - | Spec: Summoning | Spirit Bane, Power focus
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Spirit of Air Force 9 | Dicepool: 38 | |Modifier (7)| | Hits: 11 | + | +4s | Rerolls | - | Spirit Resist
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: Force 9 Spirit | Summoning Resist | Dicepool: 18 | Hits: 5 | + | +4s | Rerolls | - | Resist Drain
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Drain | Dicepool: 22 | Hits: 7 | + | +4s | Rerolls | -
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: Jolthead | Rerolling 27 Dice | Dicepool: 27 | Hits: 9
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: rolling 18d6>5(4+1+5+1+2+2+4+5+5+1+4+5+6+2+1+5+5+6)=8 Successes
+- [2026-12-07 6:51PM] **Jolthead** *(Roll)*: rolling 17d6>5(4+3+6+5+3+2+3+1+3+1+5+6+2+2+2+4+2)=4 Successes
+- [2026-12-07 7:01PM] **Raven2049 (GM)** *(Roll)*: rolling 14d6>5(5+6+5+1+4+2+6+5+3+5+1+5+3+4)=7 Successes
+- [2026-12-07 7:03PM] **AshE** *(Roll)*: AshE | Electronics-Computer: Matrix Perception | Dicepool: 18 | |Overclock (2)| | Hits: 7 | 1 Wild Dice![2] | (Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184). | Pool 18d6 (17d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Perception/Trace: Willpower + Sleaze | Control Device: Willpower + Firewall
+- [2026-12-07 7:04PM] **Raven2049 (GM)** *(Roll)*: rolling 15d6>5(6+3+3+5+6+5+1+6+6+4+5+2+1+1+2)=7 Successes
+- [2026-12-07 7:04PM] **AshE** *(Roll)*: AshE | Cracking-Hacking: Probe | Dicepool: 26 | |Modifier (9)| | |Overclock (2)| | Hits: 12 | 1 Wild Dice![1] | (Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first! | Pool 17d6 (16d6 + 1w): Cracking (5) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Backdoor/Probe/Brute: Willpower + Firewall | Spoof: DP + Firewall
+- [2026-12-07 7:04PM] **Colman Jones**: Still helping.  +5 dice and an edge every roll.
+- [2026-12-07 7:05PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5(5+5+5+1+1+5+1+2+3+1+3+4+3+5+6+4+1+2)=6 Successes
+- [2026-12-07 7:06PM] **La Lupa**: Don't forget I threw 4 edge into the m-toc
+- [2026-12-07 7:06PM] **AshE** *(Roll)*: rolling 23d6>5 Probe 2nd test(4+6+1+2+1+2+4+4+1+3+5+6+3+2+2+6+6+6+4+5+4+2+1)=7 Successes
+- [2026-12-07 7:06PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5(6+4+1+5+1+3+2+4+2+5+6+2+6+1+3+2+2+5)=6 Successes
+- [2026-12-07 7:06PM] **Raven2049 (GM)** *(Roll)*: rolling 4d6>5(5+6+4+1)=2 Successes
+- [2026-12-07 7:07PM] **AshE** *(Roll)*: rolling 30d6>5 back door(6+6+2+4+3+1+3+2+3+2+6+1+3+1+1+2+1+3+2+5+4+6+4+5+1+6+1+2+2+3)=7 Successes
+- [2026-12-07 7:08PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5 backdoor resist(3+3+3+1+2+6+6+1+4+4+2+1+2+5+6+3+4+6)=5 Successes
+- [2026-12-07 7:08PM] **AshE** *(Roll)*: AshE | Electronics-Computer: Matrix Perception | Dicepool: 18 | |Overclock (2)| | Hits: 6 | 1 Wild Dice![2] | (Legal/Mixed). Matrix Perception (Minor/Major, CRB p.182) | Control Device (Major/Minor, CRB p.180) | Threat Analysis (Major, H&S p.31: PAN allies gain hits as Defense bonus dice) | Trace Icon (Major, CRB p.184). | Pool 18d6 (17d6 + 1w): Electronics (6) + RES (6) + Focus (+4) + Overclock (+2, 1w). | Perception/Trace: Willpower + Sleaze | Control Device: Willpower + Firewall
+- [2026-12-07 7:09PM] **Raven2049 (GM)** *(Roll)*: rolling 12d6>5(2+5+2+3+3+3+2+4+4+2+2+6)=2 Successes
+- [2026-12-07 7:09PM] **Colman Jones**: Simulacrum
+- [2026-12-07 7:11PM] **AshE** *(Roll)*: AshE | Matrix Matrix Perception | Dicepool: 16 | Hits: 6 | + | +4s | Rerolls | - | (Legal), vs. Willpower + Sleaze, CRB p.182
+- [2026-12-07 7:11PM] **AshE** *(Roll)*: AshE | Matrix Trace Icon | Dicepool: 16 | Hits: 9 | + | +4s | Rerolls | - | (Illegal), vs. Willpower + Sleaze |or| Firewall + Sleaze, CRB p.184
+- [2026-12-07 7:12PM] **Raven2049 (GM)** *(Roll)*: rolling 11d6>5(6+5+6+3+1+6+4+5+3+5+2)=6 Successes
+- [2026-12-07 7:12PM] **Jolthead**: I will be back in just a min
+- [2026-12-07 7:13PM] **Ninja**: 9 is more than 7... just sayin.
+- [2026-12-07 7:13PM] **AshE** *(Roll)*: AshE | Matrix Trace Icon | Dicepool: 16 | Hits: 6 | + | +4s | Rerolls | - | (Illegal), vs. Willpower + Sleaze |or| Firewall + Sleaze, CRB p.184
+- [2026-12-07 7:13PM] **Raven2049 (GM)** *(Roll)*: rolling 11d6>5(2+5+6+3+2+3+1+5+4+4+4)=3 Successes
+- [2026-12-07 7:13PM] **AshE**: insert joke about expertise in chasing tail.
+- [2026-12-07 7:14PM] **Ninja**: You're chasing a white rabbit into a maze through a looking glass... what could go wrong???
+- [2026-12-07 7:14PM] **AshE** *(Roll)*: AshE | Matrix Trace Icon | Dicepool: 16 | Hits: 7 | + | +4s | Rerolls | - | (Illegal), vs. Willpower + Sleaze |or| Firewall + Sleaze, CRB p.184
+- [2026-12-07 7:14PM] **Snow**: something something alice in wonderland
+- [2026-12-07 7:14PM] **Raven2049 (GM)** *(Roll)*: rolling 11d6>5(3+2+1+3+2+2+2+5+2+1+1)=1 Success
+- [2026-12-07 7:16PM] **AshE** *(Roll)*: AshE | Matrix Hide | Dicepool: 19 | |Modifier (4)| | Hits: 5 | + | +4s | Rerolls | - | (Illegal), vs. Intuition + Data Processing |or| Data Processing + Sleaze, CRB p.182
+- [2026-12-07 7:16PM] **Raven2049 (GM)** *(Roll)*: rolling 11d6>5(1+4+5+3+1+3+1+3+1+1+3)=1 Success
+- [2026-12-07 7:16PM] **Raven2049 (GM)** *(Roll)*: rolling 1d6>5(2)=0 Successes
+- [2026-12-07 7:17PM] **Colman Jones**: Multitasking:  Adepts with this ability have the mental faculties to process multiple sources of information simultaneously. For example, an adept could be processing information from their M-TOC or commlink while having multiple conversations and also actively engaging with an enemy. This ability also grants the adept two additional Minor Actions and the ability to Observe in Detail as a Minor Action.
+- [2026-12-07 7:18PM] **Ninja**: 'Ware the queen!!!
+- [2026-12-07 7:18PM] **Colman Jones**: and your overwatch score.
+- [2026-12-07 7:19PM] **Ninja**: Are there sharks?
+- [2026-12-07 7:19PM] **Snow**: worse, bunnies
+- [2026-12-07 7:19PM] **AshE** *(Roll)*: AshE | Matrix Matrix Perception | Dicepool: 16 | Hits: 4 | + | +4s | Rerolls | - | (Legal), vs. Willpower + Sleaze, CRB p.182
+- [2026-12-07 7:19PM] **Ninja**: Bunnies with lasers on their foreheads...
+- [2026-12-07 7:19PM] **AshE** *(Roll)*: AshE | Matrix Disarm Data Bomb | Dicepool: 15 | Hits: 4 | + | +4s | Rerolls | - | (Legal), vs. Data Bomb Rating x 2, CRB p.181
+- [2026-12-07 7:19PM] **Ninja**: Or Large bunnies, withe big fangs?
+- [2026-12-07 7:19PM] **Snow**: and a mean streak a mile wide
+- [2026-12-07 7:20PM] **Raven2049 (GM)** *(Roll)*: rolling 8d6>5(5+2+6+3+1+2+3+4)=2 Successes
+- [2026-12-07 7:20PM] **AshE** *(Roll)*: AshE | Matrix Crack File | Dicepool: 15 | Hits: 5 | + | +4s | Rerolls | - | (Illegal), vs. Encryption Rating x 2, CRB p.180
+- [2026-12-07 7:20PM] **Raven2049 (GM)** *(Roll)*: rolling 3d6>5(5+3+3)=1 Success
+- [2026-12-07 7:20PM] **Raven2049 (GM)** *(Roll)*: rolling 13d6>5 decrypt resist(6+4+4+5+5+5+4+1+6+6+3+3+4)=6 Successes
+- [2026-12-07 7:20PM] **Raven2049 (GM)** *(Roll)*: rolling 6d6>5 decrypt resist(5+4+5+1+4+3)=2 Successes
+- [2026-12-07 7:21PM] **AshE** *(Roll)*: AshE | Matrix Subvert Infrastructure | Dicepool: 16 | Hits: 9 | + | Rerolls | - | (Illegal), vs. Willpower + Firewall, HS p.30
+- [2026-12-07 7:22PM] **Snow**: LASERS!
+- [2026-12-07 7:23PM] **Raven2049 (GM)** *(Roll)*: rolling 15d6>5(6+5+6+2+6+5+6+6+1+2+3+5+5+3+4)=9 Successes
+- [2026-12-07 7:23PM] *Raven2049 (GM) La Lupa informs Snow on how lasers are overrated and big swords are the way to go*
+- [2026-12-07 7:23PM] **Raven2049 (GM)** *(Roll)*: rolling 1d6>5(6)=1 Success
+- [2026-12-07 7:23PM] **La Lupa**: have you used the mtoc edge yet?
+- [2026-12-07 7:24PM] **Raven2049 (GM)** *(Roll)*: rolling 3d6>5(1+3+4)=0 Successes
+- [2026-12-07 7:25PM] **Colman Jones**: This action allows a decker or technomancer
+- [2026-12-07 7:25PM] **Colman Jones**: to slightly alter the operation of multiple physical
+- [2026-12-07 7:25PM] **Colman Jones**: devices so they respond to the hacker’s commands.
+- [2026-12-07 7:25PM] **Colman Jones**: If the hacker has at least Admin access on the host,
+- [2026-12-07 7:25PM] **Colman Jones**: a successful Electronics + Intuition vs. Intuition +
+- [2026-12-07 7:25PM] **Colman Jones**: Firewall or 2 x Firewall test allows them to control one group of similar simple devices (traffic
+- [2026-12-07 7:25PM] **Colman Jones**: lights, vending machines, home appliances, desk
+- [2026-12-07 7:25PM] **Colman Jones**: lamps, etc., at gamemaster discretion) slaved to
+- [2026-12-07 7:25PM] **Colman Jones**: that host for every net hit. This action cannot be
+- [2026-12-07 7:25PM] **Colman Jones**: used to make an attack. The hacker can sustain
+- [2026-12-07 7:26PM] **AshE** *(Roll)*: AshE | Intuition + 0 [None] | Dicepool: 15 | |Modifier (5)| | Hits: 4 | + | +4s | Rerolls | -
+- [2026-12-07 7:26PM] *AshE Ninja pushes 2 edge into MTOC*
+- [2026-12-07 7:26PM] **Ninja** *(Roll)*: ArrogantNinja | Perception + Intuition | Dicepool: 8 | Hits: 2 | + | Rerolls | -
+- [2026-12-07 7:26PM] **Colman Jones** *(Roll)*: Colman Jones | Perception + Intuition | Dicepool: 12 | |Modifier (1)| | Hits: 7 | + | +4s | Rerolls | - | 1 Wild Dice![5]
+- [2026-12-07 7:27PM] **La Lupa** *(Roll)*: La Lupa | Perception + Intuition | Dicepool: 9 | Hits: 1 | + | +4s | Rerolls | - | Cyberware overdrive: Add the attention coprocessor’s rating to a Perception test. One of these dice must be a wild die. BS38. .
+- [2026-12-07 7:27PM] **Snow** *(Roll)*: Snow | Perception + Intuition | Dicepool: 6 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 7:27PM] *Snow La Lupa got very invested in describing big swords to Snow who is probably ignoring her*
+- [2026-12-07 7:27PM] *Snow Snow is definitely ignoring La Lupa*
+- [2026-12-07 7:27PM] *Snow La Lupa doesn't notice Snow ignoring her and somehow ended up talking about Italian operas in Italian*
+- [2026-12-07 7:29PM] **Snow**: list of approved caterers for security clearance? so you can edit file
+- [2026-12-07 7:30PM] **AshE**: YES! Thank you
+- [2026-12-07 7:32PM] **Colman Jones**: More generally, we're looking to figure out if the "disguise ourselves as a" plan would work, and see whether that's the caterers, security, or something they don't have .  Media, photographer, or bartender...
+- [2026-12-07 7:32PM] **Ninja**: Temporary security?
+- [2026-12-07 7:32PM] **AshE** *(Roll)*: AshE | Matrix Matrix Perception | Dicepool: 16 | Hits: 6 | + | +4s | Rerolls | - | (Legal), vs. Willpower + Sleaze, CRB p.182
+- [2026-12-07 7:32PM] **Snow**: hired waitstaff too
+- [2026-12-07 7:32PM] **Snow**: that puts us in the rooms
+- [2026-12-07 7:34PM] **AshE** *(Roll)*: AshE | Matrix Edit File | Dicepool: 16 | Hits: 3 | + | +4s | Rerolls | - | (Legal), vs. Intuition + Firewall |or| Firewall + Sleaze
+- [2026-12-07 7:35PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5 resist edit(4+4+5+6+3+2+3+4+4+3+6+1+1+2+4+5)=4 Successes
+- [2026-12-07 7:35PM] **Raven2049 (GM)** *(Roll)*: rolling 4d6>5(2+4+1+1)=0 Successes
+- [2026-12-07 7:36PM] **Colman Jones**: Does security wear uniforms, or more like a pickup team?
+- [2026-12-07 7:36PM] **Raven2049 (GM)**: uniforms
+- [2026-12-07 7:36PM] *Raven2049 (GM) La Lupa mumbles Italian cuss words under her breathe at the thought of buying a suit for 5K*
+- [2026-12-07 7:42PM] **Raven2049 (GM)**: lol
+- [2026-12-07 7:42PM] *Raven2049 (GM) La Lupa buys a suit, dress if thats an option*
+- [2026-12-07 7:46PM] **Colman Jones**: I'm a guest.  The only weapon I would bring is a pair of injector pens.  Also leaving most of my foci behind.
+- [2026-12-07 7:46PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring Spirit of Plant Force 6 | Dicepool: 19 | Hits: 10 | + | +4s | Rerolls | - | Spirit Resist
+- [2026-12-07 7:46PM] **Ninja** *(Roll)*: Force 6 Spirit | Summoning Resist | Dicepool: 12 | Hits: 6 | + | +4s | Rerolls | - | Resist Drain
+- [2026-12-07 7:46PM] **Ninja** *(Roll)*: rolling 3d6>5(5+6+2)=2 Successes
+
+- [2026-12-07] **Unknown** *(Roll)*: ArrogantNinja | Conjuring Spirit of Plant Force 6 | Dicepool: 26 | |Modifier (7)| | Hits: 9 | + | +4s | Rerolls | - | 1 Wild Dice![5] | Spirit Resist
+- [2026-12-07] **Unknown** *(Roll)*: Force 6 Spirit | Summoning Resist | Dicepool: 12 | Hits: 2 | + | +4s | Rerolls | - | Resist Drain
+- [2026-12-07] **Unknown**: F6 Great Form plant spirit channeled, 10 tasks
+- [2026-12-07 7:47PM] **Colman Jones**: That sounds awesome for a future subvert infrastructure action.
+- [2026-12-07 7:47PM] **Colman Jones**: I grant access to AshE to pilot as needed.
+- [2026-12-07 7:47PM] **Colman Jones**: I have a quickened charisma boost, I deserve added security.
+- [2026-12-07 7:47PM] **Colman Jones**: With enough matrix help, that might be a party member.
+- [2026-12-07 7:52PM] **Ninja** *(Roll)*: * Player | No See My Stuff | Dicepool: 14 | Hits: 5
+- [2026-12-07 7:53PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(6+5+3+6+4+5+4+2+2+5+6+2+2+6+4+6)=8 Successes
+- [2026-12-07 7:53PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5(5+2+5+4+1+6+2+6+4+3+2+5+4+1+6+1)=6 Successes
+- [2026-12-07 7:56PM] **Jolthead** *(Roll)*: rolling 18d6>5(1+5+3+1+5+6+5+3+3+2+4+1+3+5+5+5+6+2)=8 Successes
+- [2026-12-07 7:56PM] *Jolthead La Lupa brags about her cyberware making her immune to being magical and therefore being watched for being magical*
+- [2026-12-07 7:57PM] **La Lupa**: 9
+- [2026-12-07 7:59PM] **Colman Jones**: At this point, can you mark the egg locations on the map?
+- [2026-12-07 8:06PM] **Jolthead**: (sorry brb again, misbehaving stomach)
+- [2026-12-07 8:08PM] **Colman Jones**: How many party members are good at stealth and lockpicking?
+- [2026-12-07 8:08PM] *Colman Jones La Lupa has 14 for sneak, 0 for lockpock*
+- [2026-12-07 8:08PM] *Colman Jones Snow 12 lockpicking, 13 stealth but I have a buddy*
+- [2026-12-07 8:12PM] **Snow**: brb
+- [2026-12-07 8:12PM] **Colman Jones** *(Roll)*: Colman Jones | Astral + Intuition | Dicepool: 7 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 8:12PM] **Ninja** *(Roll)*: ArrogantNinja | Astral + Intuition +2 | Dicepool: 7 | Hits: 4 | + | Rerolls | - | Spec: Astral Signatures
+- [2026-12-07 8:14PM] **Snow**: back and sorry, 13 lockpicking and -1 on edge boosts
+- [2026-12-07 8:17PM] **Raven2049 (GM)**: snow follows seducer?
+- [2026-12-07 8:17PM] **Snow**: no? no mentor spirit
+- [2026-12-07 8:17PM] **Snow**: nimble fingers adept power
+- [2026-12-07 8:19PM] **Raven2049 (GM)**: ah the edge boost comment made me think so. the -1 on edge boosts is for lockpicking attempts right?
+- [2026-12-07 8:19PM] **Snow**: yeah and other stuff that involves my hands (sleight of hand etc)
+- [2026-12-07 8:19PM] **Raven2049 (GM)**: rgr
+- [2026-12-07 8:19PM] **Snow**: Adepts with Nimble Fingers are amazingly dexterous
+- [2026-12-07 8:19PM] **Snow**: and quick-fingered. The first level of Nimble
+- [2026-12-07 8:19PM] **Snow**: Fingers lowers the cost of Edge Boosts by one
+- [2026-12-07 8:19PM] **Snow**: on tests like Stealth (Palming) for sleight-of-hand
+- [2026-12-07 8:19PM] **Snow**: or picking pockets, Engineering (Lockpicking) for
+- [2026-12-07 8:19PM] **Snow**: opening locks, or Con (Performance) tests for certain
+- [2026-12-07 8:19PM] **Snow**: fine manipulations.
+- [2026-12-07 8:19PM] **Snow**: Each level of Nimble Fingers after the first
+- [2026-12-07 8:19PM] **Snow**: one grants a +1 dice pool modifier for such tests
+- [2026-12-07 8:19PM] **Snow**: and a bonus Minor Action that can only be used
+- [2026-12-07 8:19PM] **Snow**: to offset the Major/Minor Action cost of Pick
+- [2026-12-07 8:19PM] **Snow**: Up/Put Down Object, Reload Weapon, Use Simple
+- [2026-12-07 8:19PM] **Snow**: Device, and other actions that rely on quick fingers and manual dexterity
+- [2026-12-07 8:19PM] **Snow**: I mostly got it for free reloads in combat :D
+- [2026-12-07 8:27PM] **Colman Jones**: Study first, Snow and Ninja.
+- [2026-12-07 8:27PM] **Colman Jones**: Determine if the egg is real with assensing.
+- [2026-12-07 8:27PM] **Colman Jones**: Make a decision.
+- [2026-12-07 8:27PM] **Colman Jones**: Create a distraction.
+- [2026-12-07 8:27PM] **Colman Jones**: Go for one or two bonus eggs.
+- [2026-12-07 8:27PM] **La Lupa**: Do non magical guards have a "buddy"?
+- [2026-12-07 8:28PM] **Ninja** *(Roll)*: ArrogantNinja | Astral + Intuition +2 | Dicepool: 7 | Hits: 2 | + | Rerolls | - | Spec: Astral Signatures
+- [2026-12-07 8:36PM] **AshE** *(Roll)*: rolling 19d6>5(6+1+5+3+4+2+2+4+2+1+6+3+2+1+2+4+4+2+2)=3 Successes
+- [2026-12-07 8:36PM] **Raven2049 (GM)** *(Roll)*: rolling 5d6>5(5+6+3+5+1)=3 Successes
+- [2026-12-07 8:37PM] **Snow** *(Roll)*: Snow | Stealth + Agility | Dicepool: 13 | Hits: 7 | + | +4s | Rerolls | -
+- [2026-12-07 8:37PM] **Snow** *(Roll)*: Snow | Engineering + Agility +2 | Dicepool: 13 | |Modifier (2)| | Hits: 6 | + | +4s | Rerolls | - | Spec: Lockpicking
+- [2026-12-07 8:40PM] **Jolthead** *(Roll)*: Jolthead | Astral + Intuition +2 | Dicepool: 17 | Hits: 4 | + | +4s | Rerolls | - | Spec: Signatures
+- [2026-12-07 8:41PM] **Snow** *(Roll)*: Snow | Stealth + Agility | Dicepool: 13 | Hits: 5 | + | +4s | Rerolls | -
+- [2026-12-07 8:44PM] **Raven2049 (GM)** *(Roll)*: rolling 11d6>5(6+6+3+2+6+3+5+1+1+2+1)=4 Successes
+- [2026-12-07 8:46PM] **Colman Jones** *(Roll)*: Colman Jones | Influence + Charisma | Dicepool: 19 | Hits: 6 | + | +4s | Rerolls | - | +2 to Leadership and Gain 1 Edge from Command Presence | Gain 1 Edge from Empathy on all social tests with astral and living beings
+- [2026-12-07 8:48PM] **Snow** *(Roll)*: Snow | Stealth + Agility | Dicepool: 19 | |Modifier (6)| | Hits: 3 | + | +4s | Rerolls | -
+- [2026-12-07 8:48PM] **Snow** *(Roll)*: Snow | Bump 4s To 5s | Bumping 1 fours to fives. | +1 hits, | -2 Edge
+- [2026-12-07 8:48PM] **Snow** *(Roll)*: Snow | Engineering + Agility +2 | Dicepool: 13 | |Modifier (2)| | Hits: 4 | + | +4s | Rerolls | - | Spec: Lockpicking
+- [2026-12-07 8:48PM] **Snow** *(Roll)*: Snow | Bump 4s To 5s | Bumping 2 fours to fives. | +2 hits, | -4 Edge
+- [2026-12-07 8:50PM] **Jolthead** *(Roll)*: Jolthead | Astral + Intuition +2 | Dicepool: 17 | Hits: 7 | + | +4s | Rerolls | - | Spec: Signatures
+- [2026-12-07 8:50PM] **Jolthead** *(Roll)*: Jolthead | Perception + Intuition +2 | Dicepool: 16 | |Modifier (2)| | Hits: 6 | + | +4s | Rerolls | - | Spec: Visual | Eagle
+- [2026-12-07 9:02PM] **AshE** *(Roll)*: AshE | Matrix Subvert Infrastructure | Dicepool: 16 | Hits: 7 | + | +4s | Rerolls | - | (Illegal), vs. Willpower + Firewall, HS p.30
+- [2026-12-07 9:02PM] **Raven2049 (GM)** *(Roll)*: rolling 171d6>5(1+4+4+2+2+4+2+3+6+2+2+5+1+1+2+6+3+3+4+2+6+2+6+1+4+1+4+6+6+1+4+5+5+2+4+3+2+3+3+1+5+6+3+6+1+5+1+2+3+5+6+3+1+1+5+4+3+4+4+2+1+6+1+4+4+2+2+6+1+3+3+5+3+5+3+1+2+3+1+2+4+1+5+3+6+1+5+1+2+3+3+1+4+5+6+1+2+3+1+5+1+2+2+1+6+2+2+3+1+5+5+3+2+5+3+6+1+5+5+4+6+6+5+5+5+5+2+1+4+1+2+1+6+4+6+2+3+2+4+3+3+4+4+3+1+2+6+2+6+5+6+3+3+1+3+2+2+2+4+1+2+5+3+5+3+3+5+4+6+6+6)=51 Successes
+- [2026-12-07 9:02PM] **Raven2049 (GM)** *(Roll)*: rolling 17d6>5(6+1+6+5+3+4+1+2+1+4+6+4+1+6+6+6+3)=7 Successes
+- [2026-12-07 9:02PM] **Raven2049 (GM)** *(Roll)*: rolling 6d6>5(5+4+6+1+5+6)=4 Successes
+- [2026-12-07 9:05PM] **Colman Jones** *(Roll)*: Colman Jones | Astral + Intuition | Dicepool: 7 | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 9:05PM] **Snow** *(Roll)*: Snow | Astral + Intuition | Dicepool: 5 | Hits: 0 | + | +4s | Rerolls
+- [2026-12-07 9:05PM] **Colman Jones** *(Roll)*: Colman Jones | Astral + Intuition | Dicepool: 7 | Hits: 2 | + | Rerolls | -
+- [2026-12-07 9:07PM] **Snow** *(Roll)*: rolling 9d6>5(5+4+2+6+4+1+6+5+3)=4 Successes
+- [2026-12-07 9:07PM] **Colman Jones** *(Roll)*: Colman Jones | Charisma + 0 [None] | Dicepool: 18 | |Modifier (6)| | Hits: 7 | + | Rerolls | -
+- [2026-12-07 9:09PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(6+1+3+4+2+5+1+1+5+2+6+3+4+2+4+4+4+3+4+3)=4 Successes
+- [2026-12-07 9:09PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(4+4+3+6+6+3+4+5+5+5+1+1+6+6+1+1+1+2+4+1)=7 Successes
+- [2026-12-07 9:09PM] **AshE**: Today's mission was brought to you by the number '7'.
+- [2026-12-07 9:10PM] **Snow**: and the white taskrabbit
+- [2026-12-07 9:10PM] **Raven2049 (GM)** *(Roll)*: rolling 3d6>5(1+1+3)=0 Successes
+- [2026-12-07 9:11PM] **Snow** *(Roll)*: Snow | Perception + Intuition | Dicepool: 6 | Hits: 3 | + | +4s | Rerolls | -
+- [2026-12-07 9:11PM] **Colman Jones** *(Roll)*: Colman Jones | Memory | Dicepool: 8 | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 9:11PM] **Ninja** *(Roll)*: ArrogantNinja | Memory | Dicepool: 8 | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 9:11PM] **Snow** *(Roll)*: Snow | Memory | Dicepool: 5 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 9:11PM] **AshE** *(Roll)*: AshE | Memory | Dicepool: 9 | Hits: 3 | + | +4s | Rerolls | -
+- [2026-12-07 9:11PM] **Jolthead** *(Roll)*: Jolthead | Memory | Dicepool: 21 | Hits: 8 | + | +4s | Rerolls | -
+- [2026-12-07 9:13PM] **AshE** *(Roll)*: AshE | Matrix Spoof Command | Dicepool: 15 | Hits: 3 | + | +4s | Rerolls | - | (Illegal), vs. Data Processing + Firewall |or| Pilot + Firewall, CRB p.184
+- [2026-12-07 9:13PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5(5+1+1+3+6+5+2+6+6+2+1+5+1+3+3+6+4+2)=7 Successes
+- [2026-12-07 9:13PM] **Raven2049 (GM)** *(Roll)*: rolling 7d6>5(3+6+2+4+3+3+5)=2 Successes
+- [2026-12-07 9:17PM] **Colman Jones** *(Roll)*: Colman Jones | Astral + Intuition | Dicepool: 7 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 9:17PM] **Colman Jones** *(Roll)*: Colman Jones | Charisma + 6 [Magic] | Dicepool: 18 | Hits: 3 | + | +4s | Rerolls | -
+- [2026-12-07 9:17PM] *Colman Jones Snow will message on comms to get the red peacoat and Mortimer greatcoat from the coat room*
+- [2026-12-07 9:17PM] *Colman Jones La Lupa hots Snow up, what coat did the eggs end up in?*
+- [2026-12-07 9:20PM] **La Lupa**: beat me to it
+- [2026-12-07 9:20PM] **Jolthead** *(Roll)*: Jolthead | Unskilled Skill Use = Agility - 1 | Dicepool: 14 | |Edge (5)| | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 9:20PM] *Jolthead La Lupa grabs the coats snow said to grab*
+- [2026-12-07 9:20PM] **Snow** *(Roll)*: Snow | Charisma + 0 [Magic] | Dicepool: 3 | Hits: 2 | + | Rerolls | -
+- [2026-12-07 9:20PM] **La Lupa**: attempts to at least
+- [2026-12-07 9:20PM] **Snow** *(Roll)*: rolling 6d6>5(4+6+2+3+4+3)=1 Success
+- [2026-12-07 9:21PM] **Jolthead** *(Roll)*: Jolthead | Stealth + Agility +2 | Dicepool: 17 | |Edge (5)| | Hits: 5 | + | +4s | Rerolls | - | Spec: Sneaking
+- [2026-12-07 9:21PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(5+3+6+6+5+1+6+4+1+1+6+4+2+6+2+5+2+4+6+5)=10 Successes
+- [2026-12-07 9:21PM] **Jolthead** *(Roll)*: Jolthead | Rerolling 12 Dice | Dicepool: 12 | Hits: 6
+- [2026-12-07 9:23PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(4+4+1+2+2+3+4+1+3+6+1+6+1+2+5+1+4+4+5+2)=4 Successes
+- [2026-12-07 9:23PM] **Raven2049 (GM)** *(Roll)*: rolling 2d6>5(6+1)=1 Success
+- [2026-12-07 9:23PM] **Raven2049 (GM)** *(Roll)*: rolling 12d6>5(5+3+2+5+1+2+6+4+4+4+2+3)=3 Successes
+- [2026-12-07 9:23PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(6+1+3+3+1+6+4+1+2+4+4+6+4+3+2+5+4+2+3+1)=4 Successes
+- [2026-12-07 9:23PM] **Raven2049 (GM)** *(Roll)*: rolling 4d6>5(5+5+1+6)=3 Successes
+- [2026-12-07 9:26PM] **Colman Jones** *(Roll)*: Colman Jones | Charisma + 6 [Magic] | Dicepool: 18 | Hits: 4 | + | +4s | Rerolls | -
+- [2026-12-07 9:26PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(2+5+4+4+6+4+5+1+3+3+4+4+1+1+5+3+4+4+5+5)=6 Successes
+- [2026-12-07 9:26PM] **Colman Jones** *(Roll)*: Colman Jones | Rerolling 14 Dice | Dicepool: 14 | Hits: 6
+- [2026-12-07 9:27PM] **AshE** *(Roll)*: AshE | Matrix Squelch | Dicepool: 16 | Hits: 2 | + | +4s | Rerolls | - | (Illegal), vs. Intuition + Sleaze |or| Sleaze x 2, HS p.30
+- [2026-12-07 9:27PM] **Raven2049 (GM)** *(Roll)*: rolling 13d6>5(1+4+5+3+1+4+2+6+3+3+5+3+5)=4 Successes
+- [2026-12-07 9:27PM] **Raven2049 (GM)** *(Roll)*: rolling 4d6>5(5+3+5+4)=2 Successes
+- [2026-12-07 9:29PM] **Colman Jones** *(Roll)*: Colman Jones | 40+(Athletics + Agility hits * 2) meters | Dicepool: 7 | Hits: 2 | + | +4s | Rerolls | - | Sprint: 44 meters
+- [2026-12-07 9:31PM] **Snow** *(Roll)*: Snow | Athletics + Agility | Dicepool: 10 | Hits: 0 | + | Rerolls
+- [2026-12-07 9:31PM] **Snow** *(Roll)*: Snow | Edge + 0 [None] | Dicepool: 2 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 9:33PM] **Colman Jones** *(Roll)*: Colman Jones | Edge + 0 [Resonance] | Dicepool: 5 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 9:33PM] **Colman Jones** *(Roll)*: Colman Jones | Edge + 7 [Reaction] | Dicepool: 12 | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 9:33PM] **AshE**: Funny how you guys remember 'Protect the Princpal' tonight...
+- [2026-12-07 9:33PM] **AshE**: *principal
+- [2026-12-07 9:34PM] **Ninja**: heh
+- [2026-12-07 9:34PM] **Ninja**: I looke it up last night
+- [2026-12-07 9:34PM] **Snow**: dui bu qi wo diao le zhe ge dan
+- [2026-12-07 9:35PM] **AshE**: mei guan xie
+- [2026-12-07 9:35PM] **Ninja** *(Roll)*: ArrogantNinja | Unskilled Skill Use = Charisma - 1 | Dicepool: 2 | Hits: 1 | + | Rerolls | -
+- [2026-12-07 9:38PM] **Colman Jones** *(Roll)*: Colman Jones | Initiative | Initiative:  34
+- [2026-12-07 9:38PM] **Snow** *(Roll)*: Snow | Initiative | Initiative:  23
+- [2026-12-07 9:39PM] **Raven2049 (GM)** *(Roll)*: * | Initiative 2d6+16 | Initiative:  25
+- [2026-12-07 9:39PM] **Raven2049 (GM)** *(Roll)*: * | Initiative 2d6+11 | Initiative:  18
+- [2026-12-07 9:40PM] **Colman Jones** *(Roll)*: Colman Jones | 40+(Athletics + Agility hits * 2) meters | Dicepool: 7 | Hits: 3 | + | Rerolls | - | Sprint: 46 meters
+- [2026-12-07 9:40PM] **Colman Jones** *(Roll)*: Colman Jones | Defense = Reaction + Intuition | DR: 12 | Dicepool: 20 | |Modifier (7)| | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 9:43PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(5+5+1+6+5+4+2+2+4+1+3+4+4+4+2+6+2+3+5+5)=7 Successes
+- [2026-12-07 9:43PM] **Colman Jones** *(Roll)*: Colman Jones | Body + 0 [None] | Dicepool: 3 | Hits: 1 | + | Rerolls | -
+- [2026-12-07 9:43PM] *Colman Jones Snow messages to pick up her clothes*
+- [2026-12-07 9:46PM] **Snow** *(Roll)*: Snow | Defense = Reaction + Intuition | DR: 11 | Dicepool: 10 | Hits: 4 | + | Rerolls | -
+- [2026-12-07 9:46PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5 close combat engulf(1+2+6+6+2+2+4+1+4+2+2+2+3+3+3+3)=2 Successes
+- [2026-12-07 9:47PM] **Colman Jones** *(Roll)*: Colman Jones | 40+(Athletics + Agility hits * 2) meters | Dicepool: 5 | |Wounds (-2)| | Hits: 2 | + | +4s | Rerolls | - | Sprint: 44 meters
+- [2026-12-07 9:50PM] **AshE**: I can't quickly find anything about when sprinting causes fatigue, but I'll keep looking.
+- [2026-12-07 9:52PM] **Ninja**: I didn't find it in core book
+- [2026-12-07 9:53PM] **Colman Jones** *(Roll)*: Colman Jones | Defense = Reaction + Intuition | DR: 12 | Dicepool: 21 | |Wounds (-2)| | |Modifier (10)| | Hits: 10 | + | +4s | Rerolls | -
+- [2026-12-07 9:53PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5(6+1+2+3+3+4+5+4+4+6+5+4+3+5+2+2+2+2+6+6)=7 Successes
+- [2026-12-07 9:54PM] **Snow** *(Roll)*: Snow | Athletics + Agility | Dicepool: 10 | Hits: 5 | + | +4s | Rerolls | -
+- [2026-12-07 9:54PM] **Snow** *(Roll)*: Snow | Defense = Reaction + Intuition | DR: 11 | Dicepool: 12 | |Modifier (2)| | Hits: 4 | + | +4s | Rerolls | -
+- [2026-12-07 9:55PM] **Raven2049 (GM)** *(Roll)*: rolling 16d6>5 elemental attack earth(4+2+3+4+3+6+3+5+6+3+2+1+6+4+6+3)=5 Successes
+- [2026-12-07 9:55PM] **Raven2049 (GM)** *(Roll)*: rolling 2d6>5 elemental attack earth(5+3)=1 Success
+- [2026-12-07 9:55PM] **Snow** *(Roll)*: Snow | Soak Damage | Dicepool: 6 | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 9:55PM] **Snow** *(Roll)*: Snow | Defense = Reaction + Intuition | DR: 11 | Dicepool: 12 | |Modifier (2)| | Hits: 2 | + | +4s | Rerolls | -
+- [2026-12-07 9:57PM] **Raven2049 (GM)** *(Roll)*: rolling 20d6>5 elemental attack fire(5+6+4+4+5+2+1+2+2+1+2+4+3+3+6+3+5+5+2+2)=6 Successes
+- [2026-12-07 9:57PM] **Snow** *(Roll)*: Snow | Soak Damage | Dicepool: 6 | Hits: 5 | + | Rerolls | -
+- [2026-12-07 9:58PM] **Colman Jones**: afk
+- [2026-12-07 9:59PM] **La Lupa** *(Roll)*: La Lupa | Perception + Intuition | Dicepool: 13 | |Modifier (4)| | Hits: 3 | + | +4s | Rerolls | - | 1 Wild Dice![3] | Cyberware overdrive: Add the attention coprocessor’s rating to a Perception test. One of these dice must be a wild die. BS38. .
+- [2026-12-07 9:59PM] **La Lupa** *(Roll)*: La Lupa | Edge + 0 [None] | Dicepool: 4 | Hits: 1 | + | +4s | Rerolls | -
+- [2026-12-07 9:59PM] **La Lupa** *(Roll)*: La Lupa | Rerolling 3 Dice | Dicepool: 3 | Hits: 1
+- [2026-12-07 10:01PM] **Colman Jones**: back
+- [2026-12-07 10:02PM] **Jolthead** *(Roll)*: Jolthead | Conjuring + Magic | Dicepool: 25 | Hits: 12 | + | +4s | Rerolls | - | Spirit Affinity, Eagle, Power focus
+- [2026-12-07 10:02PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5(4+3+2+2+2+3+2+6+3+5+6+3+3+2+4+3+1+3)=3 Successes
+- [2026-12-07 10:03PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Drain | Dicepool: 22 | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 10:05PM] **Snow**: @jolthead grab my Armanti suit please :)
+- [2026-12-07 10:06PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring Spirit of Air Force 1 | Dicepool: 19 | Hits: 8 | + | Rerolls | - | Spirit Resist
+- [2026-12-07 10:06PM] **Ninja** *(Roll)*: Force 1 Spirit | Summoning Resist | Dicepool: 2 | Hits: 1 | + | Rerolls | - | Resist Drain
+- [2026-12-07 10:06PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring Spirit of Air Force 1 | Dicepool: 26 | |Modifier (7)| | Hits: 9 | + | +4s | Rerolls | - | 1 Wild Dice![6] | Spirit Resist
+- [2026-12-07 10:06PM] **Ninja** *(Roll)*: Force 1 Spirit | Summoning Resist | Dicepool: 2 | Hits: 2 | Rerolls | - | Resist Drain
+- [2026-12-07 10:06PM] **Ninja** *(Roll)*: ArrogantNinja | Conjuring Drain | Dicepool: 27 | Hits: 8 | + | +4s | Rerolls | -
+- [2026-12-07 10:08PM] **Colman Jones**: broken, awesome, hard to tell the difference.
+- [2026-12-07 10:08PM] **Raven2049 (GM)**: not for me
+- [2026-12-07 10:08PM] **Ninja**: no 45 dice here
+- [2026-12-07 10:10PM] **Jolthead** *(Roll)*: Jolthead | Conjuring + Magic | Dicepool: 25 | Hits: 12 | + | +4s | Rerolls | - | Spirit Affinity, Eagle, Power focus
+- [2026-12-07 10:10PM] **Raven2049 (GM)** *(Roll)*: rolling 18d6>5(4+2+2+4+3+6+5+1+1+5+2+5+4+4+4+6+3+5)=6 Successes
+- [2026-12-07 10:11PM] **Jolthead** *(Roll)*: Jolthead | Conjuring Drain | Dicepool: 22 | Hits: 6 | + | +4s | Rerolls | -
+- [2026-12-07 10:11PM] **Jolthead** *(Roll)*: Jolthead | Concealment (Illusion Magic) | Multi-Sense | Dicepool: 16 | Hits: 9 | + | +4s | Rerolls | - | Concealment applies the Invisible (Improved) status equal to the critter’s Magic attribute. In combat, an Observe in Detail Major Action must be used to allow a Perception test to attempt to overcome the concealment. Success means the target is spotted by that character until the critter can hide again or the end of the character’s next player turn, whichever comes last. Concealment can be used simultaneously on a number of average metahuman-sized targets (Body up to 5; Body over 5 counts as 2 targets) equal to the critter’s Magic, or a number of much smaller targets (cats, babies, rats, etc.) equal to the critter’s Magic x 5. Concealed subjects can see each other if the critter allows it. The effect lasts until the critter stops sustaining the power.
+- [2026-12-07 10:14PM] **AshE** *(Roll)*: AshE | Matrix Hash Check | Dicepool: 16 | Hits: 5 | + | +4s | Rerolls | - | (Illegal), CRB p.182
+- [2026-12-07 10:16PM] **Raven2049 (GM)** *(Roll)*: rolling 2d6(5+4)=9
+- [2026-12-07 10:16PM] **Snow**: -1000
+- [2026-12-07 10:16PM] **AshE**: Thank you!!
+- [2026-12-07 10:19PM] **Raven2049 (GM)**: 10,500 nuyen
+- [2026-12-07 10:19PM] **Raven2049 (GM)**: 6 Karma
+- [2026-12-07 10:19PM] **Raven2049 (GM)**: -2 rep w/vory
+- [2026-12-07 10:19PM] **Raven2049 (GM)**: Piotr Krolik (Vory LT, Conn 4)

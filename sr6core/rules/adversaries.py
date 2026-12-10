@@ -296,7 +296,16 @@ def export_subset_to_roll20(
         mission_codes=mission_codes,
         tags=tags,
     )
+    # Map contact name -> Connection rating from ref_contacts so Bestiary-exported contacts inherit Connection
+    contact_conn_map = {
+        str(r[0]).strip().lower(): r[1]
+        for r in conn.execute("SELECT name, connection FROM ref_contacts WHERE connection IS NOT NULL").fetchall()
+    }
     for npc in adversaries:
+        if npc.entity_kind == "contact" and npc.connection is None:
+            mapped_conn = contact_conn_map.get(npc.name.strip().lower())
+            if mapped_conn is not None:
+                npc.connection = int(mapped_conn)
         folder = npc.folder_path or (
             ["Missions", npc.mission_code]
             if npc.mission_code
@@ -322,6 +331,9 @@ def export_subset_to_roll20(
         for c in contacts:
             if c.get("statblock_json"):
                 npc = NPCStatBlock.model_validate_json(c["statblock_json"])
+                npc.entity_kind = "contact"
+                if c.get("connection") is not None:
+                    npc.connection = c["connection"]
             else:
                 npc = NPCStatBlock(
                     id=c["id"],

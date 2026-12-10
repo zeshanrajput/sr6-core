@@ -8,12 +8,12 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 7
-  lifetime_karma: 28
-  nuyen: 2210
-  lifetime_nuyen: 39410
+  karma: 0
+  lifetime_karma: 45
+  nuyen: 1410
+  lifetime_nuyen: 57410
   heat: 1
-  submersion: 3
+  submersion: 4
 attributes:
   body: 5
   agility: 7
@@ -124,6 +124,9 @@ meta_echoes: &id001
 - name: New Sprite Type
   ref: new_sprite_type
   grade: 3
+- name: Sprite Conduit
+  ref: sprite_conduit
+  grade: 4
 echoes: *id001
 knowledge_skills:
 - name: Mindspeech
@@ -278,6 +281,40 @@ contacts:
     notes: SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend
     history:
     - 'SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend (Met: C4 L2)'
+  Ayane Misutoraru:
+    name: Ayane Misutoraru
+    canonical_name: Ayane Misutoraru
+    is_canonical: false
+    connection: 6
+    loyalty: 2
+    favors: 1
+    type: 'Corporate: MCT (Personal Secretary to Chairwoman Samba Oi)'
+    region: SEA
+    types:
+    - Corporate
+    types_str: Corporate
+    description: SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast
+      Friend
+    notes: SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast Friend
+    history:
+    - 'SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast Friend (Met:
+      C6 L2, +1 FP)'
+  M0dem & Rout3r:
+    name: M0dem & Rout3r
+    canonical_name: M0dem & Rout3r
+    is_canonical: false
+    connection: 3
+    loyalty: 2
+    favors: 1
+    type: 'Matrix: Decker Duo'
+    region: SEA
+    types:
+    - Matrix
+    types_str: Matrix
+    description: SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend
+    notes: SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend
+    history:
+    - 'SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend (Met: C3 L2, +1 FP)'
 reputation:
   Seattle: 3
   Vory: -2
@@ -303,6 +340,18 @@ drones:
     total; 2 Powertrain slots each, Accel 10, Speed 15/120)
   - Realistic Features (Rating 1) (Double Clutch, p. 131 — 5,000¥ DIY/hull, 10,000¥
     total; 1 Chassis slot each, Perception Threshold 1 to recognize as artificial)
+  - Passive Stealth Features (Double Clutch, p. 138 — 500¥ DIY/hull, 1,000¥ total;
+    1 Electronics slot each; +1 detection threshold)
+  - Ram Plates (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1/3 Standard
+    Hardpoints each; +Body (+10) to Ramming AR and halves return collision DV)
+  - Fairlight Caliban (Rating 6 Commlink) (SRM 2081-20 Mission Reward — 0¥ cost; D/F
+    3/2, +1 Firewall, Hot-Sim capable)
+  - HTR Sidearms (w/ DMSO Blight) (SRM 2081-20 Salvage — 0¥ cost; kept for personal
+    use)
+  - 'Aisling (Level 1 Music Ally Sprite) (Hack & Slash, pp. 73, 77–78; SRMG v2.4,
+    pp. 64–65 — 8 Karma total [2× Base 4K]: ASDF 1/1/5/1, INIT 6 + 4D6, RES 2, Skills:
+    Electronics 1, Con [Performance] 1, Powers: Captivate Audience, Harmonize, Override,
+    Echo: Overclocking)'
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -323,6 +372,18 @@ drones:
     total; 2 Powertrain slots each, Accel 10, Speed 15/120)
   - Realistic Features (Rating 1) (Double Clutch, p. 131 — 5,000¥ DIY/hull, 10,000¥
     total; 1 Chassis slot each, Perception Threshold 1 to recognize as artificial)
+  - Passive Stealth Features (Double Clutch, p. 138 — 500¥ DIY/hull, 1,000¥ total;
+    1 Electronics slot each; +1 detection threshold)
+  - Ram Plates (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1/3 Standard
+    Hardpoints each; +Body (+10) to Ramming AR and halves return collision DV)
+  - Fairlight Caliban (Rating 6 Commlink) (SRM 2081-20 Mission Reward — 0¥ cost; D/F
+    3/2, +1 Firewall, Hot-Sim capable)
+  - HTR Sidearms (w/ DMSO Blight) (SRM 2081-20 Salvage — 0¥ cost; kept for personal
+    use)
+  - 'Aisling (Level 1 Music Ally Sprite) (Hack & Slash, pp. 73, 77–78; SRMG v2.4,
+    pp. 64–65 — 8 Karma total [2× Base 4K]: ASDF 1/1/5/1, INIT 6 + 4D6, RES 2, Skills:
+    Electronics 1, Con [Performance] 1, Powers: Captivate Audience, Harmonize, Override,
+    Echo: Overclocking)'
 weapons: []
 armors: []
 matrix_devices:
@@ -335,6 +396,22 @@ matrix_devices:
   - Personal Assistant (R6)
   data_processing: 3
   firewall: 2
+- name: 1× Personal Assistant   + 1× P-ICE Spines  + 1× MeFeed
+  rating: 6
+  qty: 1
+  accessories: []
+- name: 2× Parashield DART Pistol  + 2× Internal Smartgun System
+  rating: 1
+  qty: 1
+  accessories: []
+- name: 2× Small Weapon Mount
+  rating: 1
+  qty: 1
+  accessories: []
+- name: Aisling
+  rating: 1
+  qty: 1
+  accessories: []
 programs:
 - Baby Monitor
 - Emulator

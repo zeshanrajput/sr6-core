@@ -270,6 +270,7 @@ class NPCWeaponEntry(BaseModel):
     """Structured weapon line on an NPC / Bestiary / Contact stat block."""
     name: str
     skill: str = "Firearms"
+    pool: Optional[int] = None
     dv: str = ""
     modes: str = ""
     attack_ratings: str = ""
