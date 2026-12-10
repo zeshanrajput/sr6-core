@@ -397,11 +397,21 @@ And grace will lead me home.
 :::
 
 ```{=html}
-<div style="border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
-  <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎧 Single — <em>Overpass (Midnight French-Touch Duet Remix)</em> (2:34 Master)</div>
-  <audio controls preload="metadata" style="width: 100%;">
-    <source src="../media/overpass.m4a" type="audio/mp4">
-  </audio>
+<div style="border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; padding: 18px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: center;">
+    <div style="flex: 0 1 380px; text-align: center;">
+      <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎬 Official EP Stinger — <em>Overpass</em> (0:51 Cut)</div>
+      <video controls playsinline preload="metadata" style="max-width: 380px; width: 100%; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);">
+        <source src="../media/overpass_mv.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div style="flex: 1 1 280px; min-width: 240px;">
+      <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎧 Single — <em>Overpass (Midnight French-Touch Duet Remix)</em> (2:34 Master)</div>
+      <audio controls preload="metadata" style="width: 100%;">
+        <source src="../media/overpass.m4a" type="audio/mp4">
+      </audio>
+    </div>
+  </div>
 </div>
 ```
 
