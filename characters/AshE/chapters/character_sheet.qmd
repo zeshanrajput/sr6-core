@@ -8,10 +8,22 @@
 * 🎲 **Roll20 Genesis JSON (Aisling)**: [aisling_roll20.json](../output/roll20/aisling_roll20.json)
 :::
 
-## Official Fillable PDF Character Sheet
+## Official Fillable PDF Character Sheets
+
+::: {.panel-tabset}
+### Étaín — Primary PC
 
 ```{=html}
-<iframe src="../output/pdf/AshE_sheet.pdf" width="100%" height="920px" style="border: 1px solid rgba(167,139,250,0.2); border-radius: 8px;" title="AshE Fillable PDF Character Sheet">
-  <p>Your browser does not support embedded PDFs. <a href="../output/pdf/AshE_sheet.pdf" target="_blank">Download AshE_sheet.pdf</a>.</p>
+<iframe src="../output/pdf/etain_sheet.pdf" width="100%" height="920px" style="border: 1px solid rgba(167,139,250,0.2); border-radius: 8px;" title="Étaín Fillable PDF Character Sheet">
+  <p>Your browser does not support embedded PDFs. <a href="../output/pdf/etain_sheet.pdf" target="_blank">Download etain_sheet.pdf</a>.</p>
 </iframe>
 ```
+
+### Aisling — Virtual PC
+
+```{=html}
+<iframe src="../output/pdf/aisling_sheet.pdf" width="100%" height="920px" style="border: 1px solid rgba(167,139,250,0.2); border-radius: 8px;" title="Aisling Fillable PDF Character Sheet">
+  <p>Your browser does not support embedded PDFs. <a href="../output/pdf/aisling_sheet.pdf" target="_blank">Download aisling_sheet.pdf</a>.</p>
+</iframe>
+```
+:::

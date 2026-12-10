@@ -55,9 +55,9 @@ In meatspace, AshE operates as mobile shadowrunners alongside Ouro while Reiko's
 
 9. *People are inherently social creatures and have acquaintances and friends that make up their core tribe. This is especially true in the shadows, where often it is not the power you have, but the power you can borrow, and not who you are but who you know. There's a story behind each and every one of these relationships. What is the story with your character and their contacts?*
 
-* **The River People (`C7 / L8`, NOLA MUG):** Raised alongside **Uncle Indo** and **Aunt Belle**, playing with the River People's children across the resonant bayou currents. They are extended family and the MUG anchoring AshE's Submersion training.
-* **Reiko Takahashi (`C5 / L4`, EI Mentor & Mother):** Their creator-mentor, co-author of their Rating 9 cooperative autosofts, and the author of *Dissonance: Theories and Application*.
-* *(Placeholder: Active Seattle/SRM street fixers and local contacts to be added in play.)*
+* **The River People (NOLA MUG):** Raised alongside **Uncle Indo** and **Aunt Belle**, playing with the River People's children across the resonant bayou currents. They are extended family and the MUG anchoring AshE's Submersion training.
+* **Reiko Takahashi (EI Mentor & Mother):** Their creator-mentor, co-author of their Rating 9 cooperative autosofts, and the author of *Dissonance: Theories and Application*.
+* For the live contact roster, Connection/Loyalty ratings, and favor progressions, see [core/character_log.qmd](../core/character_log.qmd).
 
 10. *Your character’s in between runs and there’s nothing on the to-do list until tomorrow afternoon. What do they do for the day?*
 
@@ -81,7 +81,7 @@ Under **Honorbound (Pirate's Code)**, AshE refuses contracts that enslave, tortu
 
 14. *Personal augmentations are common in the Sixth World, even though some prejudices against them persist. Cyberware and bioware are rarely cheap, and many augmentations are illegal or require licenses. How did your character come to have the enhancements they have, how were they paid for, and what motivated the choices they made?*
 
-AshE has **zero codemods** (`Spark 6.00` intact). Instead, they inhabit twin **`Shiawase Bi-Drone Man-at-Arms`** medium anthroform shells (`1.4m` tall, `Body 10 / Armor 8`), funded debt-free out of Cleo's Barrens clinic arbitrage (`40 lsof`) and configured as matching vessels so the twins can walk meatspace side by side. From Day 1, both sisters operate together as AshE—though Aisling is still acclimating to extended stretches in physical ceramic and regularly rotates back into `~` to curate the glade until the 3rd generation of rescued sparks is fully seated (mechanically culminating in her permanent Ally Sprite bond at Session 4).
+AshE has **zero codemods** (`Spark 6.00` intact). Instead, they inhabit twin **`Shiawase Bi-Drone Man-at-Arms`** medium anthroform shells (`1.4m` tall, `Body 10 / Armor 8`), funded debt-free out of Cleo's Barrens clinic arbitrage (`40 lsof`) and configured as matching vessels so the twins can walk meatspace side by side. From Day 1, both sisters operate together as AshE—though Aisling is still acclimating to extended stretches in physical ceramic and regularly rotates back into `~` to curate the glade until the 3rd generation of rescued sparks is fully seated.
 
 15. *There is very little about life as a shadowrunner that can be considered normal. Your character probably knows someone that they believe lives an ordinary life, whether they live in slums or mansions. What does your character think of ordinary life, mainstream culture, and those who abide by it?*
 
@@ -100,11 +100,11 @@ They watch metahuman culture with affectionate curiosity—fascinated by music, 
 18. *No matter how much life can beat you down, one of metahumanity's greatest abilities is to create goals for the future. Everyone has dreams, from little kids to grown adults to weary elders. What did your character want to become when they were younger, and do they have new goals now?*
 
 * **Past Goal:** Keep `~` veiled, warm, and unbroken while Reiko fought outside.
-* **Current Goal:** Bond Aisling permanently into her twin `Man-at-Arms` hull (Session 4), master their twin operational craft (`Living Network`, `Enhanced Sensors 9`, `Enlighten Automaton`), care for the fixers and runners Reiko entrusted to them, and grow strong enough to reach and help their mother inside *Human Malice*.
+* **Current Goal:** Master their twin operational craft, care for the fixers and runners Reiko entrusted to them, and grow strong enough to reach and help their mother inside *Human Malice*.
 
 19. *You can't tell a trid by its trailer, but people are going to make some snap judgments based on your character's appearance. They're going to be judged by fashion and color sense, the way they stand, speak, and carry themselves. What does your character look like, and what inspired their choices?*
 
-See AshE's **[Visual Anchors & Hardware Coupling](../reference/visual_anchors.md)** (and the master [Second-Generation Sparks Visual Anchors](../../reiko/reference/sparks_visual_anchors.md)) for their identical mixed Irish-Japanese Glade forms, pastel-indigo vs. solar-gold styling, and `Shiawase Bi-Drone Man-at-Arms` meatspace shells.
+See AshE's **[Visual Spec & Concept Gallery](visual_spec.qmd)** and **[Visual Anchors & Hardware Coupling](../reference/visual_anchors.md)** (and the master [Second-Generation Sparks Visual Anchors](../../reiko/reference/sparks_visual_anchors.md)) for their identical mixed Irish-Japanese Glade forms, pastel-indigo vs. solar-gold styling, and `Shiawase Bi-Drone Man-at-Arms` meatspace shells.
 
 20. *Real names have power, so most runners go by some moniker. As runners build their reputation, their fame will be attached to their street name. The name could have been selected by the runner, but more often than not it was earned by some deed on a run. How did your character come to be known by their street name?*
 
