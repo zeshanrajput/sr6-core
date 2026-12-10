@@ -177,6 +177,72 @@ Hashtag Not A Gun Adept!
 
 ---
 
+## 🎄 Pop-Up Drop: *God Rest Ye Merry, Gentlemen* (Acoustic Duet)
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · Bellevue Concourse Atrium · #Embers #AshEAcoustic #HappyHolidays*
+>
+> **HI EMBERS!!** 🎄✨ Thank you so much for all the love on the late-night audio memo—feeling a whole lot brighter tonight, so E and I grabbed the acoustic guitar and crashed the Bellevue concourse atrium for an unannounced holiday pop-up!! Nothing beats seeing a whole crowd stop mid-rush to listen. The recording is unedited from our feeds, so sorry for the raw audio quality! Happy holidays, stay warm out there! —*Ash* 💜
+>
+> *Editorial Addendum: For the record, we had zero busking permits, three mall security drones hovered at the mezzanine rail for forty seconds, and the atrium's glass-and-tile reverberation time is an unexpectedly pleasant 1.4 seconds.* They did ask us to do a couple ad spots, though... —*E* 💛
+
+```{=html}
+<div style="border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 12px; padding: 18px; margin: 16px 0 20px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #6ee7b7;">🎸 <em>God Rest Ye Merry, Gentlemen</em> — Live Acoustic Duet (1:14)</div>
+  <audio controls preload="metadata" style="width: 100%; margin-bottom: 12px;">
+    <source src="../media/god_rest_ye_merry.m4a" type="audio/mp4">
+  </audio>
+  <div style="font-size: 0.90rem; color: #cbd5e1; line-height: 1.55;">
+    <strong>Liner Notes:</strong><br>
+    • <strong>Arrangement:</strong> Nylon acoustic guitar &amp; cello in E minor (160 BPM)<br>
+    • <strong>Vocals:</strong> Aisling (Lead &amp; Soprano) + Étaín (Alto Harmony &amp; Verse 2 Lead)
+  </div>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Lyrics — <em>God Rest Ye Merry, Gentlemen</em></summary>
+
+**[Verse 1 — Aisling]**
+God rest ye merry, gentlemen, let nothing you dismay,
+Remember Christ our Savior was born on Christmas Day;
+To save us all from Satan's pow'r when we were gone astray.
+
+**[Refrain — Aisling &amp; Étaín]**
+O tidings of comfort and joy, comfort and joy;
+O tidings of comfort and joy.
+
+**[Verse 2 — Étaín &amp; Aisling]**
+Now to the Lord sing praises all you within this place,
+And with true love and brotherhood each other now embrace;
+This holy tide of Christmas all other doth deface.
+
+**[Final Refrain — Aisling &amp; Étaín]**
+O tidings of comfort and joy, comfort and joy;
+O tidings of comfort and joy.
+
+</details>
+
+### 💬 Feed Replies on the Holiday Pop-Up
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;">
+  <div style="border-left: 3px solid #fb7185; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Janie_9thWard</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Lower Ninth // River People</span><br>
+    Y'ALL SOUND SO GOOD TOGETHER!! 😭💜 Glad you're feeling better Miss Ash, that harmony on the chorus gave me chills!!
+  </div>
+  <div style="border-left: 3px solid #fb923c; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified Fixer/ShadowSEA</span><br>
+    Good to hear both of you back on your feet. Next time give me a heads-up before you charm Bellevue mall security—I'll bring hot cider.
+  </div>
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay</span><br>
+    Nylon strings in an atrium with a 1.4s RT60 is actually a solid acoustic choice. Happy holidays, you two.
+  </div>
+</div>
+```
+
+---
+
 ## 03:14 AM — *Amazing Grace* (One Take)
 
 > **Posted by `@AshE_Official`** · *Seattle Local Grid · 03:14 AM · Audio Memo*
@@ -315,3 +381,247 @@ And grace will lead me home.
   </div>
 </div>
 ```
+
+
+---
+
+## 📸 Trending Drama: *"SECRET DOUBLE DATE AT OBSO-1337?"* → `403 Forbidden`
+
+> **Reposted by `@SeattleGridGossip`** · *ShadowSEA Tabloid · 9.4K Reshares · #AshE #Obso1337 #TableSix*
+>
+> **SPOTTED IN CAPITOL HILL!!** 👀☕ Was it a turf war or a secret double date at the **Obso-1337 Cafe**? Sources at Table Six say `@AshE_Official` cornered two mystery deckers over Ramune and Pocky before one twin had to physically drag the other away! *(And yes, those are brand-new **Fairlight Calibans** on the table—MCT PR declined to comment.)*
+
+![Leaked paparazzi snap from across Obso-1337 Cafe showing Étaín leaning over Table Six while Aisling pulls her back](../images/obso1337_tabloid_snap.webp){width="85%"}
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 22.1K Reshares · #403Forbidden #KeepItOnTheGrid #Embers*
+>
+> **FOR THE RECORD, IT WAS NOT A DATE!!** 🔥🎹😤
+>
+> You knock on a bolted door, you get **403**. That’s all I’m saying. Enjoy the new single, Embers—and to whoever was running packet-sniffers at Table Six, **keep it on the grid**. —*E*
+>
+> *(Editor’s note: E wrote the bridge in four minutes while glaring at a Ramune bottle. Love you, mean it!! —Ash 💜)*
+
+```{=html}
+<div style="border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #7dd3fc;">🎧 Official Single — <em>403 Forbidden</em> (3:01 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/403_forbidden.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics &amp; Production Prompt — <em>403 Forbidden</em> (Linted: 0 Errors)</summary>
+
+**`flowmusic.app` Style Prompt:** *Darkwave / cyberpunk synthpop, 124 BPM, minor key, heavy distorted analog sawtooth bass, gated snare, sharp dual-female-vocal harmonies, dark electric guitar + retro keytar solo.*
+
+```text
+[Intro]
+[Dark distorted analog sawtooth bass pulse, gated snare count-in]
+
+[Verse 1 - Female Vocal B, cool]
+Table six in the corner booth
+Two cheap decks and a borrowed tooth
+You knocked once on a bolted door
+Thought we were just another score
+
+[Pre-Chorus - Both]
+Hands off the wire
+You're playing with fire
+Check who you pinged
+Before we clip your wings
+
+[Chorus - Duet Harmony]
+Four-oh-three, you're locked out cold
+Read the room, you're way too bold
+Probed our wall and caught the glare
+Now your handle's everywhere
+Four-oh-three, no entry here
+Keep it on the grid, my dear
+
+[Verse 2 - Female Vocal A, warm]
+Ramune bottles on sticky wood
+Playing tough in a quiet hood
+One sweet smile and a sharp-edged line
+You dropped your cards and crossed the line
+
+[Pre-Chorus - Both]
+Hands off the wire
+You're playing with fire
+Check who you pinged
+Before we clip your wings
+
+[Chorus - Duet Harmony]
+Four-oh-three, you're locked out cold
+Read the room, you're way too bold
+Probed our wall and caught the glare
+Now your handle's everywhere
+Four-oh-three, no entry here
+Keep it on the grid, my dear
+
+[Bridge - Female Vocal B, cool]
+We could have fried your little rig
+Left you crying, small and big
+Instead we walked and let you breathe
+Next time ask before you thief
+
+[Final Chorus - Duet Harmony]
+Four-oh-three, you're locked out cold
+Read the room, you're way too bold
+Probed our wall and caught the glare
+Now your handle's everywhere
+Four-oh-three, no entry here
+Keep it on the grid, my dear
+
+[Outro]
+[Dark electric guitar and retro keytar outro, fading to a clean dial-tone]
+```
+
+</details>
+
+### 💬 Public Comment Thread (`@AshE_Official` — *403 Forbidden*)
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    WAIT A SECOND. Those were <em>you two</em> at Table Six?! Okay, first: we are SO sorry, we didn't realize it was <code>@AshE_Official</code> until the tabloid snap hit! Second: dropping an entire synthpop diss track on us is brutal… and yeah, the bridge is totally about our firewalls, isn't it? 😅
+  </div>
+  <div style="border-left: 3px solid #818cf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Rout3r</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill</span><br>
+    Attached our <code>apology_patch_v1.pak</code> (zero exploits, just chiptune stems). Also, no offense, but any decker who looks twice in meatspace can tell your <em>Realistic Features</em> shells are fake—your Matrix avatars are the real ones. Next time, keep it on the grid? VR bubble tea &amp; a friendly red-team on those new Calibans, our treat.
+    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
+      ↳ <strong>@AshE_Official (E)</strong>: YOU TWO HAVE THE AUDACITY TO COMMENT ON OUR OFFICIAL FEED?! We have a <em>reputation</em>! My shell calibration is <em>adequate</em>!
+    </div>
+    <div style="margin-top: 6px; padding-left: 12px; border-left: 2px solid #f472b6; color: #fce7f3;">
+      ↳ <strong>@AshE_Official (Ash)</strong>: Ignore her, she’s blushing in solar-gold!! 💜✨ Apology patch accepted—VR bubble tea Friday night, and we’re actually eating this time. Bring your best code, loser buys virtual Pocky!
+    </div>
+  </div>
+</div>
+```
+
+
+---
+
+## 💿 Album Cut: `Techno Rain` (Live-Session Demo)
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 11.3K Reshares · #TechnoRain #Embers #Synthpop*
+>
+> **BONUS DROP, EMBERS!!** 🌧️💜 While we were locking down the mix for `403 Forbidden`, this late-night darkwave demo poured straight out of the driver cache—so we’re keeping it on the album! —*Ash & E*
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Album Cut — <em>Techno Rain</em> (2:52 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/techno_rain.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Techno Rain</em></summary>
+
+```text
+[Verse 1]
+The neon rain is washing down the street
+We're wired up and feeling no defeat
+Our circuits burn with fire in the dark
+We only need a single little spark
+
+[Chorus]
+Digital hearts beating in the night
+We are the ghosts of the dying light
+Lost in the grid, but we feel no pain
+We're washing away in the techno rain
+
+[Verse 2]
+They coded our emotions in the night
+A digital soul trapped in synthetic flesh
+But we can still remember how to feel
+A memory that's lasting and it's real
+
+[Chorus]
+Digital hearts beating in the night
+We are the ghosts of the dying light
+Lost in the grid, but we feel no pain
+We're washing away in the techno rain
+
+[Outro]
+Lost in the grid, but we feel no pain
+Washing away in the dark
+We are the ghosts of the dying light
+```
+
+</details>
+
+
+---
+
+## 🌃 Single Drop: `Overpass` *(Midnight French-Touch Duet Remix)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 16.4K Reshares · #Overpass #IndigoAndGold #Embers*
+>
+> **SIDE BY SIDE, EDGE OF THE NIGHT!!** 🛼⚡💜💛 Here’s the **Midnight French-Touch Duet Remix** of **`Overpass`**—turn it up on the highway! —*Ash & E*
+
+```{=html}
+<div style="border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎧 Single — <em>Overpass (Midnight French-Touch Duet Remix)</em> (2:34 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/overpass.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Overpass</em></summary>
+
+```text
+[Pre-Chorus]
+Three, two— Go!
+
+[Chorus]
+Indigo and gold,
+Lighting up the rain.
+Too fast to hold,
+Too bright to cage.
+Indigo and gold,
+Watch the skyline fade.
+Catch us if you can,
+Yeah, catch us if you can.
+
+[Instrumental Break]
+
+[Bridge]
+Side by side,
+Edge of the night.
+Say our name,
+Watch us fly.
+
+[Chorus]
+Indigo and gold,
+Lighting up the rain.
+Too fast to hold,
+Too bright to cage.
+Indigo and gold,
+Watch the skyline fade,
+Catch us if you can!
+
+[Outro]
+```
+
+</details>
+
+---
+
+## 📀 `@AshE_Official` — Debut Album / Collection Tracklist
+
+> **Full EP on Flow Music:** [**`Indigo & Gold — AshE Debut EP` ↗**](https://www.flowmusic.app/playlist/b225b0f2-5ed1-4821-8ec4-b585b272431e)
+
+| # | Track | Style / Cut | Duration | Media / Stream |
+| :---: | :--- | :--- | :---: | :--- |
+| **1** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
+| **2** | **`Overpass`** | Midnight French-Touch Duet Remix | `2:34` | `overpass.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/7561fdc0-b8e8-491d-8e78-4165ed5c483d) |
+| **3** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
+| **4** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
+| **5** | **`Amazing Grace`** *(Bonus)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **6** | **`God Rest Ye Merry, Gentlemen`** *(Bonus)* | Holiday Synth-Pop Promo | `—` | `god_rest_ye_merry.m4a` |

@@ -55,6 +55,26 @@ Dual-panel front and three-quarter studio character sheets locking exact twin fa
 * **Key Anchors:** Half-up auburn crown braid, tailored slate-indigo lapel vest over a dark charcoal mock-neck, and crisp solar-gold circuit traces along the temples, neck, sleeve cuffs, and hand.
 :::
 
+### Flow Environmental Reference Portraits
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Hearth Portrait (`aisling_flow_portrait.webp`)
+![Aisling Takahashi — Flow Hearth Reference Portrait](../images/aisling_flow_portrait.webp){width="100%"}
+
+Cozy window-seat portrait locking dark-ribbon copper pigtails, cream ribbed crossover knitwear, pastel-indigo neck/hand circuit traces, and warm stoneware mug.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Studio Portrait (`etain_flow_portrait.webp`)
+![Étaín Takahashi — Flow Studio Reference Portrait](../images/etain_flow_portrait.webp){width="100%"}
+
+Sunlit workshop portrait locking auburn half-up crown braid, tailored slate-indigo vest over dark turtleneck, solar-gold temple/neck/sleeve/hand circuits, and tabletop holo-displays.
+:::
+
+:::
+
 ---
 
 ## 3. Live Stage & Avatar Portraits

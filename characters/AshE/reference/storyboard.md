@@ -110,3 +110,13 @@
    * Reiko calls all five onto a live wire together for the first time beside herself and Taz (`16 independent RCCs` leashing `150 collared ghouls` across a roaring, fungi-lit cavern of hanging cages and terrified prisoners beneath Snohomish). In ragged, breathless unison all five flip the consoles until the ghouls turn on their puppeteers; Aisling catches ESMe demanding fire before Reiko snaps the circuit dead to spare them her frost and drops all five back onto `~`'s floorboards.
 4. **Ketsu (結 — Five Soldiers Standing Up, ~350–450 words):**
    * Stay in the five minutes on the studio floorboards. Nobody crawls back to the rug or waits for Mom to lock the door. Cleo sees Snohomish splashback hitting Seattle's grid and steps straight topside; Percy rises in flat cobalt at her flank (`Right behind you`); Ouro locks heavier daemons deep into `~`'s frame; and Étaín stands in white tabi beside barefoot Aisling—five kids who entered a warded nursery, now five soldiers at their posts.
+
+
+---
+
+## Post-SRM 2081-20 Story Queue (Writers' Room)
+
+* **Story Pitch — *Table Six & `403 Forbidden`*:**
+  * **Central Premise:** After Étaín corners **M0dem & Rout3r** at Obso-1337 Cafe's Table Six (and Aisling drags her away), a grainy paparazzi snap leaks onto ShadowSEA's tabloids (*"SECRET DOUBLE DATE?"*)—quietly amplified by Mitsuhama/Fairlight PR to see what `@AshE_Official` is beyond Online Fame. Brand-new to fame, AshE overreacts by dropping the darkwave clapback single **`403 Forbidden`**, only for M0dem & Rout3r to reply *publicly* in AshE's MeFeed comments with an Apology Patch, calling out their `Realistic Features` in meatspace vs. their unmistakably real Matrix avatars, and accepting a VR-only bubble-tea & Caliban red-team date. Beneath the comedy lies the quiet Sixth World truth: *"They're just trying to have fun tonight, not die"*—walking away unbroken earned Loyalty 2.
+  * **Thematic Vertical:** *Survival Disguises vs. Digital Intimacy* (meatspace armor vs. real avatars).
+  * **Tabletop Mechanical Anchor:** `SRM 2081-20` Obso-1337 Cafe scene, `M0dem & Rout3r` (`C3/L2`, `+1 FP`), `2× Fairlight Caliban (R6)` (`Armorlink 6`, `Securelink 3`).

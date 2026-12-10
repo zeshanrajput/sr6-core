@@ -119,7 +119,7 @@ def audit_npc_statblock(npc: NPCStatBlock, check_roll20_roundtrip: bool = True) 
 
         min_stun_cm = 8 + math.ceil(eff_wil / 2)
         stun_cm = (npc.condition_monitor or {}).get("stun")
-        if stun_cm is not None and stun_cm < min_stun_cm:
+        if stun_cm is not None and stun_cm > 0 and stun_cm < min_stun_cm:
             issues.append(
                 AuditIssue(
                     field="condition_monitor.stun",
@@ -342,6 +342,17 @@ def audit_roll20_overrides(name: str, overrides: Dict[str, Any]) -> List[AuditIs
                 )
             )
 
+        if str(overrides.get("seating", "0")) not in ("0", "", "-") and overrides.get("flag_drone") == "drone":
+            issues.append(
+                AuditIssue(
+                    field="vehicle.flag_drone",
+                    severity="error",
+                    message="Vehicle with non-zero seating cannot be classified as a drone (flag_drone='drone').",
+                    expected="flag_drone=''",
+                    actual=f"seating={overrides.get('seating')}, flag_drone=drone",
+                )
+            )
+
     if str(overrides.get("stats_toggle", "")) != "0":
         issues.append(
             AuditIssue(
@@ -374,7 +385,27 @@ def audit_roll20_overrides(name: str, overrides: Dict[str, Any]) -> List[AuditIs
                 except (TypeError, ValueError):
                     issues.append(AuditIssue(field=f"matrix.{mk}", severity="error", message=f"Non-numeric Matrix field {mk}.", actual=str(raw_m)))
 
-    # Check awakened Grunt/Contact magic fields (Astral Init, Drain attr, clean spell names)
+        gear_low = str(overrides.get("gear") or "").lower()
+        if "rcc" in gear_low or "cyberjack" in gear_low:
+            try:
+                if int(overrides.get("data_processing", 0)) < 4 or int(overrides.get("firewall", 0)) < 4:
+                    issues.append(
+                        AuditIssue(
+                            field="matrix.df_fallback",
+                            severity="error",
+                            message="Character with RCC/Cyberjack has D/F < 4 (likely failed to parse augmented D/F like '6(7)/5').",
+                            expected="DP>=4, FW>=4",
+                            actual=f"{overrides.get('data_processing')}/{overrides.get('firewall')}",
+                        )
+                    )
+            except (TypeError, ValueError):
+                pass
+        try:
+            hd = int(overrides.get("hot_sim_initiative_dice", 0))
+            if not (1 <= hd <= 5):
+                issues.append(AuditIssue(field="matrix.hot_sim_initiative_dice", severity="error", message="hot_sim_initiative_dice out of bounds (1..5).", expected="1..5", actual=str(hd)))
+        except (TypeError, ValueError):
+            pass
     if overrides.get("flag_special") == "magic":
         if not overrides.get("astral_initiative_dice") or int(overrides.get("astral_initiative_dice", 0)) < 2:
             issues.append(AuditIssue(field="astral_initiative_dice", severity="error", message="Awakened character missing astral_initiative_dice.", expected=">=2", actual=str(overrides.get("astral_initiative_dice"))))
@@ -430,6 +461,12 @@ def audit_roll20_bundle_entry(entry: Dict[str, Any]) -> List[AuditIssue]:
                 issues.append(AuditIssue(field=f"payload.weapons.{wname}", severity="error", message="Weapon name contains unparsed bracketed/Force formula.", actual=wname))
             elif wname.lower() not in wpools_lower:
                 issues.append(AuditIssue(field=f"weapon_pools.{wname}", severity="error", message="Weapon in payload missing from roll20_grunt_overrides.weapon_pools."))
+            w_ar = str(w.get("attackRating") or "")
+            if any(c.isalpha() for c in w_ar):
+                issues.append(AuditIssue(field=f"payload.weapons.{wname}.attackRating", severity="error", message="Weapon attackRating contains alphabetic characters (swallowed trailing note).", actual=w_ar))
+            wdesc = str(w.get("description") or "")
+            if re.search(r"(?:\d+|[-—])\s*/\s*(?:\d+|[-—])\s*/\s*(?:\d+|[-—])", wdesc):
+                issues.append(AuditIssue(field=f"payload.weapons.{wname}.description", severity="error", message="Attack Rating leaked into weapon description/notes.", actual=wdesc[:80]))
 
     # Spellcasting pool & enriched spell details parity
     if ov.get("spells_list"):
@@ -445,8 +482,11 @@ def audit_roll20_bundle_entry(entry: Dict[str, Any]) -> List[AuditIssue]:
         for sd in sp_details:
             if not sd.get("drain") or not str(sd.get("drain")).isdigit():
                 issues.append(AuditIssue(field=f"spells_details.{sd.get('name')}.drain", severity="error", message="Spell missing numeric Drain value.", actual=str(sd.get("drain"))))
-            if not str(sd.get("notes") or "").strip():
-                issues.append(AuditIssue(field=f"spells_details.{sd.get('name')}.notes", severity="error", message="Spell missing description/notes."))
+            notes_s = str(sd.get("notes") or "").strip()
+            if not notes_s or len(notes_s) < 20:
+                issues.append(AuditIssue(field=f"spells_details.{sd.get('name')}.notes", severity="error", message="Spell missing valid description/notes.", actual=notes_s))
+            elif notes_s[0].islower() or any(bad in notes_s for bad in ("Welcome to", "Kumiho", "Terms and conditions", "For more information", "Illusion spells might be")):
+                issues.append(AuditIssue(field=f"spells_details.{sd.get('name')}.notes", severity="error", message="Spell description contains PDF-bleed retrieval artifact.", actual=notes_s[:80]))
 
     # HTML GM Notes table column parity & Force scaling formulas
     if gmnotes:
@@ -509,9 +549,51 @@ def audit_roll20_bundle_entry(entry: Dict[str, Any]) -> List[AuditIssue]:
                     expected="F (...)",
                 )
             )
+        if name.lower().startswith("civilian"):
+            for subtype in ("Wage Slave Details:", "Tradesperson:", "Street Doc Details:"):
+                if subtype not in notes_str:
+                    issues.append(
+                        AuditIssue(
+                            field="notes.civilian_subtypes",
+                            severity="error",
+                            message=f"Civilian notes missing sub-archetype label '{subtype}'.",
+                            expected=subtype,
+                        )
+                    )
+        for m_label in (ov.get("alternate_modes_table") or {}).keys():
+            if f"<strong>{m_label}</strong>" not in gmnotes:
+                issues.append(
+                    AuditIssue(
+                        field=f"gmnotes_html.alt_mode.{m_label}",
+                        severity="error",
+                        message=f"Bio & Info GM Notes 2nd table missing alternate mode row '<strong>{m_label}</strong>'.",
+                        expected=m_label,
+                    )
+                )
 
     if not abilities:
         issues.append(AuditIssue(field="roll20_abilities", severity="error", message="Compiled entry has no Token Action macros."))
+    elif ov.get("sheet_type") != "vehicle":
+        # Verify weapon Token Action macros match weapon_pools exactly
+        ab_by_name = {str(a.get("name") or "").strip().lower(): str(a.get("action") or "") for a in abilities}
+        for w in weapons:
+            wname = str(w.get("name") or "").strip()
+            wpool = str(wpools_lower.get(wname.lower(), ""))
+            if not wname or not wpool:
+                continue
+            for ab_k, ab_act in ab_by_name.items():
+                if f"{{{{base={wname}}}}}" in ab_act and "d6>5" in ab_act:
+                    if f"[[({wpool}+" not in ab_act and f"[[{wpool}d6>5]]" not in ab_act:
+                        issues.append(
+                            AuditIssue(
+                                field=f"roll20_abilities.{wname}",
+                                severity="error",
+                                message="Weapon Token Action macro dice pool does not match weapon_pools.",
+                                expected=f"[[({wpool}+...",
+                                actual=ab_act[:120],
+                            )
+                        )
+                    break
 
     return issues
 

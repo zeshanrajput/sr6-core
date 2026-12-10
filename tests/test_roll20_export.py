@@ -750,11 +750,13 @@ def test_ashe_split_two_pc_roll20_export():
     etain_macros = generate_roll20_helper_guide(primary_data, etain_payload)
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
-    assert "Run-Silent-Run-Deep" in aisling_macros and "17d6" in aisling_macros
+    assert "Run-Silent-Run-Deep" in aisling_macros and "15d6" in aisling_macros
     assert "overclock=[[2]]" not in etain_macros
     assert "overclock=[[2]]" not in aisling_macros
     assert "Enable Overclock" not in etain_macros
     assert "Enable Overclock" not in aisling_macros
+    assert "wilddie" not in etain_macros
+    assert "wilddie" not in aisling_macros
 
     # 6. Shared qualities, full weapons (DART Pistol + Unarmed + Drone Ramming), Man-At-Arms armor, alphabetical contacts
     e_quals = {q["name"] for q in etain_payload["qualities"]}
@@ -776,7 +778,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert tc["primary"] is False
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_names = [c["name"] for c in payload["contacts"]]
-        assert len(c_names) == 7
+        assert len(c_names) == 9
         assert c_names == sorted(c_names, key=str.lower)
 
     # 7. Deterministic Effects Math & Clean Template Verification

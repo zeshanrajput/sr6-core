@@ -41,11 +41,13 @@ class Roll20Macro:
     opp: str = ""
     include_wounds: bool = True
     gm_whisper: bool = True
+    use_wild_die: bool = False
 
     def render(self) -> str:
         gm = "@{gm_toggle} " if self.gm_whisper else ""
         w_pool = "+@{wounds_toggle}" if self.include_wounds else ""
         w_field = "{{wound=[[@{wounds_toggle}]]}}" if self.include_wounds else ""
+        wd_field = "{{wilddie=[[@{wild_die}]]}}{{wilddie_dice=[[1d6@{explode_toggle}cs>5cf<1]]}}" if self.use_wild_die else ""
         tip_field = f"{{{{tip={self.tip}}}}}" if self.tip else ""
         opp_field = f"{{{{opp={self.opp}}}}}" if self.opp else ""
         return (
@@ -57,8 +59,7 @@ class Roll20Macro:
             f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}"
             f"{w_field}"
             f"{{{{edge=[[@{{edge_toggle}}]]}}}}"
-            f"{{{{wilddie=[[@{{wild_die}}]]}}}}"
-            f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
+            f"{wd_field}"
             f"{{{{desc={self.desc}}}}}"
             f"{tip_field}{opp_field}"
         )
@@ -366,7 +367,7 @@ def build_split_sheet_macros(
         dp = attrs.get("AGILITY", lvl + 1)
         fw = attrs.get("BODY", lvl + 2)
         mat_def = fw + lvl
-        run_silent = slz + 9
+        run_silent = wil + 9
 
         macros.extend(
             [
@@ -379,7 +380,7 @@ def build_split_sheet_macros(
                 Roll20Macro("Power-Death-Mark", f"{lvl * 2}d6 — Swap: 1 Task", "Sprite Power: Death Mark", f"{lvl * 2}", f"Hack & Slash p.74. Cracking ({lvl}) + Resonance ({lvl}) vs. Intuition + Firewall. Link-locks VR target and inflicts biofeedback."),
                 Roll20Macro("Power-Diagnostics", f"{lvl * 2}d6 — Swap: 1 Task", "Sprite Power: Diagnostics", f"{lvl * 2}", f"CRB p.194. Electronics ({lvl}) + Level ({lvl}) grants +1 die/hit to Electronics, Engineering, or Piloting/repair on device."),
                 Roll20Macro("Matrix-Defense", f"{mat_def}d6 Standard | {fw}d6 Soak | DR {dp + fw}", "Matrix Defense", f"?{{Mode?|Standard Matrix Defense ({mat_def}d6 -> {mat_def // 4} BH),{mat_def}|Matrix Soak ({fw}d6),{fw}}}", f"Firewall ({fw}) + Resonance ({lvl}) = {mat_def}d6; Matrix DR {dp + fw} (DP {dp} + FW {fw})."),
-                Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Sleaze ({slz}) + Run Silent, Run Deep (9) = {run_silent}d6 (or {lvl + 9}d6 using Willpower {lvl})."),
+                Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Willpower ({wil}) + Run Silent, Run Deep virtual Sleaze (9) = {run_silent}d6."),
                 Roll20Macro("Engineering-Drones", f"{9 + lvl}d6 Ind. Mech. R9 | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{9 + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R9) = {9 + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),
                 Roll20Macro("Con-Performance", f"{con_sk + lvl}d6", "Con [Performance]", f"{con_sk + lvl}", f"Charisma ({lvl}) + Con [Performance] (R{con_sk}) = {con_sk + lvl}d6.", gm_whisper=False),
                 Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR 9 (Pilot {lvl} + Sensor 3), Base DV 5P.", gm_whisper=False),

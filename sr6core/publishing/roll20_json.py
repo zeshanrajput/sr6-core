@@ -5938,8 +5938,11 @@ def export_roll20_json(
                     f.write(json.dumps(p_sync, indent=indent, ensure_ascii=False))
                 with open(os.path.join(roll20_dir, f"{v_id}_roll20_sync.json"), "w", encoding="utf-8") as f:
                     f.write(json.dumps(v_sync, indent=indent, ensure_ascii=False))
+                bundle_obj = {"characters": [p_sync, v_sync]}
                 with open(os.path.join(roll20_dir, "sr6_sync_bundle.json"), "w", encoding="utf-8") as f:
-                    f.write(json.dumps({"characters": [p_sync, v_sync]}, indent=indent, ensure_ascii=False))
+                    f.write(json.dumps(bundle_obj, indent=indent, ensure_ascii=False))
+                with open(os.path.join(roll20_dir, "sr6_sync_cmd.txt"), "w", encoding="utf-8") as f:
+                    f.write("!sr6-sync-json " + json.dumps(bundle_obj, separators=(",", ":"), ensure_ascii=False))
 
                 for stale_path in [
                     os.path.join(roll20_dir, f"{cid}_roll20_macros.md"),

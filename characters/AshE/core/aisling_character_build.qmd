@@ -157,7 +157,7 @@ A **Modular Sprite** has **one active sprite power** at a time and may swap it f
   * *Weapons Tab (`Parashield DART Pistol` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 3 + Pilot Origins 1 + Smartgun 1 = 14d6`, `16d6` Enlightened), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `9`, `16d6` `-1` Thresh).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`6 + 9 = 15d6`), `Con [Performance] (R9)` (`6 + 9 = 15d6`).
   * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`.
-  * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`17d6`** (`Sleaze 8 + Run Silent, Run Deep 9`).
+  * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`15d6`** (`Willpower 6 + Run Silent, Run Deep 9`).
 * **Chassis Augmentations (`0.0` Essence):** `Secondary Propulsion (Wheeled)` (`Accel 10, Speed 15/120`), `Realistic Features (Rating 1)`.
 * **Inventory & RCC Custody:**
   * Carries **`Scratch-Built Junk RCC`** (`DR 1, DP 3, FW 2`) + **`Software Tags (×10)`** + `Personal Assistant (R6)` (so Étaín can legally emulate software if they lose connection).
@@ -172,7 +172,7 @@ A **Modular Sprite** has **one active sprite power** at a time and may swap it f
 | :--- | :--- | :---: |
 | **Sprite Persona ASDF** | `L+1 / L+2 / L+1 / L+2` | **`7 / 8 / 7 / 8`** (AR `15`, DR `15`) |
 | **Matrix Defense** | `Firewall (8) + Resonance (6)` | **`14d6`** (`3` BH) \| Soak **`8d6`** |
-| **Run Silent, Run Deep** | `Sleaze (8) + E-Soft (9)` | **`17d6`** (`4` BH) |
+| **Run Silent, Run Deep** | `Willpower (6) + E-Soft (9)` | **`15d6`** (`3` BH) |
 | **Electronics / Cracking / Tasking** | `Skill (6) + Resonance (6)` | **`12d6`** (`15d6` Matrix Search w/ PA R6) |
 | **Man-at-Arms Piloting / Evasion / Stealth** | `Autosoft (9) + Override Pilot (6) + Pilot Origins (1)` | **`16d6`** (`-1` Thresh) |
 | **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (3) + Pilot Origins (1) [+1 Smartgun]` | **`13d6` / `14d6`** (`15d6`/`16d6` Enlightened) |

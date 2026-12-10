@@ -142,6 +142,12 @@ on('ready', function () {
         if (msg.type !== 'api') { return; }
         var content = msg.content.trim();
 
+        if (content.indexOf('!sr6-sync-json') === 0) {
+            var inlineRaw = content.replace(/^!sr6-sync-json\s*/i, '').trim();
+            processSyncJson(inlineRaw);
+            return;
+        }
+
         if (content.indexOf('!sr6-sync') === 0) {
             var handoutName = content.replace(/^!sr6-sync\s*/i, '').trim() || 'SR6-Sync';
             var handouts = findObjs({ _type: 'handout', name: handoutName });
