@@ -114,35 +114,26 @@ Avatar & MeFeed solo portrait (`Solar-Gold`).
 
 :::
 
-### Tabletop VTT Tokens (Roll20 3-Sheet Set)
+### Tabletop VTT Tokens (Roll20 2-Sheet Set)
 
-Circular `512×512` RGBA WebP tokens mapped to AshE's [three-sheet Roll20 architecture](../output/roll20/ashe_roll20_macros.md):
+Circular `512×512` RGBA WebP tokens mapped to AshE's two-sheet Roll20 architecture ([Étaín macros](../output/roll20/etain_roll20_macros.md) | [Aisling macros](../output/roll20/aisling_roll20_macros.md)):
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
-#### Sheet 1 — `AshE (Étaín & Aisling)`
-![AshE Combo Sheet VTT Token](../images/token_ashe.webp){fig-align="center" width="220"}
+::: {.g-col-12 .g-col-md-6 .cyber-card style="text-align: center;"}
+#### Sheet 1 — `Étaín`
+![Étaín Sheet VTT Token](../images/token_etain.webp){fig-align="center" width="220"}
 
-Master Joint Persona / Combo Sheet (`Pastel-Indigo` + `Solar-Gold` split bezel).
-
-`<a href="../images/token_ashe.webp" download="token_ashe.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
-:::
-
-::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
-#### Sheet 2 — `Étaín — Man-at-Arms`
-![Étaín Drone Sheet VTT Token](../images/token_etain.webp){fig-align="center" width="220"}
-
-Étaín's physical `Shiawase Bi-Drone Man-at-Arms` token (`Solar-Gold` bezel).
+Primary PC & physical `Shiawase Bi-Drone Man-at-Arms` token (`Solar-Gold` bezel).
 
 `<a href="../images/token_etain.webp" download="token_etain.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
 :::
 
-::: {.g-col-12 .g-col-md-4 .cyber-card style="text-align: center;"}
-#### Sheet 3 — `Aisling — Man-at-Arms`
-![Aisling Drone Sheet VTT Token](../images/token_aisling.webp){fig-align="center" width="220"}
+::: {.g-col-12 .g-col-md-6 .cyber-card style="text-align: center;"}
+#### Sheet 2 — `Aisling`
+![Aisling Sheet VTT Token](../images/token_aisling.webp){fig-align="center" width="220"}
 
-Aisling's physical `Shiawase Bi-Drone Man-at-Arms` token (`Pastel-Indigo` bezel).
+Virtual PC & physical `Shiawase Bi-Drone Man-at-Arms` token (`Pastel-Indigo` bezel).
 
 `<a href="../images/token_aisling.webp" download="token_aisling.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
 :::
@@ -211,18 +202,14 @@ Early scored video experiment and four vertical `9:16` storyboard keyframes test
 
 ## 5. Meatspace Hardware Coupling & Lineage Archive
 
-### Active Meatspace Hardware Anchors (Post-PM 2081-02)
+### Meatspace Chassis & Visual Coupling
 
 ::: {.cyber-card}
 ![AshE — Très Chic (R2) & Wheeled Propulsion on the Seattle Neon Overpass](../images/ashe_neon_overpass_skates.webp){fig-align="center" width="100%"}
 
-Visual details for physical meatspace scenes are strictly coupled to [core/character_purchases.qmd](../core/character_purchases.qmd):
+In meatspace, Étaín and Aisling inhabit twin `1.4m` `Shiawase Bi-Drone Man-at-Arms` silhouettes distinguished by subtle **pastel-indigo** (`Aisling`) and **solar-gold** (`Étaín`) LED piping and trim accents—depicted above in motorsport-couture techwear and step-in skate rigs.
 
-* **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount each).
-* **Current Disguise Tier:** **`Realistic Features (Rating 1)`** sculpted synthetic skin shells (Perception Threshold `1` to recognize as artificial; no `Chameleon Coating` installed yet).
-* **Wheeled Propulsion (`Secondary Propulsion: Wheeled`):** Sculpted white-and-charcoal **step-in motorized dual-wheel inline skate rigs** (`Accel 10, Speed 15/120`) clipped cleanly onto each twin's footwear, with glowing **pastel-indigo** (`Aisling`) and **solar-gold** (`Étaín`) wheel hubs.
-* **High-Society Wardrobe (`Très Chic Rating 2` + Accessories):** Matching luxury motorsport-couture techwear gifted by Aunt Bee (`Bast`)—**Aisling** in a cropped pearl-white sculpted moto-jacket with pastel-indigo LED piping and matte-charcoal tech-leggings; **Étaín** in a tailored matte-charcoal and ivory asymmetrical racer vest-coat with solar-gold piping.
-* **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount.
+For current active hardware, mounted weapons, disguise tier, and chassis modifications, see [core/character_purchases.qmd](../core/character_purchases.qmd) and [reference/visual_anchors.md](../reference/visual_anchors.md).
 :::
 
 ### Chronological Lineage Archive (`~` Era → Succession Era)

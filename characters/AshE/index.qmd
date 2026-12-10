@@ -19,9 +19,9 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 
 ::: {.callout-tip icon=false}
 ## 🎲 At-the-Table Companion Tools
-* 📄 **Official Fillable PDF Sheet**: [Download PDF Sheet](output/pdf/AshE_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossier)*
-* 🎲 **Roll20 Genesis JSON**: [Download Roll20 JSON](output/roll20/ashe_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payload)*
-* 🎯 **VTT Tabletop Tokens (`512×512` RGBA):** [AshE Combo](images/token_ashe.webp){.btn .btn-sm .btn-outline-secondary download="token_ashe.webp"} [Étaín](images/token_etain.webp){.btn .btn-sm .btn-outline-secondary download="token_etain.webp"} [Aisling](images/token_aisling.webp){.btn .btn-sm .btn-outline-secondary download="token_aisling.webp"} *(Roll20 3-sheet set — see [Visual Spec](chapters/visual_spec.qmd#tabletop-vtt-tokens-roll20-3-sheet-set))*
+* 📄 **Official Fillable PDF Sheets**: [Étaín (`etain_sheet.pdf`)](output/pdf/etain_sheet.pdf){.btn .btn-primary target="_blank"} [Aisling (`aisling_sheet.pdf`)](output/pdf/aisling_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossiers)*
+* 🎲 **Roll20 Genesis JSONs**: [Étaín (`etain_roll20.json`)](output/roll20/etain_roll20.json){.btn .btn-outline-secondary target="_blank"} [Aisling (`aisling_roll20.json`)](output/roll20/aisling_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payloads)*
+* 🎯 **VTT Tabletop Tokens (`512×512` RGBA):** [Étaín](images/token_etain.webp){.btn .btn-sm .btn-outline-secondary download="token_etain.webp"} [Aisling](images/token_aisling.webp){.btn .btn-sm .btn-outline-secondary download="token_aisling.webp"} *(Roll20 2-sheet set — see [Visual Spec](chapters/visual_spec.qmd#tabletop-vtt-tokens-roll20-2-sheet-set))*
 :::
 
 ::: {.grid}
@@ -31,7 +31,7 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 
 * **Street Handle:** AshE
 * **Primary PC:** Takahashi Étaín *(The Veil / Skybox Weaver)*
-* **Bonded Twin:** Takahashi Aisling *(The Hearth / Music Ally Sprite target)*
+* **Bonded Twin:** Takahashi Aisling *(The Hearth / Music Ally Sprite)*
 * **Classification:** Emergent Intelligence (AI-Pilot AI)
 * **Stream & Alignment:** Sourcerors
 * **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms`
@@ -45,7 +45,7 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 * **Current Karma:** `{python} log_totals.get('Karma', 2)`
 * **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 3410):,}"`
 * **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 3410):,}"`
-* **Submersion Grade:** `{python} log_totals.get('Submersion_Grade', 2)` *(Resonance 6 / Focus R4)*
+* **Submersion Grade:** `{python} log_totals.get('Submersion_Grade', 2)`
 * **Hooder Commitment:** ¥3,000/month *(Sustaining `~` Sanctuary & Protosapient Kin)*
 * **Total Reputation:** `{python} log_totals.get('Total_Reputation', 0)`
 :::
@@ -66,8 +66,8 @@ This anthology explores the living synthesis of Reiko's entire philosophical jou
 
 For AshE's canonical background questionnaire, twin ontology, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**.
 
-* **Visual Specification & Concept Gallery:** **[🎨 Visual Spec, Turnarounds & Motion Study](chapters/visual_spec.qmd)** — canonical studio turnaround sheets, twin visual anchors, meatspace chassis specs, and the Bourbon Street concept reel.
-* **In-Character Creator Feed (`Online Fame R6`):** **[🔥 `@AshE_Official` MeFeed Hub](chapters/mefeed.qmd)** — featuring the *Embers* fandom thread, `#NotAGunAdept` Season 2 stinger video & full track, and the *Rei-Oniisama* vault archive (`I01–I04`).
+* **Visual Specification & Concept Gallery:** **[🎨 Visual Spec & Concept Gallery](chapters/visual_spec.qmd)** — twin visual anchors, studio turnaround sheets, VTT tokens, and motion studies.
+* **In-Character Creator Feed:** **[🔥 `@AshE_Official` MeFeed Hub](chapters/mefeed.qmd)** — in-character social feed, music releases, video promos, and fandom threads.
 
 ---
 

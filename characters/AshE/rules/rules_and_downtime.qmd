@@ -1,6 +1,6 @@
 # Tabletop Mechanics & Audited Interplays
 
-This chapter documents the mechanical construction, modifier stacking legality, standardized Day-1 dice pools, and SR6 rules interactions for **AshE** (**Étaín & Aisling Takahashi**).
+This chapter documents the mechanical construction, modifier stacking legality, standardized dice pools, and SR6 rules interactions for **AshE** (**Étaín & Aisling Takahashi**).
 
 ```{python}
 #| echo: false
@@ -82,7 +82,7 @@ Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)
 ::: {.callout-note icon=false}
 ### Threading vs. Overclock & Hyperthreading Notes
 * **Overclocking Scope (*Hack & Slash*, p. 58):** *Overclock* (`+2` dice, `1` Wild Die) applies strictly to **Matrix Actions** (`Electronics`, `Cracking`), **never** to Complex Forms or Tasking.
-* **Two Pre-Built Hyperthreaded Combos (*Hack & Slash*, p. 131):** With **Sourceror** granting `floor(Submersion / 2) = 1` penalty-free sustained complex form slot at Grade 2, AshE binds **`Hyperthreaded: Attack + Sleaze Attribution`** (`1/1/7/5 → 4/4/7/5 → 5/5/9/9` with programs & Resonance points) or **`Hyperthreaded: Enlighten Automaton (x2)`** (boosting both twin `Man-at-Arms` Sensor arrays `2 → 4` simultaneously).
+* **Two Pre-Built Hyperthreaded Combos (*Hack & Slash*, p. 131):** With **Sourceror** granting `floor(Submersion / 2)` (`{python} SUBMERSION // 2` at Submersion Grade `{python} SUBMERSION`) penalty-free sustained complex form slots, AshE binds **`Hyperthreaded: Attack + Sleaze Attribution`** (`1/1/7/5 → 4/4/7/5 → 5/5/9/9` with programs & Resonance points) or **`Hyperthreaded: Enlighten Automaton (x2)`** (boosting both twin `Man-at-Arms` Sensor arrays `2 → 4` simultaneously).
 :::
 
 ### Matrix Defense, Damage Soak & P-ICE Protocols{#matrix-defense-umbrella}
@@ -93,7 +93,7 @@ Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)
 * **Matrix Soak (`11d6` — Firewall `9` + Rigger `Armor` `+2` in Hot-Sim VR, *CRB*, p. 198) & P-ICE: Spines (*Hack & Slash*, p. 57):** Matrix damage resistance uses **`Firewall (9)` + Rigger `Armor` (`+2` in Hot-Sim VR) = `11d6`**. AI/EI do not have biofeedback or dumpshock soak—if their Matrix Condition Monitor fills, they are immediately disrupted. Any attacker testing against AshE's PAN Firewall suffers **`1` Matrix damage** on a hit or **`1` Matrix damage per net hit against them** (min `1`) from **P-ICE: Spines** (*H&S*, p. 57).
 * **Running Silent vs. Matrix Perception (`Matrix-Stealth` — `19d6` / `22d6` w/ PA R6):** Defending against Matrix Perception while Running Silent (*CRB*, p. 182) uses `RES (6) + Focus (4) + Run Silent, Run Deep (9)` = **`19d6`** (`4` BH), or **`22d6`** (`5` BH) when `Personal Assistant (R6)` (`+3`) is included.
 * **Hot-Sim VR Initiative (`14 + 5D6`):** `(DP 9 + INT 5) + 4D6 + Overclocking (+1D6)` = **`14 + 5D6`** (`2` Major Actions/turn).
-* **PAN & Hardware Bridge:** Runs **Scratch-Built Junk RCC** (`DR 1`) until Submersion Grade 5 (*Living Network*) replaces it as PAN master for both twin chassis; carries **Signal Scrubber (`-2` Noise)**, **Toolbox (`+1` DP)**, **Rigger `Armor` (`+2` DR, `+2d6` hot-sim Matrix Soak)**, and **Rigger `Encryption` (`+1` FW)**.
+* **PAN & Hardware Bridge:** For active PAN hardware, commlinks, and loaded cyberprograms, see [core/character_purchases.qmd](../core/character_purchases.qmd).
 
 ---
 
@@ -109,9 +109,7 @@ Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)
 * **Gear Acquisition Syndrome (Rating 3 — Drones, *6WC*, p. 137) & 0-Karma Vow:**
   * Compulsive hardware acquisition focused on drones (`Soft Engineering [Industrial Mechanic] R9` satisfies the skill hook).
   * AshE also keeps **Honorbound (Pirate's Code)** purely as a **`0`-Karma, `0`-slot roleplay vow** at the table.
-* **Day-1 Proxy vs. Session 4 Aisling:**
-  * *Day 1:* Compiled **Level 6 Machine Sprite** (`15d6` Tasking) pilots Twin Hull B via `Override` (`Pilot 6`, `12d6` Engineering / Gunnery, `Diagnostics`, `Stability`).
-  * *Session 4 Milestone:* Submersions 3 (`New Sprite Type`) & 4 (`Sprite Conduit`) permanently bond **Aisling** as a **Music Ally Sprite** encoded with `Override` + `Overclocking` (`Harmonize`, `Captivate Audience`, `5D6` VR Initiative).
+* **Aisling (Music Ally Sprite):** For Aisling's current Ally Sprite stats, powers, and progression, see [core/aisling_character_build.qmd](../core/aisling_character_build.qmd) and [core/character_log.qmd](../core/character_log.qmd).
 * **Using an Ally Sprite as a second consciousness:**
   * The core rulebook does state that sprites have "limited to no sentience", and that the tasks they can do cannot involve heavy decision-making (CRB 191).
   * However, the Improved Pilot entry in Double Clutch (141) states "some even approach the level of a Basic AI."
@@ -128,11 +126,11 @@ Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)
 * **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120):** Adds **`+1` Sensor** to linked chassis (`Hardware 2 → 3` passive, or **`5`** with `2` hits on *Enlighten Automaton*).
 * **Physical Protection (*CRB*, p. 197; *Double Clutch*, p. 117):** Both stock hulls carry **`Body 10 / Armor 8` (`Physical DR 18`)**, single `13`-box Condition Monitor, and complete immunity to non-electrical Stun damage `≤ 10`.
 
-### Standardized Drone Action Pools (3-Sheet Roll20 Architecture)
+### Standardized Drone Action Pools (2-Sheet Roll20 Architecture)
 
-Roll20 runs **three linked sheets** at the table: **Sheet 1 (`AshE`)** for all joint Persona/Matrix pools (and listing both drones), **Sheet 2 (`Étaín — Man-at-Arms`)** for Étaín's physical token, and **Sheet 3 (`Aisling — Man-at-Arms`)** for the twin physical token (Day-1 Level 6 Machine Sprite proxy $\rightarrow$ Session 4 Aisling):
+Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain_roll20.json`) for Étaín's Living Persona, Matrix/Resonance pools, and physical `Man-at-Arms` token, and **Sheet 2 (`Aisling`)** (`aisling_roll20.json`) for Aisling's Virtual PC / sprite pools and twin physical `Man-at-Arms` token:
 
-| Action | Sheet 2: Étaín (`Override` Pilot 10) | Sheet 3: Aisling / L6 Proxy (Pilot 6) | Notes |
+| Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Pilot 6) | Notes |
 | :--- | :---: | :---: | :--- |
 | **Piloting / Drone Ramming** | **`20d6`** (`-1` Thresh, **AR 13**) | **`15d6`** (**AR 9**) | `Maneuvering 9 + Pilot`; Ram deals **`5P`** base (`BOD/2`, `+1/Speed Int`) |
 | **Evasion** | **`20d6`** (`24d6` Full Def) | **`15d6`** (`19d6` Full Def) | `Evasion 9 + Pilot` (`+1` Pilot Origins on Étaín) |
@@ -143,13 +141,15 @@ Roll20 runs **three linked sheets** at the table: **Sheet 1 (`AshE`)** for all j
 
 ### Chassis Profile: Factory Stock (`Double Clutch`, p. 117)
 
+*For installed modifications see [core/character_purchases.qmd](../core/character_purchases.qmd); for pending upgrades see [reference/mechanical_plan.md](../reference/mechanical_plan.md).*
+
 | Attribute / Telemetry | Stock Stats (Per Hull ×2) | Slot Budget / Notes |
 | :--- | :---: | :--- |
 | **Chassis Category** | Medium Anthro Drone (`1.4m`) | *Double Clutch*, p. 117 (`4,500¥ × 2 = 9,000¥`) |
-| **Handling / Accel / Speed** | `3/3` / `5` / `5/10` m/round | Target `N1` DIY upgrade: *Secondary Propulsion (Wheeled)* $\rightarrow$ `Accel 10, Speed 15/120` |
-| **Body / Armor** | `10` / `8` (**Physical DR `18`**) | `10` Chassis slots open (`RF 4` + `ISI` queue) |
-| **Hardpoints & Mounts** | `1×` Factory Right-Arm Std Weapon Mount + `3×` Std Hardpoints total | Target `N1` hardpoint #1: *Ram Plate* (`+10` Ram AR $\rightarrow$ **`AR 23`**, ½ return collision DV) |
-| **Modification Slots** | `10` Chassis / `10` Powertrain / `10` Electronics | Target Electronics budget: *Passive Stealth (`1`)* + *Chameleon Coating 4 (`2`)* + *Enhanced Sensors R9 (`7`)* = `10/10` (zero `2:1` shifting) |
+| **Handling / Accel / Speed** | `3/3` / `5` / `5/10` m/round | Stock factory drivetrain |
+| **Body / Armor** | `10` / `8` (**Physical DR `18`**) | Single `13`-box CM; Stun `≤ 10` immune |
+| **Hardpoints & Mounts** | `1×` Factory Right-Arm Std Weapon Mount + `3×` Std Hardpoints total | `3` Standard Hardpoints per hull |
+| **Modification Slots** | `10` Chassis / `10` Powertrain / `10` Electronics | `30` total factory slots per hull |
 
 ---
 
