@@ -702,7 +702,7 @@ def test_ashe_split_two_pc_roll20_export():
     # 2. Aisling native skills & 4 permanent Ally Sprite powers
     a_skills = {s["id"]: s for s in aisling_payload["skills"] if s["id"] not in ("knowledge", "language")}
     assert a_skills["electronics"]["rating"] == 3
-    assert a_skills["engineering"]["rating"] == 9
+    assert a_skills["engineering"]["rating"] == 7
     assert {"name": "Industrial Mechanic", "expertise": False} in a_skills["engineering"]["specializations"]
     assert a_skills["con"]["rating"] == 3
     a_know = {s["name"] for s in aisling_payload["skills"] if s["id"] == "knowledge"}
@@ -723,25 +723,36 @@ def test_ashe_split_two_pc_roll20_export():
         assert drone["stealth"] == 9
         sk_map = {s["id"]: s for s in payload["skills"] if s["id"] not in ("knowledge", "language")}
         assert sk_map["close_combat"]["rating"] == 9
-        assert any(w["name"] == "Parashield DART Pistol" and w["damage"] == "1P*" for w in payload["longRangeWeapons"])
+        ranged_names = {w["name"] for w in payload["longRangeWeapons"]}
+        assert "Parashield DART Pistol (Narcoject)" in ranged_names
+        assert "Parashield DART Pistol (Blight)" in ranged_names
+        assert "Fichetti Security 600" in ranged_names
+        assert "Stun Grenade (x2)" in ranged_names
+        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" for w in payload["longRangeWeapons"])
         item_names = [i["name"].lower() for i in payload["items"]]
-        assert not any("autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
+        assert not any("stun grenade" in n or "autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
         prog_names = [p["name"].lower() for md in payload["matrixItems"] for p in md.get("programs", [])]
         assert "overclock" not in prog_names
         assert not any("autosoft" in n for n in prog_names)
         aug_names = {a["name"] for a in payload["augmentations"]}
         assert "Secondary Propulsion: Wheeled" in aug_names
         assert "Realistic Features" in aug_names
+        assert "Enhanced Sensors Array" in aug_names
+        assert "Ram Plate (Left Forearm Wrist-Shield)" not in aug_names
+        sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
+        assert sen_aug["level"] == 3
         rf_aug = next(a for a in payload["augmentations"] if a["name"] == "Realistic Features")
         assert rf_aug["level"] == 1
 
-    # 4. Inventory split & RCC custody
+    # 4. Inventory split & RCC/Caliban custody
     e_items = {i["name"]: i["count"] for i in etain_payload["items"]}
     a_items = {i["name"]: i["count"] for i in aisling_payload["items"]}
     assert e_items["Narcoject"] == 10 and a_items["Narcoject"] == 10
     assert e_items["Blight"] == 2 and a_items["Blight"] == 2
-    assert e_items["Stun Grenade"] == 2 and a_items["Stun Grenade"] == 2
+    assert "Stun Grenade" not in e_items and "Stun Grenade" not in a_items
     assert any("Body Shop" in i.get("page", "") for i in etain_payload["items"] if i["name"] == "Blight")
+    assert any("Fairlight Caliban" in m["name"] for m in etain_payload["matrixItems"])
+    assert any("Fairlight Caliban" in m["name"] for m in aisling_payload["matrixItems"])
     assert any("Scratch-Built Junk RCC" in m["name"] for m in aisling_payload["matrixItems"])
     assert not any("Scratch-Built Junk RCC" in m["name"] for m in etain_payload["matrixItems"])
 
@@ -769,9 +780,12 @@ def test_ashe_split_two_pc_roll20_export():
         assert shared_q in a_quals
 
     for payload in (etain_payload, aisling_payload):
-        melee_names = {w["name"] for w in payload["closeCombatWeapons"]}
-        assert "Unarmed" in melee_names
-        assert "Drone Ramming (Man-at-Arms)" in melee_names
+        melee_map = {w["name"]: w for w in payload["closeCombatWeapons"]}
+        assert "Unarmed" in melee_map
+        assert "Drone Ramming (Man-at-Arms)" in melee_map
+        assert melee_map["Drone Ramming (Man-at-Arms)"]["damage"] == "5P*"
+        assert melee_map["Drone Ramming (Man-at-Arms)"]["attackRating"] != "-/-/-/-/-"
+        assert melee_map["Unarmed"]["attackRating"] == "5/-/-/-/-"
         assert any(a["name"] == "Man-At-Arms Base Armor" and a["rating"] == 8 and a["primary"] is True for a in payload["armors"])
         tc = next((a for a in payload["armors"] if "Très Chic" in a["name"]), None)
         assert tc is not None

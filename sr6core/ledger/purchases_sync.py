@@ -571,7 +571,7 @@ class PurchasesSyncEngine:
 
             if shared_mods and "man-at-arms" in d_name.lower():
                 if matched_mods is None:
-                    matched_mods = list(d.get("modifications", []))
+                    matched_mods = []
                 for sm in shared_mods:
                     if sm not in matched_mods:
                         matched_mods.append(sm)
