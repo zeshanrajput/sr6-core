@@ -275,38 +275,66 @@ def audit_roll20_overrides(name: str, overrides: Dict[str, Any]) -> List[AuditIs
             )
         )
 
-    try:
-        dr = int(overrides.get("defense_rating", 0))
-        if not (1 <= dr <= 40):
-            issues.append(
-                AuditIssue(
-                    field="defense_rating",
-                    severity="error",
-                    message="Roll20 defense_rating out of plausible SR6 bounds (1..40).",
-                    expected="1..40",
-                    actual=str(dr),
-                )
+    sheet_type = str(overrides.get("sheet_type") or "grunt")
+    if sheet_type not in ("grunt", "vehicle", "spirit", "host", "sprite", "gm_helper"):
+        issues.append(
+            AuditIssue(
+                field="sheet_type",
+                severity="error",
+                message="Invalid non-PC Roll20 sheet_type.",
+                expected="grunt|vehicle|spirit|host|sprite|gm_helper",
+                actual=sheet_type,
             )
-    except (TypeError, ValueError):
-        issues.append(AuditIssue(field="defense_rating", severity="error", message="Non-numeric defense_rating.", actual=str(overrides.get("defense_rating"))))
+        )
 
-    try:
-        init_dice = int(overrides.get("initiative_dice", 1))
-        init_mod = int(overrides.get("initiative_dice_mod", 0))
-        if not (1 <= init_dice <= 5):
-            issues.append(AuditIssue(field="initiative_dice", severity="error", message="initiative_dice out of bounds (1..5).", expected="1..5", actual=str(init_dice)))
-        if init_mod != max(0, init_dice - 1):
-            issues.append(
-                AuditIssue(
-                    field="initiative_dice_mod",
-                    severity="error",
-                    message="initiative_dice_mod must equal initiative_dice - 1 so Roll20 sheet workers preserve initiative dice.",
-                    expected=str(max(0, init_dice - 1)),
-                    actual=str(init_mod),
+    if sheet_type == "host":
+        try:
+            hr = int(overrides.get("host_rating", 0))
+            if not (1 <= hr <= 12):
+                issues.append(AuditIssue(field="host_rating", severity="error", message="Host rating out of bounds (1..12).", expected="1..12", actual=str(hr)))
+        except (TypeError, ValueError):
+            issues.append(AuditIssue(field="host_rating", severity="error", message="Non-numeric host_rating."))
+    elif sheet_type == "sprite":
+        try:
+            lvl = int(overrides.get("level", 0))
+            if not (1 <= lvl <= 12):
+                issues.append(AuditIssue(field="level", severity="error", message="Sprite level out of bounds (1..12).", expected="1..12", actual=str(lvl)))
+        except (TypeError, ValueError):
+            issues.append(AuditIssue(field="level", severity="error", message="Non-numeric sprite level."))
+    elif sheet_type != "gm_helper":
+        try:
+            dr = int(overrides.get("defense_rating", 0))
+            if not (1 <= dr <= 40):
+                issues.append(
+                    AuditIssue(
+                        field="defense_rating",
+                        severity="error",
+                        message="Roll20 defense_rating out of plausible SR6 bounds (1..40).",
+                        expected="1..40",
+                        actual=str(dr),
+                    )
                 )
-            )
-    except (TypeError, ValueError):
-        issues.append(AuditIssue(field="initiative_dice", severity="error", message="Non-numeric initiative_dice/mod."))
+        except (TypeError, ValueError):
+            issues.append(AuditIssue(field="defense_rating", severity="error", message="Non-numeric defense_rating.", actual=str(overrides.get("defense_rating"))))
+
+        try:
+            init_dice = int(overrides.get("initiative_dice", 1))
+            init_mod = int(overrides.get("initiative_dice_mod", 0))
+            if not (1 <= init_dice <= 5):
+                issues.append(AuditIssue(field="initiative_dice", severity="error", message="initiative_dice out of bounds (1..5).", expected="1..5", actual=str(init_dice)))
+            expected_mod = (init_dice - 4) if sheet_type == "vehicle" else max(0, init_dice - 1)
+            if init_mod != expected_mod:
+                issues.append(
+                    AuditIssue(
+                        field="initiative_dice_mod",
+                        severity="error",
+                        message="initiative_dice_mod must match upstream Shadowrun6thEdition.html base (vehicle: dice - 4; grunt/spirit: dice - 1).",
+                        expected=str(expected_mod),
+                        actual=str(init_mod),
+                    )
+                )
+        except (TypeError, ValueError):
+            issues.append(AuditIssue(field="initiative_dice", severity="error", message="Non-numeric initiative_dice/mod."))
 
     for wname, pool_raw in (overrides.get("weapon_pools") or {}).items():
         try:
@@ -573,7 +601,7 @@ def audit_roll20_bundle_entry(entry: Dict[str, Any]) -> List[AuditIssue]:
 
     if not abilities:
         issues.append(AuditIssue(field="roll20_abilities", severity="error", message="Compiled entry has no Token Action macros."))
-    elif ov.get("sheet_type") != "vehicle":
+    elif ov.get("sheet_type") not in ("vehicle", "host", "sprite", "gm_helper"):
         # Verify weapon Token Action macros match weapon_pools exactly
         ab_by_name = {str(a.get("name") or "").strip().lower(): str(a.get("action") or "") for a in abilities}
         for w in weapons:
@@ -594,6 +622,25 @@ def audit_roll20_bundle_entry(entry: Dict[str, Any]) -> List[AuditIssue]:
                             )
                         )
                     break
+
+    # Token specification parity (if present on bundle entry)
+    tok = entry.get("roll20_token_spec")
+    if isinstance(tok, dict):
+        fp = tok.get("footprint_meters")
+        if not (isinstance(fp, list) and len(fp) == 2 and all(isinstance(x, (int, float)) and 0.3 <= x <= 30.0 for x in fp)):
+            issues.append(AuditIssue(field="roll20_token_spec.footprint_meters", severity="error", message="Invalid metric token footprint.", actual=str(fp)))
+        if tok.get("vision_mode") not in ("normal", "lowlight", "thermo", "astral"):
+            issues.append(AuditIssue(field="roll20_token_spec.vision_mode", severity="error", message="Invalid token UDL vision_mode.", actual=str(tok.get("vision_mode"))))
+        if bool(tok.get("link_bars")) != bool(tok.get("is_unique")) and ov.get("sheet_type") != "host":
+            issues.append(
+                AuditIssue(
+                    field="roll20_token_spec.link_bars",
+                    severity="error",
+                    message="Mook tokens must have unlinked HP bars (link_bars=False); unique named NPCs must link bars (link_bars=True).",
+                    expected=str(bool(tok.get("is_unique"))),
+                    actual=str(bool(tok.get("link_bars"))),
+                )
+            )
 
     return issues
 

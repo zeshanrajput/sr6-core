@@ -6135,12 +6135,12 @@ def build_npc_roll20_payload(npc: Any) -> Dict[str, Any]:
 
         # Optional SQLite enrichment for missing DV/AR/mode
         db_row = _lookup_db_row(conn, "ref_weapons", None, w_name) if conn else None
-        dv = str(w_dict.get("dv") or (db_row.get("damage") if db_row else "") or "")
+        dv = str(w_dict.get("dv") or w_dict.get("damage") or (db_row.get("damage") if db_row else "") or "")
         ar = _normalize_attack_rating(
-            w_dict.get("attack_ratings") or (db_row.get("attack_rating") if db_row else ""),
+            w_dict.get("attack_ratings") or w_dict.get("ar") or w_dict.get("attackRating") or (db_row.get("attack_rating") if db_row else ""),
             is_melee=is_melee,
         )
-        mode = str(w_dict.get("modes") or (db_row.get("modes") if db_row else "") or "")
+        mode = str(w_dict.get("modes") or w_dict.get("mode") or (db_row.get("modes") if db_row else "") or "")
         ammo = str(w_dict.get("ammo") or (db_row.get("ammo") if db_row else "") or "")
         pool = w_dict.get("pool")
         if pool is None:
@@ -6428,10 +6428,98 @@ def build_npc_roll20_abilities(npc: Any, *, gm_whisper: bool = False) -> List[Di
         )
 
     # 2. Combat Core: Initiative, Defense, Soak (skip if pure social contact with no combat stats)
-    is_vehicle = entity_kind == "vehicle_drone"
+    is_vehicle = entity_kind in ("vehicle_drone", "vehicle", "drone")
+    if entity_kind == "host":
+        hstats = (data.get("alternate_modes") or {}).get("HostStats") or {}
+        hr = _parse_int(hstats.get("host_rating"), _parse_int(data.get("professional_rating"), 4))
+        atk = _parse_int(hstats.get("attack"), hr)
+        slz = _parse_int(hstats.get("sleaze"), hr + 1)
+        dp = _parse_int(hstats.get("data_processing"), hr + 2)
+        fw = _parse_int(hstats.get("firewall"), hr + 3)
+        prefix = "/w gm " if gm_whisper else "@{gm_toggle} "
+        abilities.append(
+            {
+                "name": "Host-Init",
+                "istokenaction": True,
+                "action": (
+                    f"{prefix}&{{template:rolls-computed}}{{{{header=@{{character_name}}}}}}"
+                    f"{{{{base=Host / IC Initiative ({dp * 2} + 4D6)}}}}"
+                    f"{{{{dice=[[{dp * 2}+4d6 &{{tracker}}]]}}}}"
+                    f"{{{{desc=Host R{hr} | ASDF {atk}/{slz}/{dp}/{fw} | Matrix DR {dp + fw}}}}}"
+                ),
+            }
+        )
+        abilities.append(
+            {
+                "name": "Matrix-Perc",
+                "istokenaction": True,
+                "action": _roll20_computed_macro(
+                    "Host Matrix Perception (R x 2)",
+                    hr * 2,
+                    f"Host R{hr} | Data Processing {dp} | Firewall {fw}",
+                    include_wounds=False,
+                    gm_whisper=gm_whisper,
+                ),
+            }
+        )
+        for ic in hstats.get("ic") or []:
+            ic_obj = ic if isinstance(ic, dict) else {"name": str(ic)}
+            ic_name = str(ic_obj.get("name") or "Patrol IC").strip()
+            ic_pool = _parse_int(ic_obj.get("dice"), hr * 2)
+            ic_ar = _parse_int(ic_obj.get("ar"), atk + slz)
+            ic_def = str(ic_obj.get("defense") or "Willpower + Firewall")
+            abilities.append(
+                {
+                    "name": f"IC: {ic_name[:24]}",
+                    "istokenaction": True,
+                    "action": _roll20_computed_macro(
+                        f"IC: {ic_name}",
+                        ic_pool,
+                        f"AR {ic_ar} | Resisted w/ {ic_def} | {ic_obj.get('notes', '')}".strip(" |"),
+                        include_wounds=False,
+                        gm_whisper=gm_whisper,
+                    ),
+                }
+            )
+        return abilities
+
+    if entity_kind == "sprite":
+        smeta = (data.get("alternate_modes") or {}).get("SpriteMeta") or {}
+        lvl = _parse_int(smeta.get("level"), _parse_int(data.get("resonance"), 4))
+        dp = _parse_int(smeta.get("data_processing"), lvl + 2)
+        fw = _parse_int(smeta.get("firewall"), lvl + 1)
+        prefix = "/w gm " if gm_whisper else "@{gm_toggle} "
+        abilities.append(
+            {
+                "name": "Init",
+                "istokenaction": True,
+                "action": (
+                    f"{prefix}&{{template:rolls-computed}}{{{{header=@{{character_name}}}}}}"
+                    f"{{{{base=Sprite Initiative ({lvl * 2 + 2} + 4D6)}}}}"
+                    f"{{{{dice=[[{lvl * 2 + 2}+4d6 &{{tracker}}]]}}}}"
+                    f"{{{{desc=Level {lvl} {smeta.get('sprite_type', 'Sprite')} | Matrix DR {dp + fw}}}}}"
+                ),
+            }
+        )
+        for sk_name in smeta.get("skills") or ["Electronics", "Cracking"]:
+            abilities.append(
+                {
+                    "name": str(sk_name)[:24],
+                    "istokenaction": True,
+                    "action": _roll20_computed_macro(
+                        f"Sprite {sk_name} (L x 2)",
+                        lvl * 2,
+                        f"Level {lvl} | Matrix DR {dp + fw}",
+                        include_wounds=False,
+                        gm_whisper=gm_whisper,
+                    ),
+                }
+            )
+        return abilities
+
     has_combat_stats = bool(payload.get("longRangeWeapons") or payload.get("closeCombatWeapons") or not is_contact)
     if is_vehicle:
-        vstats = (data.get("alternate_modes") or {}).get("VehicleStats") or {}
+        vstats = _extract_vehicle_stats(data, eff_rea=rea)
         pilot_r = _parse_int(vstats.get("pilot"), max(1, rea))
         sensor_r = _parse_int(vstats.get("sensor"), pilot_r)
         armor_r = _parse_int(vstats.get("armor"), 0)
@@ -6502,7 +6590,9 @@ def build_npc_roll20_abilities(npc: Any, *, gm_whisper: bool = False) -> List[Di
             dv = w.get("damage") or "-"
             ar = w.get("attackRating") or "-"
             mode = f" | Mode: {w['mode']}" if w.get("mode") else ""
-            tgt_q = f"?{{Control Mode|Autonomous (Sensor {sensor_r} + Targeting {tgt_r} = {auto_tgt}),{auto_tgt}|Made Rigger PR1 (8),8|Security Rigger PR3 (11),11|HTR Rigger PR6 (15),15}}"
+            w_pool = _parse_int(w.get("pool"), 0)
+            eff_auto_tgt = w_pool if w_pool > 0 and tgt_r == 0 else auto_tgt
+            tgt_q = f"?{{Control Mode|Autonomous ({eff_auto_tgt}),{eff_auto_tgt}|Made Rigger PR1 (8),8|Security Rigger PR3 (11),11|HTR Rigger PR6 (15),15}}"
             abilities.append(
                 {
                     "name": f"Atk: {wname[:26].strip()}",
@@ -6883,16 +6973,64 @@ def _resolve_spell_detail(spell_display_name: str) -> Dict[str, str]:
     return {"name": spell_display_name, **info}
 
 
+_CANONICAL_SR6_IC_DEFENSE: Dict[str, Tuple[str, str, str]] = {
+    "acid": ("Willpower", "Firewall", "Reduces target Firewall by 1 per net hit (else Matrix damage)."),
+    "binder": ("Willpower", "Firewall", "Reduces target Data Processing by 1 per net hit (else Matrix damage)."),
+    "black": ("Willpower", "Firewall", "Link-locks target and deals Physical biofeedback + Matrix damage."),
+    "blaster": ("Willpower", "Firewall", "Link-locks target and deals Stun biofeedback + Matrix damage."),
+    "crash": ("Intuition", "Firewall", "Crashes 1 running program on the target per net hit."),
+    "jammer": ("Willpower", "Firewall", "Reduces target Attack by 1 per net hit (else Matrix damage)."),
+    "killer": ("Willpower", "Firewall", "Deals net hits in Matrix damage."),
+    "marker": ("Willpower", "Firewall", "Reduces target Sleaze by 1 per net hit (else Matrix damage)."),
+    "patrol": ("Logic", "Sleaze", "Scans the Host via Matrix Perception and shares Overwatch alerts."),
+    "probe": ("Willpower", "Firewall", "Gains +1 Overwatch / mark advantage for subsequent Host IC attacks."),
+    "scramble": ("Willpower", "Firewall", "Forces reboot on 3+ net hits or if target has Admin access."),
+    "sparky": ("Willpower", "Firewall", "Deals Stun biofeedback + Matrix damage (no link-lock)."),
+    "tar baby": ("Logic", "Firewall", "Link-locks target on 1+ net hits."),
+    "track": ("Willpower", "Sleaze", "Traces physical location of target on 2+ net hits."),
+}
+
+
+def _extract_vehicle_stats(data: Dict[str, Any], eff_rea: int = 1) -> Dict[str, Any]:
+    """Merge `alternate_modes['VehicleStats']` with any autosofts listed in `programs` or `gear`."""
+    vstats = dict((data.get("alternate_modes") or {}).get("VehicleStats") or {})
+    soft_blob = " ; ".join([*(str(p) for p in (data.get("programs") or [])), *(str(g) for g in (data.get("gear") or []))])
+    soft_patterns = {
+        "clearsight": r"\bclearsight\s*(\d+)",
+        "electronicwarfare": r"\belectronic\s*warfare\s*(\d+)",
+        "evasion": r"\bevasion\s*(\d+)",
+        "maneuvering": r"\bmaneuvering\s*(\d+)",
+        "stealth": r"\bstealth\s*(\d+)",
+    }
+    for key, pat in soft_patterns.items():
+        if _parse_int(vstats.get(key), 0) <= 0:
+            m = re.search(pat, soft_blob, re.IGNORECASE)
+            if m:
+                vstats[key] = m.group(1)
+
+    tgt_specs = [
+        (m.group(1).strip(), int(m.group(2)))
+        for m in re.finditer(r"\btargeting\s*\(([^)]+)\)\s*(\d+)", soft_blob, re.IGNORECASE)
+    ]
+    if tgt_specs:
+        vstats["_targeting_specs"] = tgt_specs
+        if _parse_int(vstats.get("targeting"), 0) <= 0:
+            vstats["targeting"] = str(tgt_specs[0][1])
+    elif _parse_int(vstats.get("targeting"), 0) <= 0:
+        m_t = re.search(r"\btargeting\s*(\d+)", soft_blob, re.IGNORECASE)
+        if m_t:
+            vstats["targeting"] = m_t.group(1)
+
+    vstats.setdefault("pilot", str(max(1, eff_rea)))
+    vstats.setdefault("sensor", str(vstats["pilot"]))
+    return vstats
+
+
 def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
     """
-    Build the exact Roll20 SR6WE Grunt-mode attribute overrides to apply right after
-    Genesis JSON `doImport(json)` so Grunt sheets render 100% accurately:
-    - `sheet_type`: 'grunt' (or 'vehicle' / 'spirit')
-    - Exact `essence`, `defense_rating`, `initiative_base`, `initiative_dice`,
-      `major_actions`, `minor_actions`, `move_speed`, `sprint_speed`, `sprint_modifier`
-    - Flat Grunt text fields: `quality` (qualities + critter/adept powers),
-      `gear` (gear + augmentations + armor), `spells`, and `notes` (lore/bio)
-    - Condition Monitor maxes (`physical`, `stun`) and `edge_hex` for token bars 1/2/3.
+    Build the exact upstream `Shadowrun6thEdition.html` (`<div class="npc">`) Direct-Attribute
+    dictionary across all 6 non-PC `sheet_type` modes (`grunt`, `vehicle`, `spirit`, `host`,
+    `sprite`, `gm_helper`), including sheetworker-proof modifiers and native NPC sections.
     """
     data = npc.model_dump() if hasattr(npc, "model_dump") else dict(npc)
     attrs = data.get("attributes") or {}
@@ -6901,28 +7039,151 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
     eff_rea = _parse_int(aug.get("reaction", attrs.get("reaction")), 1)
     eff_int = _parse_int(aug.get("intuition", attrs.get("intuition")), 1)
     eff_wil = _parse_int(aug.get("willpower", attrs.get("willpower")), 1)
+    eff_log = _parse_int(aug.get("logic", attrs.get("logic")), 1)
+    eff_cha = _parse_int(aug.get("charisma", attrs.get("charisma")), 1)
 
     kind = str(data.get("entity_kind") or "adversary").lower()
-    if kind == "vehicle_drone":
+    if kind in ("vehicle_drone", "vehicle", "drone"):
         sheet_type = "vehicle"
     elif kind == "spirit":
         sheet_type = "spirit"
+    elif kind == "host":
+        sheet_type = "host"
+    elif kind == "sprite":
+        sheet_type = "sprite"
+    elif kind == "gm_helper":
+        sheet_type = "gm_helper"
     else:
         sheet_type = "grunt"
 
+    # Native Matrix Host sheet (`sheet_type: "host"`, `Shadowrun6thEdition.html` L4171, L5322, L9554)
+    if sheet_type == "host":
+        hstats = dict((data.get("alternate_modes") or {}).get("HostStats") or {})
+        hr = _parse_int(hstats.get("host_rating"), _parse_int(data.get("professional_rating"), 4))
+        atk = _parse_int(hstats.get("attack"), hr)
+        slz = _parse_int(hstats.get("sleaze"), hr + 1)
+        dp = _parse_int(hstats.get("data_processing"), hr + 2)
+        fw = _parse_int(hstats.get("firewall"), hr + 3)
+        m_cm = 8 + math.ceil(hr / 2)
+        ic_rows: List[Dict[str, str]] = []
+        for idx_ic, raw_ic in enumerate(hstats.get("ic") or []):
+            ic_obj = raw_ic if isinstance(raw_ic, dict) else {"name": str(raw_ic)}
+            ic_name = str(ic_obj.get("name") or "Patrol IC").strip()
+            base_ic_key = re.sub(r"\s+ic\s*$", "", ic_name.lower()).strip()
+            def_attr, def_mat, def_note = _CANONICAL_SR6_IC_DEFENSE.get(
+                base_ic_key, ("Willpower", "Firewall", "")
+            )
+            attr_1 = str(ic_obj.get("attribute") or def_attr)
+            attr_2 = str(ic_obj.get("matrix") or def_mat)
+            ic_rows.append(
+                {
+                    "name": ic_name,
+                    "dice": str(_parse_int(ic_obj.get("dice"), hr * 2)),
+                    "ar": str(_parse_int(ic_obj.get("ar"), atk + slz)),
+                    "cm": str(_parse_int(ic_obj.get("cm"), m_cm)),
+                    "init": str(_parse_int(ic_obj.get("init"), dp * 2)),
+                    "initdice": str(_parse_int(ic_obj.get("initdice"), 4)),
+                    "attribute": attr_1,
+                    "matrix": attr_2,
+                    "defense": "None" if (attr_1 == "None" and attr_2 == "None") else f"{attr_1} + {attr_2}",
+                    "notes": str(ic_obj.get("notes") or def_note),
+                    "powered_on_IC": "1" if ic_obj.get("powered_on", idx_ic == 0 or "patrol" in ic_name.lower()) else "0",
+                }
+            )
+        note_parts_h = [str(x) for x in (data.get("bio"), data.get("notes")) if x]
+        if data.get("source_ref"):
+            note_parts_h.append(f"Source: {data['source_ref']}")
+        return {
+            "sheet_type": "host",
+            "stats_toggle": "0",
+            "host_rating": str(hr),
+            "attack": str(atk),
+            "sleaze": str(slz),
+            "data_processing": str(dp),
+            "firewall": str(fw),
+            "matrix_attack_rating": str(atk + slz),
+            "matrix_defense_rating": str(dp + fw),
+            "matrix_defense_rating_modifier": "0",
+            "matrix_defense_rating_mod": "0",
+            "major_actions": "1",
+            "minor_actions": "4",
+            "hot_sim_initiative_base": str(dp * 2),
+            "hot_sim_initiative_dice": "4",
+            "cold_sim_initiative_base": str(dp * 2),
+            "cold_sim_initiative_dice": "2",
+            "matrix_initiative_base": str(dp * 2),
+            "matrix_initiative_dice": "1",
+            "matrix": str(m_cm),
+            "matrix_max": str(m_cm),
+            "matrix_hex": str(m_cm),
+            "ic_attack": str(hr * 2),
+            "ic_list": ic_rows,
+            "slaved_devices": str(hstats.get("slaved_devices") or ""),
+            "sculpting": str(hstats.get("sculpting") or ""),
+            "security_procedures": str(hstats.get("security_procedures") or ""),
+            "pay_data": str(hstats.get("pay_data") or ""),
+            "notes": "\n".join(note_parts_h),
+        }
+
+    # Native Sprite sheet (`sheet_type: "sprite"`, `Shadowrun6thEdition.html` L4239, L10451)
+    if sheet_type == "sprite":
+        smeta = dict((data.get("alternate_modes") or {}).get("SpriteMeta") or {})
+        lvl = _parse_int(smeta.get("level"), _parse_int(data.get("resonance") or data.get("professional_rating"), 4))
+        stype = str(smeta.get("sprite_type") or "Crack")
+        atk = _parse_int(smeta.get("attack"), lvl)
+        slz = _parse_int(smeta.get("sleaze"), lvl + 3 if stype in ("Crack", "Courier") else lvl)
+        dp = _parse_int(smeta.get("data_processing"), lvl + 2)
+        fw = _parse_int(smeta.get("firewall"), lvl + 1)
+        m_cm = 8 + math.ceil(lvl / 2)
+        powers_raw = [*(smeta.get("powers") or []), *(data.get("critter_powers") or []), *(data.get("programs") or [])]
+        note_parts_s = [str(x) for x in (data.get("bio"), data.get("notes")) if x]
+        return {
+            "sheet_type": "sprite",
+            "stats_toggle": "0",
+            "sprite_type": stype,
+            "level": str(lvl),
+            "tasks": str(smeta.get("tasks", 1)),
+            "attack": str(atk),
+            "sleaze": str(slz),
+            "data_processing": str(dp),
+            "firewall": str(fw),
+            "resonance": str(lvl),
+            "matrix_attack_rating": str(atk + slz),
+            "matrix_defense_rating": str(dp + fw),
+            "matrix_defense_rating_modifier": "0",
+            "major_actions": "1",
+            "minor_actions": "5",
+            "hot_sim_initiative_base": str(_parse_int(smeta.get("hot_base"), dp + lvl)),
+            "hot_sim_initiative_dice": "4",
+            "matrix": str(m_cm),
+            "matrix_max": str(m_cm),
+            "matrix_hex": str(m_cm),
+            "powers_list": [{"name": str(p), "notes": ""} for p in powers_raw],
+            "notes": "\n".join(note_parts_s),
+        }
+
     # Initiative base & dice
-    init_str = str(data.get("initiative") or f"{eff_rea + eff_int} + 1D6")
+    vstats_early = _extract_vehicle_stats(data, eff_rea=eff_rea) if sheet_type == "vehicle" else {}
+    default_init = (
+        f"{_parse_int(vstats_early.get('pilot'), eff_rea) * 2} + 4D6"
+        if sheet_type == "vehicle"
+        else f"{eff_rea + eff_int} + 1D6"
+    )
+    raw_init_val = data.get("initiative")
+    init_str = str(raw_init_val if (raw_init_val and raw_init_val != "6 + 1D6") else (raw_init_val or default_init))
+    if sheet_type == "vehicle" and raw_init_val == "6 + 1D6":
+        init_str = default_init
     m_init = re.match(r"^\s*(\d+)\s*(?:\+|/)\s*(\d+)", init_str)
     init_base = int(m_init.group(1)) if m_init else (eff_rea + eff_int)
-    init_dice = int(m_init.group(2)) if m_init else 1
+    init_dice = int(m_init.group(2)) if m_init else (4 if sheet_type == "vehicle" else 1)
 
     # Actions: 'A1,I4' or 'A1, I3' -> major=1, minor=4 (vehicles/drones default to A1, I5 on Autopilot)
-    default_act = "A1,I5" if sheet_type == "vehicle" else "A1,I2"
+    default_act = "A1,I5" if sheet_type == "vehicle" else f"A1,I{1 + init_dice}"
     act_str = str(data.get("actions") or default_act)
     m_maj = re.search(r"A\s*(\d+)", act_str, re.IGNORECASE)
     m_min = re.search(r"I\s*(\d+)", act_str, re.IGNORECASE)
     major_actions = int(m_maj.group(1)) if m_maj else 1
-    minor_actions = int(m_min.group(1)) if m_min else (1 + init_dice)
+    minor_actions = 5 if sheet_type == "vehicle" else (int(m_min.group(1)) if m_min else (1 + init_dice))
 
     # Movement: '10/15/+1'
     move_speed, sprint_speed, sprint_mod = "10", "15", "1"
@@ -6932,28 +7193,65 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
 
     # Condition monitors & Edge (stun == 0 denotes single combined Grunt CM)
     cm = data.get("condition_monitor") or {}
-    phys_cm = _parse_int(cm.get("physical"), 8 + math.ceil(eff_body / 2))
-    stun_cm = 0 if cm.get("stun") == 0 else _parse_int(cm.get("stun"), 8 + math.ceil(eff_wil / 2))
+    default_phys = 8 + math.ceil(eff_body / 2)
+    default_stun = 8 + math.ceil(eff_wil / 2)
+    phys_cm = _parse_int(cm.get("physical"), default_phys)
+    stun_cm = 0 if (cm.get("stun") == 0 or sheet_type in ("vehicle", "spirit")) else _parse_int(cm.get("stun"), default_stun)
+    phys_mod = phys_cm - default_phys
+    stun_mod = (stun_cm - default_stun) if stun_cm > 0 else 0
+    show_stun = "show_stun" if (sheet_type == "grunt" and stun_cm > 0) else "0"
+
     edge_val = _parse_int(data.get("edge") if data.get("edge") is not None else attrs.get("edge"), 1)
     dr = _parse_int(data.get("defense_rating"), eff_body)
-    ess = data.get("essence")
+    ess = data.get("essence") if data.get("essence") is not None else attrs.get("essence")
     ess_str = f"{float(ess):.2f}" if ess is not None else "6.00"
 
-    # Flat Grunt text fields
-    qual_parts: List[str] = [str(q) for q in (data.get("qualities") or [])]
-    if data.get("critter_powers"):
-        qual_parts.append("Powers: " + ", ".join(str(p) for p in data["critter_powers"]))
-    if data.get("adept_powers"):
-        qual_parts.append("Adept Powers: " + ", ".join(str(p) for p in data["adept_powers"]))
+    # Separate native `<div class="npc">` sections cleanly (`quality`, `augmentations`, `gear`, `powers`, `weaknesses`, `initiate`, `metamagic`)
+    clean_quals: List[str] = []
+    extracted_metamagics: List[str] = [str(m) for m in (data.get("metamagics") or []) if str(m).strip()]
+    extracted_weaknesses: List[str] = [str(w) for w in (data.get("weaknesses") or []) if str(w).strip()]
+    initiate_val: Optional[int] = data.get("initiate_grade")
+    pain_tolerance = "0"
+
+    for raw_q in (data.get("qualities") or []):
+        qs = str(raw_q).strip()
+        if not qs:
+            continue
+        m_ig = re.match(r"^Initiat(?:e|ion)\s+(?:Grade|Level)\s*:?\s*(\d+)$", qs, re.IGNORECASE)
+        if m_ig:
+            if initiate_val is None:
+                initiate_val = int(m_ig.group(1))
+            continue
+        m_mm = re.match(r"^Metamagics?\s*:\s*(.+)$", qs, re.IGNORECASE)
+        if m_mm:
+            for part in m_mm.group(1).split(","):
+                if part.strip() and part.strip() not in extracted_metamagics:
+                    extracted_metamagics.append(part.strip())
+            continue
+        m_wk = re.match(r"^Weakness(?:es)?\s*:\s*(.+)$", qs, re.IGNORECASE)
+        if m_wk:
+            extracted_weaknesses.append(m_wk.group(1).strip())
+            continue
+        if "high pain tolerance" in qs.lower():
+            pain_tolerance = "+1"
+        elif "low pain tolerance" in qs.lower():
+            pain_tolerance = "-1"
+        clean_quals.append(qs)
+
+    powers_parts: List[str] = [
+        *(str(p).strip() for p in (data.get("critter_powers") or []) if str(p).strip()),
+        *(str(p).strip() for p in (data.get("adept_powers") or []) if str(p).strip()),
+    ]
+    aug_parts: List[str] = [str(a).strip() for a in (data.get("augmentations") or []) if str(a).strip()]
+    prog_parts: List[str] = [str(p).strip() for p in (data.get("programs") or []) if str(p).strip()]
+    mod_parts: List[str] = [str(m).strip() for m in (data.get("modifications") or []) if str(m).strip()]
 
     gear_parts: List[str] = []
     if data.get("armor"):
         gear_parts.append(str(data["armor"]))
     gear_parts.extend(str(g) for g in (data.get("gear") or []))
-    if data.get("augmentations"):
-        gear_parts.append("Augmentations: " + ", ".join(str(a) for a in data["augmentations"]))
-    if data.get("programs"):
-        gear_parts.append("Programs: " + ", ".join(str(p) for p in data["programs"]))
+    if sheet_type == "grunt" and prog_parts:
+        gear_parts.append("Programs: " + ", ".join(prog_parts))
 
     spells_str = ", ".join(str(s) for s in (data.get("spells") or []))
     note_parts: List[str] = []
@@ -6966,7 +7264,7 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
 
     magic_val = _parse_int(data.get("magic") if data.get("magic") is not None else attrs.get("magic"), 0)
     res_val = _parse_int(data.get("resonance") if data.get("resonance") is not None else attrs.get("resonance"), 0)
-    flag_special = "magic" if magic_val > 0 else ("resonance" if res_val > 0 else "mundane")
+    flag_special = "magic" if (magic_val > 0 or sheet_type == "spirit") else ("resonance" if res_val > 0 else "mundane")
 
     # Calculate armor rating from armor/gear so defense_rating_mod makes Roll20 compute exact DR
     armor_val = 0
@@ -6976,7 +7274,7 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
             armor_val += int(m_ar.group(1))
     for g in (data.get("gear") or []):
         gs = str(g)
-        if re.search(r"\(\+\d+", gs) and any(kw in gs.lower() for kw in ("armor", "vest", "jacket", "coat", "clothes", "helmet", "shield", "suit")):
+        if re.search(r"\(\+\d+", gs) and any(kw in gs.lower() for kw in ("armor", "vest", "jacket", "coat", "clothes", "helmet", "shield", "suit", "mil-spec")):
             m_ga = re.search(r"\+(\d+)", gs)
             if m_ga:
                 armor_val += int(m_ga.group(1))
@@ -6987,78 +7285,145 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
     astral_init_base: Optional[str] = None
     astral_init_dice: Optional[str] = None
     drain_attr_2: Optional[str] = None
+    magic_ar_val: Optional[int] = None
     if magic_val > 0 or sheet_type == "spirit":
-        if astral_mode.get("Initiative"):
-            m_ai = re.match(r"^\s*(\d+)\s*(?:\+|/)\s*(\d+)", str(astral_mode["Initiative"]))
+        raw_ai_str = astral_mode.get("Initiative") or astral_mode.get("initiative")
+        if raw_ai_str:
+            m_ai = re.match(r"^\s*(\d+)\s*(?:\+|/)\s*(\d+)", str(raw_ai_str))
             astral_init_base = m_ai.group(1) if m_ai else str(eff_int * 2)
             astral_init_dice = m_ai.group(2) if m_ai else "3"
         else:
             astral_init_base = str(eff_int * 2)
             astral_init_dice = "3"
-        # Detect Drain second attribute (CHA for Voodoo/Shaman/Wicca/Street Priest/Seducer, else LOG if LOG > CHA)
-        eff_log = _parse_int(aug.get("logic", attrs.get("logic")), 1)
-        eff_cha = _parse_int(aug.get("charisma", attrs.get("charisma")), 1)
         low_blob = f"{data.get('name','')} {data.get('bio','')} {data.get('notes','')}".lower()
-        if any(k in low_blob for k in ("voodoo", "priest", "shaman", "wicca", "seducer", "bayou", "loa", "cedar", "jolene", "trubble", "whiskey")):
+        if any(k in low_blob for k in ("voodoo", "priest", "shaman", "wicca", "seducer", "bayou", "loa", "cedar", "jolene", "trubble", "whiskey", "naga")):
             drain_attr_2 = "@{charisma}"
-        elif any(k in low_blob for k in ("hermetic", "corp", "htr", "security", "combat mage")):
+            magic_ar_val = magic_val + eff_cha
+        elif any(k in low_blob for k in ("hermetic", "corp", "htr", "security", "combat mage", "interrogator")):
             drain_attr_2 = "@{logic}"
+            magic_ar_val = magic_val + eff_log
         else:
             drain_attr_2 = "@{charisma}" if eff_cha >= eff_log else "@{logic}"
+            magic_ar_val = magic_val + (eff_cha if drain_attr_2 == "@{charisma}" else eff_log)
 
     pr_val = (
         _parse_int(data.get("connection"), _parse_int(data.get("professional_rating"), 1))
         if data.get("entity_kind") == "contact" and data.get("connection") is not None
         else _parse_int(data.get("professional_rating"), 1)
     )
+
+    # Hidden top-level skill ratings (`Shadowrun6thEdition.html` L9819) so `act_npcspell` (`@{sorcery}`)
+    # and `act_matrix_*` (`@{cracking}`, `@{electronics}`) resolve natively on Direct-Attribute sheets
+    r20_payload = build_npc_roll20_payload(data)
+    hidden_skills: Dict[str, str] = {
+        "astral": "-1", "athletics": "-1", "biotech": "-1", "closecombat": "-1",
+        "con": "-1", "conjuring": "-1", "cracking": "-1", "electronics": "-1",
+        "enchanting": "-1", "engineering": "-1", "exoticweapons": "-1", "firearms": "-1",
+        "influence": "-1", "outdoors": "-1", "patterncraft": "-1", "perception": "-1",
+        "piloting": "-1", "sorcery": "-1", "stealth": "-1", "tasking": "-1",
+    }
+    spell_spec_bonus = "0"
+    spell_exp_bonus = "0"
+    for sk_item in (r20_payload.get("skills") or []):
+        simp = re.sub(r"\s+", "", str(sk_item.get("name") or "").lower())
+        if simp:
+            hidden_skills[simp] = str(_parse_int(sk_item.get("rating"), 0))
+        if simp == "sorcery":
+            for sp_s in (sk_item.get("specializations") or []):
+                if "spellcasting" in str(sp_s.get("name") or "").lower():
+                    if sp_s.get("expertise"):
+                        spell_exp_bonus = "3"
+                    else:
+                        spell_spec_bonus = "2"
+
+    init_base_mod = (
+        init_base - (_parse_int(vstats_early.get("pilot"), eff_rea) * 2)
+        if sheet_type == "vehicle"
+        else init_base - (eff_rea + eff_int)
+    )
+    init_dice_mod = (init_dice - 4) if sheet_type == "vehicle" else max(0, init_dice - 1)
+
     overrides: Dict[str, Any] = {
         "sheet_type": sheet_type,
         "stats_toggle": "0",
         "pr": str(pr_val),
         "metatype": str(data.get("metatype") or "Human"),
         "flag_special": flag_special,
+        "pain_tolerance": pain_tolerance,
+        "show_stun": show_stun,
         "essence": ess_str,
         "aug_essence_cost": f"{max(0.0, 6.0 - float(ess_str)):.2f}",
         "defense_rating": str(dr),
         "defense_rating_mod": str(dr_mod),
         "initiative_base": str(init_base),
         "display_initiative_base": str(init_base),
+        "initiative_mod": str(init_base_mod),
         "initiative_dice": str(init_dice),
-        "initiative_dice_mod": str(max(0, init_dice - 1)),
+        "initiative_dice_mod": str(init_dice_mod),
         "major_actions": str(major_actions),
         "minor_actions": str(minor_actions),
         "move_speed": move_speed,
         "sprint_speed": sprint_speed,
         "sprint_modifier": sprint_mod,
         "physical": str(phys_cm),
+        "physical_max": str(phys_cm),
+        "physical_damage": "0",
+        "physical_modifier": str(phys_mod),
         "stun": str(stun_cm),
+        "stun_max": str(stun_cm),
+        "stun_damage": "0",
+        "stun_modifier": str(stun_mod),
+        "edge": str(edge_val),
         "edge_hex": str(edge_val),
-        "quality": ", ".join(qual_parts),
+        "quality": ", ".join(clean_quals),
+        "augmentations": ", ".join(aug_parts),
+        "powers": ", ".join(powers_parts),
+        "weaknesses": ", ".join(extracted_weaknesses),
         "gear": "; ".join(gear_parts),
         "spells": spells_str,
         "spells_list": _clean_spell_list(data.get("spells") or []),
         "notes": "\n".join(note_parts),
+        "hidden_skills": hidden_skills,
     }
+    if magic_val > 0 or sheet_type == "spirit":
+        overrides["magic"] = str(magic_val)
+        overrides["magic_base"] = str(magic_val)
+        overrides["display_magic"] = str(magic_val)
+        if magic_ar_val is not None:
+            overrides["magic_ar"] = str(magic_ar_val)
+    if initiate_val is not None and initiate_val > 0:
+        overrides["initiate"] = str(initiate_val)
+    if extracted_metamagics:
+        overrides["metamagic"] = ", ".join(extracted_metamagics)
+    if res_val > 0:
+        overrides["resonance"] = str(res_val)
+        overrides["resonance_base"] = str(res_val)
+        overrides["display_resonance"] = str(res_val)
+    if data.get("submersion_grade"):
+        overrides["submersion"] = str(data["submersion_grade"])
+    if data.get("echoes"):
+        overrides["echos"] = ", ".join(str(e) for e in data["echoes"])
+
     if astral_init_base is not None:
         overrides["astral_initiative_base"] = astral_init_base
         overrides["astral_initiative_dice"] = astral_init_dice or "3"
+        overrides["astral_initiative_mod"] = str(int(astral_init_base) - (eff_int + eff_log))
+        overrides["astral_initiative_dice_mod"] = str(int(astral_init_dice or "3") - 2)
     if drain_attr_2 is not None:
         overrides["spell_drain_attribute_1"] = "@{willpower}"
         overrides["spell_drain_attribute_2"] = drain_attr_2
         overrides["spell_drain_modifier"] = "0"
     if overrides.get("spells_list"):
-        skills_dict = data.get("skills") or {}
-        sorc_r = 0
-        for sk_k, sk_v in skills_dict.items():
-            if str(sk_k).strip().lower() in ("sorcery", "spellcasting"):
-                sorc_r = _parse_int(sk_v, 0)
-                break
-        mag_v = _parse_int(data.get("magic"), 1)
-        overrides["spell_pool"] = str(max(1, sorc_r + mag_v))
+        sorc_r = _parse_int(hidden_skills.get("sorcery"), 0)
+        if sorc_r < 0:
+            sorc_r = 0
+        mag_v = _parse_int(data.get("magic"), max(1, magic_val))
+        overrides["spell_pool"] = str(max(1, sorc_r + mag_v + int(spell_spec_bonus) + int(spell_exp_bonus)))
+        overrides["spellcasting_specialist"] = spell_spec_bonus
+        overrides["spellcasting_expert"] = spell_exp_bonus
         overrides["spells_details"] = [_resolve_spell_detail(sp) for sp in overrides["spells_list"]]
 
-    # Explicit base + modifier + display_attr for every core attribute so Grunt mode
-    # reliably renders "5 (7)" instead of losing *_modifier during Genesis import.
+    # Explicit base + modifier + display_attr for every core attribute
     for attr_key in ("body", "agility", "reaction", "strength", "willpower", "logic", "intuition", "charisma"):
         base_v = _parse_int(attrs.get(attr_key), 1)
         aug_v = _parse_int(aug.get(attr_key), base_v)
@@ -7070,59 +7435,81 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
 
     # Native Roll20 Vehicle / Drone sheet attributes (`sheet_type: "vehicle"`)
     if sheet_type == "vehicle":
-        vstats = (data.get("alternate_modes") or {}).get("VehicleStats") or {}
+        vstats = vstats_early
         pilot_v = _parse_int(vstats.get("pilot"), max(1, eff_rea))
         sensor_v = _parse_int(vstats.get("sensor"), pilot_v)
         armor_v = _parse_int(vstats.get("armor"), 4)
-        dev_r = _parse_int(vstats.get("device_rating"), pilot_v)
+        dev_r = _parse_int(vstats.get("device_rating"), sensor_v or pilot_v)
         matrix_cm = _parse_int(vstats.get("matrix_cm"), 8 + math.ceil(dev_r / 2))
-        overrides.update(
-            {
-                "flag_drone": "drone" if vstats.get("is_drone", "true") == "true" else "",
-                "handling": str(vstats.get("handling", "3")),
-                "handling_offroad": str(vstats.get("handling_offroad", "0")),
-                "acceleration": str(vstats.get("acceleration", "15")),
-                "interval": str(vstats.get("interval", "20")),
-                "speed": str(vstats.get("top_speed", "120")),
-                "speed_max": str(vstats.get("top_speed", "120")),
-                "seating": str(vstats.get("seating", "0")),
-                "armor": str(armor_v),
-                "pilot": str(pilot_v),
-                "sensor": str(sensor_v),
-                "device_rating": str(dev_r),
-                "clearsight": str(vstats.get("clearsight", "0")),
-                "electronicwarfare": str(vstats.get("electronicwarfare", "0")),
-                "evasion": str(vstats.get("evasion", "0")),
-                "maneuvering": str(vstats.get("maneuvering", "0")),
-                "stealth": str(vstats.get("stealth", "0")),
-                "targeting": str(vstats.get("targeting", "0")),
-                "powered_on_clearsight": "1" if _parse_int(vstats.get("clearsight"), 0) > 0 else "0",
-                "powered_on_evasion": "1" if _parse_int(vstats.get("evasion"), 0) > 0 else "0",
-                "powered_on_maneuvering": "1" if _parse_int(vstats.get("maneuvering"), 0) > 0 else "0",
-                "powered_on_stealth": "1" if _parse_int(vstats.get("stealth"), 0) > 0 else "0",
-                "powered_on_targeting_0": "1" if _parse_int(vstats.get("targeting"), 0) > 0 else "0",
-                "autopilot_weapon_pool": str(sensor_v + _parse_int(vstats.get("targeting"), 0)),
-                "soak": str(eff_body + armor_v),
-                "matrix": str(matrix_cm),
-                "matrix_hex": str(matrix_cm),
-                # Autopilot Matrix Device (DP & FW = Device Rating / Pilot)
-                "flag_matrix": "matrix",
-                "powered_on": "1",
-                "device_name": "Autopilot",
-                "matrix_device_rating": str(dev_r),
-                "attack": "0",
-                "sleaze": "0",
-                "data_processing": str(dev_r),
-                "firewall": str(dev_r),
-                "matrix_attack_rating": "0",
-                "matrix_defense_rating": str(dev_r * 2),
-                "matrix_defense_rating_mod": "0",
-                "hot_sim_initiative_base": str(pilot_v * 2),
-                "hot_sim_initiative_dice": "4",
-                "matrix_initiative_base": str(pilot_v * 2),
-                "matrix_initiative_dice": "4",
-            }
-        )
+        seating_s = str(vstats.get("seating", "0"))
+        is_drone_flag = "" if (seating_s not in ("0", "", "-") or vstats.get("is_drone") == "false") else ("drone" if vstats.get("is_drone", "true") == "true" else "")
+        tgt_specs_list: List[Tuple[str, int]] = vstats.get("_targeting_specs") or []
+        tgt_1 = _parse_int(vstats.get("targeting"), 0)
+        tgt_1_weap = tgt_specs_list[0][0] if len(tgt_specs_list) >= 1 else ""
+        if not tgt_1_weap and tgt_1 > 0:
+            first_rw = (r20_payload.get("longRangeWeapons") or [{}])[0] if (r20_payload.get("longRangeWeapons")) else {}
+            tgt_1_weap = str(first_rw.get("name") or "")
+
+        veh_updates: Dict[str, Any] = {
+            "flag_drone": is_drone_flag,
+            "handling": str(vstats.get("handling", "3")),
+            "handling_offroad": str(vstats.get("handling_offroad", "0")),
+            "acceleration": str(vstats.get("acceleration", "15")),
+            "interval": str(vstats.get("interval", "20")),
+            "speed": str(vstats.get("top_speed", "120")),
+            "speed_max": str(vstats.get("top_speed", "120")),
+            "seating": seating_s,
+            "armor": str(armor_v),
+            "pilot": str(pilot_v),
+            "sensor": str(sensor_v),
+            "device_rating": str(dev_r),
+            "clearsight": str(vstats.get("clearsight", "0")),
+            "electronicwarfare": str(vstats.get("electronicwarfare", "0")),
+            "evasion": str(vstats.get("evasion", "0")),
+            "maneuvering": str(vstats.get("maneuvering", "0")),
+            "stealth": str(vstats.get("stealth", "0")),
+            "targeting": str(tgt_1),
+            "targeting_weapon": tgt_1_weap,
+            "powered_on_clearsight": "1" if _parse_int(vstats.get("clearsight"), 0) > 0 else "0",
+            "powered_on_electronicwarfare": "1" if _parse_int(vstats.get("electronicwarfare"), 0) > 0 else "0",
+            "powered_on_evasion": "1" if _parse_int(vstats.get("evasion"), 0) > 0 else "0",
+            "powered_on_maneuvering": "1" if _parse_int(vstats.get("maneuvering"), 0) > 0 else "0",
+            "powered_on_stealth": "1" if _parse_int(vstats.get("stealth"), 0) > 0 else "0",
+            "powered_on_targeting_0": "1" if tgt_1 > 0 else "0",
+            "powered_on_targeting_1": "1" if tgt_1 > 0 else "0",
+            "autopilot_weapon_pool": str(sensor_v + tgt_1),
+            "soak": str(eff_body + armor_v),
+            "programs": ", ".join(prog_parts),
+            "modifications": ", ".join(mod_parts),
+            "matrix": str(matrix_cm),
+            "matrix_max": str(matrix_cm),
+            "matrix_hex": str(matrix_cm),
+            "flag_matrix": "matrix",
+            "powered_on": "1",
+            "device_name": "Autopilot",
+            "matrix_device_rating": str(dev_r),
+            "attack": "0",
+            "sleaze": "0",
+            "data_processing": str(dev_r),
+            "firewall": str(dev_r),
+            "matrix_attack_rating": "0",
+            "matrix_defense_rating": str(dev_r * 2),
+            "matrix_defense_rating_modifier": "0",
+            "matrix_defense_rating_mod": "0",
+            "hot_sim_initiative_base": str(pilot_v * 2),
+            "hot_sim_initiative_dice": "4",
+            "matrix_initiative_base": str(pilot_v * 2),
+            "matrix_initiative_dice": "4",
+        }
+        if len(tgt_specs_list) >= 2:
+            veh_updates["targeting2"] = str(tgt_specs_list[1][1])
+            veh_updates["targeting2_weapon"] = tgt_specs_list[1][0]
+            veh_updates["powered_on_targeting_2"] = "1"
+        if len(tgt_specs_list) >= 3:
+            veh_updates["targeting3"] = str(tgt_specs_list[2][1])
+            veh_updates["targeting3_weapon"] = tgt_specs_list[2][0]
+            veh_updates["powered_on_targeting_3"] = "1"
+        overrides.update(veh_updates)
 
     # Native Roll20 Spirit sheet attributes (`sheet_type: "spirit"`)
     if sheet_type == "spirit":
@@ -7131,37 +7518,36 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
         m_ai = re.match(r"^\s*(\d+)\s*(?:\+|/)\s*(\d+)", str(astral.get("Initiative", "8 + 3D6")))
         a_base = m_ai.group(1) if m_ai else "8"
         a_dice = m_ai.group(2) if m_ai else "3"
+        force_v = _parse_int(smeta.get("force"), magic_val or 4)
         overrides.update(
             {
                 "spirit_type": str(smeta.get("spirit_type", "Air")),
-                "force": str(smeta.get("force", data.get("magic") or 4)),
+                "spirit_reset_toggle": "0",
+                "force": str(force_v),
+                "magic": str(force_v),
                 "tasks": "3",
                 "tasks_base": "3",
                 "display_tasks": "3",
                 "flag_special": "magic",
                 "astral_initiative_base": a_base,
                 "astral_initiative_dice": a_dice,
-                "weaknesses": str(smeta.get("weaknesses", "")),
+                "weaknesses": str(smeta.get("weaknesses") or ", ".join(extracted_weaknesses)),
+                "powers_list": [{"name": p, "notes": ""} for p in powers_parts],
             }
         )
 
     # Exact weapon pools map (for post-worker pinning so Roll20 never double-adds agility_modifier)
-    r20_payload = build_npc_roll20_payload(data)
     weapon_pools: Dict[str, str] = {}
     if sheet_type == "vehicle":
-        vstats = (data.get("alternate_modes") or {}).get("VehicleStats") or {}
+        vstats = vstats_early
         sensor_v = _parse_int(vstats.get("sensor"), _parse_int(vstats.get("pilot"), 2))
         default_tgt = _parse_int(vstats.get("targeting"), 0)
-        prog_blob = " ; ".join(str(p) for p in (data.get("programs") or []))
-        # Extract weapon-specific targeting autosofts: e.g. "targeting (Stoner-Ares M202) 5"
-        tgt_specs = [
-            (m.group(1).strip().lower(), int(m.group(2)))
-            for m in re.finditer(r"targeting\s*\(([^)]+)\)\s*(\d+)", prog_blob, re.IGNORECASE)
-        ]
+        tgt_specs = [(n.lower(), r) for n, r in (vstats.get("_targeting_specs") or [])]
         for w in [*(r20_payload.get("longRangeWeapons") or []), *(r20_payload.get("closeCombatWeapons") or [])]:
             wn = str(w.get("name") or "").strip().lower()
             if not wn:
                 continue
+            explicit_p = _parse_int(w.get("pool"), 0)
             if tgt_specs:
                 norm_w = re.sub(r"[^a-z0-9]", "", wn)
                 matched_r = next(
@@ -7173,8 +7559,12 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
                     0,
                 )
                 weapon_pools[wn] = str(sensor_v + matched_r)
-            else:
+            elif default_tgt > 0:
                 weapon_pools[wn] = str(sensor_v + default_tgt)
+            elif explicit_p > 0:
+                weapon_pools[wn] = str(explicit_p)
+            else:
+                weapon_pools[wn] = str(sensor_v)
     else:
         for w in [*(r20_payload.get("longRangeWeapons") or []), *(r20_payload.get("closeCombatWeapons") or [])]:
             wn = str(w.get("name") or "").strip().lower()
@@ -7210,7 +7600,6 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
                 fw = _parse_int(ai_s.get("firewall"), eff_body)
                 m_dr_dev = max(1, _parse_int(ai_s.get("rating"), max(atk, slz, dp, fw)))
             else:
-                # Cyberdeck A/S: e.g. "Spinrad Falcon cyberdeck (Rating 2, A/S 5/4, Slots 4)"
                 m_as = re.search(
                     r"([^;,]+?(?:cyberdeck|deck)[^;,]*?)\([^)]*?(?:(?:Rating|DR)\s*(\d+))?[^)]*?A/S\s*(\d+)(?:\((\d+)\))?\s*/\s*(\d+)(?:\((\d+)\))?",
                     gear_aug_blob,
@@ -7228,8 +7617,6 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
                         atk = int(m_as2.group(2) or m_as2.group(1))
                         slz = int(m_as2.group(4) or m_as2.group(3))
 
-                # RCC / Cyberjack D/F: support augmented forms like "D/F 6(7)/5" or "D/F 5(6)/4(5)"
-                # Always take the final (augmented) value and prefer highest D+F so Cyberjack/RCC beats backup commlink
                 all_df = [
                     (int(m.group(2) or m.group(1)), int(m.group(4) or m.group(3)))
                     for m in re.finditer(r"D/F\s*(\d+)(?:\((\d+)\))?\s*/\s*(\d+)(?:\((\d+)\))?", gear_aug_blob, re.IGNORECASE)
@@ -7247,17 +7634,14 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
                     if m_df_name.group(2) and m_dr_dev <= 2:
                         m_dr_dev = int(m_df_name.group(2))
 
-                # Technomancer Living Persona (when Resonance > 0 and no cyberdeck/RCC)
-                res_v = _parse_int(data.get("resonance"), 0)
-                if res_v > 0 and atk == 0 and slz == 0:
+                if res_val > 0 and atk == 0 and slz == 0:
                     dev_name = "Living Persona"
-                    m_dr_dev = res_v
-                    atk = _parse_int(aug.get("charisma", attrs.get("charisma")), 1)
-                    slz = _parse_int(aug.get("intuition", attrs.get("intuition")), 1)
-                    dp = _parse_int(aug.get("logic", attrs.get("logic")), 1)
-                    fw = _parse_int(aug.get("willpower", attrs.get("willpower")), 1)
+                    m_dr_dev = res_val
+                    atk = eff_cha
+                    slz = eff_int
+                    dp = eff_log
+                    fw = eff_wil
 
-            # Hot VR / Matrix derived stats
             m_ar = atk + slz
             m_hot_dr = _parse_int(hot_mode.get("DR"), dp + fw) if hot_mode.get("DR") else (dp + fw)
             m_hot_dr_mod = m_hot_dr - (dp + fw)
@@ -7280,12 +7664,14 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
                     "firewall": str(fw),
                     "matrix_attack_rating": str(m_ar),
                     "matrix_defense_rating": str(m_hot_dr),
+                    "matrix_defense_rating_modifier": str(m_hot_dr_mod),
                     "matrix_defense_rating_mod": str(m_hot_dr_mod),
                     "hot_sim_initiative_base": str(m_init_b),
                     "hot_sim_initiative_dice": str(m_init_d),
                     "matrix_initiative_base": str(m_init_b),
                     "matrix_initiative_dice": str(m_init_d),
                     "matrix": str(m_cm),
+                    "matrix_max": str(m_cm),
                     "matrix_hex": str(m_cm),
                 }
             )
@@ -7294,9 +7680,188 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
     alt_table = {
         k: v
         for k, v in (data.get("alternate_modes") or {}).items()
-        if k not in ("VehicleStats", "SpiritMeta") and isinstance(v, dict)
+        if k not in ("VehicleStats", "SpiritMeta", "HostStats", "SpriteMeta") and isinstance(v, dict)
     }
     if alt_table:
         overrides["alternate_modes_table"] = alt_table
 
     return overrides
+
+
+_UDL_VISION_PRESETS: Dict[str, Dict[str, Any]] = {
+    "normal": {
+        "has_bright_light_vision": True,
+        "has_night_vision": False,
+        "night_vision_distance": 0,
+        "night_vision_tint": "transparent",
+    },
+    "lowlight": {
+        "has_bright_light_vision": True,
+        "has_night_vision": True,
+        "night_vision_distance": 60,
+        "night_vision_tint": "#1a2b4c",
+    },
+    "thermo": {
+        "has_bright_light_vision": True,
+        "has_night_vision": True,
+        "night_vision_distance": 90,
+        "night_vision_tint": "#4c1a1a",
+    },
+    "astral": {
+        "has_bright_light_vision": True,
+        "has_night_vision": True,
+        "night_vision_distance": 120,
+        "night_vision_tint": "#2e1a4c",
+    },
+}
+
+
+def build_npc_token_spec(npc: Any, overrides: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """
+    Build a first-class Roll20 VTT Token Specification (`roll20_token_spec`) for an `NPCStatBlock`:
+    - `is_unique` & `link_bars`: Unique Named NPCs / Contacts / Hero Vehicles link token bars directly
+      to character attributes (`bar1_link`..`bar3_link`), whereas multi-instance Mooks / Patrol Drones /
+      Critter Swarms keep `represents` linked for Token Action macros while leaving HP bars UNLINKED so
+      damaging Guard 1 never drains Guard 2..N.
+    - `footprint_meters`: Metric `[width_m, height_m]` footprint auto-derived from metatype/vehicle class
+      for dynamic scaling against each Roll20 page's `scale_number` (`1m` interiors vs `2m` compounds).
+    - `bars`: Archetype-specific `bar1`, `bar2`, `bar3` attribute names, initial values, maxes, and link flags.
+    - `vision_mode` & `udl`: Automatic Roll20 Updated Dynamic Lighting vision derived from SR6 qualities,
+      metatype, cybereyes/goggles, and critter powers (`normal`, `lowlight`, `thermo`, `astral`).
+    """
+    data = npc.model_dump() if hasattr(npc, "model_dump") else dict(npc)
+    ov = overrides if overrides is not None else build_npc_grunt_overrides(data)
+    sheet_type = str(ov.get("sheet_type") or "grunt")
+    kind = str(data.get("entity_kind") or "adversary").lower()
+    name = str(data.get("name") or "NPC")
+    low_name = name.lower()
+    metatype_low = str(data.get("metatype") or "human").lower()
+
+    # 1. Unique vs. Multi-Instance Mook policy
+    explicit_unique = data.get("is_unique")
+    if explicit_unique is not None:
+        is_unique = bool(explicit_unique)
+    elif kind == "contact" or sheet_type == "host":
+        is_unique = True
+    elif kind in ("critter", "spirit", "sprite", "drone"):
+        is_unique = False
+    elif sheet_type == "vehicle":
+        is_unique = bool(
+            data.get("source_type") in ("mission", "cast_of_shadows")
+            and ov.get("flag_drone") != "drone"
+        )
+    else:
+        # Named Cast-of-Shadows individuals (e.g. "Mokara Jones [PR 6]", "Dixie El-Aminar", "Doctor Lu Tiang")
+        # vs generic squad templates ("Wuxing Security Guard [PR 4]", "Recon Operative [PR 4]", "AA Corp Sec")
+        mook_keywords = (
+            "guard", "operative", "trooper", "sec ", "security", "soldier", "ganger",
+            "thug", "patrol", "mage [pr", "shaman [pr", "decker [pr", "rigger [pr",
+            "adept [pr", "bystander", "civilian", "mercenary", "cultist", "goon",
+            "grunt", "enforcer", "pirate", "smuggler", "scout", "sniper", "heavy [pr",
+        )
+        is_generic_mook = any(k in low_name for k in mook_keywords) or data.get("source_type") == "bestiary"
+        is_unique = not is_generic_mook
+
+    link_bars = is_unique
+
+    # 2. Metric Footprint `[width_m, height_m]`
+    fp = data.get("footprint_meters")
+    if fp and len(fp) == 2:
+        w_m, h_m = float(fp[0]), float(fp[1])
+    elif sheet_type == "vehicle":
+        if ov.get("flag_drone") == "drone":
+            if any(k in low_name for k in ("micro", "mini", "fly-spy", "kanmushi", "optic-x2", "quadrotor", "pelican")):
+                w_m, h_m = 0.6, 0.6
+            elif any(k in low_name for k in ("large", "steel lynx", "roto-drone", "hk 68", "matilda", "dalmatian", "paladin")):
+                w_m, h_m = 1.5, 1.5
+            else:
+                w_m, h_m = 1.0, 1.0
+        elif any(k in low_name for k in ("bike", "dodge scoot", "harley", "suzuki", "atv", "artemis")):
+            w_m, h_m = 1.0, 2.0
+        elif any(k in low_name for k in ("tank", "saladin", "apc", "lav", "banshee", "devil rat", "bulldog")):
+            w_m, h_m = 3.2, 5.2
+        elif any(k in low_name for k in ("helicopter", "rotorcraft", "vtol", "flyer", "osprey", "submarine", "patrol boat", "yacht")):
+            w_m, h_m = 4.0, 8.0
+        else:
+            w_m, h_m = 2.4, 4.8
+    elif any(k in metatype_low for k in ("troll", "minotaur", "fomorian", "giant", "centaur", "naga", "sasquatch", "dragon")):
+        w_m, h_m = 1.5, 1.5
+    elif kind == "critter" and any(k in low_name for k in ("barghest", "hellhound", "gator", "alligator", "bear", "wendigo", "swarm", "jugger")):
+        w_m, h_m = 1.4, 1.4
+    else:
+        w_m, h_m = 1.0, 1.0
+
+    # 3. Vision Mode & UDL settings
+    explicit_vision = str(data.get("token_vision") or "").lower().strip()
+    senses_blob = " ; ".join(
+        [
+            metatype_low,
+            *(str(q) for q in (data.get("qualities") or [])),
+            *(str(a) for a in (data.get("augmentations") or [])),
+            *(str(g) for g in (data.get("gear") or [])),
+            *(str(p) for p in (data.get("critter_powers") or [])),
+        ]
+    ).lower()
+    if explicit_vision in _UDL_VISION_PRESETS:
+        vision_mode = explicit_vision
+    elif sheet_type == "spirit" or "dual natured" in senses_blob or "dual-natured" in senses_blob or "astral form" in senses_blob:
+        vision_mode = "astral"
+    elif "thermographic" in senses_blob or any(m in metatype_low for m in ("dwarf", "troll", "koborokuru", "fomorian", "minotaur")):
+        vision_mode = "thermo"
+    elif "low-light" in senses_blob or "low light" in senses_blob or any(m in metatype_low for m in ("elf", "ork", "nocturna", "oni", "naga")):
+        vision_mode = "lowlight"
+    else:
+        vision_mode = "normal"
+
+    # 4. Archetype-specific Token Bars (`bar1`, `bar2`, `bar3`)
+    if sheet_type == "vehicle":
+        bars = {
+            "bar1": {"attr": "physical", "value": str(ov.get("physical", "10")), "max": str(ov.get("physical", "10")), "link": link_bars},
+            "bar2": {"attr": "matrix", "value": str(ov.get("matrix", "10")), "max": str(ov.get("matrix", "10")), "link": link_bars},
+            "bar3": {"attr": "speed", "value": "0", "max": str(ov.get("speed_max") or ov.get("speed") or "120"), "link": link_bars},
+        }
+    elif sheet_type == "host":
+        bars = {
+            "bar1": {"attr": "matrix", "value": str(ov.get("matrix", "10")), "max": str(ov.get("matrix", "10")), "link": True},
+            "bar2": {"attr": "host_rating", "value": str(ov.get("host_rating", "4")), "max": str(ov.get("host_rating", "4")), "link": True},
+            "bar3": {"attr": "", "value": "", "max": "", "link": False},
+        }
+    elif sheet_type == "sprite":
+        bars = {
+            "bar1": {"attr": "matrix", "value": str(ov.get("matrix", "10")), "max": str(ov.get("matrix", "10")), "link": link_bars},
+            "bar2": {"attr": "tasks", "value": str(ov.get("tasks", "1")), "max": str(ov.get("tasks", "1")), "link": link_bars},
+            "bar3": {"attr": "", "value": "", "max": "", "link": False},
+        }
+    else:
+        has_stun = str(ov.get("show_stun") or "0") == "show_stun" and _parse_int(ov.get("stun"), 0) > 0
+        has_matrix = ov.get("flag_matrix") == "matrix" and _parse_int(ov.get("matrix"), 0) > 0
+        bar2_spec = (
+            {"attr": "stun", "value": str(ov.get("stun", "10")), "max": str(ov.get("stun", "10")), "link": link_bars}
+            if has_stun
+            else (
+                {"attr": "matrix", "value": str(ov.get("matrix", "10")), "max": str(ov.get("matrix", "10")), "link": link_bars}
+                if has_matrix
+                else {"attr": "", "value": "", "max": "", "link": False}
+            )
+        )
+        bars = {
+            "bar1": {"attr": "physical", "value": str(ov.get("physical", "10")), "max": str(ov.get("physical", "10")), "link": link_bars},
+            "bar2": bar2_spec,
+            "bar3": {"attr": "edge_hex", "value": str(ov.get("edge_hex", "1")), "max": "7", "link": link_bars},
+        }
+
+    return {
+        "short_name": re.sub(r"\s*\[PR\s*\d+\]\s*(?:-\s*[A-Za-z ]+)?$", "", name).strip() or name,
+        "sheet_type": sheet_type,
+        "is_unique": is_unique,
+        "link_bars": link_bars,
+        "footprint_meters": [round(w_m, 2), round(h_m, 2)],
+        "vision_mode": vision_mode,
+        "udl": dict(_UDL_VISION_PRESETS[vision_mode]),
+        "bars": bars,
+        "showname": True,
+        "showplayers_name": bool(kind == "contact"),
+        "showplayers_bar1": False,
+        "showplayers_bar2": False,
+        "showplayers_bar3": False,
+    }

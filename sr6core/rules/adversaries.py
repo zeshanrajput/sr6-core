@@ -17,6 +17,7 @@ from sr6core.publishing.roll20_json import (
     build_npc_grunt_overrides,
     build_npc_roll20_abilities,
     build_npc_roll20_payload,
+    build_npc_token_spec,
 )
 
 
@@ -311,6 +312,7 @@ def export_subset_to_roll20(
             if npc.mission_code
             else ["Bestiary", npc.category or npc.location or "General"]
         )
+        overrides = build_npc_grunt_overrides(npc)
         bundle.append(
             {
                 "id": npc.id,
@@ -322,7 +324,8 @@ def export_subset_to_roll20(
                 "tags": npc.tags,
                 "roll20_payload": build_npc_roll20_payload(npc),
                 "roll20_abilities": build_npc_roll20_abilities(npc),
-                "roll20_grunt_overrides": build_npc_grunt_overrides(npc),
+                "roll20_grunt_overrides": overrides,
+                "roll20_token_spec": build_npc_token_spec(npc, overrides=overrides),
             }
         )
 
@@ -350,6 +353,7 @@ def export_subset_to_roll20(
                     notes=c.get("gm_notes"),
                     source_ref=c.get("source"),
                 )
+            c_overrides = build_npc_grunt_overrides(npc)
             bundle.append(
                 {
                     "id": c["id"],
@@ -361,7 +365,8 @@ def export_subset_to_roll20(
                     "tags": c["tags_list"],
                     "roll20_payload": build_npc_roll20_payload(npc),
                     "roll20_abilities": build_npc_roll20_abilities(npc),
-                    "roll20_grunt_overrides": build_npc_grunt_overrides(npc),
+                    "roll20_grunt_overrides": c_overrides,
+                    "roll20_token_spec": build_npc_token_spec(npc, overrides=c_overrides),
                 }
             )
 

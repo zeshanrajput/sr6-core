@@ -313,3 +313,129 @@ def test_roll20_overrides_ci_bounds_catches_concatenation_and_mismatches():
     assert "defense_rating" in fields
     assert "initiative_dice_mod" in fields
     assert "weapon_pools.stun baton" in fields
+
+
+def test_upstream_npc_contract_sections_hosts_vehicles_and_token_specs():
+    from sr6core.publishing.roll20_json import (
+        build_npc_grunt_overrides,
+        build_npc_roll20_abilities,
+        build_npc_token_spec,
+    )
+
+    # 1. Named Awakened NPC with Initiate Grade, Metamagics, Dual Natured, and shorthand kwargs
+    dixie = NPCStatBlock(
+        name="Dixie El-Aminar",
+        entity_kind="grunt",
+        source_type="mission",
+        metatype="Naga",
+        professional_rating=5,
+        attributes=AttributeBlock(body=4, agility=6, reaction=4, strength=3, willpower=5, logic=4, intuition=6, charisma=7, edge=3, magic=9),
+        defense_rating=12,
+        initiative_base=10,
+        initiative_dice=2,
+        astral_initiative_base=15,
+        astral_initiative_dice=4,
+        cm_physical=12,
+        cm_stun=9,
+        skills={"Astral": 6, "Sorcery": 7, "Perception": 4},
+        qualities=["Dual Natured", "Built Tough", "Initiate Grade 4", "Metamagic: Masking", "Metamagic: Shielding"],
+        spells=["Manabolt", "Heal"],
+    )
+    ov_dixie = build_npc_grunt_overrides(dixie)
+    assert ov_dixie["sheet_type"] == "grunt"
+    assert ov_dixie["magic"] == "9"
+    assert ov_dixie["edge"] == "3"
+    assert ov_dixie["initiate"] == "4"
+    assert ov_dixie["metamagic"] == "Masking, Shielding"
+    assert "Initiate Grade" not in ov_dixie["quality"]
+    assert ov_dixie["show_stun"] == "show_stun"
+    assert ov_dixie["physical"] == "12" and ov_dixie["physical_modifier"] == "2"
+    assert ov_dixie["hidden_skills"]["sorcery"] == "7"
+    assert ov_dixie["spell_pool"] == "16"
+
+    tok_dixie = build_npc_token_spec(dixie, ov_dixie)
+    assert tok_dixie["is_unique"] is True
+    assert tok_dixie["link_bars"] is True
+    assert tok_dixie["vision_mode"] == "astral"
+    assert tok_dixie["footprint_meters"] == [1.5, 1.5]
+    assert tok_dixie["bars"]["bar2"]["attr"] == "stun"
+
+    # 2. Generic Mook with augmentations & single-CM critter with Weakness
+    mook = NPCStatBlock(
+        name="Wuxing Security Guard [PR 4]",
+        entity_kind="grunt",
+        source_type="mission",
+        metatype="Human",
+        professional_rating=4,
+        attributes=AttributeBlock(body=3, agility=9, reaction=8, strength=3, willpower=5, logic=4, intuition=5, charisma=6, edge=2, essence=2.13),
+        defense_rating=16,
+        cm_physical=14,
+        cm_stun=0,
+        skills={"Firearms": 6},
+        augmentations=["Cybereyes (R3, low-light, smartlink)", "Wired reflexes 2"],
+        weapons=[{"name": "Wuxing Ba-Nuel 5-5", "skill": "Firearms", "dv": "3P", "modes": "SS/SA", "ar": "7/10/7/—/—", "pool": 15}],
+    )
+    ov_mook = build_npc_grunt_overrides(mook)
+    assert "Cybereyes" in ov_mook["augmentations"]
+    assert "Cybereyes" not in ov_mook["gear"]
+    assert ov_mook["show_stun"] == "0"
+    assert ov_mook["weapon_pools"]["wuxing ba-nuel 5-5"] == "15"
+    tok_mook = build_npc_token_spec(mook, ov_mook)
+    assert tok_mook["is_unique"] is False
+    assert tok_mook["link_bars"] is False  # Critical: mooks do NOT share 1 linked HP bar!
+    assert tok_mook["vision_mode"] == "lowlight"
+    assert tok_mook["bars"]["bar2"]["attr"] == ""
+
+    # 3. Vehicle / Drone shorthand & upstream `powered_on_targeting_1` + `initiative_dice_mod = dice - 4`
+    drone = NPCStatBlock(
+        name="HK 68 Combat-Recon Drone",
+        entity_kind="drone",
+        source_type="mission",
+        attributes={"body": 6, "armor": 8, "handling": "4", "acceleration": 25, "speed_interval": 25, "top_speed": 200, "pilot": 4, "sensor": 5},
+        defense_rating=9,
+        initiative_base=8,
+        initiative_dice=4,
+        cm_physical=11,
+        cm_matrix=11,
+        gear=["Clearsight 3", "Evasion 6", "Targeting 6", "Camera (low-light, thermographic)"],
+        weapons=[{"name": "2x S-G Hard Rain MGs", "skill": "Engineering", "dv": "3P", "modes": "SA/BF/FA", "ar": "5/14/15/10/6", "pool": 11}],
+    )
+    ov_drone = build_npc_grunt_overrides(drone)
+    assert ov_drone["sheet_type"] == "vehicle"
+    assert ov_drone["flag_drone"] == "drone"
+    assert ov_drone["powered_on_targeting_1"] == "1"
+    assert ov_drone["initiative_dice_mod"] == "0"
+    assert ov_drone["matrix_defense_rating_modifier"] == "0"
+    assert audit_roll20_overrides(drone.name, ov_drone) == []
+    ab_drone = build_npc_roll20_abilities(drone)
+    assert any(a["name"] == "Maneuver" for a in ab_drone)
+    tok_drone = build_npc_token_spec(drone, ov_drone)
+    assert tok_drone["link_bars"] is False
+    assert tok_drone["vision_mode"] == "thermo"
+    assert tok_drone["bars"]["bar3"]["attr"] == "speed"
+
+    # 4. Native Matrix Host (`sheet_type: "host"` + `repeating_IC`)
+    host = NPCStatBlock(
+        name="Base Mainframe Host [R6]",
+        entity_kind="host",
+        source_type="mission",
+        host_stats={
+            "host_rating": 6,
+            "attack": 6,
+            "sleaze": 7,
+            "data_processing": 8,
+            "firewall": 9,
+            "ic": ["Patrol IC", "Probe IC", "Killer IC", "Black IC"],
+            "slaved_devices": "Perimeter turrets, maglocks, camera grid",
+            "sculpting": "Brutalist sandstone fortress",
+        },
+    )
+    ov_host = build_npc_grunt_overrides(host)
+    assert ov_host["sheet_type"] == "host"
+    assert ov_host["host_rating"] == "6"
+    assert len(ov_host["ic_list"]) == 4
+    assert ov_host["ic_list"][0]["powered_on_IC"] == "1"
+    assert ov_host["ic_list"][3]["defense"] == "Willpower + Firewall"
+    assert audit_roll20_overrides(host.name, ov_host) == []
+    ab_host = build_npc_roll20_abilities(host)
+    assert any(a["name"].startswith("IC: Black") for a in ab_host)
