@@ -97,8 +97,8 @@ def _split_shared_gear(
             dart_pistol_qty = 1
             continue
 
-        if "très chic" in low or "tres chic" in low or "caliban" in low:
-            # Routed to Armor tab or Matrix Devices tab
+        if "très chic" in low or "tres chic" in low or "caliban" in low or "stun grenade" in low or "fichetti" in low or "instrument of death" in low:
+            # Routed to Armor, Weapons, or Matrix Devices tab
             continue
 
         is_split = any(sk in low for sk in split_low)
@@ -121,12 +121,19 @@ def _build_dart_pistol_weapon(
     pilot_origins_bonus: int,
     enlightened_sensor: int,
     label_owner: str,
+    ammo_label: str = "Narcoject",
+    mount_label: str = "Forearm Right-Arm Standard Weapon Mount (under sleeve)",
 ) -> Dict[str, Any]:
     pool = targeting_rating + sensor_rating + pilot_origins_bonus + 1  # +1 Internal Smartgun
     enl_pool = targeting_rating + enlightened_sensor + pilot_origins_bonus + 1
     po_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
+    toxin_txt = (
+        "Street-Cooked Narcoject (Power 15S)."
+        if "narcoject" in ammo_label.lower()
+        else "Street-Cooked Blight (Power 9S vs Drain Resistance)."
+    )
     return {
-        "name": "Parashield DART Pistol",
+        "name": f"Parashield DART Pistol ({ammo_label})",
         "skill": "firearms",
         "damage": "1P*",
         "attackRating": "13/14/12/-/-",
@@ -136,16 +143,83 @@ def _build_dart_pistol_weapon(
         "wifi": ["Internal Smartgun (+1d6)"],
         "accessories": [
             "Internal Smartgun",
-            "Right-Arm Standard Weapon Mount",
+            mount_label,
             f"Targeting [Parashield DART Pistol] (R{targeting_rating})",
         ],
         "description": (
-            f"Mounted in {label_owner}'s Man-at-Arms factory Right-Arm Standard Weapon Mount. "
+            f"Mounted in {label_owner}'s {mount_label}. "
             f"Override Targeting Pool: {pool}d6 ({enl_pool}d6 w/ Enlighten Automaton Sensor {enlightened_sensor}) = "
             f"Targeting (R{targeting_rating}) + Sensor ({sensor_rating}){po_txt} + Smartgun (+1). "
-            f"Loads Street-Cooked Narcoject (Power 15S) or Blight (Power 9S vs Drain Resistance)."
+            f"Loaded w/ {toxin_txt}"
         ),
     }
+
+
+def _build_ranged_arsenal(
+    parent_gear: List[Any],
+    *,
+    has_dart: bool,
+    targeting_r: int,
+    eff_sen: int,
+    pilot_origins_bonus: int,
+    enl_sen: int,
+    owner_name: str,
+) -> List[Dict[str, Any]]:
+    ranged: List[Dict[str, Any]] = []
+    if has_dart:
+        ranged.append(
+            _build_dart_pistol_weapon(
+                targeting_r,
+                eff_sen,
+                pilot_origins_bonus=pilot_origins_bonus,
+                enlightened_sensor=enl_sen,
+                label_owner=owner_name,
+                ammo_label="Narcoject",
+                mount_label="Forearm Right-Arm Standard Weapon Mount (under sleeve)",
+            )
+        )
+        ranged.append(
+            _build_dart_pistol_weapon(
+                targeting_r,
+                eff_sen,
+                pilot_origins_bonus=pilot_origins_bonus,
+                enlightened_sensor=enl_sen,
+                label_owner=owner_name,
+                ammo_label="Blight",
+                mount_label="Forearm Left-Arm Small Weapon Mount (under sleeve)",
+            )
+        )
+    if any(isinstance(g, dict) and "fichetti" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
+        ranged.append(
+            {
+                "name": "Fichetti Security 600",
+                "skill": "firearms",
+                "damage": "2P",
+                "attackRating": "12/11/8/-/-",
+                "modes": "SA",
+                "ammunition": "30(c) Capsule Rounds (DMSO Blight)",
+                "page": "CRB p.253 / SRM 2081-20",
+                "wifi": ["Smartgun (+1d6)"],
+                "accessories": ["Smartgun System", "30x Capsule Rounds (DMSO Blight)"],
+                "description": f"Carried by {owner_name} (SRM 2081-20 HTR salvage). Loaded w/ 30x DMSO Blight capsule rounds.",
+            }
+        )
+    if any(isinstance(g, dict) and "stun grenade" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
+        ranged.append(
+            {
+                "name": "Stun Grenade (x2)",
+                "skill": "athletics",
+                "damage": "10S",
+                "attackRating": "8/6/4/-/-",
+                "modes": "SS",
+                "ammunition": "2x",
+                "page": "CRB p.262",
+                "wifi": [],
+                "accessories": [],
+                "description": f"Blast 2m/10m; 2 Stun Grenades carried by {owner_name}.",
+            }
+        )
+    return ranged
 
 
 def _build_melee_weapons(
@@ -174,7 +248,7 @@ def _build_melee_weapons(
         {
             "name": "Drone Ramming (Man-at-Arms)",
             "skill": "close_combat",
-            "damage": "5P (+1/Speed Int)",
+            "damage": "5P*",
             "attackRating": f"{ram_ar}/-/-/-/-",
             "page": "CRB p.201",
             "wifi": [],
@@ -334,14 +408,14 @@ def build_split_character_dossiers(
         instrument_weapon_name="Retro Keytar" if has_iod else "",
     )
     primary["weapons"] = {
-        "ranged": (
-            [
-                _build_dart_pistol_weapon(
-                    targeting_r, p_eff_sen, pilot_origins_bonus=1, enlightened_sensor=p_enl_sen, label_owner=primary_name
-                )
-            ]
-            if p_dart
-            else []
+        "ranged": _build_ranged_arsenal(
+            parent_data.get("gear") or [],
+            has_dart=bool(p_dart),
+            targeting_r=targeting_r,
+            eff_sen=p_eff_sen,
+            pilot_origins_bonus=1,
+            enl_sen=p_enl_sen,
+            owner_name=primary_name,
         ),
         "close_combat": p_melee,
     }
@@ -468,13 +542,15 @@ def build_split_character_dossiers(
                 v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
     v_eff_sen = v_hw_sen + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
     v_enl_sen = (v_hw_sen * 2) + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
-    v_ranged = []
-    if v_dart:
-        v_ranged.append(
-            _build_dart_pistol_weapon(
-                targeting_r, v_eff_sen, pilot_origins_bonus=v_po_b, enlightened_sensor=v_enl_sen, label_owner=virtual_name
-            )
-        )
+    v_ranged = _build_ranged_arsenal(
+        parent_data.get("gear") or [],
+        has_dart=bool(v_dart),
+        targeting_r=targeting_r,
+        eff_sen=v_eff_sen,
+        pilot_origins_bonus=v_po_b,
+        enl_sen=v_enl_sen,
+        owner_name=virtual_name,
+    )
     v_melee = _build_melee_weapons(
         virtual_name,
         level,

@@ -2256,11 +2256,11 @@ def build_roll20_payload(
                     {
                         "id": sk_id,
                         "name": ask["name"],
-                        "rating": sk_rat,
+                        "rating": max(1, sk_rat - 2) if sk_scope else sk_rat,
                         "attribute": ask["attribute"],
                         "specializations": spec_list,
-                        "influencedBy": [f"Network Autosoft R{sk_rat} ({ask['source']})"],
-                        "description": f"Network Autosoft ({ask['source']})" + (f" — Scope: {sk_scope}" if sk_scope else ""),
+                        "influencedBy": [],
+                        "description": f"Network Autosoft R{sk_rat} ({ask['source']})" + (f" — {sk_scope} (+2)" if sk_scope else ""),
                     }
                 )
         for kask in _routed.knowledge_autosofts:
@@ -2883,14 +2883,18 @@ def build_roll20_payload(
                     "enhanced sensors",
                     {
                         "name": "Enhanced Sensors Array",
-                        "level": maa_prof["hardware_sensor"],
+                        "level": max(
+                            [maa_prof["hardware_sensor"]]
+                            + [int(m.group(1)) for m in [re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)] if m]
+                        ),
                         "quality": "STANDARD",
                         "essence": 0.0,
-                        "page": "Double Clutch p.142 / DA p.178",
+                        "page": "Double Clutch p.142",
                         "description": (
-                            f"Base Sensor 2 upgraded to Hardware Sensor {maa_prof['hardware_sensor']} (7 Electronics slots; "
-                            f"{maa_prof['augmented_sensor']} Passive w/ Sensor Upgrade & Home Device, "
-                            f"{maa_prof['enlightened_sensor']} w/ Enlighten Automaton). Also houses Tactile Sensors (RP only)."
+                            f"Base Sensor 2 upgraded to Hardware Sensor "
+                            f"{max([maa_prof['hardware_sensor']] + [int(m.group(1)) for m in [re.search(r'enhanced sensors\\s*\\((?:rating|r)?\\s*(\\d+)\\)', maa_mods_blob, re.IGNORECASE)] if m])} "
+                            f"(Passive {maa_prof['augmented_sensor']} w/ Sensor Upgrade, "
+                            f"{maa_prof['enlightened_sensor']} w/ Enlighten Automaton)."
                         ),
                         "accessories": [
                             {"name": "Camera w/ Image Link"},
@@ -2898,28 +2902,31 @@ def build_roll20_payload(
                             {"name": "Ultrasound"},
                             {"name": "Low-Light Vision"},
                             {"name": "Flare Compensation"},
-                            {"name": "Olfactory Sensor"},
-                            {"name": "Oral Chemical Analyzer"},
-                            {"name": "Tactile Sensors (RP Only)"},
                         ],
                     },
                 ),
                 (
                     "weapon mount",
                     {
-                        "name": "Weapon Mount (Small) x2 & Ocular Pop-Out Concealment",
+                        "name": "Weapon Mount (Small) x2 & Ocular Pop-Out Concealment" if ("crimson wasp" in maa_mods_blob or "pop-out" in maa_mods_blob or "ocular" in maa_mods_blob) else "Weapon Mount (Small)",
                         "level": "",
                         "quality": "STANDARD",
                         "essence": 0.0,
-                        "page": "Double Clutch p.124, 143-144",
+                        "page": "Double Clutch p.124, 142-144" if ("crimson wasp" in maa_mods_blob or "pop-out" in maa_mods_blob or "ocular" in maa_mods_blob) else "Double Clutch p.142",
                         "description": (
                             "1 Standard Hardpoint split into 2 Small Hardpoints (DC p.124) with ocular Pop-Out Concealment "
                             "(0.5 Chassis slots each, DC p.143-144) mounting 2x Crimson Wasp eye lasers."
+                            if ("crimson wasp" in maa_mods_blob or "pop-out" in maa_mods_blob or "ocular" in maa_mods_blob)
+                            else "Forearm-mounted Small Weapon Mount under sleeve for second Parashield DART Pistol (Blight)."
                         ),
-                        "accessories": [
-                            {"name": "Pop-Out Concealment (Small) x2"},
-                            {"name": "Crimson Wasp x2 (Eye Mounts)"},
-                        ],
+                        "accessories": (
+                            [
+                                {"name": "Pop-Out Concealment (Small) x2"},
+                                {"name": "Crimson Wasp x2 (Eye Mounts)"},
+                            ]
+                            if ("crimson wasp" in maa_mods_blob or "pop-out" in maa_mods_blob or "ocular" in maa_mods_blob)
+                            else []
+                        ),
                     },
                 ),
                 (
@@ -3640,7 +3647,7 @@ def build_roll20_payload(
         wskill = _normalize_weapon_skill(mw.get("skill"), wcat, is_melee=True)
         wdmg = str(mw.get("damage") or mw.get("dv") or (db_row or {}).get("damage") or "2P").strip()
         war = _normalize_attack_rating(
-            mw.get("attack_rating") or mw.get("ar") or (db_row or {}).get("attack_rating"),
+            mw.get("attack_rating") or mw.get("attackRating") or mw.get("ar") or (db_row or {}).get("attack_rating"),
             is_melee=True,
         )
         page_str = _format_page(
