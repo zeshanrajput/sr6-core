@@ -109,18 +109,27 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ---
 
-### Post-SRM 2081-20 Mission Rewards, Salvage & PAN Upgrades
+### Post-SRM 2081-20 RCC & Commlinks (Fairlight Caliban PANs)
 
-* **2× Fairlight Caliban Commlink (Rating 6):** *(SRM 2081-20 Mission Reward — `0¥` cost; 1 per twin; base `D/F 3/2` swapped to `2/3` + Fairlight `+1 FW` = **`D/F 2/4`**, `3` Program Slots [`Personal Assistant (R6)`, `P-ICE Spines`, `MeFeed`], `Sim Module [Hot-Sim]`, `AshE-branded trodes`; upgraded w/ `Securelink 3` [`+3 FW` vs. Hack $\rightarrow$ Effective `FW 7`, `1,500¥` each] + `Armorlink 6` [`+6d6` Matrix Damage Resistance for commlink & all slaved PAN devices, `1,500¥` each]; `16d6` unattended PAN defense [`22d6` w/ L6 Defender Sprite `Shield`], `10d6` PAN Matrix Soak; primary PANs until `Living Network`)*
-* **2× Fichetti Security 600:** *(SRM 2081-20 HTR Salvage — `0¥` cost; carried, 1 per twin; `Firearms, DV 2P, SA, AR 12/11/8/—/—, w/ Smartgun, 30× Capsule Rounds [DMSO Blight]`)*
+* **2× Fairlight Caliban Commlink (Rating 6):** *(SRM 2081-20 Mission Reward — `0¥` cost; 1 per twin; base `D/F 3/2` swapped to `2/3` + Fairlight `+1 FW` = **`D/F 2/4`**, `3` Program Slots [`Personal Assistant (R6)`, `P-ICE Spines`, `MeFeed`], `Sim Module [Hot-Sim]`, `AshE-branded trodes`; upgraded w/ `Securelink 3` [`+3 FW` vs. Hack $\rightarrow$ Effective `FW 7`, `1,500¥` each] + `Armorlink 6` [`+6d6` PAN Matrix Damage Resistance, `1,500¥` each]; primary PANs until `Living Network`)*
 
 ---
 
-### Post-CMP 2083-13 Hardware, Software & Ally Sprite
+### Post-SRM 2081-20 & CMP 2083-13 Gear & Weapons
 
-* **1× Personal Assistant (R6)** (`600¥`) + **1× P-ICE Spines** (`500¥`) + **1× MeFeed** (`0¥`) *(for Aisling's Fairlight Caliban)*
+* **2× Fichetti Security 600:** *(SRM 2081-20 HTR Salvage — `0¥` cost; carried, 1 per twin; `Firearms, DV 2P, SA, AR 12/11/8/—/—, w/ Smartgun, 30× Capsule Rounds [DMSO Blight]`)*
 * **2× Parashield DART Pistol** (`1,200¥`) + **2× Internal Smartgun System** (`1,000¥`) *(second DART pistol per twin — 1 loaded w/ Narcoject, 1 loaded w/ Blight)*
 * **2× Instrument of Death (`Electric Stratocaster` & `Retro Keytar` — Professional w/ Internal Synth Link + Stun Baton)** *(No Future, pp. 155–156; CRB, pp. 109, 249 — `1,000¥` each + `600¥` IoD integration surcharge w/ SRM 2081-20 HTR-salvaged Stun Batons = `3,200¥` total; Close Combat, `5S(e)`, AR `8/-/-/-/-` [`6 - 1 IoD + 3 STR`], `-4` Concealability, `10` charges w/ wireless recharge, net `0` `Con [Performance]` mod or `+1` w/ wild die)*
+
+---
+
+### Post-CMP 2083-13 Twin Chassis Modifications (DIY 50%)
+
 * **2× Small Weapon Mount** *(Double Clutch, p. 142 — `750¥` DIY/hull, `1,500¥` total; mounts each twin's Blight DART pistol)*
 * **2× Enhanced Sensors (Rating 3)** *(Double Clutch, p. 142 — `2,500¥` DIY/hull [`2 -> 3` incremental], `5,000¥` total; `1` Electronics slot each, hardware Sensor `3` [`4` w/ Sensor Upgrade, `7` w/ Enlighten Automaton], `3`-capacity Sensor Array)*
+
+---
+
+### Post-CMP 2083-13 Bonded Ally Sprite
+
 * **Aisling (Level 3 Music Ally Sprite):** *(Hack & Slash, pp. 73, 77–78; SRMG v2.4, pp. 64–65 — `18 Karma` [`2×` Base `9K`]: `ASDF 3/3/7/3`, `INIT 10 + 5D6`, `RES 4`, Skills: `Electronics 3`, `Con [Performance] 3`, Powers: `Captivate Audience`, `Harmonize`, `Override`, `Phantom`, Echo: `Overclocking`)*

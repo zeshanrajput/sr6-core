@@ -97,8 +97,8 @@ def _split_shared_gear(
             dart_pistol_qty = 1
             continue
 
-        if "très chic" in low or "tres chic" in low:
-            # Routed to Armor tab (0 Armor, +2 Social Rating)
+        if "très chic" in low or "tres chic" in low or "caliban" in low:
+            # Routed to Armor tab or Matrix Devices tab
             continue
 
         is_split = any(sk in low for sk in split_low)
@@ -251,11 +251,55 @@ def build_split_character_dossiers(
     ]
     for pd in primary["drones"]:
         pd["name"] = "Shiawase Man-At-Arms"
+    def _normalize_caliban(md: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "name": "Fairlight Caliban",
+            "device_type": "Commlink",
+            "rating": 6,
+            "device_rating": 6,
+            "data_processing": 2,
+            "firewall": 4,
+            "concurrent_programs": 3,
+            "qty": 1,
+            "accessories": [
+                "Securelink (R3)",
+                "Armorlink (R6)",
+                "Sim Module (Hot-Sim)",
+                "AshE-Branded Trodes",
+            ],
+            "programs": [
+                "Personal Assistant (R6)",
+                "P-ICE Spines",
+                "MeFeed",
+            ],
+        }
+
+    caliban_devs = [
+        _normalize_caliban(md)
+        for md in (parent_data.get("matrix_devices") or [])
+        if isinstance(md, dict) and "caliban" in str(md.get("name") or "").lower()
+    ]
+    if not caliban_devs and any(
+        isinstance(g, dict) and "caliban" in str(g.get("name") or "").lower()
+        for g in (parent_data.get("gear") or [])
+    ):
+        caliban_devs = [_normalize_caliban({})]
     if virtual_carries_rcc:
         primary["matrix_devices"] = [
-            md for md in (primary.get("matrix_devices") or [])
+            _normalize_caliban(md) if "caliban" in str(md.get("name") or "").lower() else md
+            for md in (primary.get("matrix_devices") or [])
             if isinstance(md, dict) and str(md.get("device_type") or "").upper() != "RCC" and "rcc" not in str(md.get("name") or "").lower()
         ]
+        if caliban_devs and not any("caliban" in str(md.get("name") or "").lower() for md in primary["matrix_devices"]):
+            primary["matrix_devices"].extend(copy.deepcopy(caliban_devs))
+    elif caliban_devs:
+        primary["matrix_devices"] = [
+            _normalize_caliban(md) if "caliban" in str(md.get("name") or "").lower() else md
+            for md in (primary.get("matrix_devices") or [])
+            if isinstance(md, dict)
+        ]
+        if not any("caliban" in str(md.get("name") or "").lower() for md in primary["matrix_devices"]):
+            primary["matrix_devices"].extend(copy.deepcopy(caliban_devs))
     p_gear, p_dart = _split_shared_gear(
         parent_data.get("gear") or [],
         split_gear_names,
@@ -440,7 +484,7 @@ def build_split_character_dossiers(
         instrument_weapon_name="Electric Stratocaster" if has_iod else "",
     )
 
-    rcc_devices = []
+    rcc_devices = list(caliban_devs)
     if virtual_carries_rcc:
         for md in parent_data.get("matrix_devices") or []:
             if isinstance(md, dict) and (str(md.get("device_type") or "").upper() == "RCC" or "rcc" in str(md.get("name") or "").lower()):
