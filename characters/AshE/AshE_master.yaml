@@ -369,6 +369,11 @@ drones:
     pp. 64–65 — 8 Karma total [2× Base 4K]: ASDF 1/1/5/1, INIT 6 + 4D6, RES 2, Skills:
     Electronics 1, Con [Performance] 1, Powers: Captivate Audience, Harmonize, Override,
     Echo: Overclocking)'
+  - Small Weapon Mount (Double Clutch, p. 142 — 750¥ DIY/hull, 1,500¥ total; mounts
+    each twin's Blight DART pistol)
+  - Enhanced Sensors (Rating 3) (Double Clutch, p. 142 — 2,500¥ DIY/hull [2 -> 35,000¥
+    total; 1 Electronics slot each, hardware Sensor 3 [4 w/ Sensor Upgrade, 7 w/ Enlighten
+    Automaton], 3-capacity Sensor Array)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -401,6 +406,11 @@ drones:
     pp. 64–65 — 8 Karma total [2× Base 4K]: ASDF 1/1/5/1, INIT 6 + 4D6, RES 2, Skills:
     Electronics 1, Con [Performance] 1, Powers: Captivate Audience, Harmonize, Override,
     Echo: Overclocking)'
+  - Small Weapon Mount (Double Clutch, p. 142 — 750¥ DIY/hull, 1,500¥ total; mounts
+    each twin's Blight DART pistol)
+  - Enhanced Sensors (Rating 3) (Double Clutch, p. 142 — 2,500¥ DIY/hull [2 -> 35,000¥
+    total; 1 Electronics slot each, hardware Sensor 3 [4 w/ Sensor Upgrade, 7 w/ Enlighten
+    Automaton], 3-capacity Sensor Array)
 weapons: []
 armors: []
 matrix_devices:
@@ -413,27 +423,6 @@ matrix_devices:
   - Personal Assistant (R6)
   data_processing: 3
   firewall: 2
-- name: 1× Personal Assistant   + 1× P-ICE Spines  + 1× MeFeed
-  rating: 6
-  qty: 1
-  accessories: []
-- name: 2× Parashield DART Pistol  + 2× Internal Smartgun System
-  rating: 1
-  qty: 1
-  accessories: []
-- name: 2× Instrument of Death  , AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
-    10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
-  rating: 8
-  qty: 1
-  accessories: []
-- name: 2× Small Weapon Mount
-  rating: 1
-  qty: 1
-  accessories: []
-- name: Aisling
-  rating: 1
-  qty: 1
-  accessories: []
 programs:
 - Baby Monitor
 - Emulator
@@ -475,6 +464,16 @@ gear:
 - name: Parashield DART Pistol
   qty: 2
 - name: 2× Très Chic + 2× Très Chic Accessories
+  qty: 1
+- name: 2× Fairlight Caliban Commlink (Rating 6)
+  qty: 1
+  rating: 6
+- name: '2× Fichetti Security 600:'
+  qty: 1
+- name: 2× Parashield DART Pistol + 2× Internal Smartgun System
+  qty: 1
+- name: 2× Instrument of Death, AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
+    10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
   qty: 1
 - name: Clearsight (R9)
   qty: 1
