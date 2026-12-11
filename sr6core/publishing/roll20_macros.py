@@ -372,6 +372,11 @@ def build_split_sheet_macros(
                 if m_sen:
                     hw_sen = max(hw_sen, int(m_sen.group(1)))
             break
+    for g in list(char_data.get("gear") or []) + list(payload.get("items") or []):
+        if isinstance(g, dict):
+            m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(g.get("name", "")), re.IGNORECASE)
+            if m_sen:
+                hw_sen = max(hw_sen, int(m_sen.group(1)))
     eff_sen = hw_sen + su_b
     enl_sen = (hw_sen * 2) + su_b
     po_note = " + Pilot Origins (+1, -1 Thresh)" if po_b else ""
@@ -400,11 +405,18 @@ def build_split_sheet_macros(
         power_names = {str(p.get("name", "")).strip().lower() for p in (char_data.get("sprite_powers") or []) if isinstance(p, dict)}
         pwr_tag = "Active (Permanent)" if is_ally else "Swap: 1 Task"
 
+        sprite_crack = skills.get("cracking", 0)
+        crack_pool = (sprite_crack + res) if sprite_crack > 0 else max(1, res - 1)
+        crack_desc = (
+            f"{sprite_label} Cracking ({sprite_crack}) + Resonance ({res}) = {crack_pool}d6."
+            if sprite_crack > 0
+            else f"Defaulting: Resonance ({res}) - 1 = {crack_pool}d6 (add Cracking for 2K to unlock full pool)."
+        )
         macros.extend(
             [
                 Roll20Macro("Electronics-Actions", f"{elec_sk + res}d6", "Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{elec_sk + res}", f"{sprite_label} Electronics ({elec_sk}) + Resonance ({res}) = {elec_sk + res}d6."),
                 Roll20Macro("Matrix-Search", f"{elec_sk + res + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + res + pa_b}", f"Electronics ({elec_sk}) + Resonance ({res}) + Personal Assistant R6 (+{pa_b}) = {elec_sk + res + pa_b}d6."),
-                Roll20Macro("Cracking-Actions", f"{crack_sk + res}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{crack_sk + res}", f"{sprite_label} Cracking ({crack_sk}) + Resonance ({res}) = {crack_sk + res}d6."),
+                Roll20Macro("Cracking-Actions", f"{crack_pool}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{crack_pool}", crack_desc),
             ]
         )
         if "captivate audience" in power_names:
@@ -422,7 +434,22 @@ def build_split_sheet_macros(
 
         macros.extend(
             [
-                Roll20Macro("Matrix-Defense", f"{mat_def}d6 Standard | {fw}d6 Soak | DR {dp + fw}", "Matrix Defense", f"?{{Mode?|Standard Matrix Defense ({mat_def}d6 -> {mat_def // 4} BH),{mat_def}|Matrix Soak ({fw}d6),{fw}}}", f"Firewall ({fw}) + Resonance ({res}) = {mat_def}d6; Matrix DR {dp + fw} (DP {dp} + FW {fw})."),
+                Roll20Macro(
+                    "Matrix-Defense",
+                    f"{mat_def}d6 Sprite | 16d6/22d6 PAN | 10d6 PAN Soak | DR {dp + fw}",
+                    "Matrix Defense",
+                    (
+                        f"?{{Target & Defense Mode?|"
+                        f"Sprite Persona: Standard Defense ({mat_def}d6 -> {mat_def // 4} BH),{mat_def}|"
+                        f"Sprite Persona: Standard + L6 Defender Shield ({mat_def + 6}d6 -> {(mat_def + 6) // 4} BH),{mat_def + 6}|"
+                        f"Sprite Persona: Matrix Soak — FW {fw} ({fw}d6),{fw}|"
+                        f"Caliban PAN / Drone vs Hack — DR 6 + FW 7 + PA 3 (16d6 -> 4 BH),16|"
+                        f"Caliban PAN / Drone vs Hack + L6 Defender Shield (22d6 -> 5 BH),22|"
+                        f"Caliban PAN / Drone: Matrix Soak — FW 4 + Armorlink 6 (10d6 -> 2 BH),10|"
+                        f"Defender Sprite Shield Intercept Soak — FW 9 (9d6 -> 2 BH),9}}"
+                    ),
+                    f"Sprite Persona: FW {fw} + RES {res} = {mat_def}d6 (DR {dp + fw}). Caliban PAN (D2/F4 + Securelink 3 = FW 7 vs Hack): DR 6 + FW 7 + PA 3 = 16d6 (22d6 w/ L6 Defender Sprite Shield); PAN Soak = FW 4 + Armorlink 6 = 10d6 (or Defender Sprite FW 9).",
+                ),
                 Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Willpower ({wil}) + Run Silent, Run Deep virtual Sleaze (9) = {run_silent}d6."),
                 Roll20Macro("Engineering-Drones", f"{9 + lvl}d6 Ind. Mech. R9 | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{9 + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R9) = {9 + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),
                 Roll20Macro("Con-Performance", f"{con_sk + lvl}d6", "Con [Performance]", f"{con_sk + lvl}", f"Charisma ({lvl}) + Con [Performance] (R{con_sk}) = {con_sk + lvl}d6.", gm_whisper=False),
@@ -466,9 +493,25 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Search", f"{search_p}d6 w/ Personal Assistant R6", "Matrix Search (w/ Personal Assistant R6)", f"{search_p}", f"(Legal), Extended 10 min, CRB p.183. Adds +{pa_b} from Personal Assistant R6.", tip=f"Pool {search_p}d6: Electronics ({elec_sk}) + RES ({res}) + Focus (+{res_focus_r}) + PA (+{pa_b}).", opp="Obscurity Threshold"),
             Roll20Macro("Cracking-ElecWar", f"{crack_p}d6", "Cracking-ElecWar: ?{EW Action?|Snoop|Jam Signals|Hide|Check Overwatch Score}", f"{crack_p}", "(CRB p.180-184). Snoop (Major, intercept comms) | Jam Signals (Major, area noise) | Hide (Minor, evasive concealment) | Check Overwatch Score (Minor, Legal).", tip=f"Pool {crack_p}d6: Cracking ({crack_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Snoop: [Willpower + Firewall](~selected|matrixresist_w_f) | Hide: [Intuition + DP](~selected|matrixresist_int_dp)"),
             Roll20Macro("Cracking-Hacking", f"{crack_p}d6", "Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}", f"{crack_p}", "(Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first!", tip=f"Pool {crack_p}d6: Cracking ({crack_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Backdoor/Probe/Brute: [Willpower + Firewall](~selected|matrixresist_w_f) | Spoof: [DP + Firewall](~selected|matrixresist_dp_f)"),
-            Roll20Macro("Compile-Register-Sprite", f"{task_p}d6 — Level 6 Modular Sprite Default", "Tasking: ?{Tasking Action?|Compile Level 6 Modular Sprite|Register Sprite}", f"{task_p}", "Level ?{Level?|6} Modular Sprite (Override / Phantom / Harmonize / Death Mark / Diagnostics).", tip=f"Pool {task_p}d6: Tasking ({task_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Sprite Resistance (Level / Level x2)"),
+            Roll20Macro("Compile-Register-Sprite", f"{task_p}d6 — Level 6 Defender / Modular Sprite", "Tasking: ?{Tasking Action?|Compile Level 6 Defender Sprite|Compile Level 6 Modular Sprite|Register Sprite}", f"{task_p}", "Level ?{Level?|6} Defender Sprite (Shield +6d6, Stability) or Modular Sprite (Override / Phantom / Harmonize / Death Mark / Diagnostics).", tip=f"Pool {task_p}d6: Tasking ({task_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Sprite Resistance (Level / Level x2)"),
             Roll20Macro("Fade-Resistance", f"{fade_p}d6 = WIL {wil} + LOG {log}", f"Resist Fade (Sourcerors WIL + LOG = {fade_p}d6)", f"{fade_p}", "Fade Resistance ignores Wound penalties; Resonance Focus does not apply. Sourceror reduces all Complex Form Fade Values by 2 (min 1).", tip=f"Pool {fade_p}d6: Willpower ({wil}) + Logic ({log}).", include_wounds=False),
-            Roll20Macro("Matrix-Defense", f"{std_mdef}d6 Standard | {full_mdef}d6 Full Defense | {mat_soak}d6 Soak", "Matrix Defense Umbrella", f"?{{Defense Mode?|Full Matrix Defense w/ PA R6 + Directional Shield DP {dp_act} ({full_mdef}d6 -> {full_mdef // 4} BH),{full_mdef}|Standard Matrix Defense ({std_mdef}d6 -> {std_mdef // 4} BH),{std_mdef}|Matrix Soak: Firewall + Rigger Armor ({mat_soak}d6 -> {mat_soak // 4} BH),{mat_soak}}}", f"Matrix DR {dp_act + fw_act} ({dp_act + fw_act + 2} w/ Armor). Standard ({std_mdef}d6 -> {std_mdef // 4} BH): FW {fw_act} + RES {eff_res}. Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): +{pa_b} PA R6 + Directional Shield DP {dp_act} ({full_mdef}d6 -> {full_mdef // 4} BH). Matrix Soak: Firewall {fw_act} + Rigger Armor (+2 in hot sim, CRB p.198) = {mat_soak}d6."),
+            Roll20Macro(
+                "Matrix-Defense",
+                f"{std_mdef}d6/{full_mdef}d6 Persona | 16d6/22d6 PAN | {mat_soak}d6/10d6 Soak",
+                "Matrix Defense Umbrella",
+                (
+                    f"?{{Target & Defense Mode?|"
+                    f"Persona: Full Defense w/ PA + Dir. Shield ({full_mdef}d6 -> {full_mdef // 4} BH),{full_mdef}|"
+                    f"Persona: Standard Defense ({std_mdef}d6 -> {std_mdef // 4} BH),{std_mdef}|"
+                    f"Persona: Standard + L6 Defender Shield ({std_mdef + 6}d6 -> {(std_mdef + 6) // 4} BH),{std_mdef + 6}|"
+                    f"Persona: Matrix Soak — FW 9 + Rigger Armor 2 ({mat_soak}d6 -> {mat_soak // 4} BH),{mat_soak}|"
+                    f"Caliban PAN / Drone vs Hack — DR 6 + FW 7 + PA 3 (16d6 -> 4 BH),16|"
+                    f"Caliban PAN / Drone vs Hack + L6 Defender Shield (22d6 -> 5 BH),22|"
+                    f"Caliban PAN / Drone: Matrix Soak — FW 4 + Armorlink 6 (10d6 -> 2 BH),10|"
+                    f"Defender Sprite Shield Intercept Soak — FW 9 (9d6 -> 2 BH),9}}"
+                ),
+                f"Persona Matrix DR {dp_act + fw_act} ({dp_act + fw_act + 2} w/ Armor): Standard {std_mdef}d6 (FW {fw_act} + RES {eff_res}), Full {full_mdef}d6 (ONLY vs Cybercombat/Resonance Spike, SRMG p.32), Soak {mat_soak}d6. Caliban PAN (D2/F4 + Securelink 3 = FW 7 vs Hack): 16d6 (22d6 w/ L6 Defender Sprite Shield); PAN Soak 10d6 (FW 4 + Armorlink 6) or Defender Sprite FW 9.",
+            ),
             Roll20Macro("Run-Silent-Run-Deep", f"{run_silent_std}d6 Standard | {run_silent_pa}d6 w/ PA R6", "Running Silent vs. Matrix Perception", f"?{{Running Silent Mode?|Running Silent Standard ({run_silent_std}d6 -> {run_silent_std // 4} BH),{run_silent_std}|Running Silent + PA R6 ({run_silent_pa}d6 -> {run_silent_pa // 4} BH),{run_silent_pa}}}", f"Running Silent vs. Matrix Perception (CRB p.182; Double Clutch p.146). Natural Hacker RES ({eff_res}) + Run Silent, Run Deep / Data Processing (9) [+{pa_b} Personal Assistant R6]."),
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", f"Hack & Slash p.83. CHA ({cha}) - 1 (unskilled) + Online Fame R{online_fame_r} (+{online_fame_r}) = {social_matrix_p}d6 while in the Matrix. Note: Invoking Online Fame during a run adds +1 personal Heat at run's end.", opp="NPC Willpower + Charisma"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones — DIY Repairs & Mods)", f"{eng_soft_p}", f"Uses Real Logic ({log}) instead of Natural Hacker. Soft Engineering [Industrial Mechanic] (R{eng_sk}) + LOG ({log}) = {eng_soft_p}d6. Supports Gear Acquisition Syndrome (R3 — Drones) & 50% DIY Double Clutch mods.", gm_whisper=False),

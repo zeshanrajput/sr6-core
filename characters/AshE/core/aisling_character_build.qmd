@@ -36,6 +36,7 @@ split_rules:
     - "Stun Grenade"
     - "Parashield DART Pistol"
     - "Très Chic"
+    - "Instrument of Death"
   roll20_exclude_programs:
     - "Overclock"
   shared_positive_qualities:
@@ -154,7 +155,7 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 
 * **Network Autosoft Routing:** As an `Override` pilot on the network, Aisling has access to all network autosofts:
   * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)` (plus `Pilot Origins +1` / `-1` Threshold).
-  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 4 + Pilot Origins 1 + Smartgun 1 = 15d6`, `18d6` Enlightened), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `7`, `13d6` `-1` Thresh).
+  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 4 + Pilot Origins 1 + Smartgun 1 = 15d6`, `18d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `8/-/-/-/-` [`6 - 1 IoD + 3 STR`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `7`, `13d6` `-1` Thresh).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`3 + 9 = 12d6`), `Con [Performance] (R9)` (`3 + 9 = 12d6`), `Close Combat (R9)`.
   * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`.
   * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`12d6`** (`Sleaze 3 + Run Silent, Run Deep 9`).

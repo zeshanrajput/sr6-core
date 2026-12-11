@@ -95,6 +95,22 @@ Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)
 * **Hot-Sim VR Initiative (`14 + 5D6`):** `(DP 9 + INT 5) + 4D6 + Overclocking (+1D6)` = **`14 + 5D6`** (`2` Major Actions/turn).
 * **PAN & Hardware Bridge:** For active PAN hardware, commlinks, and loaded cyberprograms, see [core/character_purchases.qmd](../core/character_purchases.qmd).
 
+#### Fairlight Caliban PAN Defense Architecture (`D/F` Swap, Commlink Upgrades & Defender Sprite){#caliban-pan-defense}
+
+Until **Submersion Grade 5 (*Living Network*)**, each twin's `Shiawase Man-at-Arms` chassis and carried gear are slaved to their own **Fairlight Caliban (Rating 6)** commlink PAN:
+
+* **Attribute Swap + Fairlight Brand (`D/F 2/4`):** Swapping the base `3/2` array (*CRB*, p. 176) to `2/3` and applying Fairlight's `+1` Firewall brand bonus yields **`D 2 / F 4`**.
+* **Securelink (Rating 3 — *Hack & Slash*, p. 44):** Adds **`+3` Firewall** when resisting **Hack** actions, raising Effective Firewall to **`7`** (`4 + 3`).
+* **Armorlink (Rating 6 — *Hack & Slash*, p. 43):** Adds **`+6` bonus dice** to **Matrix Damage Resistance (Soak)** tests for the commlink **and all devices connected to its PAN** (including the slaved `Man-at-Arms` hulls), giving **`10d6`** (`FW 4 + Armorlink 6`) PAN Matrix Soak.
+* **Personal Assistant (Rating 6):** Adds **`+3` bonus dice** to Matrix defense tests.
+* **Level 6 Defender Sprite (`Shield` — *Hack & Slash*, pp. 72, 74):** Spending 1 Task activates `Shield` on up to **`6` icons/devices**, adding **`+6` bonus dice** to all Matrix defense tests (and opposed tests vs. Complex Forms/Sprite Powers) and redirecting any Matrix damage suffered onto the Defender Sprite (`FW 9`, `13`-box CM) with **zero Sprite Rep penalty**.
+
+| Target / Scenario | Formula | Pool | Notes |
+| :--- | :--- | :---: | :--- |
+| **Unattended PAN / Slaved `Man-at-Arms` vs. Hack** | `DR 6 + FW 7 (4 + Securelink 3) + PA 3` | **`16d6`** | **`22d6`** with L6 Defender Sprite `Shield` (`+6`) |
+| **Slaved PAN Matrix Damage Soak** | `FW 4 + Armorlink 6` | **`10d6`** | Intercepted by Defender Sprite (`FW 9`) while `Shield` is active |
+| **Étaín Living Persona (Matrix Defense / Soak)** | `FW 9 + RES 10` / `FW 9 + Rigger Armor 2` | **`19d6`** / **`11d6`** | **`31d6`** Full Matrix Defense w/ `PA 3 + Directional Shield 9` |
+
 ---
 
 ## 2. Resonance, Sourceror Stream, Online Fame & Sprite Operations{#resonance-and-sprites}

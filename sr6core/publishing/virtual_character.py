@@ -154,12 +154,13 @@ def _build_melee_weapons(
     sensor_rating: int,
     pilot_origins_bonus: int,
     enlightened_sensor: int,
+    instrument_weapon_name: str = "",
 ) -> List[Dict[str, Any]]:
     ram_pool = 9 + pilot_rating + pilot_origins_bonus
     ram_ar = pilot_rating + sensor_rating
     ram_ar_enl = pilot_rating + enlightened_sensor
     po_txt = f" + Pilot Origins (+{pilot_origins_bonus}, -1 Thresh)" if pilot_origins_bonus else ""
-    return [
+    weapons = [
         {
             "name": "Unarmed",
             "skill": "close_combat",
@@ -186,6 +187,24 @@ def _build_melee_weapons(
             ),
         },
     ]
+    if instrument_weapon_name:
+        weapons.append(
+            {
+                "name": instrument_weapon_name,
+                "skill": "close_combat",
+                "damage": "5S(e)",
+                "attackRating": "8/-/-/-/-",
+                "page": "CRB p.249 / No Future p.156",
+                "wifi": ["Wireless recharge (1 charge/10s)"],
+                "accessories": ["Internal Synth Link", "Concealed Stun Baton (-4 Concealability)"],
+                "description": (
+                    "Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
+                    "Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, 10 charges, wireless recharge). "
+                    "AR 8 = Base 6 - 1 IoD + 3 Man-at-Arms STR; Trip grants bonus Minor Action."
+                ),
+            }
+        )
+    return weapons
 
 
 def build_split_character_dossiers(
@@ -254,9 +273,22 @@ def build_split_character_dossiers(
             m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(mod), re.IGNORECASE)
             if m_sen:
                 p_hw_sen = max(p_hw_sen, int(m_sen.group(1)))
+    for g in parent_data.get("gear") or []:
+        if isinstance(g, dict):
+            m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(g.get("name", "")), re.IGNORECASE)
+            if m_sen:
+                p_hw_sen = max(p_hw_sen, int(m_sen.group(1)))
     p_eff_sen = p_hw_sen + 1
     p_enl_sen = (p_hw_sen * 2) + 1
-    p_melee = _build_melee_weapons(primary_name, p_res + p_focus, p_eff_sen, 1, p_enl_sen)
+    has_iod = any("instrument of death" in str(g.get("name", "")).lower() for g in (parent_data.get("gear") or []) if isinstance(g, dict))
+    p_melee = _build_melee_weapons(
+        primary_name,
+        p_res + p_focus,
+        p_eff_sen,
+        1,
+        p_enl_sen,
+        instrument_weapon_name="Retro Keytar" if has_iod else "",
+    )
     primary["weapons"] = {
         "ranged": (
             [
@@ -385,6 +417,11 @@ def build_split_character_dossiers(
             m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(mod), re.IGNORECASE)
             if m_sen:
                 v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
+    for g in parent_data.get("gear") or []:
+        if isinstance(g, dict):
+            m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(g.get("name", "")), re.IGNORECASE)
+            if m_sen:
+                v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
     v_eff_sen = v_hw_sen + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
     v_enl_sen = (v_hw_sen * 2) + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
     v_ranged = []
@@ -394,7 +431,14 @@ def build_split_character_dossiers(
                 targeting_r, v_eff_sen, pilot_origins_bonus=v_po_b, enlightened_sensor=v_enl_sen, label_owner=virtual_name
             )
         )
-    v_melee = _build_melee_weapons(virtual_name, level, v_eff_sen, v_po_b, v_enl_sen)
+    v_melee = _build_melee_weapons(
+        virtual_name,
+        level,
+        v_eff_sen,
+        v_po_b,
+        v_enl_sen,
+        instrument_weapon_name="Electric Stratocaster" if has_iod else "",
+    )
 
     rcc_devices = []
     if virtual_carries_rcc:
