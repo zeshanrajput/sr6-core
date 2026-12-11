@@ -10,7 +10,7 @@ identity:
   system: shadowrun6e
   karma: 1
   lifetime_karma: 46
-  nuyen: 3410
+  nuyen: 210
   lifetime_nuyen: 64410
   heat: 1
   submersion: 4
@@ -277,10 +277,10 @@ contacts:
     - Criminal
     - Street
     types_str: Criminal, Street
-    description: SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend
-    notes: SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend
+    description: SMH 2083-02 Johnson
+    notes: SMH 2083-02 Johnson
     history:
-    - 'SMH 2083-02 Johnson — starts at Loyalty 2 via Fast Friend (Met: C4 L2)'
+    - 'SMH 2083-02 Johnson (Met: C4 L2)'
   Ayane Misutoraru:
     name: Ayane Misutoraru
     canonical_name: Ayane Misutoraru
@@ -293,12 +293,10 @@ contacts:
     types:
     - Corporate
     types_str: Corporate
-    description: SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast
-      Friend
-    notes: SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast Friend
+    description: SRM 2081-20 — Nipponese female human
+    notes: SRM 2081-20 — Nipponese female human
     history:
-    - 'SRM 2081-20 — Nipponese female human; starts at Loyalty 2 via Fast Friend (Met:
-      C6 L2, +1 FP)'
+    - 'SRM 2081-20 — Nipponese female human (Met: C6 L2, +1 FP)'
   M0dem & Rout3r:
     name: M0dem & Rout3r
     canonical_name: M0dem & Rout3r
@@ -311,10 +309,10 @@ contacts:
     types:
     - Matrix
     types_str: Matrix
-    description: SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend
-    notes: SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend
+    description: SRM 2081-20 — Males
+    notes: SRM 2081-20 — Males
     history:
-    - 'SRM 2081-20 — Males; starts at Loyalty 2 via Fast Friend (Met: C3 L2, +1 FP)'
+    - 'SRM 2081-20 — Males (Met: C3 L2, +1 FP)'
   Mokara Jones:
     name: Mokara Jones
     canonical_name: Mokara Jones
@@ -329,12 +327,10 @@ contacts:
     - Street
     - Corporate
     types_str: Criminal, Street, Corporate
-    description: CMP 2083-13 — Desert Wars Johnson/Fixer; starts at Loyalty 2 via
-      Fast Friend
-    notes: CMP 2083-13 — Desert Wars Johnson/Fixer; starts at Loyalty 2 via Fast Friend
+    description: CMP 2083-13 — Desert Wars Johnson/Fixer
+    notes: CMP 2083-13 — Desert Wars Johnson/Fixer
     history:
-    - 'CMP 2083-13 — Desert Wars Johnson/Fixer; starts at Loyalty 2 via Fast Friend
-      (Met: C3 L2, +1 FP)'
+    - 'CMP 2083-13 — Desert Wars Johnson/Fixer (Met: C3 L2, +1 FP)'
 reputation:
   Seattle: 3
   Vory: -2
@@ -423,6 +419,11 @@ matrix_devices:
   accessories: []
 - name: 2× Parashield DART Pistol  + 2× Internal Smartgun System
   rating: 1
+  qty: 1
+  accessories: []
+- name: 2× Instrument of Death  , AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
+    10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
+  rating: 8
   qty: 1
   accessories: []
 - name: 2× Small Weapon Mount
