@@ -3077,6 +3077,9 @@ def build_roll20_payload(
                 )
                 if char_data.get("_use_indexed_autosofts") and char_data.get("_routed_autosofts") is not None:
                     extra_autosofts = dict(char_data["_routed_autosofts"].vehicle_autosofts)
+                    wt_map = getattr(char_data["_routed_autosofts"], "weapon_targeting", None) or {}
+                    if wt_map and "targeting" not in extra_autosofts:
+                        extra_autosofts["targeting"] = max(int(v) for v in wt_map.values())
                 acc_out = acc_out or [
                     {"name": "Anthroform Cyberlimbs (Strength 3)"},
                     {"name": "1x Factory Standard Weapon Mount (Right Arm)"},
@@ -3343,30 +3346,50 @@ def build_roll20_payload(
 
     contacts_list.sort(key=lambda c: str(c.get("name") or "").lower())
 
-    # 11. Weapons (`json.longRangeWeapons` & `json.closeCombatWeapons`)
+    # 11. Weapons (`json.longRangeWeapons`, `json.closeCombatWeapons`, and `json.grenades`)
     ranged_weapons_list: List[Dict[str, Any]] = []
     melee_weapons_list: List[Dict[str, Any]] = []
+    grenades_list: List[Dict[str, Any]] = []
 
     raw_weapons = char_data.get("weapons") or []
     ranged_items: List[Dict[str, Any]] = []
     melee_items: List[Dict[str, Any]] = []
+    grenade_items: List[Dict[str, Any]] = []
 
     if isinstance(raw_weapons, dict):
         ranged_items.extend(raw_weapons.get("ranged") or [])
         melee_items.extend(raw_weapons.get("close_combat") or raw_weapons.get("melee") or [])
+        grenade_items.extend(raw_weapons.get("grenades") or [])
     elif isinstance(raw_weapons, list):
         for w in raw_weapons:
             if not isinstance(w, dict):
                 continue
             wcat = str(w.get("category") or w.get("type") or "").lower()
             wskill = str(w.get("skill") or "").lower()
-            if any(
+            if "grenade" in wcat and "launcher" not in wcat:
+                grenade_items.append(w)
+            elif any(
                 k in wcat or k in wskill
                 for k in ("melee", "blade", "club", "unarmed", "close")
             ):
                 melee_items.append(w)
             else:
                 ranged_items.append(w)
+
+    _, _weap_agi_eff = _resolve_attribute_from_block(attrs_block, "physical", "agility", 3)
+    _, _weap_log_eff = _resolve_attribute_from_block(attrs_block, "mental", "logic", 3)
+    _weap_skill_ratings = {
+        s["id"]: int(s.get("rating") or 0)
+        for s in skills_list
+        if s.get("id") not in ("knowledge", "language")
+    }
+
+    def _default_weapon_pool(wskill_id: str, accessories: List[Dict[str, str]]) -> int:
+        attr_val = _weap_log_eff if wskill_id == "engineering" else _weap_agi_eff
+        sk_val = _weap_skill_ratings.get(wskill_id, 0)
+        sk_eff = sk_val if sk_val > 0 else -1
+        smart_b = 1 if any("martgun" in a["name"].lower() or "martlink" in a["name"].lower() for a in accessories) else 0
+        return max(0, int(attr_val) + int(sk_eff) + smart_b)
 
     has_crimson_wasp = any(
         k in str(rw.get("name", "")).lower()
@@ -3553,18 +3576,24 @@ def build_roll20_payload(
                 {"name": _stringify_accessory_item(m)}
                 for m in (rw.get("modifications") or rw.get("accessories") or [])
             ]
+            rw_pool = (
+                int(rw["pool"])
+                if rw.get("pool") is not None
+                else _default_weapon_pool(wskill, acc_out)
+            )
             ranged_weapons_list.append(
                 {
                     "name": wname,
                     "skill": wskill,
-                    "pool": int(rw.get("pool") or 0),
+                    "pool": rw_pool,
+                    "primary": bool(rw.get("primary", False)),
                     "damage": wdmg,
                     "attackRating": war,
                     "mode": wmode,
                     "ammunition": wammo,
                     "page": page_str,
                     "description": str(rw.get("notes") or rw.get("description") or ""),
-                    "wifi": [],
+                    "wifi": [str(x) for x in (rw.get("wifi") or [])],
                     "accessories": acc_out,
                 }
             )
@@ -3594,6 +3623,8 @@ def build_roll20_payload(
             {
                 "name": "Elemental Attack",
                 "skill": "exotic_weapons",
+                "pool": int(elem_pool),
+                "primary": True,
                 "damage": f"{magic_eff}P",
                 "attackRating": f"{ar_val}/{ar_val}/{ar_val}/-/-",
                 "mode": "SS",
@@ -3601,7 +3632,7 @@ def build_roll20_payload(
                 "page": elem_page or "CRB p.223 / Street Wyrd p.121",
                 "description": _combine_descriptions(
                     f"Channeled Spirit Ranged Attack (DV = Force P Elemental, AR = 2x Force). "
-                    f"Post-Import Setup: Set Weapon 'Mod' to +{recommended_mod} so total pool equals {elem_pool}d6 (Magic + Agility).",
+                    f"Pool: {elem_pool}d6 (Magic + Agility; Mod +{recommended_mod}).",
                     elem_desc,
                 ),
                 "wifi": [],
@@ -3629,6 +3660,7 @@ def build_roll20_payload(
                     "name": "Drone Martial Arts",
                     "skill": "close_combat",
                     "pool": ram_pool,
+                    "primary": True,
                     "damage": ram_dv,
                     "attackRating": f"{ram_ar}/-/-/-/-",
                     "page": "CRB p.201 / DC p.144",
@@ -3661,19 +3693,25 @@ def build_roll20_payload(
             {"name": _stringify_accessory_item(m)}
             for m in (mw.get("modifications") or mw.get("accessories") or [])
         ]
+        if mw.get("pool") is not None:
+            mw_pool = int(mw["pool"])
+        elif is_ai:
+            # Man-at-Arms close-combat attacks use Targeting (DP, 7) + Sensors (10) + Ally TW (4) = 21d6
+            mw_pool = 21
+        else:
+            mw_pool = _default_weapon_pool(wskill, acc_out)
         mw_entry: Dict[str, Any] = {
             "name": wname,
             "skill": wskill,
+            "pool": mw_pool,
+            "primary": bool(mw.get("primary", False)),
             "damage": wdmg,
             "attackRating": war,
             "page": page_str,
             "description": str(mw.get("notes") or mw.get("description") or ""),
-            "wifi": [],
+            "wifi": [str(x) for x in (mw.get("wifi") or [])],
             "accessories": acc_out,
         }
-        if is_ai:
-            # Man-at-Arms close-combat attacks use Targeting (DP, 7) + Sensors (10) + Ally TW (4) = 21d6
-            mw_entry["pool"] = 21
         melee_weapons_list.append(mw_entry)
 
     if not melee_weapons_list:
@@ -3683,12 +3721,38 @@ def build_roll20_payload(
             {
                 "name": "Unarmed",
                 "skill": "close_combat",
+                "pool": _default_weapon_pool("close_combat", []),
+                "primary": True,
                 "damage": "2S",
                 "attackRating": f"{str_eff + rea_eff}/-/-/-/-",
                 "page": "CRB p.109",
                 "description": "Unarmed melee attack",
                 "wifi": [],
                 "accessories": [],
+            }
+        )
+
+    for gw in grenade_items:
+        gname = str(gw.get("name") or "Grenade").strip()
+        gtype = str(gw.get("type") or "@{athletics}+@{agility}").strip()
+        if gtype not in ("custom", "@{athletics}+@{agility}", "@{exotic weapons}+@{logic}", "@{engineering}+@{logic}"):
+            gtype = "@{athletics}+@{agility}"
+        gpool = (
+            int(gw["pool"])
+            if gw.get("pool") is not None
+            else _default_weapon_pool("athletics", [])
+        )
+        grenades_list.append(
+            {
+                "name": gname,
+                "type": gtype,
+                "pool": gpool,
+                "ground_zero": str(gw.get("ground_zero") or gw.get("damage") or "10S").strip(),
+                "close": str(gw.get("close") or "8S").strip(),
+                "near": str(gw.get("near") or "6S").strip(),
+                "blast": str(gw.get("blast") or "15m").strip(),
+                "page": _format_page(gw.get("source"), gw.get("page") or ""),
+                "description": str(gw.get("notes") or gw.get("description") or ""),
             }
         )
 
@@ -4114,6 +4178,7 @@ def build_roll20_payload(
             combo_enl = "Hyperthreaded: Enlighten Automaton (x2)"
             if combo_enl.lower() not in seen_cfs:
                 seen_cfs.add(combo_enl.lower())
+                _enl_hw_sen = int(drones_list[0].get("sensor") or 2) if drones_list else 2
                 complex_forms_list.append(
                     {
                         "name": combo_enl,
@@ -4121,53 +4186,11 @@ def build_roll20_payload(
                         "fading": -1,
                         "page": "Hack & Slash p.64, 131",
                         "description": (
-                            "Hyperthreaded combo (1 sustaining slot via Sourceror). Simultaneously boosts Sensor "
-                            "(2 -> 4) or Pilot on both twin Man-at-Arms chassis up to 2x base rating "
+                            f"Hyperthreaded combo (1 sustaining slot via Sourceror). Simultaneously boosts Sensor "
+                            f"({_enl_hw_sen} -> {_enl_hw_sen * 2} HW) or Pilot on both twin Man-at-Arms chassis up to 2x base rating "
                             "(1:1 per hit; Sourceror reduces Fading by 2, min 1)."
                         ),
                         "influences": list(ht_base_infs),
-                    }
-                )
-        if "resonance spike" in seen_cfs:
-            combo_spike = "Hyperthreaded: Resonance Spikes"
-            if combo_spike.lower() not in seen_cfs:
-                seen_cfs.add(combo_spike.lower())
-                spike_infs = [f"Cracking ({crack_rat}) + Resonance ({effective_res})"]
-                if res_focus_b:
-                    spike_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
-                spike_infs.append(f"Total Pool: {crack_cf_pool}d6 vs Willpower + Firewall")
-                complex_forms_list.append(
-                    {
-                        "name": combo_spike,
-                        "duration": "Immediate",
-                        "fading": 3,
-                        "page": "CRB p.190, Hack & Slash p.131",
-                        "description": (
-                            "CRB 190, HnS 131. FV: 3 (4 [base] + 1 [hyperthreading] - 2 [sourceror]). "
-                            "Cracking + Resonance vs. Willpower + Firewall; each net hit causes 2 boxes of unresisted Matrix damage."
-                        ),
-                        "influences": spike_infs,
-                    }
-                )
-        if "enhance autosofts" in seen_cfs:
-            combo_enh = "Hyperthreaded: Enhance Autosofts"
-            if combo_enh.lower() not in seen_cfs:
-                seen_cfs.add(combo_enh.lower())
-                enh_infs = [f"Electronics ({elec_rat}) + Resonance ({effective_res})"]
-                if res_focus_b:
-                    enh_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
-                enh_infs.append(f"Total Pool: {elec_cf_pool}d6")
-                complex_forms_list.append(
-                    {
-                        "name": combo_enh,
-                        "duration": "Sustained",
-                        "fading": -1,
-                        "page": "Hack & Slash p.64, 131",
-                        "description": (
-                            "Hack & Slash p.64. FV: Hits -1 (hits [base] + 1 [hyperthreading] - 2 [sourceror]). "
-                            "Targets two devices. Add +1 bonus die per 2 hits to any test using an autosoft running on the devices."
-                        ),
-                        "influences": enh_infs,
                     }
                 )
 
@@ -4194,8 +4217,8 @@ def build_roll20_payload(
             )
             if x and str(x).strip()
         )
-        sp_infs = [f"Sprite Symbiosis (Taz — Companion Sprite R6, +{taz_b}d6)"]
-        if is_ai and "death mark" in sp_name.lower():
+        sp_infs = [f"Sprite Symbiosis (Taz — Companion Sprite R6, +{taz_b}d6)"] if not char_data.get("_is_virtual_sprite") else []
+        if is_ai and not char_data.get("_is_virtual_sprite") and "death mark" in sp_name.lower():
             sp_infs = [
                 f"Cracking ({crack_rat}) + Resonance ({effective_res})",
                 f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)",
@@ -4206,23 +4229,28 @@ def build_roll20_payload(
 
         if char_data.get("_is_virtual_sprite"):
             _s_lvl = _parse_int(char_data.get("_sprite_level"), 6)
+            _s_res = _parse_int(res_eff, _s_lvl)
+            _s_is_ally = bool(char_data.get("_sprite_is_ally", False))
             _is_act = bool(sp_pow.get("active"))
-            _status_tag = " [Active]" if _is_act else " [Swap: 1 Task]"
+            _status_tag = " [Active]" if (_is_act or _s_is_ally) else " [Swap: 1 Task]"
             _sp_low = sp_name.lower()
             if _sp_low == "override":
-                sp_infs = [f"Electronics ({_s_lvl}) + Level ({_s_lvl})", f"Total Pool: {_s_lvl * 2}d6 vs Device Rating + Firewall"]
+                sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Device Rating + Firewall"]
                 sp_dur = "Sustained"
             elif _sp_low == "phantom":
-                sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_lvl})", f"Total Pool: {_s_lvl * 2}d6 (Threshold for Matrix Perception)"]
+                sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (Threshold for Matrix Perception)"]
+                sp_dur = "Sustained"
+            elif _sp_low == "captivate audience":
+                sp_infs = [f"Con [Performance] ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Intuition + Firewall"]
                 sp_dur = "Sustained"
             elif _sp_low == "harmonize":
-                sp_infs = [f"Con [Performance] (9) + Resonance ({_s_lvl})", f"Total Pool: {9 + _s_lvl}d6 (-Hits Noise, +Hits Heal/Repair)"]
+                sp_infs = [f"Con [Performance] ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (-Hits Noise, +Hits Heal/Repair)"]
                 sp_dur = "Sustained"
             elif _sp_low == "death mark":
-                sp_infs = [f"Cracking ({_s_lvl}) + Resonance ({_s_lvl})", f"Total Pool: {_s_lvl * 2}d6 vs Intuition + Firewall"]
+                sp_infs = [f"Cracking ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Intuition + Firewall"]
                 sp_dur = "Sustained"
             elif _sp_low == "diagnostics":
-                sp_infs = [f"Electronics ({_s_lvl}) + Level ({_s_lvl})", f"Total Pool: {_s_lvl * 2}d6 (+1 die/hit to device tests)"]
+                sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (+1 die/hit to device tests)"]
                 sp_dur = "Sustained"
             complex_forms_list.append(
                 {
@@ -4497,7 +4525,7 @@ def build_roll20_payload(
     if conn is not None:
         conn.close()
 
-    return {
+    raw_payload = {
         "name": birth_name,
         "streetName": street_name,
         "metaType": metatype,
@@ -4527,15 +4555,70 @@ def build_roll20_payload(
         "contacts": contacts_list,
         "longRangeWeapons": ranged_weapons_list,
         "closeCombatWeapons": melee_weapons_list,
+        "grenades": grenades_list,
         "spells": spells_list,
         "rituals": rituals_list,
         "adeptPowers": adept_powers_list,
-        "metamagic": rituals_list if False else metamagic_list,
+        "metamagic": metamagic_list,
         "echoes": echoes_list,
         "complexForms": complex_forms_list,
         "martialArts": martial_arts_list,
         "matrixItems": matrix_items_list,
     }
+    return _sanitize_do_import_payload(raw_payload)
+
+
+def _sanitize_do_import_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Strictly enforce the upstream `doImport(json)` contract from Chuz's Roll20
+    `Shadowrun6thEdition.html` (lines 13767-14688).
+
+    Roll20's `setAttrs(rowattrs)` calls `.toString()` on every value in `rowattrs`;
+    any `None` (`undefined`) field in `doImport` causes an uncaught `TypeError` that
+    silently drops or corrupts sheet rows.
+    """
+    for str_key in ("name", "streetName", "metaType", "age", "gender", "size", "weight"):
+        payload[str_key] = str(payload.get(str_key) or "")
+    for int_key in ("karma", "freeKarma", "nuyen", "initiation", "submersion", "heat", "reputation"):
+        payload[int_key] = _parse_int(payload.get(int_key), 0)
+    payload["notes"] = str(payload.get("notes") or "").strip() or f"{payload['streetName'] or 'Runner'} dossier."
+
+    for rw in payload.get("longRangeWeapons") or []:
+        rw["name"] = str(rw.get("name") or "Ranged Weapon")
+        rw["pool"] = _parse_int(rw.get("pool"), 0)
+        rw["damage"] = str(rw.get("damage") or "2P")
+        rw["skill"] = rw["skill"] if rw.get("skill") in VALID_WEAPON_SKILLS else "firearms"
+        rw["attackRating"] = _normalize_attack_rating(rw.get("attackRating"), is_melee=False)
+        rw["ammunition"] = str(rw.get("ammunition") if rw.get("ammunition") is not None else "0")
+        rw["mode"] = str(rw.get("mode") or rw.get("modes") or "SA")
+        rw["page"] = str(rw.get("page") or "")
+        rw["description"] = str(rw.get("description") or "")
+        rw["wifi"] = [str(w) for w in (rw.get("wifi") or []) if w is not None]
+        rw["accessories"] = [{"name": str(a.get("name", a) if isinstance(a, dict) else a)} for a in (rw.get("accessories") or [])]
+
+    for mw in payload.get("closeCombatWeapons") or []:
+        mw["name"] = str(mw.get("name") or "Melee Weapon")
+        mw["pool"] = _parse_int(mw.get("pool"), 0)
+        mw["damage"] = str(mw.get("damage") or "2S")
+        mw["skill"] = mw["skill"] if mw.get("skill") in VALID_WEAPON_SKILLS else "close_combat"
+        mw["attackRating"] = _normalize_attack_rating(mw.get("attackRating"), is_melee=True)
+        mw["page"] = str(mw.get("page") or "")
+        mw["description"] = str(mw.get("description") or "")
+        mw["wifi"] = [str(w) for w in (mw.get("wifi") or []) if w is not None]
+        mw["accessories"] = [{"name": str(a.get("name", a) if isinstance(a, dict) else a)} for a in (mw.get("accessories") or [])]
+
+    for veh_list_key in ("vehicles", "drones"):
+        for veh in payload.get(veh_list_key) or []:
+            veh["name"] = str(veh.get("name") or "Vehicle")
+            veh["type"] = str(veh.get("type") or ("DRONE_SMALL" if veh_list_key == "drones" else "VEHICLES"))
+            veh["subtype"] = str(veh.get("subtype") or " ")
+            for num_k in ("handlOn", "handlOff", "accelOn", "speedIntOn", "speed", "body", "armor", "pilot", "sensor", "seats"):
+                veh[num_k] = _parse_int(veh.get(num_k), 0)
+            veh["page"] = str(veh.get("page") or "")
+            veh["description"] = str(veh.get("description") or "")
+            veh["accessories"] = [{"name": str(a.get("name", a) if isinstance(a, dict) else a)} for a in (veh.get("accessories") or [])]
+
+    return payload
 
 
 def generate_roll20_helper_guide(
@@ -4551,132 +4634,6 @@ def generate_roll20_helper_guide(
     if char_data.get("_split_role") or char_data.get("_is_virtual_sprite"):
         from sr6core.publishing.roll20_macros import render_deterministic_roll20_guide
         return render_deterministic_roll20_guide(char_data, payload)
-        _lvl = _parse_int(char_data.get("_sprite_level"), 6)
-        _atk, _slz, _dp, _fw = char_data.get("_sprite_asdf") or (_lvl + 1, _lvl + 2, _lvl + 1, _lvl + 2)
-        _mat_def = _fw + _lvl
-        _run_silent = _slz + 9
-        _pa_b = 3
-        _v_pos = [str(q.get("name", "")).lower() for q in ((char_data.get("qualities") or {}).get("positive") or []) if isinstance(q, dict)]
-        _po_b = 1 if any("pilot origins" in qn for qn in _v_pos) else 0
-        _po_note = " + Pilot Origins (+1, -1 Thresh)" if _po_b else ""
-        _has_of = any("online fame" in qn for qn in _v_pos)
-        _ab = lambda base, pool, desc, tip="", opp="", wild=False, wounds=True: (
-            f"@{{gm_toggle}} &{{template:rolls-computed}}{{{{header=@{{character_name}}}}}}{{{{base={base}}}}}"
-            f"{{{{dicepool=[[({pool}{'+@{wounds_toggle}' if wounds else ''}+@{{modifiers_toggle}}+@{{edge_toggle}})]]}}}}"
-            f"{{{{dice=[[({pool}{'+@{wounds_toggle}' if wounds else ''}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
-            f"{{{{mod=[[@{{modifiers_toggle}}]]}}}}"
-            f"{'{{wound=[[@{wounds_toggle}]]}}' if wounds else ''}"
-            f"{{{{edge=[[@{{edge_toggle}}]]}}}}"
-            f"{{{{wilddie=[[@{{wild_die}}]]}}}}"
-            f"{{{{wilddie_dice=[[1d6@{{explode_toggle}}cs>5cf<1]]}}}}"
-            f"{{{{desc={desc}}}}}"
-            f"{'{{tip=' + tip + '}}' if tip else ''}"
-            f"{'{{opp=' + opp + '}}' if opp else ''}"
-        )
-        v_lines = [
-            f"# Roll20 Setup & Macros Guide — {street_name} (Level {_lvl} Modular Sprite)",
-            "",
-            "## 1. Pre-Import & Post-Import Quick Checklist",
-            "1. **Automatic Clean on Re-Import (`clean()`)**: Roll20's importer (`doImport`) automatically wipes and replaces all 20 repeating sections while preserving `repeating_effects`.",
-            "2. **No Attribute-Offset Effects Needed**: Aisling's Level 6 Modular Sprite attributes (`ASDF 7/8/7/8`, Mental `6`, Physical `8/7/8/7`) are baked directly into the sheet.",
-            "3. **No Overclock**: Overclock is intentionally excluded from both Aisling and Étaín's Roll20 sheets and macros (retained in `character_purchases.qmd` solely for SRM downtime Matrix purchasing).",
-            "4. **Modular Sprite Powers (Matrix Tab)**: All 5 commonly used powers (`Override` [Active], `Phantom`, `Harmonize`, `Death Mark`, `Diagnostics`) are stubbed on the Matrix tab; swapping the active power costs **1 Task + 1 Major Action** (*Hack & Slash*, p. 73).",
-            "",
-            "---",
-            "",
-            f"## 2. {street_name} — Character Sheet Abilities (`Attributes & Abilities` Tab)",
-            "",
-            f"### `Electronics-Actions` (`{_lvl * 2}d6`)",
-            "```text",
-            _ab("Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{_lvl * 2}", f"Modular Sprite Electronics ({_lvl}) + Resonance ({_lvl}) = {_lvl * 2}d6."),
-            "```",
-            "",
-            f"### `Matrix-Search` (`{_lvl * 2 + _pa_b}d6` w/ Personal Assistant R6)",
-            "```text",
-            _ab("Matrix Search (w/ Personal Assistant R6)", f"{_lvl * 2 + _pa_b}", f"Electronics ({_lvl}) + Resonance ({_lvl}) + Personal Assistant R6 (+{_pa_b}) = {_lvl * 2 + _pa_b}d6."),
-            "```",
-            "",
-            f"### `Cracking-Actions` (`{_lvl * 2}d6`)",
-            "```text",
-            _ab("Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{_lvl * 2}", f"Modular Sprite Cracking ({_lvl}) + Resonance ({_lvl}) = {_lvl * 2}d6."),
-            "```",
-            "",
-            f"### `Power-Override` (`{_lvl * 2}d6` — Active Default)",
-            "```text",
-            _ab("Sprite Power: Override", f"{_lvl * 2}", f"CRB p.194. Electronics ({_lvl}) + Level ({_lvl}) vs. Device Rating + Firewall. Substitutes Level ({_lvl}) as Man-at-Arms Pilot rating."),
-            "```",
-            "",
-            f"### `Power-Phantom` (`{_lvl * 2}d6` — Swap: 1 Task)",
-            "```text",
-            _ab("Sprite Power: Phantom", f"{_lvl * 2}", f"CRB p.194. Electronics ({_lvl}) + Resonance ({_lvl}) sets threshold for Matrix Perception to spot concealed icon."),
-            "```",
-            "",
-            f"### `Power-Harmonize` (`{9 + _lvl}d6` — Swap: 1 Task)",
-            "```text",
-            _ab("Sprite Power: Harmonize", f"{9 + _lvl}", f"Hack & Slash p.74. Con [Performance] (9) + Resonance ({_lvl}) = {9 + _lvl}d6. Reduces Matrix noise within 100m by hits; +hits to heal/repair; heals 1 box/round for sprites/AIs."),
-            "```",
-            "",
-            f"### `Power-Death-Mark` (`{_lvl * 2}d6` — Swap: 1 Task)",
-            "```text",
-            _ab("Sprite Power: Death Mark", f"{_lvl * 2}", f"Hack & Slash p.74. Cracking ({_lvl}) + Resonance ({_lvl}) vs. Intuition + Firewall. Link-locks VR target and inflicts biofeedback."),
-            "```",
-            "",
-            f"### `Power-Diagnostics` (`{_lvl * 2}d6` — Swap: 1 Task)",
-            "```text",
-            _ab("Sprite Power: Diagnostics", f"{_lvl * 2}", f"CRB p.194. Electronics ({_lvl}) + Level ({_lvl}) grants +1 die/hit to Electronics, Engineering, or Piloting/repair on device."),
-            "```",
-            "",
-            f"### `Matrix-Defense` (`{_mat_def}d6` Standard | `{_fw}d6` Soak | DR `{_dp + _fw}`)",
-            "```text",
-            _ab("Matrix Defense", f"?{{Mode?|Standard Matrix Defense ({_mat_def}d6 -> {_mat_def // 4} BH),{_mat_def}|Matrix Soak ({_fw}d6),{_fw}}}", f"Firewall ({_fw}) + Resonance ({_lvl}) = {_mat_def}d6; Matrix DR {_dp + _fw} (DP {_dp} + FW {_fw})."),
-            "```",
-            "",
-            f"### `Run-Silent-Run-Deep` (`{_run_silent}d6`)",
-            "```text",
-            _ab("Running Silent vs. Matrix Perception", f"{_run_silent}", f"Double Clutch p.146. Sleaze ({_slz}) + Run Silent, Run Deep (9) = {_run_silent}d6 (or {_lvl + 9}d6 using Willpower {_lvl})."),
-            "```",
-            "",
-            f"### `Engineering-Drones` (`{9 + _lvl}d6` Ind. Mech. R9 | `{_lvl * 2}d6` Native)",
-            "```text",
-            _ab("Engineering: Industrial Mechanic (Drones)", f"{9 + _lvl}", f"Logic ({_lvl}) + Engineering [Industrial Mechanic] (R9) = {9 + _lvl}d6 ({_lvl * 2}d6 native)."),
-            "```",
-            "",
-            f"### `Con-Performance` (`{9 + _lvl}d6`)",
-            "```text",
-            _ab("Con [Performance]", f"{9 + _lvl}", f"Charisma ({_lvl}) + Con [Performance] (R9) = {9 + _lvl}d6."),
-            "```",
-            "",
-            f"### `Drone-Piloting-Ramming` (`{9 + _lvl + _po_b}d6`)",
-            "```text",
-            _ab("Aisling Man-at-Arms: Piloting / Ramming", f"{9 + _lvl + _po_b}", f"Maneuvering (R9) + Override Pilot ({_lvl}){_po_note} = {9 + _lvl + _po_b}d6. Ramming AR 9 (Pilot {_lvl} + Sensor 3), Base DV 5P."),
-            "```",
-            "",
-            f"### `Drone-Evasion` (`{9 + _lvl + _po_b}d6`)",
-            "```text",
-            _ab("Aisling Man-at-Arms: Evasion", f"{9 + _lvl + _po_b}", f"Evasion (R9) + Override Pilot ({_lvl}){_po_note} = {9 + _lvl + _po_b}d6 (+4 for Full Defense)."),
-            "```",
-            "",
-            f"### `Drone-Stealth` (`{9 + _lvl + _po_b}d6`)",
-            "```text",
-            _ab("Aisling Man-at-Arms: Stealth", f"{9 + _lvl + _po_b}", f"Stealth (R9) + Override Pilot ({_lvl}){_po_note} = {9 + _lvl + _po_b}d6."),
-            "```",
-            "",
-            f"### `Drone-Perception` (`{12 + _po_b}d6` Passive / `{14 + _po_b}d6` Enlightened)",
-            "```text",
-            _ab("Aisling Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({12 + _po_b}d6),{12 + _po_b}|Clearsight Enlightened ({14 + _po_b}d6),{14 + _po_b}}}", f"Clearsight (R9) + Sensor 3 (2 HW + 1 Sensor Upgrade){_po_note} = {12 + _po_b}d6 ({14 + _po_b}d6 Enlightened)."),
-            "```",
-            "",
-            f"### `Parashield-DART-Pistol` (`{13 + _po_b}d6` Passive / `{15 + _po_b}d6` Enlightened)",
-            "```text",
-            _ab("Parashield DART Pistol (Right-Arm Mount)", f"?{{Mode?|Targeting Passive ({13 + _po_b}d6),{13 + _po_b}|Targeting Enlightened ({15 + _po_b}d6),{15 + _po_b}}}", f"Targeting [Parashield DART Pistol] (R9) + Sensor 3 (5 Enlightened) + Smartgun (+1){_po_note} = {13 + _po_b}d6 ({15 + _po_b}d6 Enlightened). DV 1P + Narcoject (15S) / Blight (9S)."),
-            "```",
-            "",
-            "### `Drone-Physical-Soak` (`10d6` — Physical DR 18, Stun <= 10 Immune)",
-            "```text",
-            _ab("Aisling Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18 (13-box single Condition Monitor; immune non-electrical Stun <= 10).", wounds=False),
-            "```",
-        ]
-        return "\n".join(v_lines) + "\n"
 
     attr_map = {a["id"]: a["modifiedValue"] for a in payload.get("attributes", [])}
     agi = attr_map.get("AGILITY", 3)

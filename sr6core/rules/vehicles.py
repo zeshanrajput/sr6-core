@@ -30,7 +30,7 @@ def _resolve_sensor_upgrade(base_sensor: int, mod_text: str) -> Optional[Tuple[i
     package size caps and scale up to Rating 9.
     """
     m_low = mod_text.lower()
-    m = re.search(r"(?:enhanced|increased)\s+sensors?\s*(\+?)\s*(\d+)", m_low)
+    m = re.search(r"(?:enhanced|increased)\s+sensors?\s*(?:\((?:rating|r)?\s*)?(\+?)\s*(\d+)\)?", m_low)
     if not m:
         return None
     has_plus = m.group(1) == "+"

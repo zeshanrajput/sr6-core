@@ -140,19 +140,33 @@ def simulate_roll20_do_import(payload: dict) -> None:
     for lic in payload["licenses"]:
         assert lic["sin"] in sin_names, f"License SIN '{lic['sin']}' not found in sins {sin_names}"
 
-    # 9. Weapons
+    # 9. Weapons (strict non-undefined `pool` & string fields required by `doImport` `setAttrs`)
     for rw in payload["longRangeWeapons"]:
         assert rw["skill"] in VALID_WEAPON_SKILLS
+        assert isinstance(rw.get("pool"), int), f"Ranged weapon '{rw.get('name')}' missing integer pool"
+        assert isinstance(rw.get("mode"), str) and rw["mode"] != ""
         assert len(rw["attackRating"].split("/")) == 5
         assert isinstance(rw["ammunition"], str)
+        assert isinstance(rw["page"], str)
+        assert isinstance(rw["description"], str)
         assert isinstance(rw["wifi"], list)
         assert isinstance(rw["accessories"], list)
 
     for mw in payload["closeCombatWeapons"]:
         assert mw["skill"] in VALID_WEAPON_SKILLS
+        assert isinstance(mw.get("pool"), int), f"Melee weapon '{mw.get('name')}' missing integer pool"
         assert len(mw["attackRating"].split("/")) == 5
+        assert isinstance(mw["page"], str)
+        assert isinstance(mw["description"], str)
         assert isinstance(mw["wifi"], list)
         assert isinstance(mw["accessories"], list)
+
+    for veh in payload["vehicles"] + payload["drones"]:
+        for num_key in ("handlOn", "handlOff", "accelOn", "speedIntOn", "speed", "body", "armor", "pilot", "sensor", "seats"):
+            assert isinstance(veh.get(num_key), int), f"Vehicle '{veh.get('name')}' missing int {num_key}"
+        assert isinstance(veh.get("page"), str)
+        assert isinstance(veh.get("description"), str)
+        assert isinstance(veh.get("accessories"), list)
 
     # 10. Spells
     seen_spells = set()
@@ -717,18 +731,26 @@ def test_ashe_split_two_pc_roll20_export():
         assert len(payload["drones"]) == 1
         drone = payload["drones"][0]
         assert drone["name"] == "Shiawase Man-At-Arms"
+        assert drone["sensor"] == 3
         assert drone["clearsight"] == 9
         assert drone["evasion"] == 9
         assert drone["maneuvering"] == 9
         assert drone["stealth"] == 9
+        assert drone["targeting"] == 9
         sk_map = {s["id"]: s for s in payload["skills"] if s["id"] not in ("knowledge", "language")}
         assert sk_map["close_combat"]["rating"] == 9
         ranged_names = {w["name"] for w in payload["longRangeWeapons"]}
         assert "Parashield DART Pistol (Narcoject)" in ranged_names
         assert "Parashield DART Pistol (Blight)" in ranged_names
         assert "Fichetti Security 600" in ranged_names
-        assert "Stun Grenade (x2)" in ranged_names
-        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" for w in payload["longRangeWeapons"])
+        assert "Stun Grenade (x2)" not in ranged_names
+        grenade_map = {g["name"]: g for g in payload.get("grenades", [])}
+        assert "Stun Grenade (x2)" in grenade_map
+        assert grenade_map["Stun Grenade (x2)"]["ground_zero"] == "10S"
+        assert grenade_map["Stun Grenade (x2)"]["close"] == "8S"
+        assert grenade_map["Stun Grenade (x2)"]["near"] == "6S"
+        assert grenade_map["Stun Grenade (x2)"]["blast"] == "15m"
+        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 15 for w in payload["longRangeWeapons"])
         item_names = [i["name"].lower() for i in payload["items"]]
         assert not any("stun grenade" in n or "autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
         prog_names = [p["name"].lower() for md in payload["matrixItems"] for p in md.get("programs", [])]
@@ -761,6 +783,9 @@ def test_ashe_split_two_pc_roll20_export():
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
     assert "Run-Silent-Run-Deep" in aisling_macros and "12d6" in aisling_macros
+    assert "Soft Engineering R9 + Real LOG 4" in etain_macros and "13d6 — Soft Engineering R9" in etain_macros
+    assert "13d6 Real CHA 4 | 19d6 Override" in etain_macros
+    assert "Select Technomancer Stream" not in etain_macros
     assert "overclock=[[2]]" not in etain_macros
     assert "overclock=[[2]]" not in aisling_macros
     assert "Enable Overclock" not in etain_macros
@@ -833,12 +858,43 @@ def test_ashe_split_two_pc_roll20_export():
     assert len(e_sync["effects"]) == 4
     assert len(e_sync["abilities"]) == 20
     assert e_sync["sheet_settings"]["matrix_overclock"] == "0"
+    assert e_sync["sheet_settings"]["wild_die"] == "0"
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
+    assert len(e_sync["grenades"]) == 1
+    assert e_sync["grenades"][0]["name"] == "Stun Grenade (x2)"
+    e_rw_sync = {w["name"]: w for w in e_sync["ranged_weapons"]}
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 15
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 9
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["primary"] is True
+    e_mw_sync = {w["name"]: w for w in e_sync["melee_weapons"]}
+    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 20
+    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == 4
+    assert e_mw_sync["Retro Keytar"]["dicepool"] == 14
+    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == -2
+    assert e_mw_sync["Retro Keytar"]["primary"] is True
+    assert e_sync["vehicles"][0]["pilot_base"] == 6
+    assert e_sync["vehicles"][0]["pilot_modifier"] == 4
+    assert e_sync["vehicles"][0]["sensor_base"] == 3
+    assert e_sync["vehicles"][0]["sensor_modifier"] == 1
+    assert e_sync["vehicles"][0]["autosofts"]["targeting"] == 9
+
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
     assert len(a_sync["abilities"]) == 17
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
+    assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
+    assert len(a_sync["grenades"]) == 1
+    a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
+    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 13
+    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -3
+    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 14
+    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -2
+    assert a_mw_sync["Electric Stratocaster"]["primary"] is True
+    assert a_sync["vehicles"][0]["pilot_base"] == 3
+    assert a_sync["vehicles"][0]["pilot_modifier"] == 0
+    assert a_sync["vehicles"][0]["sensor_base"] == 3
+    assert a_sync["vehicles"][0]["sensor_modifier"] == 1
 
     from sr6core.publishing.roll20_macros import compute_virtual_sprite_effects
     assert simulate_roll20_asdf(aisling_payload, compute_virtual_sprite_effects(virtual_data, aisling_payload)) == {
