@@ -3557,6 +3557,7 @@ def build_roll20_payload(
                 {
                     "name": wname,
                     "skill": wskill,
+                    "pool": int(rw.get("pool") or 0),
                     "damage": wdmg,
                     "attackRating": war,
                     "mode": wmode,
