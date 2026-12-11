@@ -246,12 +246,22 @@ def build_split_character_dossiers(
     primary["gear"] = p_gear
     p_res = int((primary.get("attributes") or {}).get("resonance") or 6)
     p_focus = 4 if any("resonance focus" in str(m.get("name", "")).lower() for m in (primary.get("modifiers") or [])) else 0
-    p_melee = _build_melee_weapons(primary_name, p_res + p_focus, 3, 1, 5)
+    p_hw_sen = 2
+    if primary["drones"]:
+        d0 = primary["drones"][0]
+        p_hw_sen = int(d0.get("hardware_sensor") or d0.get("sensor") or 2)
+        for mod in d0.get("modifications") or []:
+            m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(mod), re.IGNORECASE)
+            if m_sen:
+                p_hw_sen = max(p_hw_sen, int(m_sen.group(1)))
+    p_eff_sen = p_hw_sen + 1
+    p_enl_sen = (p_hw_sen * 2) + 1
+    p_melee = _build_melee_weapons(primary_name, p_res + p_focus, p_eff_sen, 1, p_enl_sen)
     primary["weapons"] = {
         "ranged": (
             [
                 _build_dart_pistol_weapon(
-                    targeting_r, 3, pilot_origins_bonus=1, enlightened_sensor=5, label_owner=primary_name
+                    targeting_r, p_eff_sen, pilot_origins_bonus=1, enlightened_sensor=p_enl_sen, label_owner=primary_name
                 )
             ]
             if p_dart
@@ -287,12 +297,38 @@ def build_split_character_dossiers(
     primary["_roll20_disable_overclock"] = "overclock" in {e.lower() for e in exclude_progs}
     primary["_split_role"] = "primary"
 
-    # ── 2. Virtual Sheet (Aisling) ────────────────────────────────────────────
+    # ── 2. Virtual Sheet (Aisling / Ally or Modular Sprite) ─────────────────────
+    SPRITE_TYPE_TEMPLATES = {
+        "modular": {
+            "asdf": lambda l: (l + 1, l + 2, l + 1, l + 2),
+            "res": lambda l: l,
+            "skills": [
+                {"name": "Electronics", "id": "electronics", "attribute": "Resonance"},
+                {"name": "Cracking", "id": "cracking", "attribute": "Resonance"},
+                {"name": "Engineering", "id": "engineering", "attribute": "Logic"},
+            ],
+        },
+        "music": {
+            "asdf": lambda l: (l, l, l + 4, l),
+            "res": lambda l: l + 1,
+            "skills": [
+                {"name": "Electronics", "id": "electronics", "attribute": "Resonance"},
+                {
+                    "name": "Con",
+                    "id": "con",
+                    "attribute": "Charisma",
+                    "specialization": "Performance",
+                },
+            ],
+        },
+    }
+    sprite_type = str(sprite_cfg.get("type") or "Modular").strip()
+    is_ally = bool(sprite_cfg.get("is_ally", False))
+    echoes = [str(e) for e in (sprite_cfg.get("echoes") or []) if e]
     level = int(sprite_cfg.get("level") or 6)
-    atk = level + 1
-    slz = level + 2
-    dp = level + 1
-    fw = level + 2
+    tmpl = SPRITE_TYPE_TEMPLATES.get(sprite_type.lower(), SPRITE_TYPE_TEMPLATES["modular"])
+    atk, slz, dp, fw = tmpl["asdf"](level)
+    res = tmpl["res"](level)
 
     v_drones = [
         copy.deepcopy(d) for d in (parent_data.get("drones") or [])
@@ -312,13 +348,20 @@ def build_split_character_dossiers(
     shared_pos_names = [s.lower() for s in (split_rules.get("shared_positive_qualities") or [])]
     p_quals = parent_data.get("qualities") or {}
     v_pos_quals = [
-        {
-            "name": f"Modular Sprite (Level {level})",
-            "notes": "Hack & Slash p.73. Possesses 1 active sprite power at a time (Override default); swap power via 1 Task + Major Action.",
-        },
+        (
+            {
+                "name": f"{sprite_type} Ally Sprite (Level {level})",
+                "notes": "Hack & Slash pp.73, 77-78 / SRMG v2.4 pp.64-65. Permanently bonded Ally Sprite; all powers are active simultaneously.",
+            }
+            if is_ally
+            else {
+                "name": f"{sprite_type} Sprite (Level {level})",
+                "notes": "Hack & Slash p.73. Possesses 1 active sprite power at a time (Override default); swap power via 1 Task + Major Action.",
+            }
+        ),
         {
             "name": "Override Pilot",
-            "notes": "CRB p.194. Uses Level (6) as inhabited Man-at-Arms Pilot rating.",
+            "notes": f"CRB p.194. Uses Level ({level}) as inhabited Man-at-Arms Pilot rating.",
         },
     ]
     for pq in p_quals.get("positive") or []:
@@ -334,14 +377,24 @@ def build_split_character_dossiers(
     )
     v_po_b = 1 if any("pilot origins" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0
 
+    v_hw_sen = 2
+    if v_drones:
+        vd0 = v_drones[0]
+        v_hw_sen = int(vd0.get("hardware_sensor") or vd0.get("sensor") or 2)
+        for mod in vd0.get("modifications") or []:
+            m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(mod), re.IGNORECASE)
+            if m_sen:
+                v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
+    v_eff_sen = v_hw_sen + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
+    v_enl_sen = (v_hw_sen * 2) + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
     v_ranged = []
     if v_dart:
         v_ranged.append(
             _build_dart_pistol_weapon(
-                targeting_r, 3, pilot_origins_bonus=v_po_b, enlightened_sensor=5, label_owner=virtual_name
+                targeting_r, v_eff_sen, pilot_origins_bonus=v_po_b, enlightened_sensor=v_enl_sen, label_owner=virtual_name
             )
         )
-    v_melee = _build_melee_weapons(virtual_name, level, 3, v_po_b, 5)
+    v_melee = _build_melee_weapons(virtual_name, level, v_eff_sen, v_po_b, v_enl_sen)
 
     rcc_devices = []
     if virtual_carries_rcc:
@@ -357,14 +410,55 @@ def build_split_character_dossiers(
     stubbed_powers = list(sprite_cfg.get("stubbed_powers") or ["Override", "Phantom", "Harmonize", "Death Mark", "Diagnostics"])
     active_power = str(sprite_cfg.get("active_power") or "Override")
 
+    v_skills = []
+    for sk in tmpl["skills"]:
+        entry = {
+            "name": sk["name"],
+            "id": sk["id"],
+            "rating": level,
+            "attribute": sk["attribute"],
+        }
+        if sk.get("specialization"):
+            entry["specialization"] = sk["specialization"]
+        v_skills.append(entry)
+
+    existing_skill_ids = {s["id"] for s in v_skills}
+    for esk in sprite_cfg.get("extra_skills") or []:
+        if isinstance(esk, str):
+            ename = esk.strip()
+            eid = ename.lower().replace(" ", "_")
+            eattr = "Logic" if eid == "engineering" else ("Charisma" if eid in ("con", "influence") else "Resonance")
+            espec = None
+        elif isinstance(esk, dict):
+            ename = str(esk.get("name") or "").strip()
+            eid = str(esk.get("id") or ename.lower().replace(" ", "_")).strip()
+            eattr = str(esk.get("attribute") or "Resonance").strip()
+            espec = esk.get("specialization")
+        else:
+            continue
+        if not eid or eid in existing_skill_ids:
+            continue
+        entry = {
+            "name": ename,
+            "id": eid,
+            "rating": level,
+            "attribute": eattr,
+        }
+        if espec:
+            entry["specialization"] = espec
+        v_skills.append(entry)
+        existing_skill_ids.add(eid)
+
+    v_echoes = [{"name": e, "ref": e.lower().replace(" ", "_"), "notes": ""} for e in echoes]
+
     virtual: Dict[str, Any] = {
         "identity": {
             "id": virtual_id,
             "name": virtual_name,
             "handle": virtual_name,
             "real_name": str(v_ident.get("real_name") or f"Takahashi {virtual_name}"),
-            "metatype": str(v_ident.get("metatype") or f"Modular Sprite (Level {level} — AI Sheet Adaptation)"),
-            "stream": "Modular Sprite",
+            "metatype": str(v_ident.get("metatype") or f"{sprite_type} {'Ally ' if is_ally else ''}Sprite (Level {level} — AI Sheet Adaptation)"),
+            "stream": f"{sprite_type} {'Ally ' if is_ally else ''}Sprite",
             "gender": str(v_ident.get("gender") or "FEMALE"),
             "age": str(v_ident.get("age") or "~ 1"),
             "system": "shadowrun6e",
@@ -385,18 +479,16 @@ def build_split_character_dossiers(
             "charisma": level,
             "edge": 0,
             "magic": 0,
-            "resonance": level,
+            "resonance": res,
             "essence": 6.0,
         },
         "qualities": {
             "positive": v_pos_quals,
             "negative": v_neg_quals,
         },
-        "skills": [
-            {"name": "Electronics", "id": "electronics", "rating": level, "attribute": "Resonance"},
-            {"name": "Cracking", "id": "cracking", "rating": level, "attribute": "Resonance"},
-            {"name": "Engineering", "id": "engineering", "rating": level, "attribute": "Logic"},
-        ],
+        "skills": v_skills,
+        "echoes": v_echoes,
+        "meta_echoes": v_echoes,
         "knowledge_skills": copy.deepcopy(parent_data.get("knowledge_skills") or []),
         "contacts": copy.deepcopy(parent_data.get("contacts") or {}),
         "drones": v_drones,
@@ -429,9 +521,11 @@ def build_split_character_dossiers(
         "sins": copy.deepcopy(parent_data.get("sins") or []),
         "licenses": [],
         "sprite_powers": [
-            {"name": p, "active": (p.lower() == active_power.lower())} for p in stubbed_powers
+            {"name": p, "active": (True if is_ally else p.lower() == active_power.lower())} for p in stubbed_powers
         ],
         "_is_virtual_sprite": True,
+        "_sprite_type": sprite_type,
+        "_sprite_is_ally": is_ally,
         "_sprite_level": level,
         "_sprite_asdf": (atk, slz, dp, fw),
         "_use_indexed_autosofts": True,

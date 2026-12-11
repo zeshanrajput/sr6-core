@@ -687,30 +687,29 @@ def test_ashe_split_two_pc_roll20_export():
     simulate_roll20_do_import(etain_payload)
     simulate_roll20_do_import(aisling_payload)
 
-    # 1. Aisling L6 Modular Sprite + AI adaptation attributes
+    # 1. Aisling L3 Music Ally Sprite + AI adaptation attributes
     a_attrs = {a["id"]: a["modifiedValue"] for a in aisling_payload["attributes"]}
-    assert a_attrs["BODY"] == 8
+    assert a_attrs["BODY"] == 3
     assert a_attrs["AGILITY"] == 7
-    assert a_attrs["REACTION"] == 8
-    assert a_attrs["STRENGTH"] == 7
-    assert a_attrs["WILLPOWER"] == 6
-    assert a_attrs["LOGIC"] == 6
-    assert a_attrs["INTUITION"] == 6
-    assert a_attrs["CHARISMA"] == 6
-    assert a_attrs["RESONANCE"] == 6
+    assert a_attrs["REACTION"] == 3
+    assert a_attrs["STRENGTH"] == 3
+    assert a_attrs["WILLPOWER"] == 3
+    assert a_attrs["LOGIC"] == 3
+    assert a_attrs["INTUITION"] == 3
+    assert a_attrs["CHARISMA"] == 3
+    assert a_attrs["RESONANCE"] == 4
 
-    # 2. Aisling native skills & 5 stubbed sprite powers
+    # 2. Aisling native skills & 4 permanent Ally Sprite powers
     a_skills = {s["id"]: s for s in aisling_payload["skills"] if s["id"] not in ("knowledge", "language")}
-    assert a_skills["electronics"]["rating"] == 6
-    assert a_skills["cracking"]["rating"] == 6
-    assert a_skills["engineering"]["rating"] == 6
-    assert {"name": "Industrial Mechanic", "expertise": True} in a_skills["engineering"]["specializations"]
-    assert a_skills["con"]["rating"] == 9
+    assert a_skills["electronics"]["rating"] == 3
+    assert a_skills["engineering"]["rating"] == 9
+    assert {"name": "Industrial Mechanic", "expertise": False} in a_skills["engineering"]["specializations"]
+    assert a_skills["con"]["rating"] == 3
     a_know = {s["name"] for s in aisling_payload["skills"] if s["id"] == "knowledge"}
     for expected_k in ("Resonance Realms", "Foundation Navigation", "UnITy", "Dissonance: Theories and Application"):
         assert expected_k in a_know
     a_cfs = {cf["name"] for cf in aisling_payload["complexForms"]}
-    for pwr in ("Override", "Phantom", "Harmonize", "Death Mark", "Diagnostics"):
+    for pwr in ("Captivate Audience", "Harmonize", "Override", "Phantom"):
         assert any(pwr in name for name in a_cfs)
 
     # 3. Autosoft routing invariant on BOTH sheets: zero autosofts in items or programs
@@ -750,13 +749,16 @@ def test_ashe_split_two_pc_roll20_export():
     etain_macros = generate_roll20_helper_guide(primary_data, etain_payload)
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
-    assert "Run-Silent-Run-Deep" in aisling_macros and "15d6" in aisling_macros
+    assert "Run-Silent-Run-Deep" in aisling_macros and "12d6" in aisling_macros
     assert "overclock=[[2]]" not in etain_macros
     assert "overclock=[[2]]" not in aisling_macros
     assert "Enable Overclock" not in etain_macros
     assert "Enable Overclock" not in aisling_macros
     assert "wilddie" not in etain_macros
     assert "wilddie" not in aisling_macros
+    assert "hot_sim_initiative_dice_mod: +2" in aisling_macros
+    assert "Power-Captivate-Audience" in aisling_macros
+    assert "Power-Death-Mark" not in aisling_macros
 
     # 6. Shared qualities, full weapons (DART Pistol + Unarmed + Drone Ramming), Man-At-Arms armor, alphabetical contacts
     e_quals = {q["name"] for q in etain_payload["qualities"]}
@@ -778,7 +780,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert tc["primary"] is False
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_names = [c["name"] for c in payload["contacts"]]
-        assert len(c_names) == 9
+        assert len(c_names) == 10
         assert c_names == sorted(c_names, key=str.lower)
 
     # 7. Deterministic Effects Math & Clean Template Verification
@@ -820,13 +822,13 @@ def test_ashe_split_two_pc_roll20_export():
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 18
+    assert len(a_sync["abilities"]) == 17
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
 
     from sr6core.publishing.roll20_macros import compute_virtual_sprite_effects
     assert simulate_roll20_asdf(aisling_payload, compute_virtual_sprite_effects(virtual_data, aisling_payload)) == {
-        "attack": 7, "sleaze": 8, "data_processing": 7, "firewall": 8
+        "attack": 3, "sleaze": 3, "data_processing": 7, "firewall": 3
     }
 
     # 9. Hyperthreaded Resonance Spikes & Enhance Autosofts
@@ -834,7 +836,7 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Hyperthreaded: Resonance Spikes" in e_cfs
     assert e_cfs["Hyperthreaded: Resonance Spikes"]["fading"] == 3
     assert e_cfs["Hyperthreaded: Resonance Spikes"]["duration"] == "Immediate"
-    assert "Hyperthreaded: Enhance Autosofts" in e_cfs
-    assert e_cfs["Hyperthreaded: Enhance Autosofts"]["duration"] == "Sustained"
+    assert "Enlighten Automaton" in e_cfs
+    assert e_cfs["Enlighten Automaton"]["duration"] == "Sustained"
 
 

@@ -5,6 +5,7 @@ Computes Roll20 `repeating_effects` and Token Action Abilities directly from
 `(char_data, payload)` with zero hardcoded pools or stale template leaks.
 """
 
+import re
 from dataclasses import dataclass, field
 import math
 from typing import Any, Dict, List, Optional
@@ -267,29 +268,42 @@ def compute_virtual_sprite_effects(
     char_data: Dict[str, Any],
     payload: Dict[str, Any],
 ) -> List[Roll20Effect]:
-    """Compute the Modular Sprite ASDF template offset Effect (`L+1 / L+2 / L+1 / L+2`)."""
+    """Compute the Sprite ASDF template offset Effect (data-driven from `_sprite_asdf`)."""
     attrs = _attr_map(payload)
-    lvl = attrs.get("RESONANCE", 6)
-    d_atk = attrs.get("STRENGTH", lvl + 1) - attrs.get("CHARISMA", lvl)
-    d_slz = attrs.get("REACTION", lvl + 2) - attrs.get("INTUITION", lvl)
-    d_dp = attrs.get("AGILITY", lvl + 1) - attrs.get("LOGIC", lvl)
-    d_fw = attrs.get("BODY", lvl + 2) - attrs.get("WILLPOWER", lvl)
+    lvl = int(char_data.get("_sprite_level") or attrs.get("WILLPOWER") or 6)
+    sprite_type = str(char_data.get("_sprite_type") or "Modular")
+    is_ally = bool(char_data.get("_sprite_is_ally", False))
+    asdf = char_data.get("_sprite_asdf") or (lvl + 1, lvl + 2, lvl + 1, lvl + 2)
+    t_atk, t_slz, t_dp, t_fw = asdf
+    d_atk = t_atk - attrs.get("CHARISMA", lvl)
+    d_slz = t_slz - attrs.get("INTUITION", lvl)
+    d_dp = t_dp - attrs.get("LOGIC", lvl)
+    d_fw = t_fw - attrs.get("WILLPOWER", lvl)
     atk = attrs.get("CHARISMA", lvl) + d_atk
     slz = attrs.get("INTUITION", lvl) + d_slz
     dp = attrs.get("LOGIC", lvl) + d_dp
     fw = attrs.get("WILLPOWER", lvl) + d_fw
+    mods: Dict[str, int] = {
+        "attack_modifier": d_atk,
+        "sleaze_modifier": d_slz,
+        "data_processing_modifier": d_dp,
+        "firewall_modifier": d_fw,
+    }
+    echoes = [str(e.get("name", e) if isinstance(e, dict) else e).lower() for e in (char_data.get("echoes") or [])]
+    # Sprites have 4D6 native Matrix Initiative (CRB p.194 / H&S p.73), vs. Roll20's 3D6 Hot-Sim VR baseline (+1D6).
+    init_dice_mod = 1
+    if "overclocking" in echoes:
+        init_dice_mod += 1
+    mods["hot_sim_initiative_dice_mod"] = init_dice_mod
+    init_base = attrs.get("INTUITION", lvl) + dp
+    label = f"{sprite_type} {'Ally ' if is_ally else ''}Sprite ASDF Template"
     return [
         Roll20Effect(
-            name="Modular Sprite ASDF Template",
+            name=label,
             duration="Permanent",
-            source=f"Hack & Slash p.73 (L+1 / L+2 / L+1 / L+2)",
-            summary=f"Shifts Roll20's Technomancer mental baseline (`{lvl}/{lvl}/{lvl}/{lvl}`) to Aisling's Level {lvl} Modular Sprite ASDF (**`{atk}/{slz}/{dp}/{fw}`**, Matrix AR {atk + slz}, Matrix DR {dp + fw}).",
-            mods={
-                "attack_modifier": d_atk,
-                "sleaze_modifier": d_slz,
-                "data_processing_modifier": d_dp,
-                "firewall_modifier": d_fw,
-            },
+            source=f"Hack & Slash p.73 ({sprite_type} {'Ally ' if is_ally else ''}Sprite Level {lvl})",
+            summary=f"Shifts Roll20's Technomancer mental baseline (`{lvl}/{lvl}/{lvl}/{lvl}`) to Aisling's Level {lvl} {sprite_type} {'Ally ' if is_ally else ''}Sprite ASDF (**`{atk}/{slz}/{dp}/{fw}`**, Matrix AR {atk + slz}, Matrix DR {dp + fw}, Hot-Sim VR Initiative `{init_base} + {3 + init_dice_mod}D6`).",
+            mods=mods,
         )
     ]
 
@@ -348,6 +362,18 @@ def build_split_sheet_macros(
     )
     eff_res = res + res_focus_r
     po_b = 1 if any("pilot origins" in q for q in quals) else 0
+    su_b = 1 if any("sensor upgrade" in q for q in quals) else 0
+    hw_sen = 2
+    for d in char_data.get("drones") or []:
+        if isinstance(d, dict):
+            hw_sen = max(hw_sen, int(d.get("hardware_sensor") or d.get("sensor") or 2))
+            for mod in d.get("modifications") or []:
+                m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(mod), re.IGNORECASE)
+                if m_sen:
+                    hw_sen = max(hw_sen, int(m_sen.group(1)))
+            break
+    eff_sen = hw_sen + su_b
+    enl_sen = (hw_sen * 2) + su_b
     po_note = " + Pilot Origins (+1, -1 Thresh)" if po_b else ""
     online_fame_r = _quality_rating(payload, "online fame", 0)
     pa_b = 3
@@ -361,33 +387,50 @@ def build_split_sheet_macros(
     macros: List[Roll20Macro] = []
 
     if is_sprite:
-        lvl = res
-        atk = attrs.get("STRENGTH", lvl + 1)
-        slz = attrs.get("REACTION", lvl + 2)
-        dp = attrs.get("AGILITY", lvl + 1)
-        fw = attrs.get("BODY", lvl + 2)
-        mat_def = fw + lvl
+        lvl = int(char_data.get("_sprite_level") or wil)
+        sprite_type = str(char_data.get("_sprite_type") or "Modular")
+        is_ally = bool(char_data.get("_sprite_is_ally", False))
+        sprite_label = f"{sprite_type} {'Ally ' if is_ally else ''}Sprite"
+        atk = attrs.get("STRENGTH", lvl)
+        slz = attrs.get("REACTION", lvl)
+        dp = attrs.get("AGILITY", lvl + 4)
+        fw = attrs.get("BODY", lvl)
+        mat_def = fw + res
         run_silent = wil + 9
+        power_names = {str(p.get("name", "")).strip().lower() for p in (char_data.get("sprite_powers") or []) if isinstance(p, dict)}
+        pwr_tag = "Active (Permanent)" if is_ally else "Swap: 1 Task"
 
         macros.extend(
             [
-                Roll20Macro("Electronics-Actions", f"{lvl * 2}d6", "Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{lvl * 2}", f"Modular Sprite Electronics ({lvl}) + Resonance ({lvl}) = {lvl * 2}d6."),
-                Roll20Macro("Matrix-Search", f"{lvl * 2 + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{lvl * 2 + pa_b}", f"Electronics ({lvl}) + Resonance ({lvl}) + Personal Assistant R6 (+{pa_b}) = {lvl * 2 + pa_b}d6."),
-                Roll20Macro("Cracking-Actions", f"{lvl * 2}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{lvl * 2}", f"Modular Sprite Cracking ({lvl}) + Resonance ({lvl}) = {lvl * 2}d6."),
-                Roll20Macro("Power-Override", f"{lvl * 2}d6 — Active Default", "Sprite Power: Override", f"{lvl * 2}", f"CRB p.194. Electronics ({lvl}) + Level ({lvl}) vs. Device Rating + Firewall. Substitutes Level ({lvl}) as Man-at-Arms Pilot rating."),
-                Roll20Macro("Power-Phantom", f"{lvl * 2}d6 — Swap: 1 Task", "Sprite Power: Phantom", f"{lvl * 2}", f"CRB p.194. Electronics ({lvl}) + Resonance ({lvl}) sets threshold for Matrix Perception to spot concealed icon."),
-                Roll20Macro("Power-Harmonize", f"{con_sk + lvl}d6 — Swap: 1 Task", "Sprite Power: Harmonize", f"{con_sk + lvl}", f"Hack & Slash p.74. Con [Performance] ({con_sk}) + Resonance ({lvl}) = {con_sk + lvl}d6. Reduces Matrix noise within 100m by hits; +hits to heal/repair; heals 1 box/round for sprites/AIs."),
-                Roll20Macro("Power-Death-Mark", f"{lvl * 2}d6 — Swap: 1 Task", "Sprite Power: Death Mark", f"{lvl * 2}", f"Hack & Slash p.74. Cracking ({lvl}) + Resonance ({lvl}) vs. Intuition + Firewall. Link-locks VR target and inflicts biofeedback."),
-                Roll20Macro("Power-Diagnostics", f"{lvl * 2}d6 — Swap: 1 Task", "Sprite Power: Diagnostics", f"{lvl * 2}", f"CRB p.194. Electronics ({lvl}) + Level ({lvl}) grants +1 die/hit to Electronics, Engineering, or Piloting/repair on device."),
-                Roll20Macro("Matrix-Defense", f"{mat_def}d6 Standard | {fw}d6 Soak | DR {dp + fw}", "Matrix Defense", f"?{{Mode?|Standard Matrix Defense ({mat_def}d6 -> {mat_def // 4} BH),{mat_def}|Matrix Soak ({fw}d6),{fw}}}", f"Firewall ({fw}) + Resonance ({lvl}) = {mat_def}d6; Matrix DR {dp + fw} (DP {dp} + FW {fw})."),
+                Roll20Macro("Electronics-Actions", f"{elec_sk + res}d6", "Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{elec_sk + res}", f"{sprite_label} Electronics ({elec_sk}) + Resonance ({res}) = {elec_sk + res}d6."),
+                Roll20Macro("Matrix-Search", f"{elec_sk + res + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + res + pa_b}", f"Electronics ({elec_sk}) + Resonance ({res}) + Personal Assistant R6 (+{pa_b}) = {elec_sk + res + pa_b}d6."),
+                Roll20Macro("Cracking-Actions", f"{crack_sk + res}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{crack_sk + res}", f"{sprite_label} Cracking ({crack_sk}) + Resonance ({res}) = {crack_sk + res}d6."),
+            ]
+        )
+        if "captivate audience" in power_names:
+            macros.append(Roll20Macro("Power-Captivate-Audience", f"{con_sk + res}d6 — {pwr_tag}", "Sprite Power: Captivate Audience", f"{con_sk + res}", f"Hack & Slash p.73. Con [Performance] ({con_sk}) + Resonance ({res}) vs. Intuition + Firewall = {con_sk + res}d6 (or {9 + res}d6 w/ Con R9 autosoft)."))
+        if "harmonize" in power_names:
+            macros.append(Roll20Macro("Power-Harmonize", f"{con_sk + res}d6 — {pwr_tag}", "Sprite Power: Harmonize", f"{con_sk + res}", f"Hack & Slash p.74. Con [Performance] ({con_sk}) + Resonance ({res}) = {con_sk + res}d6. Reduces Matrix noise within 100m by hits; +hits to heal/repair; heals 1 box/round for sprites/AIs."))
+        if "override" in power_names:
+            macros.append(Roll20Macro("Power-Override", f"{elec_sk + res}d6 — {pwr_tag}", "Sprite Power: Override", f"{elec_sk + res}", f"CRB p.194. Electronics ({elec_sk}) + Resonance ({res}) vs. Device Rating + Firewall = {elec_sk + res}d6. Substitutes Level ({lvl}) as Man-at-Arms Pilot rating."))
+        if "phantom" in power_names:
+            macros.append(Roll20Macro("Power-Phantom", f"{elec_sk + res}d6 — {pwr_tag}", "Sprite Power: Phantom", f"{elec_sk + res}", f"CRB p.194. Electronics ({elec_sk}) + Resonance ({res}) = {elec_sk + res}d6 sets threshold for Matrix Perception to spot concealed icon."))
+        if "death mark" in power_names:
+            macros.append(Roll20Macro("Power-Death-Mark", f"{crack_sk + res}d6 — {pwr_tag}", "Sprite Power: Death Mark", f"{crack_sk + res}", f"Hack & Slash p.74. Cracking ({crack_sk}) + Resonance ({res}) vs. Intuition + Firewall. Link-locks VR target and inflicts biofeedback."))
+        if "diagnostics" in power_names:
+            macros.append(Roll20Macro("Power-Diagnostics", f"{elec_sk + res}d6 — {pwr_tag}", "Sprite Power: Diagnostics", f"{elec_sk + res}", f"CRB p.194. Electronics ({elec_sk}) + Resonance ({res}) grants +1 die/hit to Electronics, Engineering, or Piloting/repair on device."))
+
+        macros.extend(
+            [
+                Roll20Macro("Matrix-Defense", f"{mat_def}d6 Standard | {fw}d6 Soak | DR {dp + fw}", "Matrix Defense", f"?{{Mode?|Standard Matrix Defense ({mat_def}d6 -> {mat_def // 4} BH),{mat_def}|Matrix Soak ({fw}d6),{fw}}}", f"Firewall ({fw}) + Resonance ({res}) = {mat_def}d6; Matrix DR {dp + fw} (DP {dp} + FW {fw})."),
                 Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Willpower ({wil}) + Run Silent, Run Deep virtual Sleaze (9) = {run_silent}d6."),
                 Roll20Macro("Engineering-Drones", f"{9 + lvl}d6 Ind. Mech. R9 | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{9 + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R9) = {9 + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),
                 Roll20Macro("Con-Performance", f"{con_sk + lvl}d6", "Con [Performance]", f"{con_sk + lvl}", f"Charisma ({lvl}) + Con [Performance] (R{con_sk}) = {con_sk + lvl}d6.", gm_whisper=False),
-                Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR 9 (Pilot {lvl} + Sensor 3), Base DV 5P.", gm_whisper=False),
+                Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR {lvl + eff_sen} (Pilot {lvl} + Sensor {eff_sen}), Base DV 5P.", gm_whisper=False),
                 Roll20Macro("Drone-Evasion", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Evasion", f"{9 + lvl + po_b}", f"Evasion (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6 (+4 for Full Defense).", gm_whisper=False),
                 Roll20Macro("Drone-Stealth", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Stealth", f"{9 + lvl + po_b}", f"Stealth (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6.", gm_whisper=False),
-                Roll20Macro("Drone-Perception", f"{12 + po_b}d6 Passive / {14 + po_b}d6 Enlightened", "Aisling Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({12 + po_b}d6),{12 + po_b}|Clearsight Enlightened ({14 + po_b}d6),{14 + po_b}}}", f"Clearsight (R9) + Sensor 3 (2 HW + 1 Sensor Upgrade){po_note} = {12 + po_b}d6 ({14 + po_b}d6 Enlightened).", gm_whisper=False),
-                Roll20Macro("Parashield-DART-Pistol", f"{13 + po_b}d6 Passive / {15 + po_b}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({13 + po_b}d6),{13 + po_b}|Targeting Enlightened ({15 + po_b}d6),{15 + po_b}}}", f"Targeting [Parashield DART Pistol] (R9) + Sensor 3 (5 Enlightened) + Smartgun (+1){po_note} = {13 + po_b}d6 ({15 + po_b}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
+                Roll20Macro("Drone-Perception", f"{9 + eff_sen + po_b}d6 Passive / {9 + enl_sen + po_b}d6 Enlightened", "Aisling Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({9 + eff_sen + po_b}d6),{9 + eff_sen + po_b}|Clearsight Enlightened ({9 + enl_sen + po_b}d6),{9 + enl_sen + po_b}}}", f"Clearsight (R9) + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {9 + eff_sen + po_b}d6 ({9 + enl_sen + po_b}d6 Enlightened).", gm_whisper=False),
+                Roll20Macro("Parashield-DART-Pistol", f"{10 + eff_sen + po_b}d6 Passive / {10 + enl_sen + po_b}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({10 + eff_sen + po_b}d6),{10 + eff_sen + po_b}|Targeting Enlightened ({10 + enl_sen + po_b}d6),{10 + enl_sen + po_b}}}", f"Targeting [Parashield DART Pistol] (R9) + Sensor {eff_sen} ({enl_sen} Enlightened) + Smartgun (+1){po_note} = {10 + eff_sen + po_b}d6 ({10 + enl_sen + po_b}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
                 Roll20Macro("Drone-Physical-Soak", "10d6 — Physical DR 18, Stun <= 10 Immune", "Aisling Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18 (13-box single Condition Monitor; immune non-electrical Stun <= 10).", include_wounds=False, gm_whisper=False),
             ]
         )
@@ -409,8 +452,8 @@ def build_split_sheet_macros(
     social_matrix_p = max(1, cha - 1 + online_fame_r)
     eng_soft_p = eng_sk + log
     etain_pilot_p = 9 + eff_res + po_b
-    etain_sen_p = 9 + 3 + po_b
-    etain_sen_enl_p = 9 + 5 + po_b
+    etain_sen_p = 9 + eff_sen + po_b
+    etain_sen_enl_p = 9 + enl_sen + po_b
     dart_p = etain_sen_p + 1
     dart_enl_p = etain_sen_enl_p + 1
 
@@ -430,11 +473,11 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", f"Hack & Slash p.83. CHA ({cha}) - 1 (unskilled) + Online Fame R{online_fame_r} (+{online_fame_r}) = {social_matrix_p}d6 while in the Matrix. Note: Invoking Online Fame during a run adds +1 personal Heat at run's end.", opp="NPC Willpower + Charisma"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones — DIY Repairs & Mods)", f"{eng_soft_p}", f"Uses Real Logic ({log}) instead of Natural Hacker. Soft Engineering [Industrial Mechanic] (R{eng_sk}) + LOG ({log}) = {eng_soft_p}d6. Supports Gear Acquisition Syndrome (R3 — Drones) & 50% DIY Double Clutch mods.", gm_whisper=False),
             Roll20Macro("Con-Performance", f"{cha + con_sk}d6 Real CHA {cha} | {eff_res + con_sk}d6 Override", "Con [Performance]", f"?{{Mode?|Real CHA {cha} + Autosoft {con_sk} ({cha + con_sk}d6),{cha + con_sk}|Override RES {eff_res} + Autosoft {con_sk} ({eff_res + con_sk}d6),{eff_res + con_sk}}}", f"Con [Performance] (R{con_sk} Autosoft): {cha + con_sk}d6 using Real CHA ({cha}), or {eff_res + con_sk}d6 via Override.", gm_whisper=False),
-            Roll20Macro("Drone-Piloting-Ramming", f"{etain_pilot_p}d6 — -1 Threshold, Ram AR 13 / 5P", "Étaín Man-at-Arms: Piloting / Drone Ramming", f"{etain_pilot_p}", f"CRB p.201. Maneuvering R9 + Override Pilot {eff_res} (RES {res} + Focus {res_focus_r}){po_note} = {etain_pilot_p}d6. Ramming AR 13 (Pilot {eff_res} + Sensor 3; 15 w/ Enlighten), Base DV 5P (+1/Speed Interval).", gm_whisper=False),
+            Roll20Macro("Drone-Piloting-Ramming", f"{etain_pilot_p}d6 — -1 Threshold, Ram AR {eff_res + eff_sen} / 5P", "Étaín Man-at-Arms: Piloting / Drone Ramming", f"{etain_pilot_p}", f"CRB p.201. Maneuvering R9 + Override Pilot {eff_res} (RES {res} + Focus {res_focus_r}){po_note} = {etain_pilot_p}d6. Ramming AR {eff_res + eff_sen} (Pilot {eff_res} + Sensor {eff_sen}; {eff_res + enl_sen} w/ Enlighten), Base DV 5P (+1/Speed Interval).", gm_whisper=False),
             Roll20Macro("Drone-Evasion", f"{etain_pilot_p}d6 — Add +4 for Full Defense", "Étaín Man-at-Arms: Evasion", f"{etain_pilot_p}", f"Evasion R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6 (add +4 -> {etain_pilot_p + 4}d6 for Full Defense / Dodge).", gm_whisper=False),
             Roll20Macro("Drone-Stealth", f"{etain_pilot_p}d6 — -1 Threshold", "Étaín Man-at-Arms: Stealth", f"{etain_pilot_p}", f"Stealth R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6.", gm_whisper=False),
-            Roll20Macro("Drone-Perception", f"{etain_sen_p}d6 Passive / {etain_sen_enl_p}d6 Enlightened", "Étaín Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({etain_sen_p}d6 — -1 Thresh),{etain_sen_p}|Clearsight Enlightened ({etain_sen_enl_p}d6 — -1 Thresh),{etain_sen_enl_p}}}", f"Clearsight R9 + Sensor 3 (2 HW + 1 Sensor Upgrade){po_note} = {etain_sen_p}d6 ({etain_sen_enl_p}d6 w/ Enlighten Automaton Sensor 5).", gm_whisper=False),
-            Roll20Macro("Parashield-DART-Pistol", f"{dart_p}d6 Passive / {dart_enl_p}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({dart_p}d6),{dart_p}|Targeting Enlightened ({dart_enl_p}d6),{dart_enl_p}}}", f"Targeting [Parashield DART Pistol] R9 + Sensor 3 (5 Enlightened) + Smartgun (+1){po_note} = {dart_p}d6 ({dart_enl_p}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
+            Roll20Macro("Drone-Perception", f"{etain_sen_p}d6 Passive / {etain_sen_enl_p}d6 Enlightened", "Étaín Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({etain_sen_p}d6 — -1 Thresh),{etain_sen_p}|Clearsight Enlightened ({etain_sen_enl_p}d6 — -1 Thresh),{etain_sen_enl_p}}}", f"Clearsight R9 + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {etain_sen_p}d6 ({etain_sen_enl_p}d6 w/ Enlighten Automaton Sensor {enl_sen}).", gm_whisper=False),
+            Roll20Macro("Parashield-DART-Pistol", f"{dart_p}d6 Passive / {dart_enl_p}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({dart_p}d6),{dart_p}|Targeting Enlightened ({dart_enl_p}d6),{dart_enl_p}}}", f"Targeting [Parashield DART Pistol] R9 + Sensor {eff_sen} ({enl_sen} Enlightened) + Smartgun (+1){po_note} = {dart_p}d6 ({dart_enl_p}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
             Roll20Macro("Drone-Physical-Soak", "10d6 — Physical DR 18, Stun <= 10 Immune", "Étaín Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18. Single Condition Monitor (13 boxes; immune to non-electrical Stun <= 10, CRB p.197).", include_wounds=False, gm_whisper=False),
         ]
     )
@@ -461,9 +504,15 @@ def render_deterministic_roll20_guide(
 
     if is_sprite:
         sprite_effects = compute_virtual_sprite_effects(char_data, payload)
+        is_ally = bool(char_data.get("_sprite_is_ally", False))
+        pwr_bullet = (
+            "4. **Ally Sprite Powers & Overclocking (Matrix Tab)**: All permanent Ally Sprite powers (`Captivate Audience`, `Harmonize`, `Override`, `Phantom`) are active simultaneously without task-swapping, and `Overclocking` adds `+1D6` Hot-Sim VR Initiative (`10 + 5D6` total via `hot_sim_initiative_dice_mod: +2`)."
+            if is_ally
+            else "4. **Modular Sprite Powers (Matrix Tab)**: All 5 commonly used powers (`Override` [Active], `Phantom`, `Harmonize`, `Death Mark`, `Diagnostics`) are stubbed on the Matrix tab; swapping the active power costs **1 Task + 1 Major Action** (*Hack & Slash*, p. 73)."
+        )
         lines.extend(
             [
-                "4. **Modular Sprite Powers (Matrix Tab)**: All 5 commonly used powers (`Override` [Active], `Phantom`, `Harmonize`, `Death Mark`, `Diagnostics`) are stubbed on the Matrix tab; swapping the active power costs **1 Task + 1 Major Action** (*Hack & Slash*, p. 73).",
+                pwr_bullet,
                 "5. **Vehicles Tab**: Set Aisling's `Shiawase Man-At-Arms` **Sensor Mod** to `+1`.",
                 "",
                 "---",
