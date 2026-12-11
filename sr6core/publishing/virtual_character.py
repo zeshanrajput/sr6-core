@@ -135,6 +135,7 @@ def _build_dart_pistol_weapon(
     return {
         "name": f"Parashield DART Pistol ({ammo_label})",
         "skill": "firearms",
+        "pool": pool - 1,
         "damage": "1P*",
         "attackRating": "13/14/12/-/-",
         "modes": "SA",
@@ -194,6 +195,7 @@ def _build_ranged_arsenal(
             {
                 "name": "Fichetti Security 600",
                 "skill": "firearms",
+                "pool": 10,
                 "damage": "2P",
                 "attackRating": "12/11/8/-/-",
                 "modes": "SA",
@@ -209,6 +211,7 @@ def _build_ranged_arsenal(
             {
                 "name": "Stun Grenade (x2)",
                 "skill": "athletics",
+                "pool": 6,
                 "damage": "10S",
                 "attackRating": "8/6/4/-/-",
                 "modes": "SS",
