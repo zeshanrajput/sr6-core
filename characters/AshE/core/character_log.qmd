@@ -20,12 +20,12 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥910 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enhance Autosofts*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
+| **2026-11-28** | *Character Creation (Point Buy 100)* | System | 2 | ¥910 | Spark Purist Twin Pair (`4 CP` Resources, `2 CP` *Enlighten Automaton*, *Online Fame R6*, *GAS R3 [Drones]*, *Honorbound* 0K vow) |
 | **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
 | **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke (L2 via *Fast Friend*); Minor 1: *Working for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Wheeled` + `2× Realistic Features R1`, `-20,000¥`); Quality: *Fast Friend* (`-16K`) |
 | **2026-12-07** | *SMH 2083-02: Egg Hunt at the Jackalope Ranch* | Raven2049 | 6 | ¥10,500 | `-2` Vory Rep, `0` Heat, `Piotr Krolik` (Vory LT, C4/L2 via *Fast Friend*); Software: `Con [Performance] (R9)` (`-4,500¥`); *Minor 1: Work for the People (`-2,000¥`, `+1K`), Minor 2: Register Sprites* |
 | **2026-12-09** | *SRM 2081-20: Fairweather Light* | Jeffrey B. (JaGator) | 8 | ¥10,000 | Veteran (`+1K`); `0` Rep, `0` Heat (`-2,000¥` bribes), `+1 FP Ayane Misutoraru` (`C6/L2`), `+1 FP M0dem & Rout3r` (`C3/L2`), `2× Fairlight Caliban (R6)` + `2× Fichetti Security 600`; Major: Submerge Grade 4 (*Sprite Conduit*, `-6K`), Minor/WftP: *Work for the People* (`-2,000¥`, `+1K`), Rent: Low Lifestyle (`-2,000¥`), PAN: `2× Armorlink 6` + `2× Securelink 3` (`-6,000¥`) |
-| **2026-12-10** | *CMP 2083-13: General's Daughter* | WarDoctor (GM) | 7 | ¥8,000 | Provisional GM Rewards; *Work for the People* (`-2,000¥`, `+1K`); Minor 1: **Aisling** L3 Music Ally Sprite (`-18K`); Minor 2: Repair drones + `2× Small Weapon Mounts` (`-1,500¥` DIY); Gear: Aisling `PA R6` (`-600¥`), `P-ICE Spines` (`-500¥`), `2× Parashield DART Pistol w/ Smartgun` (`-2,200¥`) |
+| **2026-12-10** | *CMP 2083-13: General's Daughter* | WarDoctor (GM) | 8 | ¥15,000 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+1 FP` Mokara Jones (`C3/L2`); *Work for the People* (`-2,000¥`, `+1K`); Minor 1: **Aisling** L3 Music Ally Sprite (`-18K`); Minor 2: Repair drones + `2× Small Weapon Mounts` (`-1,500¥` DIY) + `2× Enhanced Sensors R2→3` (`-5,000¥` DIY); Gear: Aisling `PA R6` (`-600¥`), `P-ICE Spines` (`-500¥`), `2× Parashield DART Pistol w/ Smartgun` (`-2,200¥`) |
 
 ---
 
@@ -110,15 +110,20 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 ---
 
-`{python} mission("CMP.2083.13", date="2026-12-10", karma=7, nuyen=8000, rep={}, heat=0, gm="WarDoctor (GM Rewards — Provisional)", difficulty="Standard", team="GM Credit (Desert Wars 01 — cleanup after event)")`
+`{python} mission("CMP.2083.13", date="2026-12-10", karma=8, nuyen=15000, rep={'Desert Wars Mercenary Community': 1}, heat=0, gm="WarDoctor (GM Credit)", difficulty="Standard", team="ArrogantNinja, Fire Wraith, Hibiki54, JaGator, Oli K")`
 
-* **GM:** WarDoctor (`GM Credit — Provisional`, finalize after tonight's event)
+* **GM:** WarDoctor (`GM Credit` — Veteran bonuses do not apply to GMs)
+* **Team:** ArrogantNinja, Fire Wraith, Hibiki54, JaGator, Oli K
+* **Summary:** Ran *Desert Wars 01: General's Daughter* (`8 Karma`, `15,000¥`, `+1` Desert Wars Mercenary Community Reputation, `0` Heat, `+1 FP` Mokara Jones; Spinrad-Global `+1 FP` N/A as AshE has no Spinrad-Global contact).
+* **Contacts:**
+  * `{python} contact("Mokara Jones", connection=3, loyalty=2, fp=1, type_name="Fixer: Desert Wars Johnson", region="GEN", notes="CMP 2083-13 — Desert Wars Johnson/Fixer; starts at Loyalty 2 via Fast Friend")`
 * **Downtime Actions (Between-Adventures + 2 Minor Actions):**
   * *Between-Adventures — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`).*
   * *Minor Action 1 — Register Sprites (Ally Sprite Creation & Bonding — Aisling, Level 3 Music Ally Sprite):* `{python} inc('Karma', -18)` `{python} add_sprite("Music", 3, name="Aisling (Music Ally Sprite)", details="ASDF 3/3/7/3 | INIT 10 + 5D6 | RES 4 | Skills: Electronics 3, Con [Performance] 3 | Powers: Captivate Audience, Harmonize, Override, Phantom | Echo: Overclocking | Base 9K × 2 = 18K", tasks=999)`
   * *Minor Action 2 — Repair Twin Drones & Install Weapon Mounts (50% DIY, Double Clutch pp. 120, 142):*
     * Free repair of damaged `Man-at-Arms` hull(s) via `Engineering [Industrial Mechanic] (R9)` + Shop.
     * `2× Small Weapon Mount` (`750¥` DIY/hull, `1,500¥` total; mounts second Blight DART pistol on each twin): `{python} inc('Nuyen', -1500)`
+    * `2× Enhanced Sensors (Rating 3)` (`2× (3 - 2) × 2,500¥ = 5,000¥` DIY; `1/10` Electronics slots each, upgrades hardware Sensor `2 → 3` [`4` w/ *Sensor Upgrade*, `7` w/ *Enlighten Automaton*]): `{python} inc('Nuyen', -5000)`
 * **Post-Session Gear & Commlink Software (Zero Action Cost):**
   * `1× Personal Assistant (R6)` (`600¥`, for Aisling's Fairlight Caliban): `{python} inc('Nuyen', -600)`
   * `1× P-ICE Spines` (`500¥`, for Aisling's Fairlight Caliban; `MeFeed` is `0¥`): `{python} inc('Nuyen', -500)`

@@ -714,6 +714,7 @@ def build_pdf_field_map(
     display_char = f"{handle} ({real_name})" if real_name and real_name != "N/A" and real_name != handle else handle
     metatype = str(identity.get("metatype") or raw_identity.get("metatype") or "Human")
     is_ai = bool(identity.get("is_ai")) or "ai" in metatype.lower()
+    is_virtual_sprite = bool(char_data.get("_is_virtual_sprite"))
 
     archetype_parts = [
         p for p in [
@@ -776,25 +777,35 @@ def build_pdf_field_map(
     init_obj = bundle.get("initiative", {})
     init_modes = init_obj.get("modes", {}) if isinstance(init_obj, dict) else {}
     phys_mode = init_modes.get("physical") or init_modes.get(init_obj.get("default_mode", "vr_hotsim"), {})
-    if phys_mode:
-        dice_disp = str(phys_mode.get("dice_str", "1d6")).upper() if is_ai else phys_mode.get("dice_str", "1d6")
-        phys_init_str = f"{phys_mode.get('score', 5)} + {dice_disp}"
-        if "physical" not in init_modes and phys_mode.get("name"):
-            phys_init_str += " (VR)"
-    else:
-        phys_init_str = "-"
-
-    mat_init_raw = _clean_pdf_text(bundle.get("matrix", {}).get("matrix_initiative", "-"))
-    if is_ai and phys_mode:
+    if is_virtual_sprite and char_data.get("_sprite_asdf"):
+        s_lvl = int(char_data.get("_sprite_level") or bundle_attrs.get("willpower", 3))
+        s_dp = char_data["_sprite_asdf"][2]
+        s_int = int(char_data.get("attributes", {}).get("intuition", s_lvl))
+        init_score = s_int + s_dp
+        s_echoes = [str(e.get("name", e) if isinstance(e, dict) else e).lower() for e in (char_data.get("echoes") or [])]
+        init_dice = 5 if "overclocking" in s_echoes else 4
+        phys_init_str = f"{init_score} + {init_dice}D6 (VR)"
         mat_init_str = phys_init_str
     else:
-        mat_init_str = (
-            re.sub(r"\s*\([^\)]*Overclock[^\)]*\)", " (VR)", mat_init_raw)
-            .replace("(Hot-Sim VR)", "VR")
-            .replace("(AR)", "AR")
-            .replace(" + ", "+")
-            .replace(" / ", "/")
-        )
+        if phys_mode:
+            dice_disp = str(phys_mode.get("dice_str", "1d6")).upper() if is_ai else phys_mode.get("dice_str", "1d6")
+            phys_init_str = f"{phys_mode.get('score', 5)} + {dice_disp}"
+            if "physical" not in init_modes and phys_mode.get("name"):
+                phys_init_str += " (VR)"
+        else:
+            phys_init_str = "-"
+
+        mat_init_raw = _clean_pdf_text(bundle.get("matrix", {}).get("matrix_initiative", "-"))
+        if is_ai and phys_mode:
+            mat_init_str = phys_init_str
+        else:
+            mat_init_str = (
+                re.sub(r"\s*\([^\)]*Overclock[^\)]*\)", " (VR)", mat_init_raw)
+                .replace("(Hot-Sim VR)", "VR")
+                .replace("(AR)", "AR")
+                .replace(" + ", "+")
+                .replace(" / ", "/")
+            )
 
     mag_val = bundle_attrs.get("magic", 0)
     mortype_low = str(raw_identity.get("mortype", "")).lower()
@@ -831,6 +842,9 @@ def build_pdf_field_map(
         def_rating_str = str(bod_b)
 
     asdf = bundle.get("matrix", {}).get("asdf", {})
+    if is_virtual_sprite and char_data.get("_sprite_asdf"):
+        s_atk, s_slz, s_dp, s_fw = char_data["_sprite_asdf"]
+        asdf = {"attack": s_atk, "sleaze": s_slz, "data_processing": s_dp, "firewall": s_fw}
     unarmed_summary = _compute_unarmed_summary(
         attr_dict,
         bundle_attrs,
@@ -964,7 +978,29 @@ def build_pdf_field_map(
 
     matrix_devs = bundle.get("matrix_devices", [])
     matrix_cm = derived.get("matrix_boxes")
-    if bundle.get("identity", {}).get("is_ai") or bundle_attrs.get("resonance", 0) > 0:
+    sprite_type = str(char_data.get("_sprite_type") or "Sprite")
+    is_ally_sprite = bool(char_data.get("_sprite_is_ally", False))
+    if is_virtual_sprite and char_data.get("_sprite_asdf"):
+        s_lvl = int(char_data.get("_sprite_level") or bundle_attrs.get("willpower", 3))
+        s_res = int(char_data.get("attributes", {}).get("resonance", s_lvl))
+        s_fw = int(asdf.get("firewall", s_lvl))
+        matrix_cm = 8 + (s_fw + 1) // 2
+        s_mdef = s_fw + s_res
+        lp_label = f"{sprite_type} {'Ally ' if is_ally_sprite else ''}Sprite (MDef {s_mdef}d6, CM {matrix_cm})"
+        if matrix_devs:
+            d0 = matrix_devs[0]
+            d0_name = _clean_pdf_text(d0.get("name", "Commlink"))
+            d0_type = str(d0.get("device_type", "RCC" if "rcc" in d0_name.lower() else "Commlink"))
+            if d0_type.upper() == "RCC":
+                d0_rtg = d0.get("device_rating", d0.get("rating", 1))
+                d0_dp = d0.get("data_processing", 3)
+                d0_fw = d0.get("firewall", 2)
+                slot_s = f"{d0_dp}+{soft_tag_qty}" if soft_tag_qty else f"{d0_dp}"
+                lp_label += f" | {d0_name} (DR{d0_rtg}, DP{d0_dp}/FW{d0_fw}, {slot_s} Slots)"
+            else:
+                lp_label += f" | {d0_name} DR{d0.get('rating', '')}"
+        devices_dr_str = lp_label
+    elif bundle.get("identity", {}).get("is_ai") or bundle_attrs.get("resonance", 0) > 0:
         mdef_obj = ModifierEngine.get_full_matrix_defense(char_data)
         base_mdef = mdef_obj.get("pool", 25)
         all_in_mdef = mdef_obj.get("all_in_pool", base_mdef)
@@ -1005,7 +1041,11 @@ def build_pdf_field_map(
                 seen_progs.add(acc_s.lower())
     prog_slots = _chunk_programs(all_progs, 4)
 
-    ethnicity = raw_identity.get("ethnicity") or ("Emergent AI" if is_ai else raw_identity.get("heritage") or "-")
+    ethnicity = raw_identity.get("ethnicity") or (
+        f"{sprite_type} {'Ally ' if is_ally_sprite else ''}Sprite"
+        if is_virtual_sprite
+        else ("Emergent AI" if is_ai else raw_identity.get("heritage") or "-")
+    )
     if len(str(ethnicity)) > 26:
         ethnicity = str(ethnicity).split("(")[0].strip()[:26]
 

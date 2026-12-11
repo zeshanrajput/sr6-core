@@ -41,11 +41,12 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 
 ---
 
-## 2. Active Meatspace Hardware Anchors (Post-CMP 2083-13 Provisional)
+## 2. Active Meatspace Hardware Anchors (Post-CMP 2083-13)
 
 * **Twin Chassis:** `2× Shiawase Bi-Drone Man-at-Arms` (`1.4m` tall, `Body 10 / Armor 8`, stock `Strength 3` articulated anthroform cyberlimbs, `1×` factory right-arm Standard Weapon Mount + `1×` aftermarket `Small Weapon Mount` each).
 * **Dual DART Pistols & Carried Sidearms:** `4× Parashield DART Pistols` (1 Narcoject + 1 Blight mounted per twin) plus `2× Fichetti Security 600` (`DMSO Blight`, carried).
 * **PAN Commlinks:** `2× Fairlight Caliban (R6)` with `AshE-branded trodes`.
+* **Enhanced Sensors (Rating 3):** Flush micro-optical and ultrasound sensor apertures integrated cleanly along each twin's collar and temple seams (`3`-capacity Sensor Array per hull).
 * **Current Disguise Tier:** **`Realistic Features (Rating 1)`** sculpted synthetic skin shells (Perception Threshold `1` to recognize as artificial; no `Chameleon Coating` installed yet).
 * **Wheeled Propulsion (`Secondary Propulsion: Wheeled`):** Sculpted white-and-charcoal **step-in motorized dual-wheel inline skate rigs** (`Accel 10, Speed 15/120`) clipped cleanly onto each twin's footwear, with glowing **pastel-indigo** wheel hubs (`Aisling`) and **solar-gold** wheel hubs (`Étaín`). The twins step in and out of the rigs to activate/deactivate highway-speed skating.
 * **High-Society Wardrobe (`Très Chic Rating 2` + Accessories):** Matching luxury motorsport-couture techwear gifted by Aunt Bee (`Bast`) for high-society meets and `@AshE_Official` public appearances—**Aisling** in a cropped pearl-white sculpted moto-jacket with pastel-indigo LED piping, tailored matte-charcoal tech-leggings, and indigo-accented gloves; **Étaín** in a tailored matte-charcoal and ivory asymmetrical racer vest-coat over a dark mock-neck with crisp solar-gold piping, dark tailored tech-leggings, and gold-accented gloves.

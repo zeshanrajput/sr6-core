@@ -267,8 +267,8 @@ Prioritizing Day-1 combat/action capability over dormant sprite-birthing echoes 
 * **Sleaze Attribution** (*Hack & Slash*, pp. 66–67): `{python} inc('Karma', -5)` `{python} complex_form('Sleaze Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Sleaze attribute equal to hits on Electronics + RES test.')`
 * **Hyperthreading** (*Hack & Slash*, p. 131): `{python} inc('Karma', -5)` `{python} complex_form('Hyperthreading', fading=3, duration='Immediate', target='Persona', notes='Allows simultaneous threading and sustaining of multiple complex forms sharing target and level.')`
 * **Resonance Spike** (*CRB*, p. 190): `{python} inc('Karma', -5)` `{python} complex_form('Resonance Spike', fading=4, duration='Immediate', target='Device/Persona/IC', notes='Cracking + RES vs. WIL + FW; each net hit deals 1 unresisted Matrix damage.')`
-* **Enlighten Automaton** (*Hack & Slash*, p. 64): *(Deferred to post-chargen — see K4)*
-* **Enhance Autosofts** (*Hack & Slash*, p. 64 — *2 CP Bonus Complex Form*): `{python} inc('Character_Points', -2)` `{python} complex_form('Enhance Autosofts', fading='Hits', duration='Sustained', target='Device', notes='Target a device capable of running an autosoft (Electronics + RES); for every 2 hits, add +1 bonus die to any test using an autosoft running on the device while sustained (Hack & Slash p. 64).')`
+* **Enlighten Automaton** (*Hack & Slash*, p. 64 — *2 CP Bonus Complex Form*): `{python} inc('Character_Points', -2)` `{python} complex_form('Enlighten Automaton', fading='Hits', duration='Sustained', target='Device', notes='Target a device with a Pilot rating not jumped into (Electronics + RES); increase Pilot and/or Sensor by hits up to double original rating (Hack & Slash p. 64).')`
+* **Enhance Autosofts** (*Hack & Slash*, p. 64): *(Deferred to post-chargen — see K4, after Aisling critical spends, Candle in the Darkness, Diffusion [Firewall], and Cleaner)*
 
 ---
 
