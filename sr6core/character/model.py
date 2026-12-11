@@ -13,8 +13,8 @@ from __future__ import annotations
 import os
 import re
 import yaml
-from typing import Dict, Any, List, Optional, Union
-from pydantic import BaseModel, Field, field_validator
+from typing import Dict, Any, List, Optional, Tuple, Union
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 # =============================================================================
@@ -277,22 +277,39 @@ class NPCWeaponEntry(BaseModel):
     ammo: Optional[str] = None
     notes: Optional[str] = None
 
+    @model_validator(mode="before")
+    @classmethod
+    def _normalize_weapon_aliases(cls, raw: Any) -> Any:
+        if not isinstance(raw, dict):
+            return raw
+        data = dict(raw)
+        if not data.get("attack_ratings"):
+            for alias in ("ar", "attackRating", "attack_rating"):
+                if data.get(alias):
+                    data["attack_ratings"] = str(data[alias])
+                    break
+        if not data.get("modes") and data.get("mode"):
+            data["modes"] = str(data["mode"])
+        if not data.get("dv") and data.get("damage"):
+            data["dv"] = str(data["damage"])
+        return data
+
 
 class NPCStatBlock(BaseModel):
-    """Structured representation of an NPC, Grunt, Adversary, Critter, or Contact Stat Block."""
+    """Structured representation of an NPC, Grunt, Adversary, Critter, Vehicle/Drone, Spirit, Sprite, Host, or Contact Stat Block."""
     id: Optional[str] = None
     name: str
     archetype: Optional[str] = None
-    entity_kind: str = "adversary"  # contact | grunt | adversary | critter | spirit | vehicle_drone | mission_npc
-    source_type: str = "core_rulebook"  # core_rulebook | bestiary | cast_of_shadows | contact | mission_scene | custom
+    entity_kind: str = "adversary"  # contact | grunt | adversary | critter | spirit | vehicle_drone | vehicle | drone | host | sprite | mission_npc
+    source_type: str = "core_rulebook"  # core_rulebook | bestiary | cast_of_shadows | contact | mission | mission_scene | custom
     season: Optional[str] = None  # e.g. "2081", "2083", "CRB"
-    category: Optional[str] = None  # e.g. "Corporate", "Gangs", "HTR", "Drones", "Critters"
+    category: Optional[str] = None  # e.g. "Corporate", "Gangs", "HTR", "Drones", "Critters", "Hosts"
     location: Optional[str] = None  # e.g. "Seattle", "New Orleans"
-    mission_code: Optional[str] = None  # e.g. "SRM 2083-01"
+    mission_code: Optional[str] = None  # e.g. "SRM 2083-01", "CMP-2083-13"
     folder_path: List[str] = Field(default_factory=list)
     tags: List[str] = Field(default_factory=list)
     metatype: Optional[str] = None
-    professional_rating: int = Field(ge=0, le=10, default=1)
+    professional_rating: int = Field(ge=0, le=12, default=1)
     connection: Optional[int] = Field(default=None, ge=1, le=12)
     attributes: AttributeBlock = Field(default_factory=AttributeBlock)
     augmented_attributes: Dict[str, int] = Field(default_factory=dict)
@@ -300,13 +317,17 @@ class NPCStatBlock(BaseModel):
     magic: Optional[int] = None
     resonance: Optional[int] = None
     edge: Optional[int] = None
+    initiate_grade: Optional[int] = None
+    metamagics: List[str] = Field(default_factory=list)
+    submersion_grade: Optional[int] = None
+    echoes: List[str] = Field(default_factory=list)
     initiative: str = "6 + 1D6"
     actions: Optional[str] = None
     movement: Optional[str] = None
-    defense_rating: int = Field(ge=1, default=6)
+    defense_rating: int = Field(ge=0, default=6)
     attack_rating: Optional[int] = Field(default=None, ge=0)
     condition_monitor: Dict[str, int] = Field(default_factory=lambda: {"physical": 10, "stun": 10})
-    alternate_modes: Dict[str, Dict[str, str]] = Field(default_factory=dict)
+    alternate_modes: Dict[str, Any] = Field(default_factory=dict)
     skills: Dict[str, int] = Field(default_factory=dict)
     specializations: Dict[str, str] = Field(default_factory=dict)
     qualities: List[str] = Field(default_factory=list)
@@ -315,13 +336,157 @@ class NPCStatBlock(BaseModel):
     adept_powers: List[str] = Field(default_factory=list)
     complex_forms: List[str] = Field(default_factory=list)
     programs: List[str] = Field(default_factory=list)
+    modifications: List[str] = Field(default_factory=list)
     critter_powers: List[str] = Field(default_factory=list)
-    weapons: List[Union[str, NPCWeaponEntry]] = Field(default_factory=list)
+    weaknesses: List[str] = Field(default_factory=list)
+    weapons: List[Union[str, NPCWeaponEntry, Dict[str, Any]]] = Field(default_factory=list)
     armor: Optional[str] = None
     gear: List[str] = Field(default_factory=list)
     bio: Optional[str] = None
     notes: Optional[str] = None
     source_ref: Optional[str] = None
+    is_unique: Optional[bool] = None
+    footprint_meters: Optional[Tuple[float, float]] = None
+    token_vision: Optional[str] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _normalize_mission_shorthand(cls, raw: Any) -> Any:
+        if not isinstance(raw, dict):
+            return raw
+        data = dict(raw)
+        alt = dict(data.get("alternate_modes") or {})
+
+        # 1. Normalize ergonomic condition monitor kwargs (`cm_physical`, `cm_stun`, `cm_matrix`)
+        has_cm_kw = any(k in data for k in ("cm_physical", "cm_stun", "cm_matrix"))
+        if has_cm_kw:
+            cm = dict(data.get("condition_monitor") or {})
+            if data.get("cm_physical") is not None:
+                cm["physical"] = int(data.pop("cm_physical"))
+            else:
+                data.pop("cm_physical", None)
+            if "cm_stun" in data:
+                val = data.pop("cm_stun")
+                cm["stun"] = int(val) if val is not None else 0
+            elif "stun" not in cm:
+                kind_low = str(data.get("entity_kind") or "").lower()
+                cm["stun"] = 0 if kind_low in ("critter", "spirit", "vehicle", "drone", "vehicle_drone", "host", "sprite") else 10
+            if data.get("cm_matrix") is not None:
+                cm["matrix"] = int(data.pop("cm_matrix"))
+            else:
+                data.pop("cm_matrix", None)
+            data["condition_monitor"] = cm
+
+        # 2. Normalize `initiative_base` + `initiative_dice` -> `initiative`
+        ib = data.pop("initiative_base", None)
+        idice = data.pop("initiative_dice", None)
+        if ib is not None and ("initiative" not in raw or str(raw.get("initiative")) == "6 + 1D6"):
+            data["initiative"] = f"{int(ib)} + {int(idice if idice is not None else 1)}D6"
+        elif isinstance(data.get("initiative"), str) and re.match(r"^\s*\d+\s*/\s*\d+\s*$", data["initiative"]):
+            p1, p2 = [x.strip() for x in data["initiative"].split("/", 1)]
+            data["initiative"] = f"{p1} + {p2}D6"
+
+        # 3. Normalize `astral_initiative_base` + `astral_initiative_dice` -> `alternate_modes["Astral"]`
+        aib = data.pop("astral_initiative_base", None)
+        aid = data.pop("astral_initiative_dice", None)
+        if aib is not None or "Astral" in alt:
+            astral = dict(alt.get("Astral") or {})
+            if aib is not None and "Initiative" not in astral:
+                astral["Initiative"] = f"{int(aib)} + {int(aid if aid is not None else 3)}D6"
+            elif "initiative" in astral and "Initiative" not in astral:
+                raw_ai = str(astral.pop("initiative"))
+                if re.match(r"^\s*\d+\s*/\s*\d+\s*$", raw_ai):
+                    p1, p2 = [x.strip() for x in raw_ai.split("/", 1)]
+                    raw_ai = f"{p1} + {p2}D6"
+                astral["Initiative"] = raw_ai
+            if "defense_rating" in astral and "DR" not in astral:
+                astral["DR"] = str(astral.pop("defense_rating"))
+            alt["Astral"] = astral
+
+        # 4. Normalize top-level `essence`, `magic`, `resonance`, `edge` from `AttributeBlock` if set there
+        raw_attrs = data.get("attributes")
+        attrs_dict: Dict[str, Any] = (
+            raw_attrs.model_dump() if hasattr(raw_attrs, "model_dump")
+            else (dict(raw_attrs) if isinstance(raw_attrs, dict) else {})
+        )
+        for lift_key in ("essence", "magic", "resonance", "edge"):
+            if data.get(lift_key) is None and attrs_dict.get(lift_key) is not None:
+                val = attrs_dict[lift_key]
+                # AttributeBlock defaults edge=1, essence=6.0, magic=0, resonance=0; lift non-defaults
+                if lift_key in ("magic", "resonance") and int(val or 0) > 0:
+                    data[lift_key] = int(val)
+                elif lift_key == "essence" and float(val) != 6.0:
+                    data["essence"] = float(val)
+                elif lift_key == "edge" and int(val or 1) != 1:
+                    data["edge"] = int(val)
+
+        # 5. Normalize Vehicle / Drone stats from `vehicle_stats` or `attributes` extra kwargs
+        kind = str(data.get("entity_kind") or "").lower()
+        vstats_in = dict(data.pop("vehicle_stats", None) or {})
+        veh_extra_keys = ("armor", "handling", "handling_offroad", "acceleration", "speed_interval", "interval", "top_speed", "speed_max", "pilot", "sensor", "seats", "seating", "device_rating")
+        if isinstance(raw_attrs, dict):
+            for vk in veh_extra_keys:
+                if vk in raw_attrs and vk not in vstats_in:
+                    vstats_in[vk] = raw_attrs[vk]
+        if kind in ("vehicle", "drone", "vehicle_drone") or vstats_in:
+            vs = dict(alt.get("VehicleStats") or {})
+            if "handling" in vstats_in:
+                h_str = str(vstats_in["handling"])
+                if "/" in h_str:
+                    hon, hoff = [p.strip() for p in h_str.split("/", 1)]
+                    vs.setdefault("handling", hon)
+                    vs.setdefault("handling_offroad", hoff)
+                else:
+                    vs.setdefault("handling", h_str)
+            if "handling_offroad" in vstats_in:
+                vs.setdefault("handling_offroad", str(vstats_in["handling_offroad"]))
+            if "acceleration" in vstats_in:
+                vs.setdefault("acceleration", str(vstats_in["acceleration"]))
+            for iv_k in ("interval", "speed_interval"):
+                if iv_k in vstats_in:
+                    vs.setdefault("interval", str(vstats_in[iv_k]))
+            for sp_k in ("top_speed", "speed_max"):
+                if sp_k in vstats_in:
+                    vs.setdefault("top_speed", str(vstats_in[sp_k]))
+            for st_k in ("seating", "seats"):
+                if st_k in vstats_in:
+                    s_raw = str(vstats_in[st_k]).strip()
+                    # e.g. "2/8" -> max/total seating 8 or primary numeric
+                    nums = [int(n) for n in re.findall(r"\d+", s_raw)]
+                    vs.setdefault("seating", str(sum(nums) if "/" in s_raw and len(nums) == 2 and nums[0] <= 2 else (nums[0] if nums else 0)))
+            for direct_k in ("armor", "pilot", "sensor", "device_rating"):
+                if direct_k in vstats_in:
+                    vs.setdefault(direct_k, str(vstats_in[direct_k]))
+            if "matrix" in (data.get("condition_monitor") or {}):
+                vs.setdefault("matrix_cm", str(data["condition_monitor"]["matrix"]))
+            is_drone_default = "true" if (kind == "drone" or (kind == "vehicle_drone" and int(re.sub(r"\D", "", str(vs.get("seating", "0"))) or "0") == 0)) else "false"
+            if kind == "vehicle" or int(re.sub(r"\D", "", str(vs.get("seating", "0"))) or "0") > 0:
+                is_drone_default = "false"
+            vs.setdefault("is_drone", is_drone_default)
+            alt["VehicleStats"] = vs
+
+        # 6. Normalize Host stats (`host_stats`) and Sprite stats (`sprite_stats`)
+        if "host_stats" in data:
+            hstats = dict(data.pop("host_stats") or {})
+            alt["HostStats"] = {**dict(alt.get("HostStats") or {}), **hstats}
+        if "sprite_stats" in data:
+            sstats = dict(data.pop("sprite_stats") or {})
+            alt["SpriteMeta"] = {**dict(alt.get("SpriteMeta") or {}), **sstats}
+
+        if alt:
+            data["alternate_modes"] = alt
+
+        # Normalize dict weapons into NPCWeaponEntry
+        if data.get("weapons"):
+            norm_weapons = []
+            for w in data["weapons"]:
+                if isinstance(w, dict):
+                    norm_weapons.append(NPCWeaponEntry.model_validate(w))
+                else:
+                    norm_weapons.append(w)
+            data["weapons"] = norm_weapons
+
+        return data
 
 
 class ComplexFormStatBlock(BaseModel):
