@@ -139,20 +139,21 @@ Until **Submersion Grade 5 (*Living Network*)**, each twin's `Shiawase Man-at-Ar
 
 * **Inhabited Override (*Hack & Slash*, p. 68 / *CRB*, p. 194):** Étaín substitutes **Resonance `6`** (**`10`** with R4 Focus) for the Man-at-Arms `Pilot 2` rating (`Override` is not jumping in, so *Enlighten Automaton* remains fully legal on both hulls).
 * **Pilot Origins (Inherent — Control Rig R1 Equivalent, *Hack & Slash*, pp. 114, 119):** Grants **`+1d6`** on all inhabited drone tests (Piloting, Gunnery, Evasion, Perception, Stealth) and **reduces all vehicle test thresholds by `1`** (Handling `3 → 2` effective).
-* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120):** Adds **`+1` Sensor** to linked chassis (`Hardware 2 → 3` passive, or **`5`** with `2` hits on *Enlighten Automaton*).
+* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120) & Enhanced Sensors (Rating 3, *Double Clutch*, p. 142):** Hardware Sensor `3` + `Sensor Upgrade` (`+1`) = **`4`** passive, or **`7`** with `3` hits on *Enlighten Automaton*.
 * **Physical Protection (*CRB*, p. 197; *Double Clutch*, p. 117):** Both stock hulls carry **`Body 10 / Armor 8` (`Physical DR 18`)**, single `13`-box Condition Monitor, and complete immunity to non-electrical Stun damage `≤ 10`.
 
 ### Standardized Drone Action Pools (2-Sheet Roll20 Architecture)
 
 Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain_roll20.json`) for Étaín's Living Persona, Matrix/Resonance pools, and physical `Man-at-Arms` token, and **Sheet 2 (`Aisling`)** (`aisling_roll20.json`) for Aisling's Virtual PC / sprite pools and twin physical `Man-at-Arms` token:
 
-| Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Pilot 6) | Notes |
+| Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Ally Pilot 3) | Notes |
 | :--- | :---: | :---: | :--- |
-| **Piloting / Drone Ramming** | **`20d6`** (`-1` Thresh, **AR 13**) | **`15d6`** (**AR 9**) | `Maneuvering 9 + Pilot`; Ram deals **`5P`** base (`BOD/2`, `+1/Speed Int`) |
-| **Evasion** | **`20d6`** (`24d6` Full Def) | **`15d6`** (`19d6` Full Def) | `Evasion 9 + Pilot` (`+1` Pilot Origins on Étaín) |
-| **Stealth** | **`20d6`** (`-1` Thresh) | **`15d6`** | `Stealth 9 + Pilot` (`-1` Thresh on Étaín) |
-| **Perception (`Clearsight`)** | **`13d6`** (`-1` Thresh) / **`15d6`** *(Enl.)* | **`12d6`** / **`14d6`** *(Enl.)* | `Clearsight 9 + Sensor 3 (or 5 Enlightened)` |
-| **Gunnery (`Targeting`)** | **`13d6`** / **`15d6`** *(Enl.)* | **`12d6`** / **`14d6`** *(Enl.)* | `Targeting [Close Combat / Handheld] 9 + Sensor` |
+| **Piloting / Drone Ramming** | **`20d6`** (`-1` Thresh, **AR 14**) | **`13d6`** (`-1` Thresh, **AR 7**) | `Maneuvering 9 + Pilot + Pilot Origins 1`; Ram deals **`5P*`** base (`BOD/2`, `+1/Speed Int`) |
+| **Evasion** | **`20d6`** (`24d6` Full Def) | **`13d6`** (`17d6` Full Def) | `Evasion 9 + Pilot + Pilot Origins 1` |
+| **Stealth** | **`20d6`** (`-1` Thresh) | **`13d6`** (`-1` Thresh) | `Stealth 9 + Pilot + Pilot Origins 1` |
+| **Perception (`Clearsight`)** | **`14d6`** (`-1` Thresh) / **`17d6`** *(Enl.)* | **`14d6`** (`-1` Thresh) / **`17d6`** *(Enl.)* | `Clearsight 9 + Sensor 4 (or 7 Enlightened) + Pilot Origins 1` |
+| **DART Pistols (`Targeting`)** | **`15d6`** / **`18d6`** *(Enl.)* | **`15d6`** / **`18d6`** *(Enl.)* | `Targeting [Parashield DART Pistol] 9 + Sensor 4 (or 7 Enl.) + Pilot Origins 1 + Smartgun 1` |
+| **Close Combat (`IoD` / `Unarmed`)** | **`14d6`** / **`17d6`** *(Enl.)* | **`14d6`** / **`17d6`** *(Enl.)* | `Close Combat 9 + Sensor 4 (or 7 Enl.) + Pilot Origins 1` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` AR `8`) |
 | **Physical Soak / DR** | **`10d6`** (`DR 18`) | **`10d6`** (`DR 18`) | `Body 10 + Armor 8`; Stun `≤ 10` immune |
 
 ### Chassis Profile: Factory Stock (`Double Clutch`, p. 117)

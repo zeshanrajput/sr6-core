@@ -135,7 +135,8 @@ def _build_dart_pistol_weapon(
     return {
         "name": f"Parashield DART Pistol ({ammo_label})",
         "skill": "firearms",
-        "pool": pool - 1,
+        "pool": pool,
+        "primary": "narcoject" in ammo_label.lower(),
         "damage": "1P*",
         "attackRating": "13/14/12/-/-",
         "modes": "SA",
@@ -191,11 +192,14 @@ def _build_ranged_arsenal(
             )
         )
     if any(isinstance(g, dict) and "fichetti" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
+        fichetti_pool = max(1, eff_sen - 1 + pilot_origins_bonus + 1)
+        fichetti_enl_pool = max(1, enl_sen - 1 + pilot_origins_bonus + 1)
         ranged.append(
             {
                 "name": "Fichetti Security 600",
                 "skill": "firearms",
-                "pool": 10,
+                "pool": fichetti_pool,
+                "primary": False,
                 "damage": "2P",
                 "attackRating": "12/11/8/-/-",
                 "modes": "SA",
@@ -203,26 +207,45 @@ def _build_ranged_arsenal(
                 "page": "CRB p.253 / SRM 2081-20",
                 "wifi": ["Smartgun (+1d6)"],
                 "accessories": ["Smartgun System", "30x Capsule Rounds (DMSO Blight)"],
-                "description": f"Carried by {owner_name} (SRM 2081-20 HTR salvage). Loaded w/ 30x DMSO Blight capsule rounds.",
-            }
-        )
-    if any(isinstance(g, dict) and "stun grenade" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
-        ranged.append(
-            {
-                "name": "Stun Grenade (x2)",
-                "skill": "athletics",
-                "pool": 6,
-                "damage": "10S",
-                "attackRating": "8/6/4/-/-",
-                "modes": "SS",
-                "ammunition": "2x",
-                "page": "CRB p.262",
-                "wifi": [],
-                "accessories": [],
-                "description": f"Blast 2m/10m; 2 Stun Grenades carried by {owner_name}.",
+                "description": (
+                    f"Carried by {owner_name} (SRM 2081-20 HTR salvage). "
+                    f"Defaulting Firearms (-1) + Sensor ({eff_sen}; {enl_sen} Enlightened) + Smartgun (+1)"
+                    f"{f' + Pilot Origins (+{pilot_origins_bonus})' if pilot_origins_bonus else ''} = "
+                    f"{fichetti_pool}d6 ({fichetti_enl_pool}d6 Enlightened). Loaded w/ 30x DMSO Blight capsule rounds."
+                ),
             }
         )
     return ranged
+
+
+def _build_grenade_arsenal(
+    parent_gear: List[Any],
+    *,
+    pilot_origins_bonus: int,
+    owner_name: str,
+) -> List[Dict[str, Any]]:
+    grenades: List[Dict[str, Any]] = []
+    if any(isinstance(g, dict) and "stun grenade" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
+        # Stock Man-at-Arms anthroform cyberlimbs start at Agility 2 (CRB p.289 / DC p.131); -1 unskilled Athletics + Pilot Origins
+        throw_pool = max(1, 2 - 1 + pilot_origins_bonus)
+        grenades.append(
+            {
+                "name": "Stun Grenade (x2)",
+                "type": "@{athletics}+@{agility}",
+                "pool": throw_pool,
+                "ground_zero": "10S",
+                "close": "8S",
+                "near": "6S",
+                "blast": "15m",
+                "page": "CRB p.262",
+                "description": (
+                    f"2x Stun Grenades carried by {owner_name} (DV 10S / 8S / 6S, Blast 15m). "
+                    f"Thrown w/ Anthroform Cyberlimb Agility (2) - 1 (unskilled Athletics)"
+                    f"{f' + Pilot Origins (+{pilot_origins_bonus})' if pilot_origins_bonus else ''} = {throw_pool}d6."
+                ),
+            }
+        )
+    return grenades
 
 
 def _build_melee_weapons(
@@ -236,21 +259,32 @@ def _build_melee_weapons(
     ram_pool = 9 + pilot_rating + pilot_origins_bonus
     ram_ar = pilot_rating + sensor_rating
     ram_ar_enl = pilot_rating + enlightened_sensor
+    cc_pool = 9 + sensor_rating + pilot_origins_bonus
+    cc_enl_pool = 9 + enlightened_sensor + pilot_origins_bonus
     po_txt = f" + Pilot Origins (+{pilot_origins_bonus}, -1 Thresh)" if pilot_origins_bonus else ""
+    po_cc_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
     weapons = [
         {
             "name": "Unarmed",
             "skill": "close_combat",
+            "pool": cc_pool,
+            "primary": not bool(instrument_weapon_name),
             "damage": "2S",
             "attackRating": "5/-/-/-/-",
-            "page": "CRB p.109",
+            "page": "CRB p.109 / DC p.144",
             "wifi": [],
             "accessories": [],
-            "description": f"{owner_name}'s Man-at-Arms anthroform cyberlimbs (STR 3) unarmed strike.",
+            "description": (
+                f"{owner_name}'s Man-at-Arms anthroform cyberlimbs (STR 3) unarmed strike. "
+                f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
+                f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened)."
+            ),
         },
         {
             "name": "Drone Ramming (Man-at-Arms)",
             "skill": "close_combat",
+            "pool": ram_pool,
+            "primary": False,
             "damage": "5P*",
             "attackRating": f"{ram_ar}/-/-/-/-",
             "page": "CRB p.201",
@@ -269,6 +303,8 @@ def _build_melee_weapons(
             {
                 "name": instrument_weapon_name,
                 "skill": "close_combat",
+                "pool": cc_pool,
+                "primary": True,
                 "damage": "5S(e)",
                 "attackRating": "8/-/-/-/-",
                 "page": "CRB p.249 / No Future p.156",
@@ -277,7 +313,8 @@ def _build_melee_weapons(
                 "description": (
                     "Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
                     "Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, 10 charges, wireless recharge). "
-                    "AR 8 = Base 6 - 1 IoD + 3 Man-at-Arms STR; Trip grants bonus Minor Action."
+                    f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
+                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). AR 8 = Base 6 - 1 IoD + 3 Man-at-Arms STR; Trip grants bonus Minor Action."
                 ),
             }
         )
@@ -421,6 +458,11 @@ def build_split_character_dossiers(
             owner_name=primary_name,
         ),
         "close_combat": p_melee,
+        "grenades": _build_grenade_arsenal(
+            parent_data.get("gear") or [],
+            pilot_origins_bonus=1,
+            owner_name=primary_name,
+        ),
     }
     _tres_chic_armor = {
         "name": "Très Chic (Rating 2)",
@@ -660,7 +702,15 @@ def build_split_character_dossiers(
         "contacts": copy.deepcopy(parent_data.get("contacts") or {}),
         "drones": v_drones,
         "vehicles": [],
-        "weapons": {"ranged": v_ranged, "close_combat": v_melee},
+        "weapons": {
+            "ranged": v_ranged,
+            "close_combat": v_melee,
+            "grenades": _build_grenade_arsenal(
+                parent_data.get("gear") or [],
+                pilot_origins_bonus=v_po_b,
+                owner_name=virtual_name,
+            ),
+        },
         "armors": [
             {
                 "name": "Man-At-Arms Base Armor",

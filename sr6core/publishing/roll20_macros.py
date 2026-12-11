@@ -8,7 +8,7 @@ Computes Roll20 `repeating_effects` and Token Action Abilities directly from
 import re
 from dataclasses import dataclass, field
 import math
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -76,6 +76,27 @@ def _skill_map(payload: Dict[str, Any]) -> Dict[str, int]:
         for s in (payload.get("skills") or [])
         if s.get("id") not in ("knowledge", "language")
     }
+
+
+def _effective_skill_map(payload: Dict[str, Any], *, is_sprite: bool = False) -> Dict[str, int]:
+    """
+    Return effective skill rating including specialization (+2) or expertise (+3)
+    for scoped autosoft skills (e.g., Engineering 7 + Industrial Mechanic 2 = 9,
+    Con 7 + Performance 2 = 9). Native Music Sprite `Con (Performance only)`
+    stays at Level `L` for sprite powers per Hack & Slash p. 73.
+    """
+    out: Dict[str, int] = {}
+    for s in payload.get("skills") or []:
+        sid = s.get("id")
+        if not sid or sid in ("knowledge", "language"):
+            continue
+        base_r = int(s.get("rating") or 0)
+        specs = s.get("specializations") or []
+        bonus = 0
+        if specs and not (is_sprite and sid == "con"):
+            bonus = 3 if any(bool(sp.get("expertise")) for sp in specs if isinstance(sp, dict)) else 2
+        out[sid] = base_r + bonus
+    return out
 
 
 def _quality_names(payload: Dict[str, Any]) -> List[str]:
@@ -349,6 +370,7 @@ def build_split_sheet_macros(
     """Deterministically build all Roll20 Token Action Abilities from `(char_data, payload)`."""
     attrs = _attr_map(payload)
     skills = _skill_map(payload)
+    eff_skills = _effective_skill_map(payload, is_sprite=bool(char_data.get("_is_virtual_sprite")))
     quals = _quality_names(payload)
     is_sprite = bool(char_data.get("_is_virtual_sprite"))
 
@@ -386,8 +408,8 @@ def build_split_sheet_macros(
     elec_sk = skills.get("electronics", 6)
     crack_sk = skills.get("cracking", 5)
     task_sk = skills.get("tasking", 5)
-    eng_sk = skills.get("engineering", 9)
-    con_sk = skills.get("con", 9)
+    eng_sk = eff_skills.get("engineering", 9)
+    con_sk = eff_skills.get("con", 9)
 
     macros: List[Roll20Macro] = []
 
@@ -451,8 +473,15 @@ def build_split_sheet_macros(
                     f"Sprite Persona: FW {fw} + RES {res} = {mat_def}d6 (DR {dp + fw}). Caliban PAN (D2/F4 + Securelink 3 = FW 7 vs Hack): DR 6 + FW 7 + PA 3 = 16d6 (22d6 w/ L6 Defender Sprite Shield); PAN Soak = FW 4 + Armorlink 6 = 10d6 (or Defender Sprite FW 9).",
                 ),
                 Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Willpower ({wil}) + Run Silent, Run Deep virtual Sleaze (9) = {run_silent}d6."),
-                Roll20Macro("Engineering-Drones", f"{9 + lvl}d6 Ind. Mech. R9 | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{9 + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R9) = {9 + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),
-                Roll20Macro("Con-Performance", f"{con_sk + lvl}d6", "Con [Performance]", f"{con_sk + lvl}", f"Charisma ({lvl}) + Con [Performance] (R{con_sk}) = {con_sk + lvl}d6.", gm_whisper=False),
+                Roll20Macro("Engineering-Drones", f"{eng_sk + lvl}d6 Ind. Mech. R{eng_sk} | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{eng_sk + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R{eng_sk}) = {eng_sk + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),
+                Roll20Macro(
+                    "Con-Performance",
+                    f"{9 + lvl}d6 Autosoft R9 | {con_sk + lvl}d6 Native",
+                    "Con [Performance]",
+                    f"?{{Mode?|Man-at-Arms Performance Autosoft R9 ({9 + lvl}d6),{9 + lvl}|Native Sprite Con R{con_sk} ({con_sk + lvl}d6),{con_sk + lvl}}}",
+                    f"Charisma ({lvl}) + Con [Performance] (R9 Network Autosoft = {9 + lvl}d6; Native Music Sprite R{con_sk} = {con_sk + lvl}d6).",
+                    gm_whisper=False,
+                ),
                 Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR {lvl + eff_sen} (Pilot {lvl} + Sensor {eff_sen}), Base DV 5P.", gm_whisper=False),
                 Roll20Macro("Drone-Evasion", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Evasion", f"{9 + lvl + po_b}", f"Evasion (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6 (+4 for Full Defense).", gm_whisper=False),
                 Roll20Macro("Drone-Stealth", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Stealth", f"{9 + lvl + po_b}", f"Stealth (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6.", gm_whisper=False),
@@ -539,9 +568,13 @@ def render_deterministic_roll20_guide(
     lines: List[str] = [
         f"# Roll20 Setup, Effects & Macros Guide — {street_name}",
         "",
-        "## 1. Pre-Import & Post-Import Quick Checklist",
-        "1. **Automatic Clean on Re-Import (`clean()`)**: Roll20's importer (`doImport`) automatically wipes and replaces all 20 repeating sections while **preserving `repeating_effects`** and **Abilities**.",
-        "2. **Enable Modifiers (Options Tab)**: On the **Options** tab (gear icon), check **`Enable Modifiers`** so `Attributes -> Effects` automatically update your attributes and derived pools.",
+        "## 1. Zero-Manual-Step Character Refresh Workflow",
+        f"1. **Import Genesis JSON (`Options -> Import`)**: Paste `{street_name}`'s Roll20 JSON into the **Options** tab importer and click **Import** (`doImport` calls `clean()` and populates attributes, qualities, skills, armors, items, augmentations, vehicles, SINs, contacts, ranged/melee weapons, echoes, complex forms, and matrix devices).",
+        "2. **Run `!sr6-sync` in Roll20 Chat**: Reads the **`SR6-Sync`** Handout (`sr6_sync_bundle.json`) and automatically configures every post-import field with **zero manual adjustments**:",
+        "   - Enables **`Enable Modifiers`**, clears **`Overclock`** & **`Wild Die`**, zeroes stale top-level attribute/temp modifiers, and activates all **`Attributes -> Effects`** (`active = \"on\"`).",
+        "   - Populates the **Grenades** tab (`repeating_grenade`), calibrates all **Ranged & Melee Weapon `Mod`** pools, and checks **Primary** Ranged & Melee weapons for the **Core -> Arms** summary.",
+        "   - Configures **`Shiawase Man-At-Arms`** `Pilot Mod`, `Sensor Mod`, and powered-on `R9` autosofts (`Clearsight`, `Evasion`, `Maneuvering`, `Stealth`, `Targeting`) on the **Vehicles** tab.",
+        "   - Binds **Complex Form / Sprite Power** roll skills (`@{electronics}` / `@{cracking}`) on the **Matrix** tab, collapses open settings drawers, and syncs all Token Action **Abilities**.",
         "3. **No Overclock**: Overclock is intentionally excluded from both Étaín and Aisling's Roll20 sheets and macros (retained in `character_purchases.qmd` solely for SRM downtime Matrix purchasing).",
     ]
 
@@ -556,7 +589,6 @@ def render_deterministic_roll20_guide(
         lines.extend(
             [
                 pwr_bullet,
-                "5. **Vehicles Tab**: Set Aisling's `Shiawase Man-At-Arms` **Sensor Mod** to `+1`.",
                 "",
                 "---",
                 "",
@@ -580,8 +612,7 @@ def render_deterministic_roll20_guide(
         effects = compute_technomancer_effects(char_data, payload)
         lines.extend(
             [
-                "4. **Select Technomancer Stream (Matrix Tab)**: Select **`Sourcerors (Logic)`** and ensure **`Overclock`** is **unchecked**.",
-                "5. **2-PC-Sheet Setup**: AshE uses two full PC sheets — **Étaín** (`etain_roll20.json`) and **Aisling** (`aisling_roll20.json`). Set Étaín's `Man-at-Arms` **Pilot Mod** to `+4` and **Sensor Mod** to `+1` on the Vehicles tab.",
+                "4. **Live Attribution Adjustment (`!attrib`)**: At the table, run `!attrib <hits>` (e.g. `!attrib 6`) or `!attrib off` in Roll20 chat to update Effect 2's `Attack + Sleaze Attribution` hits dynamically.",
                 "",
                 "---",
                 "",
@@ -609,7 +640,7 @@ def render_deterministic_roll20_guide(
             "",
             "---",
             "",
-            f"## {'2' if is_sprite else '3'}. Character Sheet Abilities (`Attributes & Abilities` Tab)",
+            "## 3. Character Sheet Abilities (`Attributes & Abilities` Tab)",
         ]
     )
     for m in macros:
@@ -626,37 +657,228 @@ def render_deterministic_roll20_guide(
     return "\n".join(lines) + "\n"
 
 
+_ROLL20_HIDDEN_SKILLS: Dict[str, Tuple[str, str]] = {
+    "astral": ("astral", "Astral"),
+    "athletics": ("athletics", "Athletics"),
+    "biotech": ("biotech", "Biotech"),
+    "close_combat": ("closecombat", "Close Combat"),
+    "con": ("con", "Con"),
+    "conjuring": ("conjuring", "Conjuring"),
+    "cracking": ("cracking", "Cracking"),
+    "electronics": ("electronics", "Electronics"),
+    "enchanting": ("enchanting", "Enchanting"),
+    "engineering": ("engineering", "Engineering"),
+    "exotic_weapons": ("exoticweapons", "Exotic Weapons"),
+    "firearms": ("firearms", "Firearms"),
+    "influence": ("influence", "Influence"),
+    "outdoors": ("outdoors", "Outdoors"),
+    "patterncraft": ("patterncraft", "Patterncraft"),
+    "perception": ("perception", "Perception"),
+    "piloting": ("piloting", "Piloting"),
+    "sorcery": ("sorcery", "Sorcery"),
+    "stealth": ("stealth", "Stealth"),
+    "tasking": ("tasking", "Tasking"),
+}
+
+_WEAPON_SKILL_DISPLAY: Dict[str, str] = {
+    "firearms": "Firearms",
+    "exotic_weapons": "Exotic Weapons",
+    "athletics": "Athletics",
+    "close_combat": "Close Combat",
+    "engineering": "Engineering",
+}
+
+
+def _default_firing_mode_label(mode_str: str) -> str:
+    tokens = [t.strip().upper() for t in str(mode_str or "").split("/") if t.strip()]
+    first = tokens[0] if tokens else "SS"
+    return {
+        "SS": "Single Shot",
+        "SA": "Semi Auto",
+        "BF": "Burst Fire",
+        "BW": "Burst Fire",
+        "FA": "Full Auto",
+    }.get(first, "Single Shot")
+
+
 def build_roll20_sync_payload(
     char_data: Dict[str, Any],
     payload: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Build a deterministic JSON sync payload for the `sr6-sync` Roll20 Mod Script."""
+    """
+    Build a deterministic JSON sync payload for the `sr6-sync` Roll20 Mod Script,
+    covering Effects, Token Action Abilities, Grenades (`repeating_grenade`),
+    Ranged/Melee weapon `dicepool_modifier` & Primary weapon calibration,
+    Vehicle Pilot/Sensor modifiers & powered-on Autosofts, and Complex Form roll skills.
+    """
     street_name = payload.get("streetName", "Runner")
     is_sprite = bool(char_data.get("_is_virtual_sprite"))
-    effects = (
-        compute_virtual_sprite_effects(char_data, payload)
-        if is_sprite
-        else compute_technomancer_effects(char_data, payload)
+    attrs = _attr_map(payload)
+    raw_skills = _skill_map(payload)
+    quals = _quality_names(payload)
+
+    has_res = attrs.get("RESONANCE", 0) > 0
+    if is_sprite:
+        effects = compute_virtual_sprite_effects(char_data, payload)
+    elif has_res:
+        effects = compute_technomancer_effects(char_data, payload)
+    else:
+        effects = []
+
+    macros = build_split_sheet_macros(char_data, payload) if (is_sprite or char_data.get("_split_role")) else []
+
+    # Active attributes after permanent/default Effects (used by Chuz's weapon & grenade sheetworkers)
+    active_agi = attrs.get("AGILITY", 3) + sum(eff.mods.get("agility_modifier", 0) for eff in effects)
+    active_log = attrs.get("LOGIC", 3) + sum(eff.mods.get("logic_modifier", 0) for eff in effects)
+
+    res_focus_r = next(
+        (int(i.get("rating") or 0) for i in (payload.get("items") or []) if "resonance focus" in str(i.get("name") or "").lower()),
+        0,
     )
-    macros = build_split_sheet_macros(char_data, payload)
+    su_b = 1 if any("sensor upgrade" in q for q in quals) else 0
+    des_b = 1 if any("designer" in q for q in quals) else 0
+
+    # 1. Exact hidden skill attributes (prevents stale skill ranks after refunds/respecs)
+    sheet_skills: Dict[str, int] = {}
+    for sk_id, (hidden_key, display_key) in _ROLL20_HIDDEN_SKILLS.items():
+        r_val = raw_skills.get(sk_id, 0)
+        val_out = r_val if r_val > 0 else -1
+        sheet_skills[hidden_key] = val_out
+        if display_key.lower() != hidden_key:
+            sheet_skills[display_key] = val_out
+
+    # 2. Grenades (`repeating_grenade`, omitted by Chuz's `doImport`)
+    sync_grenades: List[Dict[str, Any]] = []
+    for g in payload.get("grenades") or []:
+        gtype = str(g.get("type") or "@{athletics}+@{agility}")
+        target_gpool = int(g.get("pool") or 0)
+        if gtype == "@{engineering}+@{logic}":
+            sk_r = raw_skills.get("engineering", 0)
+            g_base = (sk_r if sk_r > 0 else -1) + active_log
+        elif gtype == "@{exotic weapons}+@{logic}":
+            sk_r = raw_skills.get("exotic_weapons", 0)
+            g_base = (sk_r if sk_r > 0 else -1) + active_log
+        else:
+            sk_r = raw_skills.get("athletics", 0)
+            g_base = (sk_r if sk_r > 0 else -1) + active_agi
+        g_notes = "\n".join(p for p in (str(g.get("page") or "").strip(), str(g.get("description") or "").strip()) if p)
+        sync_grenades.append(
+            {
+                "name": str(g.get("name") or "Grenade"),
+                "type": gtype,
+                "dicepool": target_gpool,
+                "dicepool_modifier": target_gpool - g_base,
+                "ground_zero": str(g.get("ground_zero") or "10S"),
+                "close": str(g.get("close") or "8S"),
+                "near": str(g.get("near") or "6S"),
+                "blast": str(g.get("blast") or "15m"),
+                "notes": g_notes,
+            }
+        )
+
+    # 3. Ranged & Melee Weapon calibration against Chuz's PC weapon sheetworker (`L10015-10051`)
+    def _build_weapon_sync_list(weap_list: List[Dict[str, Any]], *, is_ranged: bool) -> List[Dict[str, Any]]:
+        has_explicit_primary = any(bool(w.get("primary")) for w in weap_list)
+        out_w: List[Dict[str, Any]] = []
+        for idx, w in enumerate(weap_list):
+            wskill = str(w.get("skill") or ("firearms" if is_ranged else "close_combat"))
+            attr_disp = "Logic" if wskill == "engineering" else "Agility"
+            attr_val = active_log if wskill == "engineering" else active_agi
+            sk_raw = raw_skills.get(wskill, 0)
+            sk_eff = sk_raw if sk_raw > 0 else -1
+            target_pool = int(w.get("pool") or 0)
+            mod = target_pool - (attr_val + sk_eff)
+            is_prim = bool(w.get("primary")) if has_explicit_primary else (idx == 0)
+            entry_w: Dict[str, Any] = {
+                "name": str(w.get("name") or "Weapon"),
+                "skill_display": _WEAPON_SKILL_DISPLAY.get(wskill, "Firearms" if is_ranged else "Close Combat"),
+                "attribute_display": attr_disp,
+                "attr_rating": attr_val,
+                "skill_rating": sk_eff,
+                "dicepool": target_pool,
+                "dicepool_modifier": mod,
+                "primary": is_prim,
+                "default_mode": _default_firing_mode_label(w.get("mode", "SA")) if is_ranged else "Single Shot",
+            }
+            out_w.append(entry_w)
+        return out_w
+
+    sync_ranged = _build_weapon_sync_list(payload.get("longRangeWeapons") or [], is_ranged=True)
+    sync_melee = _build_weapon_sync_list(payload.get("closeCombatWeapons") or [], is_ranged=False)
+
+    # 4. Vehicles & Drones (`repeating_vehicle` modifiers + powered-on Autosofts)
+    sync_vehicles: List[Dict[str, Any]] = []
+    for v in list(payload.get("vehicles") or []) + list(payload.get("drones") or []):
+        vname = str(v.get("name") or "Vehicle")
+        is_maa = "man-at-arms" in vname.lower()
+        p_mod = (0 if is_sprite else res_focus_r) if is_maa else 0
+        s_mod = (su_b + des_b) if is_maa else 0
+        autosofts_out: Dict[str, int] = {}
+        for ak in ("clearsight", "electronicWarfare", "evasion", "maneuvering", "stealth", "targeting"):
+            aval = int(v.get(ak) or 0)
+            if aval > 0:
+                autosofts_out[ak] = aval
+        sync_vehicles.append(
+            {
+                "name": vname,
+                "pilot_base": int(v.get("pilot") or 2),
+                "pilot_modifier": p_mod,
+                "sensor_base": int(v.get("sensor") or 2),
+                "sensor_modifier": s_mod,
+                "autosofts": autosofts_out,
+            }
+        )
+
+    # 5. Complex Forms & Sprite Powers (`repeating_forms` clickable roll skill)
+    elec_raw = raw_skills.get("electronics", 0)
+    con_raw = raw_skills.get("con", 0)
+    sync_forms: List[Dict[str, Any]] = []
+    for cf in payload.get("complexForms") or []:
+        cf_name = str(cf.get("name") or "")
+        cf_low = cf_name.lower()
+        if "resonance spike" in cf_low or "death mark" in cf_low:
+            cf_skill = "@{cracking}"
+            cf_mod = 0
+        elif is_sprite and ("captivate audience" in cf_low or "harmonize" in cf_low):
+            cf_skill = "@{electronics}"
+            cf_mod = (con_raw if con_raw > 0 else -1) - (elec_raw if elec_raw > 0 else -1)
+        else:
+            cf_skill = "@{electronics}"
+            cf_mod = 0
+        sync_forms.append(
+            {
+                "name": cf_name,
+                "skill": cf_skill,
+                "dicepool_modifier": cf_mod,
+            }
+        )
+
     return {
         "character_name": street_name,
         "sheet_settings": {
             "enable_modifiers": "1",
             "matrix_overclock": "0",
-            "vehicle_pilot_mod": 0 if is_sprite else 4,
-            "vehicle_sensor_mod": 1,
+            "wild_die": "0",
+            "vehicle_pilot_mod": 0 if is_sprite else res_focus_r,
+            "vehicle_sensor_mod": su_b,
         },
+        "skills": sheet_skills,
         "effects": [
             {
                 "name": eff.name,
                 "duration": eff.duration,
                 "source": eff.source,
+                "notes": eff.summary,
                 "modifications": eff.to_mod_string(),
                 "active": True,
             }
             for eff in effects
         ],
+        "grenades": sync_grenades,
+        "ranged_weapons": sync_ranged,
+        "melee_weapons": sync_melee,
+        "vehicles": sync_vehicles,
+        "complex_forms": sync_forms,
         "abilities": [
             {
                 "name": m.name,
