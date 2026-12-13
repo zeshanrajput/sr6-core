@@ -38,6 +38,21 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 * `images/obso1337_tabloid_snap.webp` — **Post-SRM 2081-20 MeFeed Tabloid Snap:** Grainy paparazzi-style shot from across the Obso-1337 Cafe showing Étaín leaning over Table Six at M0dem & Rout3r while Aisling pulls her back.
 * `images/techno_rain_cover.webp` — **`Techno Rain` Single Cover Art (1:1):** High-contrast darkwave cover of Aisling (pastel-indigo) and Étaín (solar-gold) standing together in midnight Seattle rain.
 * `images/403_forbidden_cover.webp` — **`403 Forbidden` Single Cover Art (1:1):** Étaín (solar-gold) and Aisling (pastel-indigo) posing before a crackling warning-red/solar-gold hexagonal firewall lattice.
+* `images/next_week_hotel_still.webp` — **`Next Week` Hotel-Room Session Still (16:9):** Candid late-night 6th-floor Seattle hotel still of Étaín (charcoal pajamas, retro keytar), Aisling (pastel-indigo pajamas, laughing/singing), and SegFault (faded `FUCHS` tee, eating takeout lo mein) by a single candle and rain-streaked neon window.
+
+### Recurring NPC & Kin Reference Sheets (`images/ref_*.webp`)
+
+* `images/ref_brynne_taggart.webp` — **Brynne Taggart:** 16:9 dual-panel studio turnaround (long deep-copper hair with golden-blonde bang streak, smoky amber-gold eyes, light freckles, black zip-front leather vest, right-shoulder theatrical face tattoo).
+* `images/ref_piper.webp` — **Piper:** 16:9 dual-panel studio turnaround (voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey & teal ringer tee).
+* `images/ref_segfault.webp` — **SegFault:** 16:9 dual-panel studio turnaround (scrawny 19-year-old Puyallup human technomancer, lean angular face, wry smirk, dark-hazel eyes, dense freckles, thick unruly burnt rust-red wavy hair, oversized scuffed matte-charcoal armor jacket over a faded black `FUCHS` punk-synth tour tee with winged acid-green-mohawk logo).
+* `images/ref_ni_ni_xiaolu.webp` — **Ni Ni Xiaolu:** 16:9 dual-panel studio turnaround (Octagon Triad '426' Johnson, sleek chin-length black bob, pale lavender-silver eyeshadow, crimson lipstick, white mandarin-collar silk blouse w/ red clasp, obsidian dragon-embroidered silk blazer).
+* `images/ref_cleo.webp` — **Cleo:** 16:9 dual-panel studio turnaround (silver-white hair, silver-furred feline ears, hazel-amber eyes, crimson-and-charcoal cardigan).
+* `images/ref_ouro.webp` — **Ouro:** 16:9 dual-panel studio turnaround (Pan-Asian systems alchemist, glowing phosphor-green grid smartvisor, dark ribbed charcoal sweater).
+* `images/ref_percy.webp` — **Percy:** 16:9 dual-panel studio turnaround (cobalt-blue & solar-gold wind-swept hair, dark technician coat with cobalt-and-gold trim).
+* `images/ref_reiko.webp` — **Reiko Takahashi (`r31-K0`):** 16:9 dual-panel studio turnaround (deep indigo-navy kimono-collar silk jacket, Solar Gold / Neon Indigo / Abyssal Nightshade Triple Braid, inner left wrist Dead Pixel).
+* `images/ref_mercy.webp` — **Mercy (`Rainy Day Seattle` — Primary Meatspace Ref):** 16:9 dual-panel studio turnaround (hunted by Renraku & Ares, rotates looks daily by city; pink side-ponytail with light-blue ribbon and cat-head clip, translucent iridescent blue-pink rain hoodie over black crop top, pink backpack with white cat-head charm, dark denim shorts with thigh garter, chunky pink platform boots; also wears `School Outfit Seattle` in casual Seattle scenes).
+* `images/ref_mercy_concert.webp` — **Mercy (`AshE Background Star` — Concert / Hangout Ref):** 16:9 dual-panel studio turnaround (crimson-magenta eyes and under-eye star mark, black-to-cyan ombre twin-tails, magenta-accented boom-mic headset, white-collared black idol bodice, pleated skirt with beamed eighth-note emblem, fingerless arm-warmers, striped thigh-highs, platform Mary Janes).
+* `images/ref_mercy_matrix.webp` — **Mercy (`Matrix / Oni Form`):** 16:9 dual-panel studio turnaround (Renraku `JUN0-TMS-AI` Matrix persona; glowing crimson oni horns, asymmetrical black-and-crimson floral kimono with red obi sash, and metallic Renraku cyber-oni half-mask).
 
 ---
 
@@ -53,3 +68,7 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 * **High-Society Wardrobe (`Très Chic Rating 2` + Accessories):** Matching luxury motorsport-couture techwear gifted by Aunt Bee (`Bast`) for high-society meets and `@AshE_Official` public appearances—**Aisling** in a cropped pearl-white sculpted moto-jacket with pastel-indigo LED piping, tailored matte-charcoal tech-leggings, and indigo-accented gloves; **Étaín** in a tailored matte-charcoal and ivory asymmetrical racer vest-coat over a dark mock-neck with crisp solar-gold piping, dark tailored tech-leggings, and gold-accented gloves.
 * **Active Right-Arm Mounts:** Exposed **`Parashield DART Pistol` (w/ Internal Smartgun)** fitted into each twin's factory right-arm mount—sleek, non-intimidating personal-defense dart projectors tucked cleanly along the right forearm.
 * **Visual Distinction in Meatspace:** Subtle matte-indigo (`Aisling` / Frame B) and brushed solar-gold (`Étaín` / Frame A) trim accents along the collar seam, LED piping, and skate hubs, mirroring Reiko's `1.4m` ceramic silhouette.
+* **Installed Chassis & Gear Hardware (Post-PM 2081-01):**
+  * **Chameleon Coating (R4) & Passive Stealth:** Active-camo ceramic surface shimmer that blends both hulls into ambient street/interior backgrounds when stationary or skating at low speed, paired with acoustic/thermal seam baffling.
+  * **Forearm Ram Plate:** Reinforced left-forearm impact-shield bracing integrated flush beneath the sleeve cuff.
+  * **Personalized Grips:** Custom-contoured tactile grips on Étaín's `Retro Keytar` and Aisling's `Electric Stratocaster`.

@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 1
-  lifetime_karma: 46
-  nuyen: 210
-  lifetime_nuyen: 64410
+  karma: 0
+  lifetime_karma: 55
+  nuyen: 3310
+  lifetime_nuyen: 89410
   heat: 1
   submersion: 4
 attributes:
@@ -45,6 +45,10 @@ qualities:
     karma: 0
   - name: Fast Friend
     ref: fast_friend
+    choice: ''
+    karma: 0
+  - name: Candle in the Darkness
+    ref: candle_in_the_darkness
     choice: ''
     karma: 0
   negative:
@@ -163,11 +167,10 @@ contacts:
     loyalty: 8
     favors: 0
     type: NOLA MUG / Technomancer Network
-    region: GEN
+    region: NOLA
     types:
     - Matrix
-    - Law Enforcement
-    types_str: Matrix, Law Enforcement
+    types_str: Matrix
     description: Character Creation — Emergent Group
     notes: Character Creation — Emergent Group
     history:
@@ -179,12 +182,11 @@ contacts:
     connection: 3
     loyalty: 1
     favors: 0
-    type: 'Street: Seattle Fixer / Oracle Legwork'
+    type: Fixer
     region: SEA
     types:
     - Street
-    - Criminal
-    types_str: Street, Criminal
+    types_str: Street
     description: Character Creation — Seattle Tilde CEO & Oracle legwork
     notes: Character Creation — Seattle Tilde CEO & Oracle legwork
     history:
@@ -196,8 +198,8 @@ contacts:
     connection: 2
     loyalty: 1
     favors: 0
-    type: 'Matrix: EI Mentor, Mother & Primary Matrix Contact'
-    region: GEN
+    type: Lorekeeper (Emergent)
+    region: SEA
     types:
     - Matrix
     types_str: Matrix
@@ -215,12 +217,11 @@ contacts:
     connection: 1
     loyalty: 1
     favors: 0
-    type: 'Medical: Industrial Apothecary / Pharmaceuticals'
+    type: Chemist
     region: SEA
     types:
-    - Matrix
-    - Medical
-    types_str: Matrix, Medical
+    - Engineering
+    types_str: Engineering
     description: Character Creation — Floor 281 apothecary
     notes: Character Creation — Floor 281 apothecary
     history:
@@ -275,8 +276,7 @@ contacts:
     region: NOLA
     types:
     - Criminal
-    - Street
-    types_str: Criminal, Street
+    types_str: Criminal
     description: SMH 2083-02 Johnson
     notes: SMH 2083-02 Johnson
     history:
@@ -321,16 +321,84 @@ contacts:
     loyalty: 2
     favors: 1
     type: 'Fixer: Desert Wars Johnson'
-    region: GEN
+    region: DW
     types:
-    - Criminal
     - Street
-    - Corporate
-    types_str: Criminal, Street, Corporate
+    types_str: Street
     description: CMP 2083-13 — Desert Wars Johnson/Fixer
     notes: CMP 2083-13 — Desert Wars Johnson/Fixer
     history:
     - 'CMP 2083-13 — Desert Wars Johnson/Fixer (Met: C3 L2, +1 FP)'
+  Governor Corrine Potter:
+    name: Governor Corrine Potter
+    canonical_name: Governor Corrine Potter
+    is_canonical: false
+    connection: 11
+    loyalty: 2
+    favors: 1
+    type: 'Government: Seattle Governor (Female Politician)'
+    region: SEA
+    types:
+    - Government
+    types_str: Government
+    description: PM 2081-01 — Governor of the Free City of Seattle
+    notes: PM 2081-01 — Governor of the Free City of Seattle
+    history:
+    - 'PM 2081-01 — Governor of the Free City of Seattle (Met: C11 L2, +1 FP)'
+  Miss Sidewinder:
+    name: Miss Sidewinder
+    canonical_name: Miss Sidewinder
+    is_canonical: false
+    connection: 3
+    loyalty: 2
+    favors: 1
+    type: 'Street: Shadowrunner (Female Elf)'
+    region: SEA
+    types:
+    - Street
+    types_str: Street
+    description: PM 2081-01 — Bellevue Elf PhysAd shadowrunner team leader
+    notes: PM 2081-01 — Bellevue Elf PhysAd shadowrunner team leader
+    history:
+    - 'PM 2081-01 — Bellevue Elf PhysAd shadowrunner team leader (Met: C3 L2, +1 FP)'
+  Piper:
+    name: Piper
+    canonical_name: Piper
+    is_canonical: true
+    connection: 2
+    loyalty: 2
+    favors: 1
+    type: 'Street: Street Kid (Female Ork MysAd)'
+    region: SEA
+    types:
+    - Street
+    - Magic
+    types_str: Street, Magic
+    description: 'Uses: Seattle Underground guide, rumors, history (Shadowrun Missions
+      Seattle) | Types: Street'
+    notes: 'Uses: Seattle Underground guide, rumors, history (Shadowrun Missions Seattle)
+      | Types: Street'
+    history:
+    - 'PM 2081-01 — Street Kid MysAd (Met: C2 L2, +1 FP)'
+  SegFault:
+    name: SegFault
+    canonical_name: SegFault
+    is_canonical: false
+    connection: 2
+    loyalty: 2
+    favors: 1
+    type: 'Matrix: Technomancer (Puyallup)'
+    region: SEA
+    types:
+    - Matrix
+    types_str: Matrix
+    description: PM 2081-01 (AshE only) — Scruffy female human technomancer from Puyallup
+      with red hair and freckles
+    notes: PM 2081-01 (AshE only) — Scruffy female human technomancer from Puyallup
+      with red hair and freckles
+    history:
+    - 'PM 2081-01 (AshE only) — Scruffy female human technomancer from Puyallup with
+      red hair and freckles (Met: C2 L2, +1 FP)'
 reputation:
   Seattle: 3
   Vory: -2
@@ -362,6 +430,14 @@ drones:
   - Enhanced Sensors (Rating 3) (Double Clutch, p. 142 — 2,500¥ DIY/hull [2 -> 35,000¥
     total; 1 Electronics slot each, hardware Sensor 3 [4 w/ Sensor Upgrade, 7 w/ Enlighten
     Automaton], 3-capacity Sensor Array)
+  - Passive Stealth Features (Double Clutch, p. 138 — 500¥ DIY/hull, 1,000¥ total;
+    1 Electronics slot each, +1 detection threshold)
+  - Ram Plate (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1 Standard Hardpoint
+    each, +Body [+10] to Ramming AR and halves return collision DV [BOD/8 vehicles,
+    BOD/16 non-vehicles])
+  - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
+    total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
+    Speed Int 1)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -387,6 +463,14 @@ drones:
   - Enhanced Sensors (Rating 3) (Double Clutch, p. 142 — 2,500¥ DIY/hull [2 -> 35,000¥
     total; 1 Electronics slot each, hardware Sensor 3 [4 w/ Sensor Upgrade, 7 w/ Enlighten
     Automaton], 3-capacity Sensor Array)
+  - Passive Stealth Features (Double Clutch, p. 138 — 500¥ DIY/hull, 1,000¥ total;
+    1 Electronics slot each, +1 detection threshold)
+  - Ram Plate (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1 Standard Hardpoint
+    each, +Body [+10] to Ramming AR and halves return collision DV [BOD/8 vehicles,
+    BOD/16 non-vehicles])
+  - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
+    total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
+    Speed Int 1)
 weapons: []
 armors: []
 matrix_devices:
@@ -450,6 +534,8 @@ gear:
   qty: 1
 - name: 2× Instrument of Death, AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
     10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
+  qty: 1
+- name: 2× Personalized Grip
   qty: 1
 - name: Clearsight (R9)
   qty: 1

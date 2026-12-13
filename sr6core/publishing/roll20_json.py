@@ -3066,7 +3066,8 @@ def build_roll20_payload(
                 aug_sen = sensor_val + (1 if has_su else 0)
                 enl_sen = aug_sen + sensor_val
                 auto_r = 9
-                po_b = 1 if any("pilot origins" in str(q.get("name", q)).lower() for q in (char_data.get("qualities") or {}).get("positive", [])) else 0
+                # Pilot Origins' Control Rig bonus only applies when jumped in, not when using Override.
+                po_b = 0
                 rf_b = next(
                     (
                         _parse_int(i.get("rating"), 4)
@@ -3318,6 +3319,13 @@ def build_roll20_payload(
                 _parse_int(cc.get("loyalty", 1), 1),
             )
 
+    pos_qual_names = {
+        str(q.get("name", q) if isinstance(q, dict) else q).strip().lower()
+        for q in (char_data.get("qualities") or {}).get("positive", [])
+    }
+    has_candle = any("candle in the dark" in qn for qn in pos_qual_names)
+    has_fast_friend = any("fast friend" in qn for qn in pos_qual_names)
+
     for c in seen_contacts.values():
         cname = str(c.get("name") or c.get("canonical_name") or "").strip()
         favors = _parse_int(c.get("favors"), 0)
@@ -3325,11 +3333,29 @@ def build_roll20_payload(
             cname = f"{cname} ({favors} FP)"
 
         ctype = str(c.get("archetype") or c.get("type") or c.get("role") or "Contact").strip()
+        types_str = str(c.get("types_str") or ", ".join(c.get("types") or [])).strip()
+        if types_str and f"[{types_str}]" not in ctype and types_str.lower() not in ctype.lower():
+            ctype = f"{ctype} [{types_str}]"
         if c.get("region") and f"({c['region']})" not in ctype:
             ctype = f"{ctype} ({c['region']})"
-        loyalty = _parse_int(c.get("loyalty"), 1)
+
+        is_group = any(k in f"{ctype} {cname}".lower() for k in ("mug", "conclave", "coven", "group", "network"))
+        base_loyalty = _parse_int(c.get("loyalty"), 1)
+        loyalty = (base_loyalty + 2) if (has_candle and not is_group) else base_loyalty
         connection = _parse_int(c.get("connection", c.get("influence", 1)), 1)
         cdesc = str(c.get("notes") or c.get("description") or "").strip()
+        desc_extras = []
+        hist = c.get("history") or []
+        if hist:
+            first_hist = str(hist[0]).split(" (")[0].strip()
+            if first_hist and first_hist.lower() not in cdesc.lower():
+                desc_extras.append(first_hist)
+        if has_fast_friend and base_loyalty >= 2 and not is_group and "character creation" not in (cdesc + " " + " ".join(str(h) for h in hist)).lower():
+            desc_extras.append("Fast Friend (L2 start)")
+        if has_candle and not is_group:
+            desc_extras.append(f"Base Loyalty {base_loyalty}* -> Effective {loyalty} (Candle in the Darkness +2)")
+        if desc_extras:
+            cdesc = f"{cdesc} | {' | '.join(desc_extras)}" if cdesc else " | ".join(desc_extras)
 
         contacts_list.append(
             {
@@ -4872,7 +4898,7 @@ def generate_roll20_helper_guide(
                     "",
                     f"Every time you re-import `{cid_slug}_roll20.json`, Roll20's `clean()` wipes repeating rows and restores default values. Because this character operates twin **`Shiawase Bi-Drone Man-at-Arms`** chassis alongside the unified **`{street_name}`** sheet, use **three Roll20 character/token sheets**:",
                     f"- **Sheet 1 — `{street_name}` (Master Joint Persona Sheet):** Holds all Living Persona attributes, Skills, Matrix Tab (`Hyperthreaded` CFs), Programs, Contacts, SINs, and **both `Shiawase Bi-Drone Man-at-Arms` drones** on the Vehicles tab.",
-                    "- **Sheet 2 — `Étaín — Man-at-Arms` (Drone Token Sheet):** Linked to Étaín's physical token (`Override` Pilot `10`, Physical `DR 18`, `20d6` Piloting/Ramming/Evasion/Stealth, `13d6`/`15d6` Perception/Targeting).",
+                    "- **Sheet 2 — `Étaín — Man-at-Arms` (Drone Token Sheet):** Linked to Étaín's physical token (`Override` Pilot `10`, Physical `DR 18`, `19d6` Piloting/Ramming/Evasion/Stealth, `13d6`/`15d6` Perception/Targeting).",
                     "- **Sheet 3 — `Aisling — Man-at-Arms` (Drone Token Sheet):** Linked to Aisling's physical token (Day-1 **Level 6 Machine Sprite Proxy** -> Session 4 **Music Ally Sprite**, Pilot `6`, Physical `DR 18`, `15d6` Piloting/Evasion/Stealth, `12d6`/`14d6` Perception/Targeting).",
                     "",
                     "### 1) Skill Modifiers & Overclock (`Skills` & `Matrix` Tabs)",
@@ -7118,10 +7144,10 @@ def build_npc_grunt_overrides(npc: Any) -> Dict[str, Any]:
             "matrix_hex": str(m_cm),
             "ic_attack": str(hr * 2),
             "ic_list": ic_rows,
-            "slaved_devices": str(hstats.get("slaved_devices") or ""),
-            "sculpting": str(hstats.get("sculpting") or ""),
-            "security_procedures": str(hstats.get("security_procedures") or ""),
-            "pay_data": str(hstats.get("pay_data") or ""),
+            "slaved_devices": f"Slaved Devices: {hstats['slaved_devices']}" if hstats.get("slaved_devices") and not str(hstats["slaved_devices"]).startswith("Slaved Devices:") else str(hstats.get("slaved_devices") or ""),
+            "sculpting": f"Sculpting: {hstats['sculpting']}" if hstats.get("sculpting") and not str(hstats["sculpting"]).startswith("Sculpting:") else str(hstats.get("sculpting") or ""),
+            "security_procedures": f"Security Procedures: {hstats['security_procedures']}" if hstats.get("security_procedures") and not str(hstats["security_procedures"]).startswith("Security Procedures:") else str(hstats.get("security_procedures") or ""),
+            "pay_data": f"Pay Data: {hstats['pay_data']}" if hstats.get("pay_data") and not str(hstats["pay_data"]).startswith("Pay Data:") else str(hstats.get("pay_data") or ""),
             "notes": "\n".join(note_parts_h),
         }
 

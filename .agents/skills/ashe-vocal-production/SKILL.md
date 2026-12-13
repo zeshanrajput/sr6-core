@@ -16,7 +16,7 @@ description: >-
 - **Étaín / Brighter Pop / Harmonies:** **SOLARIA AI Lite**.
 - **Do NOT use Lyria for lead vocals** (vocal identity drifts between releases, and `lyria-3` blocks well-known lyrics with `400 recitation`).
 - **Full-Band Hybrid Workflow:** Prompt **Lyria 3.5** for `instrumental only` at a stated BPM/key, render locked vocal stems in **Synthesizer V Studio Basic**, and mix stems with `ffmpeg`.
-- **Full-Studio Singles (`flowmusic.app` + `lyric-craft`):** Use the `lyric-craft` skill (`.agents/skills/lyric-craft/SKILL.md`) whenever drafting or tightening original lyrics for `@AshE_Official`, and validate with `uv run python .agents/skills/lyric-craft/scripts/lint_lyrics.py <lyrics.txt> --genre <pop|ballad|hiphop> --strict` before pasting into `flowmusic.app` or authoring `.svp` scores. For Shadowrun's dystopian mood, prompt **darkwave / cyberpunk synthpop** (heavy distorted analog sawtooth bass, minor-key duet harmonies, gated snare, dark electric guitar + retro keytar) and avoid `"indie-electronic"` or `"city pop"` tags that pull the sound too soft or bright.
+- **Full-Studio Original Singles, Remixes & Collabs (`flowmusic.app` + `lyric-craft` — DEFAULT):** Always default to `flowmusic.app` unless scoring a cover/public-domain melody (such as *Amazing Grace* or *God Rest Ye Merry, Gentlemen*). Activate `lyric-craft` (`.agents/skills/lyric-craft/SKILL.md`) to read the TTRPG session/location context, recommend a style profile (e.g., Seattle `synthpop` / `pop-punk` core, `nola-brass` second-line or coffin-cello torch remix after NOLA runs, `jpop-anisong` / `kpop` / `global-fusion` after overseas runs), draft a coupled **Song Package** (`Narrative & Style Rationale` + positive `Style Prompt` + isolated `Exclude Styles` + formatted lyrics), and validate with `uv run python .agents/skills/lyric-craft/scripts/lint_lyrics.py <package.md> --require-package --strict` (`0` errors/warnings). For AshE's core Seattle darkwave sound, anchor positive prompts around heavy distorted analog sawtooth bass, minor-key dual-female harmonies, gated snare, dark electric guitar + retro keytar, and put unwanted pulls (`bright city pop, ukulele, cheerful acoustic indie`) in `Exclude Styles`—never as inline `"no X"` negations inside `Style Prompt`.
 
 ## 1B. Browser-Driven Visual & Inpainting Production (Google Flow)
 
@@ -27,8 +27,8 @@ description: >-
 
 ## 1C. Browser-Driven Full-Studio Music Generation (`flowmusic.app`)
 
-1. Draft and lint lyrics with `lyric-craft` (`--strict`, 0 errors/warnings).
-2. Delegate to the `browser` subagent to open `https://flowmusic.app`, paste the linted lyrics and darkwave/cyberpunk synthpop style prompt, generate takes, and download the chosen master.
+1. Draft and lint a coupled **Song Package** with `lyric-craft` (`--require-package --strict`, 0 errors/warnings), confirming the TTRPG narrative & regional style rationale.
+2. Delegate to the `browser` subagent to open `https://flowmusic.app`, paste the package's `Lyrics`, `Style Prompt`, and `Exclude Styles` (if supported by the UI/Producer prompt), generate takes, and download the chosen master.
 3. Save the master to `characters/AshE/media/<track>.m4a`, upload to GitHub Release `character-media-v1` as `ashe_<track>.m4a`, and wire `<audio controls>` into `characters/AshE/chapters/mefeed.qmd`.
 
 ## 2. Authoring `.svp` Scores (`705,600,000` blicks = 1 quarter note)

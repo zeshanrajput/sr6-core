@@ -304,13 +304,14 @@ def audit_roll20_overrides(name: str, overrides: Dict[str, Any]) -> List[AuditIs
     elif sheet_type != "gm_helper":
         try:
             dr = int(overrides.get("defense_rating", 0))
-            if not (1 <= dr <= 40):
+            max_dr = 100 if sheet_type == "vehicle" else 40
+            if not (1 <= dr <= max_dr):
                 issues.append(
                     AuditIssue(
                         field="defense_rating",
                         severity="error",
-                        message="Roll20 defense_rating out of plausible SR6 bounds (1..40).",
-                        expected="1..40",
+                        message=f"Roll20 defense_rating out of plausible SR6 bounds (1..{max_dr}).",
+                        expected=f"1..{max_dr}",
                         actual=str(dr),
                     )
                 )

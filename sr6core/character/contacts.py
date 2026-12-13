@@ -389,6 +389,7 @@ STANDARD_CONTACT_TYPES: List[str] = [
     "Law Enforcement",
     "Magic",
     "Matrix",
+    "Media",
     "Medical",
     "Street",
 ]

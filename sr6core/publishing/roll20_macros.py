@@ -383,7 +383,8 @@ def build_split_sheet_macros(
         0,
     )
     eff_res = res + res_focus_r
-    po_b = 1 if any("pilot origins" in q for q in quals) else 0
+    # Pilot Origins' Control Rig bonus only applies when jumped in, not when using Override.
+    po_b = 0
     su_b = 1 if any("sensor upgrade" in q for q in quals) else 0
     hw_sen = 2
     for d in char_data.get("drones") or []:
@@ -401,6 +402,17 @@ def build_split_sheet_macros(
                 hw_sen = max(hw_sen, int(m_sen.group(1)))
     eff_sen = hw_sen + su_b
     enl_sen = (hw_sen * 2) + su_b
+    has_ram_plate = any(
+        "ram plate" in str(g.get("name", "")).lower()
+        for g in list(char_data.get("gear") or []) + list(payload.get("augmentations") or [])
+        if isinstance(g, dict)
+    ) or any(
+        "ram plate" in str(m).lower()
+        for d in (char_data.get("drones") or [])
+        if isinstance(d, dict)
+        for m in (d.get("modifications") or [])
+    )
+    ram_plate_ar = 10 if has_ram_plate else 0
     po_note = " + Pilot Origins (+1, -1 Thresh)" if po_b else ""
     online_fame_r = _quality_rating(payload, "online fame", 0)
     pa_b = 3
@@ -482,7 +494,7 @@ def build_split_sheet_macros(
                     f"Charisma ({lvl}) + Con [Performance] (R9 Network Autosoft = {9 + lvl}d6; Native Music Sprite R{con_sk} = {con_sk + lvl}d6).",
                     gm_whisper=False,
                 ),
-                Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR {lvl + eff_sen} (Pilot {lvl} + Sensor {eff_sen}), Base DV 5P.", gm_whisper=False),
+                Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR {lvl + eff_sen + ram_plate_ar} (Pilot {lvl} + Sensor {eff_sen}{' + Ram Plate 10' if ram_plate_ar else ''}), Base DV 5P.", gm_whisper=False),
                 Roll20Macro("Drone-Evasion", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Evasion", f"{9 + lvl + po_b}", f"Evasion (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6 (+4 for Full Defense).", gm_whisper=False),
                 Roll20Macro("Drone-Stealth", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Stealth", f"{9 + lvl + po_b}", f"Stealth (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6.", gm_whisper=False),
                 Roll20Macro("Drone-Perception", f"{9 + eff_sen + po_b}d6 Passive / {9 + enl_sen + po_b}d6 Enlightened", "Aisling Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({9 + eff_sen + po_b}d6),{9 + eff_sen + po_b}|Clearsight Enlightened ({9 + enl_sen + po_b}d6),{9 + enl_sen + po_b}}}", f"Clearsight (R9) + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {9 + eff_sen + po_b}d6 ({9 + enl_sen + po_b}d6 Enlightened).", gm_whisper=False),
@@ -545,10 +557,10 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", f"Hack & Slash p.83. CHA ({cha}) - 1 (unskilled) + Online Fame R{online_fame_r} (+{online_fame_r}) = {social_matrix_p}d6 while in the Matrix. Note: Invoking Online Fame during a run adds +1 personal Heat at run's end.", opp="NPC Willpower + Charisma"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones — DIY Repairs & Mods)", f"{eng_soft_p}", f"Uses Real Logic ({log}) instead of Natural Hacker. Soft Engineering [Industrial Mechanic] (R{eng_sk}) + LOG ({log}) = {eng_soft_p}d6. Supports Gear Acquisition Syndrome (R3 — Drones) & 50% DIY Double Clutch mods.", gm_whisper=False),
             Roll20Macro("Con-Performance", f"{cha + con_sk}d6 Real CHA {cha} | {eff_res + con_sk}d6 Override", "Con [Performance]", f"?{{Mode?|Real CHA {cha} + Autosoft {con_sk} ({cha + con_sk}d6),{cha + con_sk}|Override RES {eff_res} + Autosoft {con_sk} ({eff_res + con_sk}d6),{eff_res + con_sk}}}", f"Con [Performance] (R{con_sk} Autosoft): {cha + con_sk}d6 using Real CHA ({cha}), or {eff_res + con_sk}d6 via Override.", gm_whisper=False),
-            Roll20Macro("Drone-Piloting-Ramming", f"{etain_pilot_p}d6 — -1 Threshold, Ram AR {eff_res + eff_sen} / 5P", "Étaín Man-at-Arms: Piloting / Drone Ramming", f"{etain_pilot_p}", f"CRB p.201. Maneuvering R9 + Override Pilot {eff_res} (RES {res} + Focus {res_focus_r}){po_note} = {etain_pilot_p}d6. Ramming AR {eff_res + eff_sen} (Pilot {eff_res} + Sensor {eff_sen}; {eff_res + enl_sen} w/ Enlighten), Base DV 5P (+1/Speed Interval).", gm_whisper=False),
+            Roll20Macro("Drone-Piloting-Ramming", f"{etain_pilot_p}d6 — Ram AR {eff_res + eff_sen + ram_plate_ar} / 5P", "Étaín Man-at-Arms: Piloting / Drone Ramming", f"{etain_pilot_p}", f"CRB p.201. Maneuvering R9 + Override Pilot {eff_res} (RES {res} + Focus {res_focus_r}){po_note} = {etain_pilot_p}d6. Ramming AR {eff_res + eff_sen + ram_plate_ar} (Pilot {eff_res} + Sensor {eff_sen}{' + Ram Plate 10' if ram_plate_ar else ''}; {eff_res + enl_sen + ram_plate_ar} w/ Enlighten), Base DV 5P (+1/Speed Interval).", gm_whisper=False),
             Roll20Macro("Drone-Evasion", f"{etain_pilot_p}d6 — Add +4 for Full Defense", "Étaín Man-at-Arms: Evasion", f"{etain_pilot_p}", f"Evasion R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6 (add +4 -> {etain_pilot_p + 4}d6 for Full Defense / Dodge).", gm_whisper=False),
-            Roll20Macro("Drone-Stealth", f"{etain_pilot_p}d6 — -1 Threshold", "Étaín Man-at-Arms: Stealth", f"{etain_pilot_p}", f"Stealth R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6.", gm_whisper=False),
-            Roll20Macro("Drone-Perception", f"{etain_sen_p}d6 Passive / {etain_sen_enl_p}d6 Enlightened", "Étaín Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({etain_sen_p}d6 — -1 Thresh),{etain_sen_p}|Clearsight Enlightened ({etain_sen_enl_p}d6 — -1 Thresh),{etain_sen_enl_p}}}", f"Clearsight R9 + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {etain_sen_p}d6 ({etain_sen_enl_p}d6 w/ Enlighten Automaton Sensor {enl_sen}).", gm_whisper=False),
+            Roll20Macro("Drone-Stealth", f"{etain_pilot_p}d6", "Étaín Man-at-Arms: Stealth", f"{etain_pilot_p}", f"Stealth R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6.", gm_whisper=False),
+            Roll20Macro("Drone-Perception", f"{etain_sen_p}d6 Passive / {etain_sen_enl_p}d6 Enlightened", "Étaín Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({etain_sen_p}d6),{etain_sen_p}|Clearsight Enlightened ({etain_sen_enl_p}d6),{etain_sen_enl_p}}}", f"Clearsight R9 + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {etain_sen_p}d6 ({etain_sen_enl_p}d6 w/ Enlighten Automaton Sensor {enl_sen}).", gm_whisper=False),
             Roll20Macro("Parashield-DART-Pistol", f"{dart_p}d6 Passive / {dart_enl_p}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({dart_p}d6),{dart_p}|Targeting Enlightened ({dart_enl_p}d6),{dart_enl_p}}}", f"Targeting [Parashield DART Pistol] R9 + Sensor {eff_sen} ({enl_sen} Enlightened) + Smartgun (+1){po_note} = {dart_p}d6 ({dart_enl_p}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
             Roll20Macro("Drone-Physical-Soak", "10d6 — Physical DR 18, Stun <= 10 Immune", "Étaín Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18. Single Condition Monitor (13 boxes; immune to non-electrical Stun <= 10, CRB p.197).", include_wounds=False, gm_whisper=False),
         ]

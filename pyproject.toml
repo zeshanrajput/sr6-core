@@ -24,6 +24,7 @@ dependencies = [
     "pytest>=8.0.0",
     "pillow>=10.0.0",
     "pymupdf>=1.24.0",
+    "pronouncing>=0.3.0",
 ]
 
 [project.optional-dependencies]

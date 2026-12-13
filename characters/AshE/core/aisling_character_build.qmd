@@ -40,10 +40,10 @@ split_rules:
   roll20_exclude_programs:
     - "Overclock"
   shared_positive_qualities:
-    - "Pilot Origins"
     - "Sensor Upgrade"
     - "Fast Friend"
     - "Online Fame"
+    - "Candle in the Darkness"
   share_all_negative_qualities: true
   run_silent_formula:
     primary: "resonance_focus_dp"
@@ -154,8 +154,8 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 ## Step 6: Network Autosofts, Chassis Augmentations & Inventory Split
 
 * **Network Autosoft Routing:** As an `Override` pilot on the network, Aisling has access to all network autosofts:
-  * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)` (plus `Pilot Origins +1` / `-1` Threshold).
-  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 4 + Pilot Origins 1 + Smartgun 1 = 15d6`, `18d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `8/-/-/-/-` [`6 - 1 IoD + 3 STR`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `7`, `13d6` `-1` Thresh).
+  * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)`.
+  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 4 + Smartgun 1 = 14d6`, `17d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `10/-/-/-/-` [`6 - 1 IoD + 3 STR + 2 Personalized Grip`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `17`, `12d6`).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`3 + 9 = 12d6`), `Con [Performance] (R9)` (`3 + 9 = 12d6`), `Close Combat (R9)`.
   * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`.
   * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`12d6`** (`Sleaze 3 + Run Silent, Run Deep 9`).
@@ -176,7 +176,7 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 | **Matrix Defense** | `Firewall (3) + Resonance (4)` *(or `Caliban FW 6 + PA 3`)* | **`7d6`** sprite \| **`16d6` w/ Caliban PAN** |
 | **Run Silent, Run Deep** | `Sleaze (3) + E-Soft (9)` | **`12d6`** (`3` BH) |
 | **Electronics** | `Skill (3) + Resonance (4)` | **`7d6`** (`10d6` Matrix Search w/ PA R6) |
-| **Man-at-Arms Piloting / Evasion / Stealth** | `Autosoft (9) + Override Pilot (3) + Pilot Origins (1)` | **`13d6`** (`-1` Thresh) |
-| **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (3) + Pilot Origins (1) [+1 Smartgun]` | **`13d6` / `14d6`** (`15d6`/`16d6` Enlightened) |
+| **Man-at-Arms Piloting / Evasion / Stealth** | `Autosoft (9) + Override Pilot (3)` | **`12d6`** |
+| **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (4) [+1 Smartgun]` | **`13d6` / `14d6`** (`16d6`/`17d6` Enlightened) |
 | **Con [Performance] / Engineering [Ind. Mech.]** | `Attribute (3) + Autosoft (9)` | **`12d6`** |
 | **Man-at-Arms Physical Soak** | `Body (10) + Armor (8)` | **`10d6`** (`DR 18`, Stun $\le 10$ immune) |
