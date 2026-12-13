@@ -395,7 +395,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 
 * **Astral**: 0d6 (Mundane / Digital Intelligence)
 * **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(`18d6`/`17d6` w/ `Overclock`, `5/5/9/9` active ASDF)*
-* **Physical**: Piloting (*Override*: Autosoft 9 + RES 6 + Focus 4 + Pilot Origins 1) = **20d6** | Targeting (*Override*: Autosoft 9 + Sensor 3 + Pilot Origins 1 + Smartgun 1) = **14d6** *(across twin `Shiawase Bi-Drone Man-at-Arms` chassis w/ mounted `Parashield DART Pistol`)*
+* **Physical**: Piloting (*Override*: Autosoft 9 + RES 6 + Focus 4) = **19d6** | Targeting (*Override*: Autosoft 9 + Sensor 3 + Smartgun 1) = **13d6** *(across twin `Shiawase Bi-Drone Man-at-Arms` chassis w/ mounted `Parashield DART Pistol`)*
 * **Social**: Matrix `Con`/`Influence` (*Online Fame R6* + `CHA 4` defaulting): **9d6** (`+6` bonus dice in the Matrix from Day 1; `+1` personal Heat if invoked) | Physical Unaugmented: `CHA (4)` = **4d6** *(expanded in Session 4 when Aisling bonds; Aisling's non-Resonance `Con`/`Influence` pools are `Level × 2`, scaling to `12d6` at L6, while Resonance-linked tests like `Captivate Audience` use `Level + RES` = `13d6` at L6)*
 * **Matrix Defense**: Standard (`FW 9 + RES 10`): **19d6** (`4` BH) | Full Defense (`+ PA 3 + Directional Shield DP 9`, Cybercombat & Res Spike only): **31d6** (`7` BH) | Matrix Soak (`FW 9` + Rigger `Armor` `+2` in hot sim): **11d6** (`DR 18` / `20` w/ `Armor`; AI/EI have no biofeedback/dumpshock soak)
 * **Edge Engine**: Natural `Edge 6` + Resonance Edge accumulation
@@ -412,7 +412,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 * **Session 4 Operational Pools:**
   * **Astral**: 0d6 (Digital Intelligence)
   * **Matrix**: **19d6** (`16d6 + +3d6 Aisling Teamwork`)
-  * **Physical**: Piloting **20d6** *(no Teamwork—each twin pilots her own Man-at-Arms independently)* | Targeting **13d6** *(+ Aisling operating her twin Man-at-Arms independently at `5D6`!)*
+  * **Physical**: Piloting **19d6** *(no Teamwork—each twin pilots her own Man-at-Arms independently)* | Targeting **13d6** *(+ Aisling operating her twin Man-at-Arms independently at `5D6`!)*
   * **Social**: **6d6** (`Aisling Con/Influence 3 + Level 3` [`Level × 2`]; **7d6** on Resonance-linked `Captivate Audience` [`Con 3 + RES 4`], + `RF 1` disguise; scales to `12d6` / `13d6` at Aisling L6)
   * **Defense**: 30d6 Matrix / `2× Body 10 / Armor 8` twin chassis + `Chameleon Coating 4`
   * **Initiative**: `12 + 5D6` Hot-Sim VR (**×2 twin bodies = 4 Major Actions/round across the pair!**)

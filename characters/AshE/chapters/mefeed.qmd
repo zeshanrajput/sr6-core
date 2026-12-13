@@ -49,8 +49,112 @@
 | **2** | **`Overpass`** | Midnight French-Touch Duet Remix | `2:34` | `overpass.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/7561fdc0-b8e8-491d-8e78-4165ed5c483d) |
 | **3** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
 | **4** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
-| **5** | **`Amazing Grace`** *(Bonus)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **6** | **`God Rest Ye Merry, Gentlemen`** *(Bonus)* | Holiday Synth-Pop Promo | `—` | `god_rest_ye_merry.m4a` |
+| **5** | **`Next Week`** | Downtempo Indie Alt-Pop / Neo-Soul Ballad | `2:59` | `next_week.m4a` |
+| **6** | **`Amazing Grace`** *(Bonus)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **7** | **`God Rest Ye Merry, Gentlemen`** *(Bonus)* | Holiday Synth-Pop Promo | `—` | `god_rest_ye_merry.m4a` |
+
+---
+
+## 🕯️ New Single: `Next Week` (Post-PM 2081-01)
+
+*(OOC Timeline: Post-PM 2081-01 · Mayhem and Misdirection)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 18.7K Reshares · #NextWeek #GraceInTheDark #Embers #SeattleRain*
+>
+> **FOR ANYBODY WHO WALKED OUT OF THE RAIN THIS WEEK.** 🕯️💜
+>
+> You don't always get to choose which side of an escrow contract you're standing on when the door opens—but you *do* get to choose whether you pull the trigger or set the iron down and pour a cup of ice. This one is for **every** kid trying to make it to morning. —*Ash* 💜
+>
+> *(Addendum: Guest-list VIP passes for Friday's Underground set have been quietly routed to **`@SegFault_Puyallup`** and **`@Piper_Underground`**. Don't lose them in your junk folder. —*E* 💛)*
+
+![Late-night hotel room session for Next Week — Étaín on keytar, Aisling singing and laughing, and SegFault eating takeout lo mein](../images/next_week_hotel_still.webp){width="85%"}
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Official Single — <em>Next Week</em> (2:59 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/next_week.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Next Week</em></summary>
+
+```text
+[Intro — Fender Rhodes & Rain]
+
+[Verse 1 — Aisling]
+Cold pipes leak in the dark,
+Young face holds a cheap stun stick.
+Heavy steel swings too wide,
+Two halves hit the concrete floor.
+Under the desk, he shakes,
+Pulls out a dart just to breathe.
+Back in the corner, peace
+Comes one second too late.
+
+[Chorus — Dual Harmony]
+Give us grace in the dark tonight...
+The life you spare might break your bread tomorrow,
+We know that a fireball is nothing at all,
+But it leaves a child alone.
+
+[Verse 2 — Aisling]
+Sixth-floor hall, coat too wide,
+Faded winged band on her tee.
+Nineteen years, aching head,
+Holding five guns in the room.
+One twitch left on the wire,
+One cold finger on the slide.
+Safety clicks back with a hum,
+One breath away from coming undone.
+
+[Chorus — Dual Harmony]
+Give us grace in the dark tonight...
+The life you spare might break your bread tomorrow,
+We know that a fireball is nothing at all,
+But it leaves a child alone.
+
+[Bridge — Étaín]
+Suits crack crab by the bay,
+Tuesday they probe our wall,
+Friday they laugh on our feed,
+Leave one candle on the sill.
+
+[Final Chorus — Dual Harmony]
+Give us grace in the dark tonight...
+The life you spare might break your bread tomorrow,
+We know that a fireball is nothing at all,
+So let us all walk home.
+
+[Outro — Fender Rhodes & Soft Harmonies]
+```
+
+</details>
+
+### 💬 Public Comment Thread (`@AshE_Official` — *Next Week*)
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    first of all, my coat is <em>armor-lined</em>, not "too wide," and second of all—it's a vintage <strong>Füchs</strong> tour tee, show some respect. 😤🎸 ...also yeah, got the VIP pass. if you let me near your glitch-drum bus before Friday I'll tune the sub-bass for free.
+  </div>
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Piper_Underground</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground · Verified</span><br>
+    Yooo this one hits heavy in the chest!! 💜🔥 VIP pass landed—bringing half the tunnel crew to the rail Friday night, don't forget to play the loud ones too!
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    "Tuesday they probe our wall / Friday they laugh on our feed" — okay, we deserved that stray. 😂 Still owe you two a Ramune at Table Six.
+  </div>
+  <div style="border-left: 3px solid #94a3b8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@ChaOS</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Seattle · Burner Node</span><br>
+    ...yeah. i don't need a pass. just glad somebody packed darts instead of lead. thanks for letting me walk out of that basement.
+  </div>
+</div>
+```
 
 ---
 

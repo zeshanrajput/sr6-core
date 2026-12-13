@@ -120,3 +120,21 @@
   * **Central Premise:** After Étaín corners **M0dem & Rout3r** at Obso-1337 Cafe's Table Six (and Aisling drags her away), a grainy paparazzi snap leaks onto ShadowSEA's tabloids (*"SECRET DOUBLE DATE?"*)—quietly amplified by Mitsuhama/Fairlight PR to see what `@AshE_Official` is beyond Online Fame. Brand-new to fame, AshE overreacts by dropping the darkwave clapback single **`403 Forbidden`**, only for M0dem & Rout3r to reply *publicly* in AshE's MeFeed comments with an Apology Patch, calling out their `Realistic Features` in meatspace vs. their unmistakably real Matrix avatars, and accepting a VR-only bubble-tea & Caliban red-team date. Beneath the comedy lies the quiet Sixth World truth: *"They're just trying to have fun tonight, not die"*—walking away unbroken earned Loyalty 2.
   * **Thematic Vertical:** *Survival Disguises vs. Digital Intimacy* (meatspace armor vs. real avatars).
   * **Tabletop Mechanical Anchor:** `SRM 2081-20` Obso-1337 Cafe scene, `M0dem & Rout3r` (`C3/L2`, `+1 FP`), `2× Fairlight Caliban (R6)` (`Armorlink 6`, `Securelink 3`).
+
+---
+
+## Active-Play Inter-Session Medium: Multimedia Only (`@AshE_Official`)
+
+> **House Rule for AshE:** While Arc 1 covers AshE's formative pre-play background, **active-play inter-session storytelling for AshE uses multimedia—MeFeed blog/social posts ([mefeed.qmd](../chapters/mefeed.qmd)), original songs, video shorts, and stills—NOT traditional prose chapters.**
+
+---
+
+## Post-PM 2081-01 Multimedia Queue (`SegFault`, `Brynne` & `Piper`)
+
+1. **Active Now — SegFault (`PM 2081-01`, Priority #1 — unlikely to return at tabletop):**
+   * **Premise:** Overnight Stouffer-Madison Room 604 "honorable captivity" bonding (`Candle in the Darkness` origin). Aisling's `Harmonize` soothes SegFault's 7-hit `Diffusion (Firewall)` `Living Network` headache (foreshadowing Étaín's Grade 5 `Living Network`), paired with `FUCHS` tour-tee banter and AshE redirecting SegFault's Puyallup prankster revenge *away* from crewmate June (protecting PC Canon Ceiling / `Pirate's Code`) into a universal technomancer empathy/glitch-synth track (`"Be Nicer to Other People's Heads"` / `Not A Host`) + MeFeed post/still + VIP passes.
+2. **Back-Burner Queue — Brynne Taggart *(Hold for Tabletop Face-to-Face Meet)*:**
+   * **Premise:** Occasional MeFeed posts/comments until Brynne and the twins actually meet at the table. Preserves the "bootleg freckles / unconsented lineage / illegitimate daughters" tension (Reiko & Brynne never dated; twins pirated Brynne's features from `17 Sheets` before knowing to ask; `Online Fame 6` broadcasts Brynne's face across Seattle; caught working Donovan Pyke's escrow job on `PM 2081-01` right as Brynne said *"tell the twins I miss them"*).
+3. **Recurring Queue — Piper & Guest PC MeFeed Ecosystem:**
+   * **Piper** *(frequent tabletop contact; door to Seattle Underground & SCIRE)*: VIP concert passes alongside SegFault, `Work for the People` / `Hooder R3` micro-set flavor.
+   * **Guest PC Comments:** Leave space on [mefeed.qmd](../chapters/mefeed.qmd) for other players' characters (e.g., JaGator's **BunnyR** asking about Reiko, **FUCHS**, etc.) to post in-character.

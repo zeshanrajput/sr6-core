@@ -255,14 +255,24 @@ def _build_melee_weapons(
     pilot_origins_bonus: int,
     enlightened_sensor: int,
     instrument_weapon_name: str = "",
+    has_ram_plate: bool = False,
+    has_personalized_grip: bool = False,
 ) -> List[Dict[str, Any]]:
     ram_pool = 9 + pilot_rating + pilot_origins_bonus
-    ram_ar = pilot_rating + sensor_rating
-    ram_ar_enl = pilot_rating + enlightened_sensor
+    ram_plate_ar = 10 if has_ram_plate else 0
+    ram_ar = pilot_rating + sensor_rating + ram_plate_ar
+    ram_ar_enl = pilot_rating + enlightened_sensor + ram_plate_ar
     cc_pool = 9 + sensor_rating + pilot_origins_bonus
     cc_enl_pool = 9 + enlightened_sensor + pilot_origins_bonus
     po_txt = f" + Pilot Origins (+{pilot_origins_bonus}, -1 Thresh)" if pilot_origins_bonus else ""
     po_cc_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
+    ram_plate_desc = " Ram Plate (+10 AR, halves blowback DV: BOD/8 vehicles, BOD/16 non-vehicles)." if has_ram_plate else ""
+    ram_accs = ["Ram Plate (Standard Hardpoint)"] if has_ram_plate else []
+    iod_ar = 10 if has_personalized_grip else 8
+    iod_grip_txt = " + 2 Personalized Grip" if has_personalized_grip else ""
+    iod_accs = ["Internal Synth Link", "Concealed Stun Baton (-4 Concealability)"]
+    if has_personalized_grip:
+        iod_accs.append("Personalized Grip (+2 AR)")
     weapons = [
         {
             "name": "Unarmed",
@@ -287,14 +297,14 @@ def _build_melee_weapons(
             "primary": False,
             "damage": "5P*",
             "attackRating": f"{ram_ar}/-/-/-/-",
-            "page": "CRB p.201",
+            "page": "CRB p.201 / DC p.144" if has_ram_plate else "CRB p.201",
             "wifi": [],
-            "accessories": [],
+            "accessories": ram_accs,
             "description": (
                 f"CRB p.201. {owner_name} Man-at-Arms Ramming Pool: {ram_pool}d6 "
                 f"(Maneuvering R9 + Override Pilot {pilot_rating}{po_txt}). "
                 f"Ramming AR {ram_ar} ({ram_ar_enl} w/ Enlighten Automaton Sensor {enlightened_sensor}), "
-                f"Base DV 5P (Body 10 / 2, +1 per Speed Interval)."
+                f"Base DV 5P (Body 10 / 2, +1 per Speed Interval).{ram_plate_desc}"
             ),
         },
     ]
@@ -306,15 +316,15 @@ def _build_melee_weapons(
                 "pool": cc_pool,
                 "primary": True,
                 "damage": "5S(e)",
-                "attackRating": "8/-/-/-/-",
+                "attackRating": f"{iod_ar}/-/-/-/-",
                 "page": "CRB p.249 / No Future p.156",
                 "wifi": ["Wireless recharge (1 charge/10s)"],
-                "accessories": ["Internal Synth Link", "Concealed Stun Baton (-4 Concealability)"],
+                "accessories": iod_accs,
                 "description": (
                     "Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
                     "Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, 10 charges, wireless recharge). "
                     f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
-                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). AR 8 = Base 6 - 1 IoD + 3 Man-at-Arms STR; Trip grants bonus Minor Action."
+                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). AR {iod_ar} = Base 6 - 1 IoD + 3 Man-at-Arms STR{iod_grip_txt}; Trip grants bonus Minor Action."
                 ),
             }
         )
@@ -439,13 +449,31 @@ def build_split_character_dossiers(
     p_eff_sen = p_hw_sen + 1
     p_enl_sen = (p_hw_sen * 2) + 1
     has_iod = any("instrument of death" in str(g.get("name", "")).lower() for g in (parent_data.get("gear") or []) if isinstance(g, dict))
+    has_ram_plate = any(
+        "ram plate" in str(g.get("name", "")).lower()
+        for g in (parent_data.get("gear") or [])
+        if isinstance(g, dict)
+    ) or any(
+        "ram plate" in str(m).lower()
+        for d in (parent_data.get("drones") or [])
+        if isinstance(d, dict)
+        for m in (d.get("modifications") or [])
+    )
+    has_personalized_grip = any(
+        "personalized grip" in str(g.get("name", "")).lower()
+        for g in (parent_data.get("gear") or [])
+        if isinstance(g, dict)
+    )
     p_melee = _build_melee_weapons(
         primary_name,
         p_res + p_focus,
         p_eff_sen,
-        1,
+        # Pilot Origins' Control Rig bonus only applies when jumped in, not when using Override.
+        0,
         p_enl_sen,
         instrument_weapon_name="Retro Keytar" if has_iod else "",
+        has_ram_plate=has_ram_plate,
+        has_personalized_grip=has_personalized_grip,
     )
     primary["weapons"] = {
         "ranged": _build_ranged_arsenal(
@@ -453,14 +481,14 @@ def build_split_character_dossiers(
             has_dart=bool(p_dart),
             targeting_r=targeting_r,
             eff_sen=p_eff_sen,
-            pilot_origins_bonus=1,
+            pilot_origins_bonus=0,
             enl_sen=p_enl_sen,
             owner_name=primary_name,
         ),
         "close_combat": p_melee,
         "grenades": _build_grenade_arsenal(
             parent_data.get("gear") or [],
-            pilot_origins_bonus=1,
+            pilot_origins_bonus=0,
             owner_name=primary_name,
         ),
     }
@@ -570,7 +598,8 @@ def build_split_character_dossiers(
         if split_rules.get("share_all_negative_qualities", False)
         else []
     )
-    v_po_b = 1 if any("pilot origins" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0
+    # Pilot Origins' Control Rig bonus only applies when jumped in, not when using Override.
+    v_po_b = 0
 
     v_hw_sen = 2
     if v_drones:
@@ -603,6 +632,8 @@ def build_split_character_dossiers(
         v_po_b,
         v_enl_sen,
         instrument_weapon_name="Electric Stratocaster" if has_iod else "",
+        has_ram_plate=has_ram_plate,
+        has_personalized_grip=has_personalized_grip,
     )
 
     rcc_devices = list(caliban_devs)

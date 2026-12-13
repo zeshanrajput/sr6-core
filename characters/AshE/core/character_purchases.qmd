@@ -133,3 +133,23 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Post-CMP 2083-13 Bonded Ally Sprite
 
 * **Aisling (Level 3 Music Ally Sprite):** *(Hack & Slash, pp. 73, 77–78; SRMG v2.4, pp. 64–65 — `18 Karma` [`2×` Base `9K`]: `ASDF 3/3/7/3`, `INIT 10 + 5D6`, `RES 4`, Skills: `Electronics 3`, `Con [Performance] 3`, Powers: `Captivate Audience`, `Harmonize`, `Override`, `Phantom`, Echo: `Overclocking`)*
+
+---
+
+### Post-PM 2081-01 Twin Chassis Modifications (DIY 50%)
+
+* **2× Passive Stealth Features** *(Double Clutch, p. 138 — `500¥` DIY/hull, `1,000¥` total; `1` Electronics slot each, `+1` detection threshold)*
+* **2× Ram Plate** *(Double Clutch, p. 144 — `1,250¥` DIY/hull, `2,500¥` total; `1` Standard Hardpoint each, `+Body` [`+10`] to Ramming AR and halves return collision DV [`BOD/8` vehicles, `BOD/16` non-vehicles])*
+* **2× Chameleon Coating (Rating 4)** *(Double Clutch, p. 138 — `9,000¥` DIY/hull, `18,000¥` total; `2` Electronics slots each, Optical `Invisible (Imp.) 4` while stationary / Speed Int 1)*
+
+---
+
+### Post-PM 2081-01 Gear Accessories
+
+* **2× Personalized Grip** *(Firing Squad, p. 62 — `200¥` each, `400¥` total, `Avail 3L`; `+2/-/-/-/-` melee AR on `Retro Keytar` & `Electric Stratocaster` $\rightarrow$ `AR 10/-/-/-/-`)*
+
+---
+
+### Post-PM 2081-01 Qualities
+
+* **Candle in the Darkness** *(No Future, pp. 160–161 — `5K × 2 = 10 Karma` post-chargen; all non-group contacts treated as having Loyalty `+2` higher while upholding Honorbound)*

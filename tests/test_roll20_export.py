@@ -750,7 +750,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert grenade_map["Stun Grenade (x2)"]["close"] == "8S"
         assert grenade_map["Stun Grenade (x2)"]["near"] == "6S"
         assert grenade_map["Stun Grenade (x2)"]["blast"] == "15m"
-        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 15 for w in payload["longRangeWeapons"])
+        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 14 for w in payload["longRangeWeapons"])
         item_names = [i["name"].lower() for i in payload["items"]]
         assert not any("stun grenade" in n or "autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
         prog_names = [p["name"].lower() for md in payload["matrixItems"] for p in md.get("programs", [])]
@@ -760,7 +760,8 @@ def test_ashe_split_two_pc_roll20_export():
         assert "Secondary Propulsion: Wheeled" in aug_names
         assert "Realistic Features" in aug_names
         assert "Enhanced Sensors Array" in aug_names
-        assert "Ram Plate (Left Forearm Wrist-Shield)" not in aug_names
+        assert "Ram Plate (Left Forearm Wrist-Shield)" in aug_names
+        assert "Chameleon Coating & Passive Stealth" in aug_names
         sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
         assert sen_aug["level"] == 3
         rf_aug = next(a for a in payload["augmentations"] if a["name"] == "Realistic Features")
@@ -793,6 +794,12 @@ def test_ashe_split_two_pc_roll20_export():
     assert "wilddie" not in etain_macros
     assert "wilddie" not in aisling_macros
     assert "hot_sim_initiative_dice_mod: +2" in aisling_macros
+    assert "Pilot Origins (+1" not in etain_macros
+    assert "-1 Threshold" not in etain_macros
+    assert "-1 Thresh" not in etain_macros
+    assert "Pilot Origins (+1" not in aisling_macros
+    assert "-1 Threshold" not in aisling_macros
+    assert "-1 Thresh" not in aisling_macros
     assert "Power-Captivate-Audience" in aisling_macros
     assert "Power-Death-Mark" not in aisling_macros
 
@@ -800,7 +807,9 @@ def test_ashe_split_two_pc_roll20_export():
     e_quals = {q["name"] for q in etain_payload["qualities"]}
     a_quals = {q["name"] for q in aisling_payload["qualities"]}
     assert "Network Benefits" not in a_quals
-    for shared_q in ("Pilot Origins", "Sensor Upgrade", "Fast Friend", "Online Fame", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):
+    assert "Pilot Origins" in e_quals
+    assert "Pilot Origins" not in a_quals
+    for shared_q in ("Sensor Upgrade", "Fast Friend", "Online Fame", "Candle in the Darkness", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):
         assert shared_q in e_quals
         assert shared_q in a_quals
 
@@ -818,9 +827,15 @@ def test_ashe_split_two_pc_roll20_export():
         assert tc["socialrating"] == 4
         assert tc["primary"] is False
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
-        c_names = [c["name"] for c in payload["contacts"]]
-        assert len(c_names) == 10
+        c_map = {c["name"]: c for c in payload["contacts"]}
+        c_names = list(c_map.keys())
+        assert len(c_names) == 14
         assert c_names == sorted(c_names, key=str.lower)
+        assert c_map["Cleo"]["loyalty"] == 3
+        assert "Candle in the Darkness" in c_map["Cleo"]["description"]
+        assert c_map["Governor Corrine Potter (1 FP)"]["loyalty"] == 4
+        assert c_map["SegFault (1 FP)"]["loyalty"] == 4
+        assert c_map["River People"]["loyalty"] == 8
 
     # 7. Deterministic Effects Math & Clean Template Verification
     from sr6core.publishing.roll20_macros import compute_technomancer_effects, simulate_roll20_asdf
@@ -863,14 +878,14 @@ def test_ashe_split_two_pc_roll20_export():
     assert len(e_sync["grenades"]) == 1
     assert e_sync["grenades"][0]["name"] == "Stun Grenade (x2)"
     e_rw_sync = {w["name"]: w for w in e_sync["ranged_weapons"]}
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 15
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 9
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 14
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 8
     assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["primary"] is True
     e_mw_sync = {w["name"]: w for w in e_sync["melee_weapons"]}
-    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 20
-    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == 4
-    assert e_mw_sync["Retro Keytar"]["dicepool"] == 14
-    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == -2
+    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 19
+    assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == 3
+    assert e_mw_sync["Retro Keytar"]["dicepool"] == 13
+    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == -3
     assert e_mw_sync["Retro Keytar"]["primary"] is True
     assert e_sync["vehicles"][0]["pilot_base"] == 6
     assert e_sync["vehicles"][0]["pilot_modifier"] == 4
@@ -886,10 +901,10 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
     assert len(a_sync["grenades"]) == 1
     a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
-    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 13
-    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -3
-    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 14
-    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -2
+    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 12
+    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -4
+    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 13
+    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -3
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
     assert a_sync["vehicles"][0]["pilot_base"] == 3
     assert a_sync["vehicles"][0]["pilot_modifier"] == 0

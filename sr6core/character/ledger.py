@@ -1204,7 +1204,7 @@ def get_active_spirits() -> List[Dict[str, Any]]:
     return active
 
 
-def print_contacts_summary(contacts: Optional[Dict[str, Any]] = None):
+def print_contacts_summary(contacts: Optional[Dict[str, Any]] = None, candle_in_the_dark: bool = False):
     """Renders formatted markdown contact tables grouped by region."""
     global _GLOBAL_LOG_STATE
     targets = contacts if contacts is not None else _GLOBAL_LOG_STATE.get("Contacts", {})
@@ -1236,8 +1236,13 @@ def print_contacts_summary(contacts: Optional[Dict[str, Any]] = None):
                 c_types = c.get("types_str") or ", ".join(c.get("types", []))
                 c_type = c.get("type", "") or c.get("archetype", "")
                 c_notes = c.get("notes", "") or c.get("description", "")
-                print(f"| {c['name']} | {c['connection']} | {c['loyalty']} | {c.get('favors', 0)} | {c_types} | {c_type} | {c_notes} |")
+                base_l = c.get("loyalty", 1)
+                is_group = any(k in f"{c_type} {c['name']}".lower() for k in ("mug", "conclave", "coven", "group", "network"))
+                loy_disp = f"{base_l}* ({base_l + 2})" if (candle_in_the_dark and not is_group) else f"{base_l}"
+                print(f"| {c['name']} | {c['connection']} | {loy_disp} | {c.get('favors', 0)} | {c_types} | {c_type} | {c_notes} |")
             print("\n")
+    if candle_in_the_dark:
+        print("*\\*Base Loyalty boosted by +2 via **Candle in the Darkness** (non-group contacts only).*\n")
 
 
 # =========================================================================
