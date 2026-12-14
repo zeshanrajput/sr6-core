@@ -71,4 +71,4 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 * **Installed Chassis & Gear Hardware (Post-PM 2081-01):**
   * **Chameleon Coating (R4) & Passive Stealth:** Active-camo ceramic surface shimmer that blends both hulls into ambient street/interior backgrounds when stationary or skating at low speed, paired with acoustic/thermal seam baffling.
   * **Forearm Ram Plate:** Reinforced left-forearm impact-shield bracing integrated flush beneath the sleeve cuff.
-  * **Personalized Grips:** Custom-contoured tactile grips on Étaín's `Retro Keytar` and Aisling's `Electric Stratocaster`.
+  * **Zapper Coating & Smart Materials (IoDs):** Conductive electrostatic discharge rails and adaptive carbon-polymer edge/frame inlays integrated into Étaín's `Retro Keytar` and Aisling's `Electric Stratocaster` (`6S(e)` Zapper / `AR 10` + `+1` Edge wireless).

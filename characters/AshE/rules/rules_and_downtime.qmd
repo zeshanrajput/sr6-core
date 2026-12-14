@@ -153,7 +153,7 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
 | **Stealth** | **`19d6`** | **`12d6`** | `Stealth 9 + Pilot` |
 | **Perception (`Clearsight`)** | **`13d6`** / **`16d6`** *(Enl.)* | **`13d6`** / **`16d6`** *(Enl.)* | `Clearsight 9 + Sensor 4 (or 7 Enlightened)` |
 | **DART Pistols (`Targeting`)** | **`14d6`** / **`17d6`** *(Enl.)* | **`14d6`** / **`17d6`** *(Enl.)* | `Targeting [Parashield DART Pistol] 9 + Sensor 4 (or 7 Enl.) + Smartgun 1` |
-| **Close Combat (`IoD` / `Unarmed`)** | **`13d6`** / **`16d6`** *(Enl.)* | **`13d6`** / **`16d6`** *(Enl.)* | `Close Combat 9 + Sensor 4 (or 7 Enl.)` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` AR `8`) |
+| **Close Combat (`IoD` / `Unarmed`)** | **`13d6`** / **`16d6`** *(Enl.)* | **`13d6`** / **`16d6`** *(Enl.)* | `Close Combat 9 + Sensor 4 (or 7 Enl.)` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` / `6S(e)` Zapper, AR `8` / `10` Smart Materials + `+1` Edge wireless) |
 | **Physical Soak / DR** | **`10d6`** (`DR 18`) | **`10d6`** (`DR 18`) | `Body 10 + Armor 8`; Stun `≤ 10` immune |
 
 ### Chassis Profile: Factory Stock (`Double Clutch`, p. 117)
