@@ -22,7 +22,6 @@ sprite:
     - Captivate Audience
     - Harmonize
     - Override
-    - Phantom
   echoes:
     - Overclocking
 split_rules:
@@ -146,8 +145,7 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 1. **`Captivate Audience` (`12d6` / `13d6`):** *Hack & Slash* p. 73. `Con [Performance] (9) + Resonance (4)` vs. `Intuition + Firewall`. Targets who fail to resist pay double Edge for all boosts/actions for net hits rounds.
 2. **`Harmonize` (`13d6`):** *Hack & Slash* p. 74. `Con [Performance] (9) + Resonance (4)` reduces Matrix noise within 100m by hits (even unnegatable noise), adds hits to healing/repair tests, and heals 1 box/round for sprites/AIs.
 3. **`Override` (`7d6`):** *CRB* p. 194. `Electronics (3) + Resonance (4)` vs. `Device Rating + Firewall`. Substitutes `Level (3)` as the inhabited `Shiawase Bi-Drone Man-at-Arms` Pilot rating.
-4. **`Phantom` (`7d6`):** *CRB* p. 194. `Electronics (3) + Resonance (4)` sets the threshold for Matrix Perception tests to spot a concealed persona or device.
-5. **Echo — `Overclocking`:** *Hack & Slash* pp. 64, 77. Grants **`+1` Minor Action** and **`+1D6` Initiative Dice** in Hot-Sim VR (`10 + 5D6`).
+4. **Echo — `Overclocking`:** *Hack & Slash* pp. 64, 77. Grants **`+1` Minor Action** and **`+1D6` Initiative Dice** in Hot-Sim VR (`10 + 5D6`).
 
 ---
 

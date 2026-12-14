@@ -132,7 +132,7 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ### Post-CMP 2083-13 Bonded Ally Sprite
 
-* **Aisling (Level 3 Music Ally Sprite):** *(Hack & Slash, pp. 73, 77–78; SRMG v2.4, pp. 64–65 — `18 Karma` [`2×` Base `9K`]: `ASDF 3/3/7/3`, `INIT 10 + 5D6`, `RES 4`, Skills: `Electronics 3`, `Con [Performance] 3`, Powers: `Captivate Audience`, `Harmonize`, `Override`, `Phantom`, Echo: `Overclocking`)*
+* **Aisling (Level 3 Music Ally Sprite):** *(Hack & Slash, pp. 73, 77–78; SRMG v2.4, pp. 64–65 — `16 Karma` [`2×` Base `8K`]: `ASDF 3/3/7/3`, `INIT 10 + 5D6`, `RES 4`, Skills: `Electronics 3`, `Con [Performance] 3`, Powers: `Captivate Audience`, `Harmonize`, `Override`, Echo: `Overclocking`)*
 
 ---
 
@@ -146,7 +146,8 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ### Post-PM 2081-01 Gear Accessories
 
-* **2× Personalized Grip** *(Firing Squad, p. 62 — `200¥` each, `400¥` total, `Avail 3L`; `+2/-/-/-/-` melee AR on `Retro Keytar` & `Electric Stratocaster` $\rightarrow$ `AR 10/-/-/-/-`)*
+* **2× Zapper Coating** *(Firing Squad, pp. 66–67 — `275¥` each, `550¥` total, `Avail 3`; Slot 1/2 on `Retro Keytar` & `Electric Stratocaster` [Clubs] $\rightarrow$ `6S(e)` when activated, `3` charges, wireless induction recharge `1/15 min`)*
+* **2× Smart Materials (Melee Weapons)** *(Firing Squad, p. 63 — `900¥` each, `1,800¥` total, `Avail 3`; Slot 2/2 on `Retro Keytar` & `Electric Stratocaster` $\rightarrow$ Minor Action `+2/-/-/-/-` AR [`AR 10/-/-/-/-`] + Wireless `+1` Edge when attacking)*
 
 ---
 

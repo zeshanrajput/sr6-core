@@ -723,7 +723,7 @@ def test_ashe_split_two_pc_roll20_export():
     for expected_k in ("Resonance Realms", "Foundation Navigation", "UnITy", "Dissonance: Theories and Application"):
         assert expected_k in a_know
     a_cfs = {cf["name"] for cf in aisling_payload["complexForms"]}
-    for pwr in ("Captivate Audience", "Harmonize", "Override", "Phantom"):
+    for pwr in ("Captivate Audience", "Harmonize", "Override"):
         assert any(pwr in name for name in a_cfs)
 
     # 3. Autosoft routing invariant on BOTH sheets: zero autosofts in items or programs
@@ -895,7 +895,7 @@ def test_ashe_split_two_pc_roll20_export():
 
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 17
+    assert len(a_sync["abilities"]) == 16
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1

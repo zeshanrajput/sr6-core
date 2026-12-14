@@ -8,9 +8,9 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 0
+  karma: 2
   lifetime_karma: 55
-  nuyen: 3310
+  nuyen: 1360
   lifetime_nuyen: 89410
   heat: 1
   submersion: 4
@@ -535,7 +535,10 @@ gear:
 - name: 2× Instrument of Death, AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
     10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
   qty: 1
-- name: 2× Personalized Grip
+- name: 2× Zapper Coating when activated, 3 charges, wireless induction recharge 1/15
+    min)
+  qty: 1
+- name: 2× Smart Materials
   qty: 1
 - name: Clearsight (R9)
   qty: 1
