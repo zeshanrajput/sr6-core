@@ -10,7 +10,7 @@ identity:
   system: shadowrun6e
   karma: 2
   lifetime_karma: 55
-  nuyen: 1360
+  nuyen: 160
   lifetime_nuyen: 89410
   heat: 1
   submersion: 4
@@ -435,6 +435,9 @@ drones:
   - Ram Plate (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1 Standard Hardpoint
     each, +Body [+10] to Ramming AR and halves return collision DV [BOD/8 vehicles,
     BOD/16 non-vehicles])
+  - Smart Tires (Double Clutch, pp. 121–122 — 600¥ DIY/hull, 1,200¥ total; 0 slots,
+    drone tier; +5 Accel [10 -> 15] & +10 Speed Interval [15 -> 25] on-road + off-road
+    mode + run-flat)
   - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
     total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
     Speed Int 1)
@@ -468,6 +471,9 @@ drones:
   - Ram Plate (Double Clutch, p. 144 — 1,250¥ DIY/hull, 2,500¥ total; 1 Standard Hardpoint
     each, +Body [+10] to Ramming AR and halves return collision DV [BOD/8 vehicles,
     BOD/16 non-vehicles])
+  - Smart Tires (Double Clutch, pp. 121–122 — 600¥ DIY/hull, 1,200¥ total; 0 slots,
+    drone tier; +5 Accel [10 -> 15] & +10 Speed Interval [15 -> 25] on-road + off-road
+    mode + run-flat)
   - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
     total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
     Speed Int 1)

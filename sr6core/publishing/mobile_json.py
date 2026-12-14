@@ -780,8 +780,33 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
     for w in raw_weapons:
         if isinstance(w, dict):
             w_name = w.get("name", w.get("ref", "Weapon"))
+            if w.get("ground_zero"):
+                gz = w.get("ground_zero", "-")
+                cl = w.get("close", "-")
+                nr = w.get("near", "-")
+                compiled_weapons.append({
+                    "name": w_name,
+                    "is_melee": False,
+                    "primary": False,
+                    "category": "grenade",
+                    "damage": f"{gz}/{cl}/{nr}",
+                    "base_damage": f"{gz}/{cl}/{nr}",
+                    "attack_rating": ["—"],
+                    "attack_rating_str": "—",
+                    "base_attack_rating_str": "—",
+                    "modes": ["Blast"],
+                    "modes_str": "Blast",
+                    "base_modes_str": "Blast",
+                    "ammo": str(w.get("blast") or "—"),
+                    "base_ammo": str(w.get("blast") or "—"),
+                    "loaded_ammo": None,
+                    "accessories": [],
+                    "notes": w.get("description", w.get("notes", "")),
+                    "doc_link": "chapters/rules_combat.html#tactical-weapon-arrays",
+                })
+                continue
             dmg = w.get("damage", w.get("dv", "3P"))
-            ar = w.get("attack_rating", w.get("ar", [10, 10, 8, 0, 0]))
+            ar = w.get("attack_rating", w.get("attackRating", w.get("ar", [10, 10, 8, 0, 0])))
             category = str(w.get("category", "General")).lower()
             modes = w.get("mode", w.get("modes", "SA"))
             ammo = w.get("ammo", "—")
@@ -790,8 +815,18 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             notes = w.get("notes", "")
 
             # Check if melee / physical weapon (Sap, Stun Baton, Knives, Cestas, Unarmed, Drone Martial Arts)
-            is_melee = category in ["melee", "unarmed", "exotic_melee", "close_combat", "club", "clubs", "blade", "blades"] or any(
-                x in w_name.lower() for x in ["cesta", "cestas", "whip", "dagger", "sword", "knife", "blade", "unarmed", "fist", "club", "staff", "sap", "baton", "stun baton", "drone martial arts", "ramming"]
+            w_skill = str(w.get("skill", "")).lower()
+            is_melee = (
+                category in ["melee", "unarmed", "exotic_melee", "close_combat", "club", "clubs", "blade", "blades"]
+                or w_skill in ["close_combat", "close combat", "unarmed", "blades", "clubs"]
+                or any(
+                    x in w_name.lower()
+                    for x in [
+                        "cesta", "cestas", "whip", "dagger", "sword", "knife", "blade",
+                        "unarmed", "fist", "club", "staff", "sap", "baton", "stun baton",
+                        "drone martial arts", "ramming", "keytar", "stratocaster", "instrument of death",
+                    ]
+                )
             )
 
             # Store base stats before modification engine
@@ -878,6 +913,7 @@ def export_mobile_json(char_data: Dict[str, Any], char_repo_path: Optional[str] 
             compiled_weapons.append({
                 "name": w_name,
                 "is_melee": is_melee,
+                "primary": bool(w.get("primary", False)),
                 "category": category,
                 "damage": dmg,
                 "base_damage": base_dmg,
