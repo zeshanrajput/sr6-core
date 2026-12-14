@@ -149,6 +149,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
     * `2× Passive Stealth Features` (`1,000¥` DIY, `1` Elec slot/hull): `{python} inc('Nuyen', -1000)`
     * `2× Ram Plate` (`2,500¥` DIY, `1` Std Hardpoint/hull): `{python} inc('Nuyen', -2500)`
     * `2× Chameleon Coating (Rating 4)` (`18,000¥` DIY, `2` Elec slots/hull): `{python} inc('Nuyen', -18000)`
+    * `2× Smart Tires` (`1,200¥` DIY, `0` slots, drone tier): `{python} inc('Nuyen', -1200)`
 * **Post-Session Gear & Quality Purchases (Zero Action Cost):**
   * `2× Zapper Coating` (*Firing Squad*, pp. 66–67 — `275¥ × 2 = 550¥`, `Avail 3`; Clubs mod on `Retro Keytar` & `Electric Stratocaster` → `6S(e)` when activated, `3` charges, wireless recharge `1/15 min`): `{python} inc('Nuyen', -550)`
   * `2× Smart Materials (Melee Weapons)` (*Firing Squad*, p. 63 — `900¥ × 2 = 1,800¥`, `Avail 3`; Minor Action `+2 AR` → `AR 10/-/-/-/-`, Wireless: `+1` Edge on melee attacks): `{python} inc('Nuyen', -1800)`

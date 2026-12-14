@@ -152,9 +152,9 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     assert a_vals["Matrix Initiative"] == "14 + 4D6 (VR)"
     assert a_vals["Unarmed"] == "AR 8 (Aisling 9) / 2S"
     assert a_vals["Primary Melee Weapon"] == "Drone Ramming (Man-at-Arms)"
-    assert a_vals["Primary Melee Stats"] == "DV 5P | AR 14 (Aisling 9)"
+    assert a_vals["Primary Melee Stats"] == "DV 5P | AR 15 (Aisling 9)"
     assert "Unarmed (Anthro Cyberlimbs STR 3) | DV 2S | AR 8 (Aisling 9)" in a_vals["Melee Weapons"]
-    assert "Drone Ramming (BOD/2) | DV 5P | AR 14 (Aisling 9)" in a_vals["Melee Weapons"]
+    assert "Drone Ramming (BOD/2) | DV 5P | AR 15 (Aisling 9)" in a_vals["Melee Weapons"]
     assert "Scratch-Built Junk RCC (DR1, DP3/FW2, 3+10 Slots)" in a_vals["Devices/DR"]
     progs_all = " ".join(a_vals.get(f"Programs {i}", "") for i in range(1, 5))
     assert "Encryption" in progs_all and "CRB" not in progs_all
@@ -172,3 +172,44 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     assert "PLT:20d6" in a_vals["Notes"]
     assert "Taz" not in a_vals["Notes"]
     assert "Sneak" not in a_vals["Notes"]
+
+
+def test_fillable_pdf_ashe_split_sheets():
+    """Verify split AshE PDFs (Étaín & Aisling) render routed autosofts, IoD melee weapons, and concise fields."""
+    from pathlib import Path
+
+    for pdf_path, expected_iod in (
+        ("characters/AshE/output/pdf/etain_sheet.pdf", "Retro Keytar"),
+        ("characters/AshE/output/pdf/aisling_sheet.pdf", "Electric Stratocaster"),
+    ):
+        assert Path(pdf_path).exists()
+        pages, vals, _ = _read_pdf_widgets(pdf_path)
+        assert pages == 2
+
+        skills_flat = " ".join(vals["Skills"].split())
+        assert "Engineering (Industrial Mechanic) [Auto R9]" in skills_flat
+        assert "Con (Performance) [Auto R9]" in skills_flat
+        assert "Close Combat [Auto R9]" in skills_flat
+        assert "Mapsoft" in skills_flat
+        assert "Shopsoft" in skills_flat
+
+        assert "Vehicle Autosofts (R9):" in vals["Gear"]
+        assert "Clearsight" in vals["Gear"]
+        assert "Targeting [DART]" in vals["Gear"]
+        assert "E-Softs (R9): Run Silent Run Deep" in vals["Gear"]
+
+        progs_all = " ".join(vals.get(f"Programs {i}", "") for i in range(1, 5))
+        assert "Sim Module" not in progs_all
+        assert "Trodes" not in progs_all
+        assert "Software Tags" not in progs_all
+
+        assert len(vals["Contacts"].splitlines()) <= 8
+        assert "Double Clutch" not in vals["Augmentations"]
+        assert "DIY/hull" not in vals["Augmentations"]
+        assert all(len(line) <= 68 for line in vals["Augmentations"].splitlines())
+
+        assert vals["Primary Melee Weapon"] == expected_iod
+        assert vals["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
+        assert f"{expected_iod} | DV 6S(e) | AR 10/-/-/-/-" in vals["Melee Weapons"]
+        assert expected_iod not in vals["Ranged Weapons"]
+        assert "Stun Grenade (x2) | DV 10S/8S/6S | Blast | AR - | 15m" in vals["Ranged Weapons"]

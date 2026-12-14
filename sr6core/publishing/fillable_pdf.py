@@ -261,6 +261,7 @@ def _build_skills_text(
     knowledge_skills: List[Dict[str, Any]],
     autosofts_gear: Optional[List[Dict[str, Any]]] = None,
     is_ai: bool = False,
+    routed_autosofts: Optional[Any] = None,
 ) -> str:
     """
     Format active skills (specializations inline), grouped autosoft skills, and
@@ -277,6 +278,14 @@ def _build_skills_text(
         clean_specs = [_clean_pdf_text(sp).replace("(Expertise)", "[Exp]").strip() for sp in specs if sp]
         spec_sfx = f" ({', '.join(clean_specs)})" if clean_specs else ""
         lines.append(f"{s_name} R{s_rtg} [{pool_str}]{spec_sfx}")
+
+    if routed_autosofts and getattr(routed_autosofts, "active_skill_autosofts", None):
+        for a_soft in routed_autosofts.active_skill_autosofts:
+            a_name = _clean_pdf_text(a_soft.get("name", "Autosoft"))
+            a_scope = _clean_pdf_text(a_soft.get("scope", ""))
+            a_rtg = a_soft.get("rating", 9)
+            scope_sfx = f" ({a_scope})" if a_scope else ""
+            lines.append(f"{a_name}{scope_sfx} [Auto R{a_rtg}]")
 
     if autosofts_gear:
         # Group autosofts by rating and merge variants under the same base skill (e.g. Evasion (Man-at-Arms, Bat))
@@ -336,6 +345,16 @@ def _build_skills_text(
                 if pool and plain_pool is None:
                     plain_pool = pool
 
+        if routed_autosofts and getattr(routed_autosofts, "knowledge_autosofts", None):
+            seen_plain_low = {p.lower() for p in plain_know}
+            for k_soft in routed_autosofts.knowledge_autosofts:
+                if k_soft.get("id") != "knowledge":
+                    continue
+                k_soft_name = _clean_pdf_text(k_soft.get("name", "")).strip()
+                if k_soft_name and k_soft_name.lower() not in seen_plain_low:
+                    plain_know.append(k_soft_name)
+                    seen_plain_low.add(k_soft_name.lower())
+
         if native_items:
             lines.append("Native: " + ", ".join(native_items))
         if lang_by_tag:
@@ -374,10 +393,43 @@ def _build_qualities_text(qualities_data: Any) -> str:
     return "\n".join(lines)
 
 
+def _shorten_contact_role(arch: str) -> str:
+    """Compact verbose contact archetypes for dense Page 1 Contact boxes."""
+    if not arch:
+        return ""
+    if "emergent group" in arch.lower():
+        return arch
+    s = re.sub(r"\s*\([^)]*\)", "", arch).strip()
+    s = re.sub(r"^(?:Corporate|Government|Street|Matrix|Organized Crime|Fixer):\s*", "", s, flags=re.IGNORECASE).strip()
+    s = (
+        s.replace("NOLA MUG / Technomancer Network", "Techno MUG")
+        .replace("Shadow Chapters Leader", "Shadow Chapters")
+        .replace("Desert Wars Johnson", "DW Johnson")
+        .replace("Seattle Governor", "Seattle Gov.")
+    )
+    return s
+
+
 def _build_contacts_text(contacts: List[Dict[str, Any]]) -> str:
     """Format contacts with Connection, Loyalty, and Favor Points (`FP`) for the Page 1 box."""
+    sorted_contacts = sorted(contacts, key=lambda x: str(x.get("name") or "").lower())
+    if len(sorted_contacts) > 8:
+        compact_entries: List[str] = []
+        for c in sorted_contacts:
+            name = _clean_pdf_text(c.get("name", "Contact")).replace("Governor ", "Gov. ")
+            conn = c.get("connection", 1)
+            loy = c.get("loyalty", 1)
+            fp = c.get("favors", 0)
+            role = _shorten_contact_role(_clean_pdf_text(c.get("archetype", "")))
+            fp_s = f"+{fp}" if fp > 0 else ""
+            role_s = f" {role}" if role else ""
+            compact_entries.append(f"{name} (C{conn}/L{loy}{fp_s}){role_s}")
+        return "\n".join(
+            " | ".join(compact_entries[i : i + 2]) for i in range(0, len(compact_entries), 2)
+        )
+
     lines: List[str] = []
-    for c in sorted(contacts, key=lambda x: str(x.get("name") or "").lower()):
+    for c in sorted_contacts:
         name = _clean_pdf_text(c.get("name", "Contact"))
         conn = c.get("connection", 1)
         loy = c.get("loyalty", 1)
@@ -412,14 +464,14 @@ def _build_weapons_texts(weapons: List[Dict[str, Any]]) -> Tuple[str, str, Dict[
 
     primary_fields: Dict[str, str] = {}
     if ranged:
-        w0 = ranged[0]
+        w0 = next((w for w in ranged if w.get("primary")), ranged[0])
         primary_fields["Primary Ranged Weapon"] = _clean_pdf_text(w0.get("name", ""))
         ar0 = _format_ar(w0.get("attack_rating") or w0.get("attack_rating_str", "-"))
         primary_fields["Primary Ranged Stats"] = _clean_pdf_text(
             f"DV {w0.get('damage', '-')} | {w0.get('modes_str', '-')} | AR {ar0} | {w0.get('ammo', '-')}"
         )
     if melee:
-        m0 = melee[0]
+        m0 = next((w for w in melee if w.get("primary")), melee[0])
         primary_fields["Primary Melee Weapon"] = _clean_pdf_text(m0.get("name", ""))
         mar0 = _format_ar(m0.get("attack_rating") or m0.get("attack_rating_str", "-"))
         primary_fields["Primary Melee Stats"] = _clean_pdf_text(
@@ -644,6 +696,25 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
             text = re.sub(r"\s*\(1 additional;\s*drone includes[^)]*\)", "", text, flags=re.IGNORECASE).strip()
         elif "from the evo orderly" in low:
             text = re.sub(r"\s*\(from the EVO Orderly[^)]*\)", " (RP)", text, flags=re.IGNORECASE).strip()
+        # Strip verbose sourcebook + DIY pricing parentheticals into concise tactical tags
+        if re.search(r"\((?:Double Clutch|Body Shop|Firing Squad|CRB|SR6)\b", text, re.IGNORECASE):
+            base_mod = re.sub(r"\s*\((?:Double Clutch|Body Shop|Firing Squad|CRB|SR6)\b.*$", "", text, flags=re.IGNORECASE).strip()
+            if "secondary propulsion (wheeled)" in low:
+                text = f"{base_mod} [Acc 10, Spd 15/120]"
+            elif "realistic features" in low:
+                text = f"{base_mod} [Perc Thresh 1]"
+            elif "small weapon mount" in low:
+                text = f"{base_mod} [Blight DART]" if "blight" in low or "dart" in low else base_mod
+            elif "enhanced sensors" in low:
+                text = f"{base_mod} [Sen 4/7 Enl., 3-cap]"
+            elif "passive stealth" in low:
+                text = f"{base_mod} [+1 detect thresh]"
+            elif "ram plate" in low:
+                text = f"{base_mod} [+10 Ram AR, 1/2 blowback]"
+            elif "chameleon coating" in low:
+                text = f"{base_mod} [Invis (Imp.) 4]"
+            else:
+                text = base_mod
         # Abbreviate verbose cyberarm labels slightly while keeping full clarity
         text = text.replace("Used Synthetic Cyberarm (Right, 8 -> 12 Capacity)", "Used Synth Cyberarm (R, 12 Cap)")
         text = text.replace("Used Synthetic Cyberarm (Left, 8 -> 12 Capacity)", "Used Synth Cyberarm (L, 12 Cap)")
@@ -678,12 +749,13 @@ def _chunk_programs(items: List[str], num_slots: int = 4) -> List[str]:
     slots = ["", "", "", ""]
     if not items:
         return slots
+    caps = [46, 52, 52, 52]
     idx = 0
     for item in items:
         clean = _clean_pdf_text(item)
         if not slots[idx]:
             slots[idx] = clean
-        elif len(slots[idx]) + 2 + len(clean) <= 55:
+        elif len(slots[idx]) + 2 + len(clean) <= caps[idx]:
             slots[idx] = f"{slots[idx]}, {clean}"
         else:
             idx = min(num_slots - 1, idx + 1)
@@ -902,11 +974,18 @@ def build_pdf_field_map(
             armor_lines.append(f"Wrist Shield [Deployed, Minor Action] (DR +{v_shield_dr})")
 
     aug_lines = []
-    for aug in bundle.get("augmentations", []):
+    raw_augs = bundle.get("augmentations", [])
+    compact_augs = len(raw_augs) > 7
+    grade_abbr = {"Standard": "Std", "Alphaware": "Alpha", "Betaware": "Beta", "Deltaware": "Delta"}
+    for aug in raw_augs:
         g = _clean_pdf_text(aug.get("grade", "Standard"))
         rtg = f" R{aug['rating']}" if aug.get("rating") is not None else ""
         ess_c = aug.get("essence", 0)
-        aug_lines.append(f"{_clean_pdf_text(aug.get('name', 'Augmentation'))}{rtg} [{g}, Ess {ess_c}]")
+        if compact_augs:
+            g_s = grade_abbr.get(g, g)
+            aug_lines.append(f"{_clean_pdf_text(aug.get('name', 'Augmentation'))}{rtg} [{g_s}, {ess_c}E]")
+        else:
+            aug_lines.append(f"{_clean_pdf_text(aug.get('name', 'Augmentation'))}{rtg} [{g}, Ess {ess_c}]")
     if bundle.get("nanohive"):
         nh = bundle["nanohive"]
         aug_lines.append(f"Nanohive Rating {nh.get('rating', 6)} ({nh.get('max_volume', 18)} Max NV, {nh.get('replenish_rate', '')})")
@@ -930,6 +1009,23 @@ def build_pdf_field_map(
         has_rtg = rtg is not None and (f"rating {rtg}" in g_name.lower() or bool(re.search(rf"\bR{rtg}\b", g_name)))
         rtg_s = f" (R{rtg})" if rtg is not None and not has_rtg else ""
         gear_lines.append(f"{qty_s}{g_name}{rtg_s}")
+    routed_softs = char_data.get("_routed_autosofts")
+    if routed_softs:
+        v_by_rtg: Dict[int, List[str]] = {}
+        for k_v, r_v in (getattr(routed_softs, "vehicle_autosofts", {}) or {}).items():
+            lbl = "Electronic Warfare" if k_v == "electronicWarfare" else k_v.title()
+            v_by_rtg.setdefault(int(r_v), []).append(lbl)
+        for t_k, r_t in (getattr(routed_softs, "weapon_targeting", {}) or {}).items():
+            short_t = "DART" if "dart" in t_k.lower() else t_k
+            lbl = f"Targeting [{short_t}]" if short_t and short_t != "default" else "Targeting"
+            v_by_rtg.setdefault(int(r_t), []).append(lbl)
+        for r_v, labels in sorted(v_by_rtg.items()):
+            gear_lines.append(f"Vehicle Autosofts (R{r_v}): {', '.join(labels)}")
+        e_by_rtg: Dict[int, List[str]] = {}
+        for e_k, r_e in (getattr(routed_softs, "macro_esofts", {}) or {}).items():
+            e_by_rtg.setdefault(int(r_e), []).append(e_k.replace("-", " "))
+        for r_e, labels in sorted(e_by_rtg.items()):
+            gear_lines.append(f"E-Softs (R{r_e}): {', '.join(labels)}")
     for md in bundle.get("matrix_devices", []):
         md_qty = int(md.get("qty") or 1)
         md_qty_s = f"{md_qty}x " if md_qty > 1 else ""
@@ -1036,9 +1132,12 @@ def build_pdf_field_map(
     for md in matrix_devs:
         for acc in (md.get("accessories") or []):
             acc_s = _clean_pdf_text(acc).strip()
-            if acc_s and acc_s.lower() not in seen_progs:
+            acc_low = acc_s.lower()
+            if any(hw in acc_low for hw in ("sim module", "trodes", "software tag")):
+                continue
+            if acc_s and acc_low not in seen_progs:
                 all_progs.append(acc_s)
-                seen_progs.add(acc_s.lower())
+                seen_progs.add(acc_low)
     prog_slots = _chunk_programs(all_progs, 4)
 
     ethnicity = raw_identity.get("ethnicity") or (
@@ -1134,6 +1233,7 @@ def build_pdf_field_map(
                 if str(g.get("category", "")).lower() == "autosoft"
             ],
             is_ai=is_ai,
+            routed_autosofts=char_data.get("_routed_autosofts"),
         ),
         "Qualities": _build_qualities_text(char_data.get("qualities", {})),
         "Contacts": _build_contacts_text(bundle.get("contacts", [])),

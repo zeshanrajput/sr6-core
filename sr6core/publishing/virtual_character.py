@@ -97,7 +97,17 @@ def _split_shared_gear(
             dart_pistol_qty = 1
             continue
 
-        if "très chic" in low or "tres chic" in low or "caliban" in low or "stun grenade" in low or "fichetti" in low or "instrument of death" in low:
+        if (
+            "très chic" in low
+            or "tres chic" in low
+            or "caliban" in low
+            or "stun grenade" in low
+            or "fichetti" in low
+            or "instrument of death" in low
+            or "zapper coating" in low
+            or "smart materials" in low
+            or "personalized grip" in low
+        ):
             # Routed to Armor, Weapons, or Matrix Devices tab
             continue
 
@@ -257,6 +267,8 @@ def _build_melee_weapons(
     instrument_weapon_name: str = "",
     has_ram_plate: bool = False,
     has_personalized_grip: bool = False,
+    has_zapper_coating: bool = False,
+    has_smart_materials: bool = False,
 ) -> List[Dict[str, Any]]:
     ram_pool = 9 + pilot_rating + pilot_origins_bonus
     ram_plate_ar = 10 if has_ram_plate else 0
@@ -268,19 +280,41 @@ def _build_melee_weapons(
     po_cc_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
     ram_plate_desc = " Ram Plate (+10 AR, halves blowback DV: BOD/8 vehicles, BOD/16 non-vehicles)." if has_ram_plate else ""
     ram_accs = ["Ram Plate (Standard Hardpoint)"] if has_ram_plate else []
-    iod_ar = 10 if has_personalized_grip else 8
-    iod_grip_txt = " + 2 Personalized Grip" if has_personalized_grip else ""
+    iod_base_ar = 8 + (2 if has_personalized_grip else 0)
+    iod_ar = iod_base_ar + (2 if has_smart_materials else 0)
+    iod_dmg = "6S(e)" if has_zapper_coating else "5S(e)"
     iod_accs = ["Internal Synth Link", "Concealed Stun Baton (-4 Concealability)"]
     if has_personalized_grip:
         iod_accs.append("Personalized Grip (+2 AR)")
+    if has_zapper_coating:
+        iod_accs.append("Zapper Coating (+1 DV electrical, 3 charges)")
+    if has_smart_materials:
+        iod_accs.append("Smart Materials (+2 AR Minor Action, +1 Edge wireless)")
+    iod_wifi = ["Stun Baton: wireless recharge (1 charge/10s)"]
+    if has_zapper_coating:
+        iod_wifi.append("Zapper Coating: wireless induction recharge (1 charge/15 min)")
+    if has_smart_materials:
+        iod_wifi.append("Smart Materials: +1 Edge on melee attacks when wireless active")
+    iod_page = "CRB p.249 / NF p.156"
+    if has_zapper_coating or has_smart_materials or has_personalized_grip:
+        iod_page += " / FS pp.63,66"
+    dv_desc = "5S(e) base / 6S(e) w/ Zapper Coating (3 charges)" if has_zapper_coating else "5S(e)"
+    ar_desc_parts = ["Base 6 - 1 IoD + 3 Man-at-Arms STR"]
+    if has_personalized_grip:
+        ar_desc_parts.append("+ 2 Personalized Grip")
+    if has_smart_materials:
+        ar_desc_parts.append("+ 2 Smart Materials (Minor Action, +1 Edge wireless)")
+    ar_desc = f"AR {iod_base_ar}" + (f" ({iod_ar} w/ Smart Materials)" if has_smart_materials else "") + " = " + " ".join(ar_desc_parts)
     weapons = [
         {
             "name": "Unarmed",
+            "category": "close_combat",
             "skill": "close_combat",
             "pool": cc_pool,
             "primary": not bool(instrument_weapon_name),
             "damage": "2S",
             "attackRating": "5/-/-/-/-",
+            "precomputed_ar": True,
             "page": "CRB p.109 / DC p.144",
             "wifi": [],
             "accessories": [],
@@ -292,11 +326,13 @@ def _build_melee_weapons(
         },
         {
             "name": "Drone Ramming (Man-at-Arms)",
+            "category": "close_combat",
             "skill": "close_combat",
             "pool": ram_pool,
             "primary": False,
             "damage": "5P*",
             "attackRating": f"{ram_ar}/-/-/-/-",
+            "precomputed_ar": True,
             "page": "CRB p.201 / DC p.144" if has_ram_plate else "CRB p.201",
             "wifi": [],
             "accessories": ram_accs,
@@ -312,19 +348,21 @@ def _build_melee_weapons(
         weapons.append(
             {
                 "name": instrument_weapon_name,
+                "category": "close_combat",
                 "skill": "close_combat",
                 "pool": cc_pool,
                 "primary": True,
-                "damage": "5S(e)",
+                "damage": iod_dmg,
                 "attackRating": f"{iod_ar}/-/-/-/-",
-                "page": "CRB p.249 / No Future p.156",
-                "wifi": ["Wireless recharge (1 charge/10s)"],
+                "precomputed_ar": True,
+                "page": iod_page,
+                "wifi": iod_wifi,
                 "accessories": iod_accs,
                 "description": (
-                    "Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
-                    "Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, 10 charges, wireless recharge). "
+                    f"Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
+                    f"Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, {dv_desc}, 10 charges, wireless recharge). "
                     f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
-                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). AR {iod_ar} = Base 6 - 1 IoD + 3 Man-at-Arms STR{iod_grip_txt}; Trip grants bonus Minor Action."
+                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). {ar_desc}."
                 ),
             }
         )
@@ -464,6 +502,16 @@ def build_split_character_dossiers(
         for g in (parent_data.get("gear") or [])
         if isinstance(g, dict)
     )
+    has_zapper_coating = any(
+        "zapper coating" in str(g.get("name", "")).lower()
+        for g in (parent_data.get("gear") or [])
+        if isinstance(g, dict)
+    )
+    has_smart_materials = any(
+        "smart materials" in str(g.get("name", "")).lower()
+        for g in (parent_data.get("gear") or [])
+        if isinstance(g, dict)
+    )
     p_melee = _build_melee_weapons(
         primary_name,
         p_res + p_focus,
@@ -474,6 +522,8 @@ def build_split_character_dossiers(
         instrument_weapon_name="Retro Keytar" if has_iod else "",
         has_ram_plate=has_ram_plate,
         has_personalized_grip=has_personalized_grip,
+        has_zapper_coating=has_zapper_coating,
+        has_smart_materials=has_smart_materials,
     )
     primary["weapons"] = {
         "ranged": _build_ranged_arsenal(
@@ -634,6 +684,8 @@ def build_split_character_dossiers(
         instrument_weapon_name="Electric Stratocaster" if has_iod else "",
         has_ram_plate=has_ram_plate,
         has_personalized_grip=has_personalized_grip,
+        has_zapper_coating=has_zapper_coating,
+        has_smart_materials=has_smart_materials,
     )
 
     rcc_devices = list(caliban_devs)

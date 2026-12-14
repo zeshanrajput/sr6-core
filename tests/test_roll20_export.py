@@ -906,6 +906,35 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 13
     assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -3
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
+
+    # Verify IoD Zapper Coating + Smart Materials in Roll20 JSON and PDF weapon routing
+    e_keytar = next(w for w in etain_payload["closeCombatWeapons"] if w["name"] == "Retro Keytar")
+    assert e_keytar["damage"] == "6S(e)"
+    assert e_keytar["attackRating"] == "10/-/-/-/-"
+    assert any("Zapper Coating" in a["name"] for a in e_keytar["accessories"])
+    assert any("Smart Materials" in a["name"] for a in e_keytar["accessories"])
+    assert any("Zapper Coating" in x for x in e_keytar["wifi"])
+    assert any("Smart Materials" in x for x in e_keytar["wifi"])
+
+    a_strat = next(w for w in aisling_payload["closeCombatWeapons"] if w["name"] == "Electric Stratocaster")
+    assert a_strat["damage"] == "6S(e)"
+    assert a_strat["attackRating"] == "10/-/-/-/-"
+    assert any("Zapper Coating" in a["name"] for a in a_strat["accessories"])
+    assert any("Smart Materials" in a["name"] for a in a_strat["accessories"])
+
+    from sr6core.publishing.mobile_json import export_mobile_json
+    from sr6core.publishing.fillable_pdf import _build_weapons_texts
+    e_ranged_txt, e_melee_txt, e_prim_w = _build_weapons_texts(export_mobile_json(primary_data).get("weapons", []))
+    assert "Retro Keytar | DV 6S(e) | AR 10" in e_melee_txt
+    assert "Retro Keytar" not in e_ranged_txt
+    assert e_prim_w["Primary Melee Weapon"] == "Retro Keytar"
+    assert e_prim_w["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
+
+    a_ranged_txt, a_melee_txt, a_prim_w = _build_weapons_texts(export_mobile_json(virtual_data).get("weapons", []))
+    assert "Electric Stratocaster | DV 6S(e) | AR 10" in a_melee_txt
+    assert "Electric Stratocaster" not in a_ranged_txt
+    assert a_prim_w["Primary Melee Weapon"] == "Electric Stratocaster"
+    assert a_prim_w["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
     assert a_sync["vehicles"][0]["pilot_base"] == 3
     assert a_sync["vehicles"][0]["pilot_modifier"] == 0
     assert a_sync["vehicles"][0]["sensor_base"] == 3
