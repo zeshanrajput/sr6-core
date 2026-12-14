@@ -153,6 +153,24 @@ So let us all walk home.
     <strong>@ChaOS</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Seattle · Burner Node</span><br>
     ...yeah. i don't need a pass. just glad somebody packed darts instead of lead. thanks for letting me walk out of that basement.
   </div>
+  <div style="border-left: 3px solid #ec4899; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@FOX_Idoru_honmono</strong> <span style="color: #94a3b8; font-size: 0.85em;">· NOLA · Verified</span><br>
+    Like your friend's shirt. I hope she doesn't think I am vintage. Hope you don't mind, Phoenix, Backup and I had an hour to kill and a drek band was hurting our ears so we covered Indigo and Gold and got a bar happening. I'm glad when Backup steps up like its his job, but also really scared especially when your mom's not there. That's not Aisling's job. Also Backup asks about VIP tickets if we're in town.
+  </div>
+  <div style="margin-left: 22px; border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 20, 56, 0.52); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Reply to @FOX_Idoru_honmono</span><br>
+    WAIT—you, Phoenix, and Backup covered <em>Indigo &amp; Gold</em> in NOLA?! 😭💜 Please tell me somebody grabbed a bootleg clip!! And thank you for worrying about me, seriously—but standing beside Étaín isn't a job I got stuck with, it's just where I belong. (Also "vintage" means <em>iconic</em>, not old!! —<em>Ash</em> 💜)<br>
+    <span style="color: #cbd5e1; font-size: 0.92em;"><em>Editorial Addendum: You don't even have to wait until you're in town—three standing VIP passes are already flagged for Backup, Phoenix, and yourself at the Matrix venue (jack in from NOLA anytime) as well as the physical rail whenever you're in Seattle. And for the record, SegFault's shirt is an archival tour print, not an age commentary. —E</em> 💛</span>
+  </div>
+  <div style="border-left: 3px solid #22d3ee; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@R0cksY</strong> <span style="color: #94a3b8; font-size: 0.85em;">· No Location · Verified</span><br>
+    B has left me with behind the Ll4ma and the gear. Like the lyrics and those wheels are way better than swim mode. Can't believe she took J4fk inside and left me here and I can't go to your show.
+  </div>
+  <div style="margin-left: 22px; border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 20, 56, 0.52); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Reply to @R0cksY</span><br>
+    Gear-watch duty with the Ll4ma while J4fk gets indoor privileges is objectively cruel and unusual. And yes—wheels beat swim mode by a wide margin. —<em>E</em> 💛<br>
+    <span style="color: #cbd5e1; font-size: 0.92em;"><em>Sending a VIP Matrix venue pass straight to your node for Friday's show!! We're a Matrix act first, so you can literally jump into the front row right from the back of the Ll4ma—just keep one eye on perimeter watch so B doesn't catch you 💜 —Ash</em></span>
+  </div>
 </div>
 ```
 
