@@ -31,6 +31,15 @@ description: >-
 2. Delegate to the `browser` subagent to open `https://flowmusic.app`, paste the package's `Lyrics`, `Style Prompt`, and `Exclude Styles` (if supported by the UI/Producer prompt), generate takes, and download the chosen master.
 3. Save the master to `characters/AshE/media/<track>.m4a`, upload to GitHub Release `character-media-v1` as `ashe_<track>.m4a`, and wire `<audio controls>` into `characters/AshE/chapters/mefeed.qmd`.
 
+## 1D. Music Video Take Review & Assembly Protocol
+
+When reviewing downloaded `flowmusic.app` video takes (`video (N).mp4`) for assembly against the master `.m4a`:
+
+1. **Exact Audio Offset:** Run FFT cross-correlation between the video's audio track and `characters/AshE/media/<track>.m4a` to lock the exact millisecond offset.
+2. **Shot Boundary & Contact Sheet:** Run `ffmpeg` scene detection (`select='gt(scene,0.22)',showinfo`) and generate a timestamped contact sheet (`fps=0.5,tile=...`) to inspect every cut.
+3. **Unique Segment IDs (`V<take>-<NN>`):** Present every take as a structured table with columns `ID | Clip Time | Song Time | Shot | Verdict / Notes` (e.g., `V4-01`, `V4-02`, `V5-01`) so every shot is referenced unambiguously across review turns.
+4. **Frame-Accurate Assembly:** Render at locked `24fps` integer frames (`-r 24 -frames:v <n> -video_track_timescale 24000`, `tpad=stop_mode=clone:stop_duration=0.2`) with automated assertions for `0.000s` sync drift and zero back-to-back jump cuts.
+
 ## 2. Authoring `.svp` Scores (`705,600,000` blicks = 1 quarter note)
 
 - Reference generator: `characters/AshE/media/vocal_pipeline/generate_amazing_grace_svp.py`.

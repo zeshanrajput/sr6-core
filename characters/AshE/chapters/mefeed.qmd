@@ -9,11 +9,11 @@
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
       <span style="padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(244, 114, 182, 0.16); border: 1px solid rgba(244, 114, 182, 0.4); color: #f9a8d4;">🔥 FANDOM: EMBERS</span>
-      <span style="padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fcd34d;">📈 #NotAGunAdept TRENDING</span>
+      <span style="padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fcd34d;">🎧 INDIGO & GOLD EP OUT NOW</span>
     </div>
   </div>
   <p style="margin: 0; color: #e2e8f0; line-height: 1.6;">
-    <strong>Bio:</strong> Hey <strong>Embers</strong>!! 🔥✨ Indie synth-pop, electric Strat riffs, live-action-meets-2D-anime AMVs, and unapologetic Seattle shadow-lore deep dives. Debut single <em>#NotAGunAdept</em> out NOW! Stay bright, keep the static weird, and remember: there is literally nothing suspicious in the diagnostics log. —<em>Ash</em> 💜<br>
+    <strong>Bio:</strong> Hey <strong>Embers</strong>!! 🔥✨ Indie synth-pop, electric Strat riffs, live-action-meets-2D-anime AMVs, and unapologetic Seattle shadow-lore deep dives. Debut EP <em>Indigo &amp; Gold</em> and new single <em>Next Week</em> out NOW! Stay bright, keep the static weird, and remember: there is literally nothing suspicious in the diagnostics log. —<em>Ash</em> 💜<br>
     <span style="color: #cbd5e1; font-size: 0.92rem;"><em>Editorial Addendum: Ballistic paper-crane telemetry claims remain peer-reviewed and non-negotiable. Also stop DMing us asking for our home node address.</em> —<em>E</em> 💛</span>
   </p>
 </div>
@@ -75,6 +75,15 @@
   <audio controls preload="metadata" style="width: 100%;">
     <source src="../media/next_week.m4a" type="audio/mp4">
   </audio>
+</div>
+```
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 10px; color: #e9d5ff;">🎬 Official Unplugged Music Video — <em>Next Week</em> (3:15)</div>
+  <video controls preload="metadata" poster="../images/next_week_hotel_still.webp" style="width: 100%; border-radius: 8px;">
+    <source src="../media/next_week_unplugged_mv.mp4" type="video/mp4">
+  </video>
 </div>
 ```
 
