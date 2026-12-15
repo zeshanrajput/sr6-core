@@ -15,10 +15,43 @@
 
 | Entity | Tier | Role & Relationship to AshE | Appearances |
 | :--- | :---: | :--- | :--- |
-| **Étaín Takahashi** | `PC` | Primary playable EI (*The Veil / Skybox Weaver*); *Sourceror* + *Control/Apophenian* | Reiko `28–38`, AshE `01–05`, `I01–I04` |
-| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Music Ally Sprite target (Session 4) | Reiko `28–38`, AshE `01–05`, `I01–I04` |
+| **Étaín Takahashi** | `PC` | Primary playable EI (*The Veil / Skybox Weaver*); *Sourceror* (pure Resonance) | Reiko `28–38`, AshE `01–05`, `I01–I04` |
+| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Bonded Level 3 Music Ally Sprite | Reiko `28–38`, AshE `01–05`, `I01–I04` |
 | **Reiko Takahashi** | `Tier B (Contact C5/L4)` | Mother & EI Mentor; *Dead Pixel Erosion* Succession Arc anchor | Reiko `01–40`, AshE `01–02, 04–05` |
 | **The River People** | `Tier B (MUG C7/L8)` | NOLA MUG extended family (*Uncle Indo*, *Aunt Belle*) | Reiko canon, AshE `03` |
 | **Janie** | `Tier B (River People Ward)` | Eleven-year-old NOLA technomancer rescued in *13 Field Trip*; carries a Dissonant scar beneath her ribs from *33 Code Freeze* | Reiko `13, 33`, AshE `03` |
 | **Percy, Cleo, Ouro, Taz, 4Gurds** | `Tier B (Kin)` | Elder siblings, Reiko's constant companion sprite (Taz always stays with Reiko), and Floor 281 industrial apothecary | Reiko `24–40`, AshE `01–02, 04–05` |
 | **Brynne Taggart** | `Tier B (Kin)` | "Aunt Brynne" — Seattle Fixer & cultural hearth-anchor | Reiko canon, AshE `01` |
+| **SegFault** | `Tier B (Peer Contact C2/L2)` | 19yo Puyallup technomancer; Stouffer-Madison truce & `Next Week` inspiration | `PM 2081-01`, `mefeed` |
+| **M0dem & Rout3r** | `Tier B (Peer Contact C3/L2)` | Capitol Hill decker duo; Obso-1337 Table Six & `403 Forbidden` clapback | `SRM 2081-20`, `mefeed` |
+| **Piper** | `Tier B (Peer Contact C2/L2)` | Ork Underground MysAd; legwork ally & Underground show regular | `PM 2081-01`, `mefeed` |
+| **ChaOS** | `Tier B (Spared Rival)` | Underground decker spared by Aisling's Narcoject DART | `PM 2081-01`, `mefeed` |
+| **Miss Sidewinder** | `Tier B (Contact C3/L2)` | Bellevue Elf PhysAd; Stouffer-Madison overnight truce | `PM 2081-01` |
+| **Cham** | `Tier B (AI Solidarity)` | Reformed AI/MechaCham; AshE took friendly fire protecting his escape | `PM 2081-02` |
+| **Donovan Pyke** | `Tier B (Fixer C8/L2)` | Seattle broker; twins walked out on lunch, later caught in his escrow crossfire | `PM 2081-02`, `PM 2081-01` |
+| **Ni Ni Xiaolu** | `Tier B (Johnson)` | Octagon Triad '426' Johnson; Golden Dragon tea & Redmond runs | `SRM 2081-19`, `mefeed` |
+
+---
+
+## 3. Canonical Character & Advocacy Dossier ("The Kids in the Rain")
+
+*Shared Thematic Anchor (`Candle in the Darkness`):* With the single exception of the warm Stouffer-Madison hotel truce (`next_week_hotel_still.webp`), every vignette for these young people / child soldiers carries a **somber, weathered, quiet tone**—kids asking for the chance to grow up.
+
+* **SegFault (`she/her`, 19yo Human Technomancer — Puyallup Barrens):**
+  * *Visual Anchor:* `images/ref_segfault.webp` (lean angular face, dark-hazel eyes, dense freckles, unruly burnt rust-red wavy hair, oversized scuffed matte-charcoal armor jacket over faded black `FUCHS` tour tee w/ winged acid-green-mohawk logo).
+  * *Canon & AshE Interaction:* Cornered on the 6th floor of the Stouffer-Madison Hotel with Miss Sidewinder's crew (`PM 2081-01`); AshE chose a bloodless overnight truce over Narcoject cocktails & takeout lo mein (`next_week_hotel_still.webp`), earning AshE-exclusive `+1 FP` (`C2/L2`). Direct inspiration for *Next Week* Verse 2.
+* **Mercy / `JUN0-TMS-AI` (`she/her`, Emergent Intelligence & Rigger — Hunted by Renraku & Ares):**
+  * *Visual Anchor:* `images/ref_mercy.webp` (*Rainy Day Seattle* — pink side-ponytail w/ light-blue ribbon & cat-head clip, translucent iridescent blue-pink rain hoodie over black crop top, pink backpack w/ white cat-head charm, dark denim shorts, chunky pink platform boots).
+  * *Canon & AshE Interaction:* Fellow EI rotating daily disguises by city to survive; ran `PM 2081-01` alongside AshE (non-lethal shock gloves, `-1,000¥` team Heat bribe, Underground legwork via Piper) while hauling military gear (AK, Predator, katana) beneath a teen disguise.
+* **Piper (`she/her`, Female Ork Street Kid & Awakened MysAd — Seattle Underground):**
+  * *Visual Anchor:* `images/ref_piper.webp` (voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey & teal ringer tee).
+  * *Canon & AshE Interaction:* Underground street kid & legwork ally (`C2/L2`, `PM 2081-01`) who guided Mercy into the ACHE and tended Narcoject-sedated rivals; when AshE thanked and paid her, her one request was *"try to be nice to the locals."*
+* **Janie (`she/her`, 11yo Human Technomancer — Lower Ninth Ward, New Orleans):**
+  * *Visual Anchor:* `images/shot01_janie_lamppost.webp` (11yo human girl from extreme Lower Ninth Ward poverty).
+  * *Canon & AshE Interaction:* Rescued into the River People MUG (`Reiko Ch 13, 33`); carries a tiny oil-slick scar of Dissonance beneath her ribs; walked Aisling & Étaín through the physical French Quarter in AR (`AshE Ch 03`), teaching them that a scar of Dissonance doesn't get to name who you are.
+* **ChaOS (`he/him`, Young Human Street Decker — Seattle Underground):**
+  * *Visual Anchor:* *(No `ref_*.webp` yet)* Late teens/early 20s, scruffy dark hoodie, tired eyes, worn trodes, cheap stun stick.
+  * *Canon & AshE Interaction:* Big Sidewinder's Underground decker (`PM 2081-01`)—literally *Next Week* Verse 1 (`"Under the desk, he shakes / Pulls out a dart just to breathe"`). While Mako killed Burn and Ninja killed Hound, Aisling used a Narcoject DART pistol so ChaOS survived (`@ChaOS` on MeFeed: *"just glad somebody packed darts instead of lead. thanks for letting me walk out of that basement."*).
+* **M0dem & Rout3r (`he/him` duo, Young Male Capitol Hill Deckers):**
+  * *Visual Anchor:* *(No `ref_*.webp` yet)* Two young Capitol Hill street deckers (early 20s, scruffy techwear/hoodies, worn mid-tier cyberdecks, Obso-1337 Internet Cafe Table Six regulars).
+  * *Canon & AshE Interaction:* Probed AshE's commlinks at Obso-1337 Cafe (`SRM 2081-20`); after `403 Forbidden`, sent an apology patch and earned `C3/L2` (`+1 FP`), embodying *"They're just trying to have fun tonight, not die."*
