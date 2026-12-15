@@ -33,12 +33,8 @@ description: >-
 
 ## 1D. Music Video Take Review & Assembly Protocol
 
-When reviewing downloaded `flowmusic.app` video takes (`video (N).mp4`) for assembly against the master `.m4a`:
-
-1. **Exact Audio Offset:** Run FFT cross-correlation between the video's audio track and `characters/AshE/media/<track>.m4a` to lock the exact millisecond offset.
-2. **Shot Boundary & Contact Sheet:** Run `ffmpeg` scene detection (`select='gt(scene,0.22)',showinfo`) and generate a timestamped contact sheet (`fps=0.5,tile=...`) to inspect every cut.
-3. **Unique Segment IDs (`V<take>-<NN>`):** Present every take as a structured table with columns `ID | Clip Time | Song Time | Shot | Verdict / Notes` (e.g., `V4-01`, `V4-02`, `V5-01`) so every shot is referenced unambiguously across review turns.
-4. **Frame-Accurate Assembly:** Render at locked `24fps` integer frames (`-r 24 -frames:v <n> -video_track_timescale 24000`, `tpad=stop_mode=clone:stop_duration=0.2`) with automated assertions for `0.000s` sync drift and zero back-to-back jump cuts.
+- **Division of Labor:** Use **`flow.google.com`** for original image anchors, character stills, and B-roll clips; use **`flowmusic.app`** across multiple staggered 45–60s runs per performer for natural lip-synced singing (prefer native singing takes over post-hoc `Sync.so`/`MuseTalk`).
+- **Runbook:** Follow [references/music_video_pipeline.md](./references/music_video_pipeline.md) for FFT audio cross-correlation, `SHOT_CATALOG.md` (`V<take>-<NN>` / `P<NN>` / `B<NN>` IDs), `trim=start:end` + **RIFE (`rife-v4.6`)** GPU smoothing, and the single-column Supporter Scroll epilogue.
 
 ## 2. Authoring `.svp` Scores (`705,600,000` blicks = 1 quarter note)
 
@@ -77,4 +73,6 @@ uv run python characters/AshE/media/vocal_pipeline/process_aisling_vocal.py <raw
    ```
 
 3. Wire `<audio controls>` into `characters/AshE/chapters/mefeed.qmd` pointing to `../media/<track>.m4a`.
-4. **Video / Promo `.mp4` Assets:** Compress to `720p` under `10 MB` (`-c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart`) for fast web playback and Discord sharing, and upload to `character-media-v1` with the `ashe_` prefix.
+4. **Video Assets (`.mp4`):**
+   - *Short Promo Clips (Discord direct upload):* Compress to `720p` under `10 MB` (`-c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart`) and upload to `character-media-v1` with the `ashe_` prefix.
+   - *Full-Length Music Videos (Self-Hosted GitHub Pages + Discord Embed):* Encode at `-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart` (`~20–35 MB`), upload to `character-media-v1` with the `ashe_` prefix, wire `<video controls poster="...">` into `characters/AshE/chapters/mefeed.qmd`, and share the **bare** GitHub Pages `.mp4` URL on its own line in Discord (never a masked `[text](url)` link).
