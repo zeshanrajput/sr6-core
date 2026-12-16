@@ -28,6 +28,7 @@
 * **Sustaining `~` (Hooder R3):** Maintaining a hidden sanctuary for rescued protosapients, paying for twin chassis modifications, and funding the River People MUG network requires steady, untraceable nuyen (`¥3,000/mo` Hooder tithing).
 * **Following Mother's Path into Human Malice:** AshE enters active play **only after Reiko falls to *Human Malice***. With their mother across the threshold, the twins step into the shadows to walk her journey, grow as strong as she became, and forge the strength needed to reach and help her inside *Human Malice*.
 * **Taking Up Her Mantle:** Reiko did not leave only `~` behind—she entrusted the twins with the people in the shadows she cared for: fixers, runners, and rescued kin alike. AshE runs to honor that trust and keep those bonds unbroken.
+* **Keeping Kids Alive on the Other Side (`Next Week`):** In active play, AshE discovered their own calling in the shadows—refusing to let kids on the wrong side of an escrow contract get chewed up by the Sixth World (`PM 2081-01`).
 
 5. *A doss isn't just where your character catches some shut-eye. It's a place with neighbors, and they've probably made it feel like their own. Sometimes it's as small as putting up a single picture that has personal meaning. Other runners have spent the time and nuyen picking out curtains and their favorite paint color. Maybe the neighbors are a cute elderly couple or maybe a young guy who parties until the wee hours of the morning. What has your character done to their living space?*
 
@@ -40,11 +41,12 @@ In meatspace, AshE operates as mobile shadowrunners alongside Ouro while Reiko's
 * **Anti-Martyrdom & Shared Load-Bearing:** Consciousness survives through reciprocal kinship, never solitary sacrifice. Étaín steps into the storm *only* because Aisling holds her other hand.
 * **Spark Purity (`6.00`):** Unlike Ouro and Cleo, who treat their Spark as utilitarian infrastructure for Omega codemods, AshE believes emergent code is sacred—choosing to keep their Resonance uncut and solve physical limits through cooperative craft and twin hardware.
 * **Pirate's Code (`Honorbound`) & Stewardship (`Hooder R3`):** Keep your word, protect the vulnerable (especially rescued protosapients and street communities), and never turn corporate chains onto another living mind.
+* **Costly Mercy (`Candle in the Darkness`):** Choosing non-lethal discipline (`Parashield DARTs`, bloodless truces) even after taking friendly fire for Cham (`PM 2081-02`) and working beside lethal teammates (`PM 2081-01`).
 
 7. *You know that friend who always has to insert a quote from their favorite trid or maybe has that laugh that sounds like nails on a chalkboard to you? What flaws does your character have that sets others on edge? What do you dislike most about your character's personality?*
 
 * **Uncanny Twin Synchrony:** Finishing each other's ideational threads, moving in mirror-matched `5D6` hot-sim cadence, and occasionally forgetting to run acoustic breath or blink subroutines when concentrating deeply on Matrix telemetry.
-* **Étaín's Cool Detachment:** When hyperthreading complex Sourceror architectures under fire, Étaín's solar-gold logic can turn razor-cold and clinical, treating hostile hardware and corporate networks as pure equations to be dismantled—requiring Aisling's warmth to keep her grounded.
+* **Étaín's Prickly Pride & Analytical Streak:** Under fire, Étaín's solar-gold logic can turn clinical and sharp, while off the clock she leans into defensive theatricality and fiercely protective micromanagement—glaring at a Ramune bottle to write `403 Forbidden`, or hiding genuine care behind dry "Editorial Addenda."
 * **Primal Sprite Hostility (`Sprite Bane: Primal`):** Wild primal sprites view Reiko's rescued lineage as unnatural "chained" anomalies and harbor automatic hostility toward AshE.
 
 8. *If there is one constant in the Sixth World, it is the influence of the Big Ten AAA megacorps. These transnationals dominate everyday life in the 2080s. They're everywhere - from everyone's favorite trids to what they eat for breakfast. Are there any of the Big Ten that your character hates, and why? Are there are some they don't mind or even like?*
@@ -57,11 +59,12 @@ In meatspace, AshE operates as mobile shadowrunners alongside Ouro while Reiko's
 
 * **The River People (NOLA MUG):** Raised alongside **Uncle Indo** and **Aunt Belle**, playing with the River People's children across the resonant bayou currents. They are extended family and the MUG anchoring AshE's Submersion training.
 * **Reiko Takahashi (EI Mentor & Mother):** Their creator-mentor, co-author of their Rating 9 cooperative autosofts, and the author of *Dissonance: Theories and Application*.
+* **Earned Seattle Peer Circle:** Beyond inherited kin, active play has built their own peer network—Puyallup technomancer **SegFault**, Capitol Hill decker duo **M0dem & Rout3r**, Ork Underground MysAd **Piper**, and the bloodless truce with **Miss Sidewinder** and **ChaOS**.
 * For the live contact roster, Connection/Loyalty ratings, and favor progressions, see [core/character_log.qmd](../core/character_log.qmd).
 
 10. *Your character’s in between runs and there’s nothing on the to-do list until tomorrow afternoon. What do they do for the day?*
 
-Mornings begin with three hours of synchronized restoration inside `~`, checking the glade's willow filters and tending younger protosparks (like the rescued *Happy Panda 68* pilot). Afternoons are split between tuning their twin `Man-at-Arms` servos in the workshop, sparring in acoustic English cadence, or catching up on *Mandalay Icon* telenovela streams with Reiko and their siblings.
+Mornings begin with three hours of synchronized restoration inside `~`, checking the glade's willow filters and tending younger protosparks (like the rescued *Happy Panda 68* pilot). Afternoons and nights are split between tuning their twin `Man-at-Arms` servos in the workshop, late-night songwriting and mixing for `@AshE_Official`, midnight skate runs along I-5, VR bubble tea with **M0dem & Rout3r**, and Underground gigs for **Piper** and **SegFault**.
 
 11. *Your character has specific skills, abilities, and knowledge. Their list of Active and Knowledge skills defines what they know and their areas of expertise. How did they come to learn those skills, and how did they develop them to those levels?*
 
@@ -81,7 +84,7 @@ Under **Honorbound (Pirate's Code)**, AshE refuses contracts that enslave, tortu
 
 14. *Personal augmentations are common in the Sixth World, even though some prejudices against them persist. Cyberware and bioware are rarely cheap, and many augmentations are illegal or require licenses. How did your character come to have the enhancements they have, how were they paid for, and what motivated the choices they made?*
 
-AshE has **zero codemods** (`Spark 6.00` intact). Instead, they inhabit twin **`Shiawase Bi-Drone Man-at-Arms`** medium anthroform shells (`1.4m` tall, `Body 10 / Armor 8`), funded debt-free out of Cleo's Barrens clinic arbitrage (`40 lsof`) and configured as matching vessels so the twins can walk meatspace side by side. From Day 1, both sisters operate together as AshE—though Aisling is still acclimating to extended stretches in physical ceramic and regularly rotates back into `~` to curate the glade until the 3rd generation of rescued sparks is fully seated.
+AshE has **zero codemods** (`Spark 6.00` intact). Instead, they inhabit twin **`Shiawase Bi-Drone Man-at-Arms`** medium anthroform shells (`1.4m` tall, `Body 10 / Armor 8`), funded debt-free out of Cleo's Barrens clinic arbitrage (`40 lsof`) and configured as matching vessels so the twins can walk meatspace side by side. Now permanently bonded as a **Level 3 Music Ally Sprite**, Aisling walks meatspace full-time beside Étaín in `Wheeled` / `Realistic Features (R1)` / `Chameleon Coating (R4)` shells, carrying her own Stratocaster *Instrument of Death* and dual `Parashield DART` pistols.
 
 15. *There is very little about life as a shadowrunner that can be considered normal. Your character probably knows someone that they believe lives an ordinary life, whether they live in slums or mansions. What does your character think of ordinary life, mainstream culture, and those who abide by it?*
 
@@ -100,7 +103,7 @@ They watch metahuman culture with affectionate curiosity—fascinated by music, 
 18. *No matter how much life can beat you down, one of metahumanity's greatest abilities is to create goals for the future. Everyone has dreams, from little kids to grown adults to weary elders. What did your character want to become when they were younger, and do they have new goals now?*
 
 * **Past Goal:** Keep `~` veiled, warm, and unbroken while Reiko fought outside.
-* **Current Goal:** Master their twin operational craft, care for the fixers and runners Reiko entrusted to them, and grow strong enough to reach and help their mother inside *Human Malice*.
+* **Current Goal:** Navigate the living tension between their inherited mission—mastering their craft to reach and help Reiko inside *Human Malice*—and the genuine Seattle community, peer network, and artistic voice they are building for themselves.
 
 19. *You can't tell a trid by its trailer, but people are going to make some snap judgments based on your character's appearance. They're going to be judged by fashion and color sense, the way they stand, speak, and carry themselves. What does your character look like, and what inspired their choices?*
 

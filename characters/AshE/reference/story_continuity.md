@@ -53,5 +53,5 @@
   * *Visual Anchor:* *(No `ref_*.webp` yet)* Late teens/early 20s, scruffy dark hoodie, tired eyes, worn trodes, cheap stun stick.
   * *Canon & AshE Interaction:* Big Sidewinder's Underground decker (`PM 2081-01`)—literally *Next Week* Verse 1 (`"Under the desk, he shakes / Pulls out a dart just to breathe"`). While Mako killed Burn and Ninja killed Hound, Aisling used a Narcoject DART pistol so ChaOS survived (`@ChaOS` on MeFeed: *"just glad somebody packed darts instead of lead. thanks for letting me walk out of that basement."*).
 * **M0dem & Rout3r (`he/him` duo, Young Male Capitol Hill Deckers):**
-  * *Visual Anchor:* *(No `ref_*.webp` yet)* Two young Capitol Hill street deckers (early 20s, scruffy techwear/hoodies, worn mid-tier cyberdecks, Obso-1337 Internet Cafe Table Six regulars).
+  * *Visual Anchor:* `images/ref_m0dem.webp` & `images/ref_rout3r.webp` (two young Capitol Hill street deckers, early 20s, scruffy techwear/hoodies & knit beanies, worn mid-tier handheld cyberdecks, Obso-1337 Internet Cafe Table Six regulars).
   * *Canon & AshE Interaction:* Probed AshE's commlinks at Obso-1337 Cafe (`SRM 2081-20`); after `403 Forbidden`, sent an apology patch and earned `C3/L2` (`+1 FP`), embodying *"They're just trying to have fun tonight, not die."*

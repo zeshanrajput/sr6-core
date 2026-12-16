@@ -43,8 +43,11 @@ class Roll20Macro:
     include_wounds: bool = True
     gm_whisper: bool = True
     use_wild_die: bool = False
+    raw_action: str = ""
 
     def render(self) -> str:
+        if self.raw_action:
+            return self.raw_action
         gm = "@{gm_toggle} " if self.gm_whisper else ""
         w_pool = "+@{wounds_toggle}" if self.include_wounds else ""
         w_field = "{{wound=[[@{wounds_toggle}]]}}" if self.include_wounds else ""
@@ -494,11 +497,39 @@ def build_split_sheet_macros(
                     f"Charisma ({lvl}) + Con [Performance] (R9 Network Autosoft = {9 + lvl}d6; Native Music Sprite R{con_sk} = {con_sk + lvl}d6).",
                     gm_whisper=False,
                 ),
-                Roll20Macro("Drone-Piloting-Ramming", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Piloting / Ramming", f"{9 + lvl + po_b}", f"Maneuvering (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6. Ramming AR {lvl + eff_sen + ram_plate_ar} (Pilot {lvl} + Sensor {eff_sen}{' + Ram Plate 10' if ram_plate_ar else ''}), Base DV 5P.", gm_whisper=False),
-                Roll20Macro("Drone-Evasion", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Evasion", f"{9 + lvl + po_b}", f"Evasion (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6 (+4 for Full Defense).", gm_whisper=False),
-                Roll20Macro("Drone-Stealth", f"{9 + lvl + po_b}d6", "Aisling Man-at-Arms: Stealth", f"{9 + lvl + po_b}", f"Stealth (R9) + Override Pilot ({lvl}){po_note} = {9 + lvl + po_b}d6.", gm_whisper=False),
-                Roll20Macro("Drone-Perception", f"{9 + eff_sen + po_b}d6 Passive / {9 + enl_sen + po_b}d6 Enlightened", "Aisling Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({9 + eff_sen + po_b}d6),{9 + eff_sen + po_b}|Clearsight Enlightened ({9 + enl_sen + po_b}d6),{9 + enl_sen + po_b}}}", f"Clearsight (R9) + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {9 + eff_sen + po_b}d6 ({9 + enl_sen + po_b}d6 Enlightened).", gm_whisper=False),
-                Roll20Macro("Parashield-DART-Pistol", f"{10 + eff_sen + po_b}d6 Passive / {10 + enl_sen + po_b}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({10 + eff_sen + po_b}d6),{10 + eff_sen + po_b}|Targeting Enlightened ({10 + enl_sen + po_b}d6),{10 + enl_sen + po_b}}}", f"Targeting [Parashield DART Pistol] (R9) + Sensor {eff_sen} ({enl_sen} Enlightened) + Smartgun (+1){po_note} = {10 + eff_sen + po_b}d6 ({10 + enl_sen + po_b}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
+                Roll20Macro(
+                    "Drone-Action",
+                    f"DART {10 + eff_sen + po_b}d6 | IoD/Clearsight {9 + eff_sen + po_b}d6 | Pilot/Eva/Stealth {9 + lvl + po_b}d6",
+                    "Aisling Man-at-Arms: Drone Action",
+                    (
+                        f"?{{Drone Action?|"
+                        f"Parashield DART Pistol — Targeting ({10 + eff_sen + po_b}d6),{10 + eff_sen + po_b}|"
+                        f"Close Combat — Electric Stratocaster ({9 + eff_sen + po_b}d6),{9 + eff_sen + po_b}|"
+                        f"Clearsight — Perception ({9 + eff_sen + po_b}d6),{9 + eff_sen + po_b}|"
+                        f"Piloting / Drone Ramming ({9 + lvl + po_b}d6),{9 + lvl + po_b}|"
+                        f"Evasion — Dodge ({9 + lvl + po_b}d6),{9 + lvl + po_b}|"
+                        f"Evasion — Full Defense +4 ({9 + lvl + po_b + 4}d6),{9 + lvl + po_b + 4}|"
+                        f"Stealth ({9 + lvl + po_b}d6),{9 + lvl + po_b}}}"
+                    ),
+                    f"DART: DV 1P* + Narcoject (15S) / Blight (9S) | Electric Stratocaster: 6S(e) Zapper [3 chg], AR 8/10 Smart Materials (+1 Edge wireless) | Ram: AR {lvl + eff_sen + ram_plate_ar}, Base 5P*. (Add +Enlighten Automaton Sensor bonus via Mod.)",
+                    gm_whisper=False,
+                ),
+                Roll20Macro(
+                    "Throw-Stun-Grenade",
+                    f"{9 + eff_sen + po_b}d6 + Near Scatter + Clock Dir",
+                    "Throw Stun Grenade (Near)",
+                    f"{9 + eff_sen + po_b}",
+                    "",
+                    gm_whisper=False,
+                    raw_action=(
+                        f"&{{template:default}}"
+                        f"{{{{name=@{{character_name}} — Throw Stun Grenade (Near)}}}}"
+                        f"{{{{1. Throw (Close Combat R9 + Sensor {eff_sen})=[[({9 + eff_sen + po_b}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                        f"{{{{2. Scatter Dist (Near)=[[2d6-2]] - (Throw Hits) m (min 0m)}}}}"
+                        f"{{{{3. Scatter Dir (2d6 Clock)=[[2d6]] (7=12:00, 8=1:00, 9=2:00, 10=3:00, 11=4:30, 2/12=6:00, 3=7:30, 4=9:00, 5=10:00, 6=11:00)}}}}"
+                        f"{{{{Blast Profile=10S (GZ <=1m) / 8S (Close 1-3m) / 6S (Near 4-15m) | Blast 15m | Near AR 4 | Avoid Incoming (Minor) / Hit the Dirt (-2 DV)}}}}"
+                    ),
+                ),
                 Roll20Macro("Drone-Physical-Soak", "10d6 — Physical DR 18, Stun <= 10 Immune", "Aisling Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18 (13-box single Condition Monitor; immune non-electrical Stun <= 10).", include_wounds=False, gm_whisper=False),
             ]
         )
@@ -534,7 +565,51 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Search", f"{search_p}d6 w/ Personal Assistant R6", "Matrix Search (w/ Personal Assistant R6)", f"{search_p}", f"(Legal), Extended 10 min, CRB p.183. Adds +{pa_b} from Personal Assistant R6.", tip=f"Pool {search_p}d6: Electronics ({elec_sk}) + RES ({res}) + Focus (+{res_focus_r}) + PA (+{pa_b}).", opp="Obscurity Threshold"),
             Roll20Macro("Cracking-ElecWar", f"{crack_p}d6", "Cracking-ElecWar: ?{EW Action?|Snoop|Jam Signals|Hide|Check Overwatch Score}", f"{crack_p}", "(CRB p.180-184). Snoop (Major, intercept comms) | Jam Signals (Major, area noise) | Hide (Minor, evasive concealment) | Check Overwatch Score (Minor, Legal).", tip=f"Pool {crack_p}d6: Cracking ({crack_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Snoop: [Willpower + Firewall](~selected|matrixresist_w_f) | Hide: [Intuition + DP](~selected|matrixresist_int_dp)"),
             Roll20Macro("Cracking-Hacking", f"{crack_p}d6", "Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}", f"{crack_p}", "(Illegal). Backdoor/Probe/Brute Force (User/Admin access) | Known Exploit Backdoor (H&S p.30) | Crack File | Spoof Command vs DP+FW. Thread Attack + Sleaze Attribution first!", tip=f"Pool {crack_p}d6: Cracking ({crack_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Backdoor/Probe/Brute: [Willpower + Firewall](~selected|matrixresist_w_f) | Spoof: [DP + Firewall](~selected|matrixresist_dp_f)"),
-            Roll20Macro("Compile-Register-Sprite", f"{task_p}d6 — Level 6 Defender / Modular Sprite", "Tasking: ?{Tasking Action?|Compile Level 6 Defender Sprite|Compile Level 6 Modular Sprite|Register Sprite}", f"{task_p}", "Level ?{Level?|6} Defender Sprite (Shield +6d6, Stability) or Modular Sprite (Override / Phantom / Harmonize / Death Mark / Diagnostics).", tip=f"Pool {task_p}d6: Tasking ({task_sk}) + RES ({res}) + Focus (+{res_focus_r}).", opp="Sprite Resistance (Level / Level x2)"),
+            Roll20Macro(
+                "Compile-Sprite",
+                f"{task_p}d6 Compile + Resist + {fade_p}d6 Fade",
+                "Compile Sprite",
+                f"{task_p}",
+                "",
+                raw_action=(
+                    f"@{{gm_toggle}} &{{template:default}}"
+                    f"{{{{name=@{{character_name}} — Compile L?{{Level|6}} ?{{Sprite Type|Defender|Modular|Courier|Crack|Data|Fault|Machine|Assassin|Music}} Sprite}}}}"
+                    f"{{{{1. Compiling ({task_p}d6)=[[({task_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{2. Sprite Resist (2xL)=[[(2*?{{Level|6}})d6>5cs>5cf<1]]}}}}"
+                    f"{{{{3. Fade Soak (WIL+LOG {fade_p}d6)=[[({fade_p}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{Math=Tasks = (Compile - Resist) | Fade DV = Resist Hits + 4 (Sprite Conduit; Phys if net > RES {res})}}}}"
+                    f"{{{{Quick Ref=Defender: Shield (+Ld6), Stability | Modular: Override/Phantom/Harmonize/Death Mark/Diagnostics}}}}"
+                ),
+            ),
+            Roll20Macro(
+                "Hyperthread-CF",
+                f"{elec_p}d6 Thread + {fade_p}d6 Fade",
+                "Hyperthread Complex Form",
+                f"{elec_p}",
+                "",
+                raw_action=(
+                    f"@{{gm_toggle}} &{{template:default}}"
+                    f"{{{{name=@{{character_name}} — ?{{Hyperthreaded Combo?|Attack + Sleaze Attribution|Enlighten Automaton (x2 Twins)|Diffusion (Firewall + Sleaze)|Enhance Autosofts + Enlighten}}}}}}"
+                    f"{{{{1. Threading ({elec_p}d6)=[[({elec_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{2. Fade Soak ({fade_p}d6)=[[({fade_p}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{Sourceror Fade=Fade DV = max(1, Hits - 2) | Attribution: run !attrib <hits> | Enlighten: +Hits Sensor (cap 2x HW)}}}}"
+                ),
+            ),
+            Roll20Macro(
+                "Hyperthread-Resonance-Spike",
+                f"2x {crack_p}d6 Spike + {fade_p}d6 Fade",
+                "Hyperthread Resonance Spike (x2)",
+                f"{crack_p}",
+                "",
+                raw_action=(
+                    f"@{{gm_toggle}} &{{template:default}}"
+                    f"{{{{name=@{{character_name}} — Hyperthread Resonance Spike (x2)}}}}"
+                    f"{{{{1. Spike #1 ({crack_p}d6 vs WIL+FW)=[[({crack_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{2. Spike #2 ({crack_p}d6 vs WIL+FW)=[[({crack_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{3. Fade Soak ({fade_p}d6)=[[({fade_p}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{Effect=Each net hit = 1 unresisted Matrix DV | Sourceror Fade DV = 2 per spike (FV 4 - 2)}}}}"
+                ),
+            ),
             Roll20Macro("Fade-Resistance", f"{fade_p}d6 = WIL {wil} + LOG {log}", f"Resist Fade (Sourcerors WIL + LOG = {fade_p}d6)", f"{fade_p}", "Fade Resistance ignores Wound penalties; Resonance Focus does not apply. Sourceror reduces all Complex Form Fade Values by 2 (min 1).", tip=f"Pool {fade_p}d6: Willpower ({wil}) + Logic ({log}).", include_wounds=False),
             Roll20Macro(
                 "Matrix-Defense",
@@ -557,11 +632,39 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", f"Hack & Slash p.83. CHA ({cha}) - 1 (unskilled) + Online Fame R{online_fame_r} (+{online_fame_r}) = {social_matrix_p}d6 while in the Matrix. Note: Invoking Online Fame during a run adds +1 personal Heat at run's end.", opp="NPC Willpower + Charisma"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones — DIY Repairs & Mods)", f"{eng_soft_p}", f"Uses Real Logic ({log}) instead of Natural Hacker. Soft Engineering [Industrial Mechanic] (R{eng_sk}) + LOG ({log}) = {eng_soft_p}d6. Supports Gear Acquisition Syndrome (R3 — Drones) & 50% DIY Double Clutch mods.", gm_whisper=False),
             Roll20Macro("Con-Performance", f"{cha + con_sk}d6 Real CHA {cha} | {eff_res + con_sk}d6 Override", "Con [Performance]", f"?{{Mode?|Real CHA {cha} + Autosoft {con_sk} ({cha + con_sk}d6),{cha + con_sk}|Override RES {eff_res} + Autosoft {con_sk} ({eff_res + con_sk}d6),{eff_res + con_sk}}}", f"Con [Performance] (R{con_sk} Autosoft): {cha + con_sk}d6 using Real CHA ({cha}), or {eff_res + con_sk}d6 via Override.", gm_whisper=False),
-            Roll20Macro("Drone-Piloting-Ramming", f"{etain_pilot_p}d6 — Ram AR {eff_res + eff_sen + ram_plate_ar} / 5P", "Étaín Man-at-Arms: Piloting / Drone Ramming", f"{etain_pilot_p}", f"CRB p.201. Maneuvering R9 + Override Pilot {eff_res} (RES {res} + Focus {res_focus_r}){po_note} = {etain_pilot_p}d6. Ramming AR {eff_res + eff_sen + ram_plate_ar} (Pilot {eff_res} + Sensor {eff_sen}{' + Ram Plate 10' if ram_plate_ar else ''}; {eff_res + enl_sen + ram_plate_ar} w/ Enlighten), Base DV 5P (+1/Speed Interval).", gm_whisper=False),
-            Roll20Macro("Drone-Evasion", f"{etain_pilot_p}d6 — Add +4 for Full Defense", "Étaín Man-at-Arms: Evasion", f"{etain_pilot_p}", f"Evasion R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6 (add +4 -> {etain_pilot_p + 4}d6 for Full Defense / Dodge).", gm_whisper=False),
-            Roll20Macro("Drone-Stealth", f"{etain_pilot_p}d6", "Étaín Man-at-Arms: Stealth", f"{etain_pilot_p}", f"Stealth R9 + Override Pilot {eff_res}{po_note} = {etain_pilot_p}d6.", gm_whisper=False),
-            Roll20Macro("Drone-Perception", f"{etain_sen_p}d6 Passive / {etain_sen_enl_p}d6 Enlightened", "Étaín Man-at-Arms: Clearsight", f"?{{Mode?|Clearsight Passive ({etain_sen_p}d6),{etain_sen_p}|Clearsight Enlightened ({etain_sen_enl_p}d6),{etain_sen_enl_p}}}", f"Clearsight R9 + Sensor {eff_sen} ({hw_sen} HW + {su_b} Sensor Upgrade){po_note} = {etain_sen_p}d6 ({etain_sen_enl_p}d6 w/ Enlighten Automaton Sensor {enl_sen}).", gm_whisper=False),
-            Roll20Macro("Parashield-DART-Pistol", f"{dart_p}d6 Passive / {dart_enl_p}d6 Enlightened", "Parashield DART Pistol", f"?{{Mode?|Targeting Passive ({dart_p}d6),{dart_p}|Targeting Enlightened ({dart_enl_p}d6),{dart_enl_p}}}", f"Targeting [Parashield DART Pistol] R9 + Sensor {eff_sen} ({enl_sen} Enlightened) + Smartgun (+1){po_note} = {dart_p}d6 ({dart_enl_p}d6 Enlightened). DV 1P* + Narcoject (15S) / Blight (9S).", gm_whisper=False),
+            Roll20Macro(
+                "Drone-Action",
+                f"DART {dart_p}d6 | IoD/Clearsight {etain_sen_p}d6 | Pilot/Eva/Stealth {etain_pilot_p}d6",
+                "Étaín Man-at-Arms: Drone Action",
+                (
+                    f"?{{Drone Action?|"
+                    f"Parashield DART Pistol — Targeting ({dart_p}d6),{dart_p}|"
+                    f"Close Combat — Retro Keytar ({etain_sen_p}d6),{etain_sen_p}|"
+                    f"Clearsight — Perception ({etain_sen_p}d6),{etain_sen_p}|"
+                    f"Piloting / Drone Ramming ({etain_pilot_p}d6),{etain_pilot_p}|"
+                    f"Evasion — Dodge ({etain_pilot_p}d6),{etain_pilot_p}|"
+                    f"Evasion — Full Defense +4 ({etain_pilot_p + 4}d6),{etain_pilot_p + 4}|"
+                    f"Stealth ({etain_pilot_p}d6),{etain_pilot_p}}}"
+                ),
+                f"DART: DV 1P* + Narcoject (15S) / Blight (9S) | Retro Keytar: 6S(e) Zapper [3 chg], AR 8/10 Smart Materials (+1 Edge wireless) | Ram: AR {eff_res + eff_sen + ram_plate_ar}, Base 5P*. (Add +Enlighten Automaton Sensor bonus via Mod.)",
+                gm_whisper=False,
+            ),
+            Roll20Macro(
+                "Throw-Stun-Grenade",
+                f"{etain_sen_p}d6 + Near Scatter + Clock Dir",
+                "Throw Stun Grenade (Near)",
+                f"{etain_sen_p}",
+                "",
+                gm_whisper=False,
+                raw_action=(
+                    f"&{{template:default}}"
+                    f"{{{{name=@{{character_name}} — Throw Stun Grenade (Near)}}}}"
+                    f"{{{{1. Throw (Close Combat R9 + Sensor {eff_sen})=[[({etain_sen_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{2. Scatter Dist (Near)=[[2d6-2]] - (Throw Hits) m (min 0m)}}}}"
+                    f"{{{{3. Scatter Dir (2d6 Clock)=[[2d6]] (7=12:00, 8=1:00, 9=2:00, 10=3:00, 11=4:30, 2/12=6:00, 3=7:30, 4=9:00, 5=10:00, 6=11:00)}}}}"
+                    f"{{{{Blast Profile=10S (GZ <=1m) / 8S (Close 1-3m) / 6S (Near 4-15m) | Blast 15m | Near AR 4 | Avoid Incoming (Minor) / Hit the Dirt (-2 DV)}}}}"
+                ),
+            ),
             Roll20Macro("Drone-Physical-Soak", "10d6 — Physical DR 18, Stun <= 10 Immune", "Étaín Man-at-Arms: Physical Soak (DR 18)", "10", "Body 10 + Armor 8 = Physical DR 18. Single Condition Monitor (13 boxes; immune to non-electrical Stun <= 10, CRB p.197).", include_wounds=False, gm_whisper=False),
         ]
     )

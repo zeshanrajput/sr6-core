@@ -1,0 +1,8 @@
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_intro.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_verse1.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_chorus1.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_verse2.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_chorus2.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_bridge.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_final_chorus.mp4'
+file 'c:/GitHub/sr6-core/characters/AshE/media/next_week_mv/work/sec_outro.mp4'

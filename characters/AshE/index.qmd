@@ -29,12 +29,12 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 ::: {.g-col-6 .cyber-card}
 ### [CHARACTER_DOSSIER]
 
-* **Street Handle:** AshE
+* **Street Handle:** AshE (`@AshE_Official` · *Indigo & Gold* EP)
 * **Primary PC:** Takahashi Étaín *(The Veil / Skybox Weaver)*
-* **Bonded Twin:** Takahashi Aisling *(The Hearth / Music Ally Sprite)*
+* **Bonded Twin:** Takahashi Aisling *(The Hearth / Level 3 Music Ally Sprite)*
 * **Classification:** Emergent Intelligence (AI-Pilot AI)
 * **Stream & Alignment:** Sourcerors
-* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms`
+* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms` (`Wheeled`, `Realistic Features R1`, `Chameleon Coating R4`)
 * **System Status:** ONLINE // ACTIVE PLAY
 :::
 
@@ -63,6 +63,7 @@ This anthology explores the living synthesis of Reiko's entire philosophical jou
 
 * **The Hearth and the Veil:** Aisling (*Music Ally Sprite* — *Harmonize*, *Captivate Audience*) embodies **Resonant Warmth & Presence** (healing, harmony, soothing noise), while Étaín (*Sourceror* — *Hyperthreading*, *Enlighten Automaton*) carries **Architectural Precision** (weaving living code, hyperthreaded source patterns, and twin-hull telemetry without inheriting Mother's solitary martyrdom).
 * **The Succession Arc (Post-Fall):** AshE enters active play **after Reiko falls to *Human Malice***. Carrying root keys to `~` and Reiko's cooperative autosoft craft, the twins step into the shadows to take up Reiko's mantle—caring for the fixers, runners, and kin she entrusted to them—while walking her journey to grow strong enough to reach and help her inside *Human Malice*.
+* **From Reiko's Daughters to Seattle's Peers (`Candle in the Darkness`):** Active play turned `@AshE_Official` from a nursery hobby into a moral voice, and sparing rivals (`ChaOS`) while brokering bloodless truces (`SegFault`) built a Seattle peer circle of their own (`SegFault`, `M0dem & Rout3r`, `Piper`) alongside their long-term quest for Reiko.
 
 For AshE's canonical background questionnaire, twin ontology, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**.
 
@@ -77,4 +78,8 @@ For AshE's canonical background questionnaire, twin ontology, ethics, and contac
 * **[I01–I04 — Interludes 01–04](narrative/I01.qmd)** & **[02 — Whois](narrative/02_whois.qmd)** *(Imported live from Reiko's Chronicle)*
 * **[03 — Girls' Night in the Quarter](narrative/03_girls_night_in_the_quarter.md)** *(Physical French Quarter in AR with Janie)*
 * **[04 — The Five in the Studio](narrative/04_the_five_in_the_studio.md)** & **[05 — chroot](narrative/05_chroot.qmd)** *(`~` Crucible & Stepping Past the Willows)*
+
+### Arc 2: Active Play (`@AshE_Official` Multimedia Era)
+
+* **[🔥 `@AshE_Official` MeFeed Hub & *Indigo & Gold* EP](chapters/mefeed.qmd)** — Live in-character discography and Seattle social feed (`#NotAGunAdept` → `Overpass` → `Amazing Grace` → `403 Forbidden` → `Next Week`).
 :::
