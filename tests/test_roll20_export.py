@@ -871,7 +871,7 @@ def test_ashe_split_two_pc_roll20_export():
     a_sync = build_roll20_sync_payload(virtual_data, aisling_payload)
     assert e_sync["character_name"] == "Étaín"
     assert len(e_sync["effects"]) == 4
-    assert len(e_sync["abilities"]) == 20
+    assert len(e_sync["abilities"]) == 19
     assert e_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert e_sync["sheet_settings"]["wild_die"] == "0"
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
@@ -895,7 +895,7 @@ def test_ashe_split_two_pc_roll20_export():
 
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 16
+    assert len(a_sync["abilities"]) == 13
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
@@ -906,6 +906,20 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 13
     assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -3
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
+
+    e_ab_map = {a["name"]: a["action"] for a in e_sync["abilities"]}
+    a_ab_map = {a["name"]: a["action"] for a in a_sync["abilities"]}
+    for ab_map in (e_ab_map, a_ab_map):
+        assert "Drone-Action" in ab_map
+        assert "Throw-Stun-Grenade" in ab_map
+        assert "&{template:default}" in ab_map["Throw-Stun-Grenade"]
+        assert "[[2d6-2]]" in ab_map["Throw-Stun-Grenade"]
+        assert "[[2d6]]" in ab_map["Throw-Stun-Grenade"]
+        assert "7=12:00" in ab_map["Throw-Stun-Grenade"]
+        assert "13+" in ab_map["Throw-Stun-Grenade"]
+    for macro_name in ("Compile-Sprite", "Hyperthread-CF", "Hyperthread-Resonance-Spike"):
+        assert macro_name in e_ab_map
+        assert "&{template:default}" in e_ab_map[macro_name]
 
     # Verify IoD Zapper Coating + Smart Materials in Roll20 JSON and PDF weapon routing
     e_keytar = next(w for w in etain_payload["closeCombatWeapons"] if w["name"] == "Retro Keytar")
