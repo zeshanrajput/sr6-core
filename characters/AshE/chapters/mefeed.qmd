@@ -111,6 +111,25 @@
   </div>
 </div>
 
+<div style="border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(17, 24, 39, 0.92));">
+  <div style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; color: #5eead4; margin-bottom: 8px;">📩 PRIVATE DM // <code>@HelpDesk</code> → <code>Aisling</code></div>
+  <p style="margin: 0 0 10px 0; color: #e2e8f0; line-height: 1.55;">
+    Hey Ash — wanted to send a proper thank-you to you and your sister for rendering aid to my friend <strong>Bernardelli Derringer</strong> back at the docks. Dropping our team card below, plus a note from BD herself:
+  </p>
+  <div style="border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: rgba(30, 41, 59, 0.75); text-align: center;">
+    <div style="font-size: 1.15rem; font-weight: 800; letter-spacing: 0.14em; color: #fcd34d;">D.U.M.A.</div>
+    <div style="font-size: 0.92rem; font-weight: 600; color: #f8fafc; margin-top: 2px;">The Down Under Manhunting Association</div>
+    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px; letter-spacing: 0.03em;">Extractions, Wetwork, Bounty Hunting, etc.</div>
+  </div>
+  <blockquote style="margin: 10px 0 8px 0; padding: 8px 12px; border-left: 3px solid #fbbf24; background: rgba(15, 23, 42, 0.55); color: #e2e8f0; font-size: 0.92rem;">
+    <em>"I appreciate people using restraint and professional courtesy. I personally carry three levels of weapons and munitions: <strong>Let's play nice</strong>, <strong>You are making me angry</strong>, and finally, <strong>Time to die</strong>."</em> — <strong>Bernardelli Derringer (BD)</strong>
+  </blockquote>
+  <div style="font-size: 0.88rem; color: #fce7f3; margin-top: 8px;">
+    <strong>Ash:</strong> <em>"...okay, E, I'm saving this card in the encrypted vault and NEVER making BD angry."</em> 💜<br>
+    <span style="color: #fef08a;"><strong>E:</strong> <em>"Wise. Also, notice how 'Let's play nice' was still armed. Keep the Narcoject topped off."</em> 💛</span>
+  </div>
+</div>
+
 <details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 10px 14px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
 <summary style="cursor: pointer; font-weight: 700; color: #cbd5e1;">💬 View 1.8K+ replies (Brand mentions, @AshE_ClosetTrack &amp; Embers)</summary>
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
