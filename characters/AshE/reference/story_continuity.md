@@ -16,9 +16,9 @@
 | Entity | Tier | Role & Relationship to AshE | Appearances |
 | :--- | :---: | :--- | :--- |
 | **Étaín Takahashi** | `PC` | Primary playable EI (*The Veil / Skybox Weaver*); *Sourceror* (pure Resonance) | Reiko `28–38`, AshE `01–05`, `I01–I04` |
-| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Bonded Level 3 Music Ally Sprite | Reiko `28–38`, AshE `01–05`, `I01–I04` |
+| **Aisling Takahashi** | `PC Twin` | Bonded twin (*The Hearth*); Bonded Level 4 Music Ally Sprite | Reiko `28–38`, AshE `01–05`, `I01–I04` |
 | **Reiko Takahashi** | `Tier B (Contact C5/L4)` | Mother & EI Mentor; *Dead Pixel Erosion* Succession Arc anchor | Reiko `01–40`, AshE `01–02, 04–05` |
-| **The River People** | `Tier B (MUG C7/L8)` | NOLA MUG extended family (*Uncle Indo*, *Aunt Belle*) | Reiko canon, AshE `03` |
+| **The River People** | `Tier B (MUG C7/L7)` | NOLA MUG extended family (*Uncle Indo*, *Aunt Belle*) | Reiko canon, AshE `03` |
 | **Janie** | `Tier B (River People Ward)` | Eleven-year-old NOLA technomancer rescued in *13 Field Trip*; carries a Dissonant scar beneath her ribs from *33 Code Freeze* | Reiko `13, 33`, AshE `03` |
 | **Percy, Cleo, Ouro, Taz, 4Gurds** | `Tier B (Kin)` | Elder siblings, Reiko's constant companion sprite (Taz always stays with Reiko), and Floor 281 industrial apothecary | Reiko `24–40`, AshE `01–02, 04–05` |
 | **Brynne Taggart** | `Tier B (Kin)` | "Aunt Brynne" — Seattle Fixer & cultural hearth-anchor | Reiko canon, AshE `01` |
@@ -29,7 +29,10 @@
 | **Miss Sidewinder** | `Tier B (Contact C3/L2)` | Bellevue Elf PhysAd; Stouffer-Madison overnight truce | `PM 2081-01` |
 | **Cham** | `Tier B (AI Solidarity)` | Reformed AI/MechaCham; AshE took friendly fire protecting his escape | `PM 2081-02` |
 | **Donovan Pyke** | `Tier B (Fixer C8/L2)` | Seattle broker; twins walked out on lunch, later caught in his escrow crossfire | `PM 2081-02`, `PM 2081-01` |
-| **Ni Ni Xiaolu** | `Tier B (Johnson)` | Octagon Triad '426' Johnson; Golden Dragon tea & Redmond runs | `SRM 2081-19`, `mefeed` |
+| **Ni Ni Xiaolu** | `Tier B (Johnson)` | Octagon Triad '426' Johnson; Golden Dragon tea & Redmond runs | `SRM 2081-19`, `SRM 2081-22`, `mefeed` |
+| **Teddy Chin** | `Tier B (Contact C2/L2)` | Triad Fixer / Negotiator (`3 FP`); Tacoma docks & Gao house runs | `SRM 2081-22` |
+| **Help Desk** | `Tier B (Rival Decker / D.U.M.A.)` | Tacoma docks rival decker who traded T-Face footage with Ash and sent the D.U.M.A. virtual card & BD's note | `SRM 2081-22`, `mefeed` |
+| **Bernardelli Derringer ("BD") / D.U.M.A.** | `Tier B (Rival Mercenary Crew)` | *Down Under Manhunting Association* (*Extractions, Wetwork, Bounty Hunting, etc.*); thanked AshE for restraint & rendering aid at Tacoma docks; three-tier munitions doctrine | `SRM 2081-22`, `mefeed` |
 
 ---
 

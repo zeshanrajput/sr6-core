@@ -173,6 +173,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation; remaining nuyen banked).*
 * **Extended Downtime — Ally Sprite Upgrade (Aisling Level 3 → 4):**
   * `{python} inc('Karma', -4)` `{python} add_sprite("Music", 4, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 4/4/8/4 | INIT 12 + 5D6 | RES 5 | Skills: Electronics 4, Con [Performance] 4 | Powers: Captivate Audience, Harmonize, Override | Echo: Overclocking | Upgraded L3 -> L4 (-4K)", tasks=999)`
+* **Post-Session GM Follow-Up (JaGator):** Help Desk sent Aisling a DM thanking the twins for rendering aid to **Bernardelli Derringer (BD)**, along with a virtual business card for **D.U.M.A.** (*The Down Under Manhunting Association — Extractions, Wetwork, Bounty Hunting, etc.*) and BD's note appreciating their restraint and professional courtesy (*three levels of weapons/munitions: "Let's play nice," "You are making me angry," and "Time to die"*).
 
 ---
 
