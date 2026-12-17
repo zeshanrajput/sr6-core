@@ -24,9 +24,10 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-05** | *SRM 2081-19: False Flag, Pink Mohawk* | Kira | 8 | ¥10,000 | Veteran (`+1` Karma); `+1` Seattle Rep, `+1` Heat, `+3 FP` Ni Ni Xiaolu; Major: Submerge Grade 3 (*New Sprite Type*, `-5K`), Minor: *Working for the People* (`-2,000¥`, `+1K`) |
 | **2026-12-06** | *PM 2081-02: Nuclear Option* | Medtec28 | 9 | ¥18,000 | Prime Mission (Veteran); `+2` Seattle Rep, `0` Heat, `+1 FP` Donovan Pyke (`L2`); Minor 1: *Working for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Wheeled` + `2× Realistic Features R1`, `-20,000¥`); Quality: *Fast Friend* (`-16K`) |
 | **2026-12-07** | *SMH 2083-02: Egg Hunt at the Jackalope Ranch* | Raven2049 | 6 | ¥10,500 | `-2` Vory Rep, `0` Heat, `Piotr Krolik` (Vory LT, `C4/L2`); Software: `Con [Performance] (R9)` (`-4,500¥`); *Minor 1: Work for the People (`-2,000¥`, `+1K`), Minor 2: Register Sprites* |
-| **2026-12-09** | *SRM 2081-20: Fairweather Light* | Jeffrey B. (JaGator) | 8 | ¥10,000 | Veteran (`+1K`); `0` Rep, `0` Heat (`-2,000¥` bribes), `+1 FP Ayane Misutoraru` (`C6/L2`), `+1 FP M0dem & Rout3r` (`C3/L2`), `2× Fairlight Caliban (R6)` + `2× Fichetti Security 600`; Major: Submerge Grade 4 (*Sprite Conduit*, `-6K`), Minor/WftP: *Work for the People* (`-2,000¥`, `+1K`), Rent: Low Lifestyle (`-2,000¥`), PAN: `2× Armorlink 6` + `2× Securelink 3` (`-6,000¥`) |
+| **2026-12-09** | *SRM 2081-20: Fairweather Light* | Jeffrey B. (JaGator) | 8 | ¥10,000 | Veteran (`+1K`); `0` Rep, `0` Heat (`-2,000¥` bribes), `+1 FP Ayane Misutoraru` (`C6/L2`), `+1 FP M0dem & Rout3r` (`C3/L2`), River People `L8→L7`, `2× Fairlight Caliban (R6)` + `2× Fichetti Security 600`; Major: Submerge Grade 4 (*Sprite Conduit*, `-6K`), Minor/WftP: *Work for the People* (`-2,000¥`, `+1K`), Rent: Low Lifestyle (`-2,000¥`), PAN: `2× Armorlink 6` + `2× Securelink 3` (`-6,000¥`) |
 | **2026-12-10** | *CMP 2083-13: General's Daughter* | WarDoctor (GM) | 8 | ¥15,000 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+1 FP` Mokara Jones (`C3/L2`); *Work for the People* (`-2,000¥`, `+1K`); Minor 1: **Aisling** L3 Music Ally Sprite (`-16K`); Minor 2: Repair drones + `2× Small Weapon Mounts` (`-1,500¥` DIY) + `2× Enhanced Sensors R2→3` (`-5,000¥` DIY); Gear: Aisling `PA R6` (`-600¥`), `P-ICE Spines` (`-500¥`), `2× Parashield DART Pistol w/ Smartgun` (`-2,200¥`), `2× Instrument of Death [Stun Baton, Internal Synth]` (`-3,200¥`) |
 | **2026-12-11** | *PM 2081-01: Mayhem and Misdirection* | Jeffrey B. (JaGator) | 9 | ¥25,000 | Prime Mission (Veteran); `0` Rep, `0` Heat (`0¥` AshE); `+1 FP` Governor Corrine Potter (`C11/L2`), `+1 FP` Miss Sidewinder (`C3/L2`), `+1 FP` Piper (`C2/L2`), `+1 FP` SegFault (`C2/L2`, AshE only); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Passive Stealth` + `2× Ram Plate` + `2× Chameleon Coating 4`, `-21,500¥`); Gear: `2× Zapper Coating` (`-550¥`) + `2× Smart Materials (Melee)` (`-1,800¥`); Quality: *Candle in the Darkness* (`-10K`) |
+| **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE), `+3 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
 
 ---
 
@@ -99,11 +100,12 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Contacts:**
   * `{python} contact("Ayane Misutoraru", connection=6, loyalty=2, fp=1, type_name="Corporate: MCT (Personal Secretary to Chairwoman Samba Oi)", region="SEA", types=["Corporate"], notes="SRM 2081-20 — Nipponese female human")`
   * `{python} contact("M0dem & Rout3r", connection=3, loyalty=2, fp=1, type_name="Matrix: Decker Duo", region="SEA", types=["Matrix"], notes="SRM 2081-20 — Males")`
+  * `{python} contact("River People", loyalty=7, force=True, notes="Month 1 MUG decay (2-SRM cadence: SRM 2081-19 & SRM 2081-20)")`
 * **Heat Bribes & 2-SRM Lifestyle Rent:**
   * *Heat Bribes (`-2,000¥`):* `{python} inc('Nuyen', -2000)` *(`-1,000¥` Étaín + `-1,000¥` Aisling; neutralized HTR/extra-scene Heat).*
   * *Low Lifestyle Rent (2-SRM Cadence, `-2,000¥`):* `{python} lifestyle("Low", cost=2000, notes="2-SRM cadence: SRM 2081-19 & SRM 2081-20")`
 * **Downtime Actions (1 Major & 1 Minor):**
-  * *Major Action — Submersion Grade 4 (Sprite Conduit):* `{python} submerge("Sprite Conduit", group_loyalty=8)` *(River People MUG Loyalty 8: `10 + 4 - 8 = 6 Karma`; unlocks Ally Sprite bonding and `+4` Compiling/Registering Fade).*
+  * *Major Action — Submersion Grade 4 (Sprite Conduit):* `{python} submerge("Sprite Conduit", group_loyalty=8)` *(River People MUG Loyalty 8: `10 + 4 - 8 = 6 Karma`; unlocks Ally Sprite bonding and `+4` Compiling/Registering Fade; Month 1 concludes, Loyalty decays 8 → 7).*
   * *Minor / Between-Adventures — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
 * **Post-Session Commlink PAN Upgrades (Zero Action Cost):**
   * `2× Armorlink (Rating 6)` (`6 × 250¥ × 2 = 3,000¥`): `{python} inc('Nuyen', -3000)`
@@ -154,6 +156,23 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * `2× Zapper Coating` (*Firing Squad*, pp. 66–67 — `275¥ × 2 = 550¥`, `Avail 3`; Clubs mod on `Retro Keytar` & `Electric Stratocaster` → `6S(e)` when activated, `3` charges, wireless recharge `1/15 min`): `{python} inc('Nuyen', -550)`
   * `2× Smart Materials (Melee Weapons)` (*Firing Squad*, p. 63 — `900¥ × 2 = 1,800¥`, `Avail 3`; Minor Action `+2 AR` → `AR 10/-/-/-/-`, Wireless: `+1` Edge on melee attacks): `{python} inc('Nuyen', -1800)`
   * `Candle in the Darkness` (*No Future*, pp. 160–161 — `5K × 2 = 10 Karma`, `+2` effective Loyalty on all non-group contacts): `{python} inc('Karma', -10)`
+
+---
+
+`{python} mission("SRM.2081.22", date="2026-12-16", karma=10, nuyen=10500, rep={'Seattle': 3}, heat=0, gm="Jeffrey B. (JaGator)", difficulty="Veteran", team="Mithral, Phoenix (FireWraith), Rei, Ninja (ArrogantNinja), Mercy")`
+
+* **GM:** Jeffrey B. (`JaGator`)
+* **Team:** Mithral, Phoenix (`FireWraith`), Rei, Ninja (`ArrogantNinja`), Mercy
+* **Artifacts:** [Transcript](./sessions/SRM_2081-22/transcript.md) | [Roll20 Chat Log](./sessions/SRM_2081-22/roll20_chat_log.md) | [Coaching Report](./sessions/SRM_2081-22/coaching_report.md)
+* **Summary:** Picked up by **Teddy Chin** for Part 1 at the **Tacoma** docks (`Fife` / `Tacoma Maritime` customs holding area, container `2525`) to recover a smuggled girl. AshE ran Matrix legwork (`Matrix Search` 6/7 hits, `Probe`/`Backdoor Entry` 6/8/6 hits, `Subvert Infrastructure` 10 hits) and `Clearsight`/`Stealth` recon, then fought through a non-lethal ambush by a rival shadowrunner team hired by **David Gao** (`Parashield DART Pistol` Narcoject `7` hits, `Threat Analysis` `6`/`5` hits, `Retro Keytar` `2` hits). In Part 2, **Ni Ni Xiaolu** and **Teddy Chin** hired the crew to assault **David Gao**'s house and underground ritual chamber, where Gao was revealed to be possessed by a **Blood Spirit**. During the chaotic ritual firefight, `Aisling` spotted targets (`Clearsight` `8` hits) and `Étaín` fired `Parashield DART Pistol (Blight)` (`8` and `6` hits), while **Phoenix** and **Mercy** unloaded grenades into the chamber—killing the hostage and catching party members in the blast. Disturbed by the hostage's death, the twins walked out before debrief (`10 Karma`, `10,500¥`, `+3 Seattle Reputation`, `0 Heat` [`0¥` AshE], `+3 FP` Teddy Chin, `+2 FP` Ni Ni Xiaolu).
+* **Contacts:**
+  * `{python} contact("Teddy Chin", loyalty=2, fp=3)`
+  * `{python} contact("Ni Ni Xiaolu", fp=2)`
+* **Downtime Actions (1 Major & 1 Minor):**
+  * *Major Action — Submersion Grade 5 (Living Network):* `{python} submerge("Living Network", group_loyalty=7)` *(River People MUG Loyalty 7: `10 + 5 - 7 = 8 Karma`; PAN master for twin Man-at-Arms, CRB p. 195).*
+  * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation; remaining nuyen banked).*
+* **Extended Downtime — Ally Sprite Upgrade (Aisling Level 3 → 4):**
+  * `{python} inc('Karma', -4)` `{python} add_sprite("Music", 4, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 4/4/8/4 | INIT 12 + 5D6 | RES 5 | Skills: Electronics 4, Con [Performance] 4 | Powers: Captivate Audience, Harmonize, Override | Echo: Overclocking | Upgraded L3 -> L4 (-4K)", tasks=999)`
 
 ---
 
