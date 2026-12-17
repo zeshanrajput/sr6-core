@@ -159,10 +159,7 @@ def _build_dart_pistol_weapon(
             f"Targeting [Parashield DART Pistol] (R{targeting_rating})",
         ],
         "description": (
-            f"Mounted in {label_owner}'s {mount_label}. "
-            f"Override Targeting Pool: {pool}d6 ({enl_pool}d6 w/ Enlighten Automaton Sensor {enlightened_sensor}) = "
-            f"Targeting (R{targeting_rating}) + Sensor ({sensor_rating}){po_txt} + Smartgun (+1). "
-            f"Loaded w/ {toxin_txt}"
+            f"{mount_label} (under sleeve). {toxin_txt} Pool {pool}d6 ({enl_pool}d6 Enlightened)."
         ),
     }
 
@@ -187,7 +184,7 @@ def _build_ranged_arsenal(
                 enlightened_sensor=enl_sen,
                 label_owner=owner_name,
                 ammo_label="Narcoject",
-                mount_label="Forearm Right-Arm Standard Weapon Mount (under sleeve)",
+                mount_label="Right-Arm Mount",
             )
         )
         ranged.append(
@@ -198,7 +195,7 @@ def _build_ranged_arsenal(
                 enlightened_sensor=enl_sen,
                 label_owner=owner_name,
                 ammo_label="Blight",
-                mount_label="Forearm Left-Arm Small Weapon Mount (under sleeve)",
+                mount_label="Left-Arm Small Mount",
             )
         )
     if any(isinstance(g, dict) and "fichetti" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
@@ -218,10 +215,7 @@ def _build_ranged_arsenal(
                 "wifi": ["Smartgun (+1d6)"],
                 "accessories": ["Smartgun System", "30x Capsule Rounds (DMSO Blight)"],
                 "description": (
-                    f"Carried by {owner_name} (SRM 2081-20 HTR salvage). "
-                    f"Defaulting Firearms (-1) + Sensor ({eff_sen}; {enl_sen} Enlightened) + Smartgun (+1)"
-                    f"{f' + Pilot Origins (+{pilot_origins_bonus})' if pilot_origins_bonus else ''} = "
-                    f"{fichetti_pool}d6 ({fichetti_enl_pool}d6 Enlightened). Loaded w/ 30x DMSO Blight capsule rounds."
+                    f"HTR salvage; 30x DMSO Blight capsule rounds. Pool {fichetti_pool}d6 ({fichetti_enl_pool}d6 Enlightened)."
                 ),
             }
         )
@@ -249,9 +243,7 @@ def _build_grenade_arsenal(
                 "blast": "15m",
                 "page": "CRB p.262",
                 "description": (
-                    f"2x Stun Grenades carried by {owner_name} (DV 10S / 8S / 6S, Blast 15m). "
-                    f"Thrown w/ Anthroform Cyberlimb Agility (2) - 1 (unskilled Athletics)"
-                    f"{f' + Pilot Origins (+{pilot_origins_bonus})' if pilot_origins_bonus else ''} = {throw_pool}d6."
+                    f"2x Stun Grenades (10S/8S/6S, 15m blast). Cyberlimb throw {throw_pool}d6."
                 ),
             }
         )
@@ -283,18 +275,18 @@ def _build_melee_weapons(
     iod_base_ar = 8 + (2 if has_personalized_grip else 0)
     iod_ar = iod_base_ar + (2 if has_smart_materials else 0)
     iod_dmg = "6S(e)" if has_zapper_coating else "5S(e)"
-    iod_accs = ["Internal Synth Link", "Concealed Stun Baton (-4 Concealability)"]
+    iod_accs = ["Internal Synth Link", "Stun Baton (-4 Conceal)"]
     if has_personalized_grip:
         iod_accs.append("Personalized Grip (+2 AR)")
     if has_zapper_coating:
-        iod_accs.append("Zapper Coating (+1 DV electrical, 3 charges)")
+        iod_accs.append("Zapper Coating (+1 DV, 3 chg)")
     if has_smart_materials:
-        iod_accs.append("Smart Materials (+2 AR Minor Action, +1 Edge wireless)")
-    iod_wifi = ["Stun Baton: wireless recharge (1 charge/10s)"]
+        iod_accs.append("Smart Materials (+2 AR Minor, +1 Edge)")
+    iod_wifi = ["Stun Baton: 1 chg/10s"]
     if has_zapper_coating:
-        iod_wifi.append("Zapper Coating: wireless induction recharge (1 charge/15 min)")
+        iod_wifi.append("Zapper Coating: 1 chg/15m")
     if has_smart_materials:
-        iod_wifi.append("Smart Materials: +1 Edge on melee attacks when wireless active")
+        iod_wifi.append("Smart Materials: +1 Edge melee")
     iod_page = "CRB p.249 / NF p.156"
     if has_zapper_coating or has_smart_materials or has_personalized_grip:
         iod_page += " / FS pp.63,66"
@@ -319,9 +311,7 @@ def _build_melee_weapons(
             "wifi": [],
             "accessories": [],
             "description": (
-                f"{owner_name}'s Man-at-Arms anthroform cyberlimbs (STR 3) unarmed strike. "
-                f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
-                f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened)."
+                f"Man-at-Arms cyberlimbs (STR 3). Pool {cc_pool}d6 ({cc_enl_pool}d6 Enlightened)."
             ),
         },
         {
@@ -337,10 +327,8 @@ def _build_melee_weapons(
             "wifi": [],
             "accessories": ram_accs,
             "description": (
-                f"CRB p.201. {owner_name} Man-at-Arms Ramming Pool: {ram_pool}d6 "
-                f"(Maneuvering R9 + Override Pilot {pilot_rating}{po_txt}). "
-                f"Ramming AR {ram_ar} ({ram_ar_enl} w/ Enlighten Automaton Sensor {enlightened_sensor}), "
-                f"Base DV 5P (Body 10 / 2, +1 per Speed Interval).{ram_plate_desc}"
+                f"Pool {ram_pool}d6; AR {ram_ar} ({ram_ar_enl} Enlightened); DV 5P +1/Speed Int."
+                + (" Ram Plate: +10 AR, half blowback." if has_ram_plate else "")
             ),
         },
     ]
@@ -359,10 +347,11 @@ def _build_melee_weapons(
                 "wifi": iod_wifi,
                 "accessories": iod_accs,
                 "description": (
-                    f"Instrument of Death — Stun Baton (No Future p.156, CRB p.249). Professional instrument w/ Internal "
-                    f"Synth Link and concealed HTR-salvaged Stun Baton (-4 Concealability, {dv_desc}, 10 charges, wireless recharge). "
-                    f"Close Combat (R9) + Sensor ({sensor_rating}; {enlightened_sensor} Enlightened){po_cc_txt} = "
-                    f"{cc_pool}d6 ({cc_enl_pool}d6 Enlightened). {ar_desc}."
+                    f"Instrument of Death (Stun Baton, -4 Conceal). "
+                    f"{'5S(e) base / 6S(e) w/ Zapper (3 chg)' if has_zapper_coating else '5S(e)'}; "
+                    f"AR {iod_base_ar}"
+                    + (f" ({iod_ar} w/ Smart Materials)" if has_smart_materials else "")
+                    + "."
                 ),
             }
         )
