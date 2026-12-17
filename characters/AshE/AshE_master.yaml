@@ -250,7 +250,7 @@ contacts:
     - 'SRM.2081.19 (Met: C3 L0, +3 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
     - Auto-Promoted to Loyalty 2 (-2 FP)
-    - SRM.2081.22 (+2 FP)
+    - Triad 426, C3, Chinese Human Female, Shark Adept (+2 FP)
   Donovan Pyke:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
@@ -410,7 +410,7 @@ contacts:
     is_canonical: true
     connection: 2
     loyalty: 3
-    favors: 0
+    favors: 1
     type: Triad Fixer / Negotiator
     region: SEA
     types:
@@ -422,7 +422,7 @@ contacts:
     notes: 'Uses: Triad deals, negotiations, street rumors, nightclub contacts (Shadowrun
       Missions Seattle) | Types: Criminal, Magic'
     history:
-    - 'SRM.2081.22 (Met: C2 L2, +3 FP)'
+    - 'Octagon Triad, C2, Korean Male, Cat Shaman (Met: C2 L2, +4 FP)'
     - Auto-Promoted to Loyalty 3 (-3 FP)
 reputation:
   Seattle: 6
