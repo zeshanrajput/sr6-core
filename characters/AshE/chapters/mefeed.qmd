@@ -45,19 +45,24 @@
 
 | # | Track | Style / Cut | Duration | Media / Stream |
 | :---: | :--- | :--- | :---: | :--- |
+| **1** | **`Overpass`** *(Title Track)* | Midnight French-Touch Duet Remix | `2:34` | `overpass.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/7561fdc0-b8e8-491d-8e78-4165ed5c483d) |
+| **2** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
+| **3** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
+| **4** | **`Next Week`** *(Bonus Track)* | Downtempo Indie Alt-Pop / Neo-Soul Ballad | `2:59` | `next_week.m4a` |
+
+### 📼 `From the Vault` — Singles, Demos & Pop-Ups
+
+| # | Track | Style / Cut | Duration | Media / Stream |
+| :---: | :--- | :--- | :---: | :--- |
 | **1** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
-| **2** | **`Overpass`** | Midnight French-Touch Duet Remix | `2:34` | `overpass.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/7561fdc0-b8e8-491d-8e78-4165ed5c483d) |
-| **3** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
-| **4** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
-| **5** | **`Next Week`** | Downtempo Indie Alt-Pop / Neo-Soul Ballad | `2:59` | `next_week.m4a` |
-| **6** | **`Amazing Grace`** *(Bonus)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **7** | **`God Rest Ye Merry, Gentlemen`** *(Bonus)* | Holiday Synth-Pop Promo | `—` | `god_rest_ye_merry.m4a` |
+| **2** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **3** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
 
 ---
 
 ## 📸 Trending Drama: *"NOT A DATE, HUH?!"* → Seattle Night Market
 
-*(OOC Timeline: Post-PM 2081-01 · Night Market Follow-Up)*
+*(OOC Timeline: Post-SRM 2081-22 · Night Market Follow-Up)*
 
 ```{=html}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px 0;">
@@ -92,6 +97,16 @@
     Wait, who took this photo?! Also—your rain jackets actually look great, E. Next time we'll run a proper simsense taste-link in VR so you two don't just have to smell us eating all the noodles. 😎
     <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
       ↳ <strong>@AshE_Official (E)</strong>: I am going to <code>403</code> your entire subnet, Rout3r.
+    </div>
+  </div>
+  <div style="border-left: 3px solid #2dd4bf; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@HelpDesk</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Tacoma Docks · Ticket #2525</span><br>
+    Wait a second—<code>@AshE_Official</code>?! You're the twins from the Tacoma docks?! 😂 Tell <strong>Ash</strong> I still have that T-Face replay clip on loop (best accidental landing of the quarter). Also, since <strong>E</strong> was busy getting shot at while we were chatting, I'd love to offer a proper introduction sometime—no support ticket required.
+    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #f472b6; color: #fce7f3;">
+      ↳ <strong>@AshE_Official (Ash)</strong>: HELPDESK!! 😭💜 OMG hi!! Also for the record we <em>definitely</em> split that footage fairly and I did NOT brag about it!!
+    </div>
+    <div style="margin-top: 4px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
+      ↳ <strong>@AshE_Official (E)</strong>: ...Ash, you told me you were "checking his commlink." Also, thank you, Help Desk. A proper introduction—somewhere nobody is shooting at us—would be acceptable.
     </div>
   </div>
 </div>

@@ -701,24 +701,24 @@ def test_ashe_split_two_pc_roll20_export():
     simulate_roll20_do_import(etain_payload)
     simulate_roll20_do_import(aisling_payload)
 
-    # 1. Aisling L3 Music Ally Sprite + AI adaptation attributes
+    # 1. Aisling L4 Music Ally Sprite + AI adaptation attributes
     a_attrs = {a["id"]: a["modifiedValue"] for a in aisling_payload["attributes"]}
-    assert a_attrs["BODY"] == 3
-    assert a_attrs["AGILITY"] == 7
-    assert a_attrs["REACTION"] == 3
-    assert a_attrs["STRENGTH"] == 3
-    assert a_attrs["WILLPOWER"] == 3
-    assert a_attrs["LOGIC"] == 3
-    assert a_attrs["INTUITION"] == 3
-    assert a_attrs["CHARISMA"] == 3
-    assert a_attrs["RESONANCE"] == 4
+    assert a_attrs["BODY"] == 4
+    assert a_attrs["AGILITY"] == 8
+    assert a_attrs["REACTION"] == 4
+    assert a_attrs["STRENGTH"] == 4
+    assert a_attrs["WILLPOWER"] == 4
+    assert a_attrs["LOGIC"] == 4
+    assert a_attrs["INTUITION"] == 4
+    assert a_attrs["CHARISMA"] == 4
+    assert a_attrs["RESONANCE"] == 5
 
-    # 2. Aisling native skills & 4 permanent Ally Sprite powers
+    # 2. Aisling native skills & 3 permanent Ally Sprite powers
     a_skills = {s["id"]: s for s in aisling_payload["skills"] if s["id"] not in ("knowledge", "language")}
-    assert a_skills["electronics"]["rating"] == 3
+    assert a_skills["electronics"]["rating"] == 4
     assert a_skills["engineering"]["rating"] == 7
     assert {"name": "Industrial Mechanic", "expertise": False} in a_skills["engineering"]["specializations"]
-    assert a_skills["con"]["rating"] == 3
+    assert a_skills["con"]["rating"] == 4
     a_know = {s["name"] for s in aisling_payload["skills"] if s["id"] == "knowledge"}
     for expected_k in ("Resonance Realms", "Foundation Navigation", "UnITy", "Dissonance: Theories and Application"):
         assert expected_k in a_know
@@ -783,7 +783,7 @@ def test_ashe_split_two_pc_roll20_export():
     etain_macros = generate_roll20_helper_guide(primary_data, etain_payload)
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
-    assert "Run-Silent-Run-Deep" in aisling_macros and "12d6" in aisling_macros
+    assert "Run-Silent-Run-Deep" in aisling_macros and "13d6" in aisling_macros
     assert "Soft Engineering R9 + Real LOG 4" in etain_macros and "13d6 — Soft Engineering R9" in etain_macros
     assert "13d6 Real CHA 4 | 19d6 Override" in etain_macros
     assert "Select Technomancer Stream" not in etain_macros
@@ -829,13 +829,13 @@ def test_ashe_split_two_pc_roll20_export():
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_map = {c["name"]: c for c in payload["contacts"]}
         c_names = list(c_map.keys())
-        assert len(c_names) == 14
+        assert len(c_names) == 15
         assert c_names == sorted(c_names, key=str.lower)
         assert c_map["Cleo"]["loyalty"] == 3
         assert "Candle in the Darkness" in c_map["Cleo"]["description"]
         assert c_map["Governor Corrine Potter (1 FP)"]["loyalty"] == 4
         assert c_map["SegFault (1 FP)"]["loyalty"] == 4
-        assert c_map["River People"]["loyalty"] == 8
+        assert c_map["River People"]["loyalty"] == 7
 
     # 7. Deterministic Effects Math & Clean Template Verification
     from sr6core.publishing.roll20_macros import compute_technomancer_effects, simulate_roll20_asdf
@@ -901,10 +901,10 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
     assert len(a_sync["grenades"]) == 1
     a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
-    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 12
+    assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 13
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -4
     assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 13
-    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -3
+    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -4
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
 
     e_ab_map = {a["name"]: a["action"] for a in e_sync["abilities"]}
@@ -949,14 +949,14 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Electric Stratocaster" not in a_ranged_txt
     assert a_prim_w["Primary Melee Weapon"] == "Electric Stratocaster"
     assert a_prim_w["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
-    assert a_sync["vehicles"][0]["pilot_base"] == 3
+    assert a_sync["vehicles"][0]["pilot_base"] == 4
     assert a_sync["vehicles"][0]["pilot_modifier"] == 0
     assert a_sync["vehicles"][0]["sensor_base"] == 3
     assert a_sync["vehicles"][0]["sensor_modifier"] == 1
 
     from sr6core.publishing.roll20_macros import compute_virtual_sprite_effects
     assert simulate_roll20_asdf(aisling_payload, compute_virtual_sprite_effects(virtual_data, aisling_payload)) == {
-        "attack": 3, "sleaze": 3, "data_processing": 7, "firewall": 3
+        "attack": 4, "sleaze": 4, "data_processing": 8, "firewall": 4
     }
 
     # 9. Hyperthreaded Resonance Spikes & Enhance Autosofts

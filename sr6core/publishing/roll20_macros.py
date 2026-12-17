@@ -437,22 +437,22 @@ def build_split_sheet_macros(
         slz = attrs.get("REACTION", lvl)
         dp = attrs.get("AGILITY", lvl + 4)
         fw = attrs.get("BODY", lvl)
-        mat_def = fw + res
+        mat_def = fw + wil
         run_silent = wil + 9
         power_names = {str(p.get("name", "")).strip().lower() for p in (char_data.get("sprite_powers") or []) if isinstance(p, dict)}
         pwr_tag = "Active (Permanent)" if is_ally else "Swap: 1 Task"
 
         sprite_crack = skills.get("cracking", 0)
-        crack_pool = (sprite_crack + res) if sprite_crack > 0 else max(1, res - 1)
+        crack_pool = (sprite_crack + lvl) if sprite_crack > 0 else max(1, lvl - 1)
         crack_desc = (
-            f"{sprite_label} Cracking ({sprite_crack}) + Resonance ({res}) = {crack_pool}d6."
+            f"{sprite_label} Cracking ({sprite_crack}) + Logic/Intuition ({lvl}) = {crack_pool}d6."
             if sprite_crack > 0
-            else f"Defaulting: Resonance ({res}) - 1 = {crack_pool}d6 (add Cracking for 2K to unlock full pool)."
+            else f"Defaulting: Logic/Intuition ({lvl}) - 1 = {crack_pool}d6 (add Cracking for 2K to unlock full pool)."
         )
         macros.extend(
             [
-                Roll20Macro("Electronics-Actions", f"{elec_sk + res}d6", "Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{elec_sk + res}", f"{sprite_label} Electronics ({elec_sk}) + Resonance ({res}) = {elec_sk + res}d6."),
-                Roll20Macro("Matrix-Search", f"{elec_sk + res + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + res + pa_b}", f"Electronics ({elec_sk}) + Resonance ({res}) + Personal Assistant R6 (+{pa_b}) = {elec_sk + res + pa_b}d6."),
+                Roll20Macro("Electronics-Actions", f"{elec_sk + lvl}d6", "Electronics: ?{Action?|Matrix Perception|Control Device|Edit File|Encrypt File|Trace Icon|Reboot Device}", f"{elec_sk + lvl}", f"{sprite_label} Electronics ({elec_sk}) + Logic/Intuition ({lvl}) = {elec_sk + lvl}d6."),
+                Roll20Macro("Matrix-Search", f"{elec_sk + lvl + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + lvl + pa_b}", f"Electronics ({elec_sk}) + Intuition ({lvl}) + Personal Assistant R6 (+{pa_b}) = {elec_sk + lvl + pa_b}d6."),
                 Roll20Macro("Cracking-Actions", f"{crack_pool}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{crack_pool}", crack_desc),
             ]
         )
@@ -485,7 +485,7 @@ def build_split_sheet_macros(
                         f"Caliban PAN / Drone: Matrix Soak — FW 4 + Armorlink 6 (10d6 -> 2 BH),10|"
                         f"Defender Sprite Shield Intercept Soak — FW 9 (9d6 -> 2 BH),9}}"
                     ),
-                    f"Sprite Persona: FW {fw} + RES {res} = {mat_def}d6 (DR {dp + fw}). Caliban PAN (D2/F4 + Securelink 3 = FW 7 vs Hack): DR 6 + FW 7 + PA 3 = 16d6 (22d6 w/ L6 Defender Sprite Shield); PAN Soak = FW 4 + Armorlink 6 = 10d6 (or Defender Sprite FW 9).",
+                    f"Sprite Persona: FW {fw} + WIL {wil} = {mat_def}d6 (DR {dp + fw}). Caliban PAN (D2/F4 + Securelink 3 = FW 7 vs Hack): DR 6 + FW 7 + PA 3 = 16d6 (22d6 w/ L6 Defender Sprite Shield); PAN Soak = FW 4 + Armorlink 6 = 10d6 (or Defender Sprite FW 9).",
                 ),
                 Roll20Macro("Run-Silent-Run-Deep", f"{run_silent}d6", "Running Silent vs. Matrix Perception", f"{run_silent}", f"Double Clutch p.146. Willpower ({wil}) + Run Silent, Run Deep virtual Sleaze (9) = {run_silent}d6."),
                 Roll20Macro("Engineering-Drones", f"{eng_sk + lvl}d6 Ind. Mech. R{eng_sk} | {lvl * 2}d6 Native", "Engineering: Industrial Mechanic (Drones)", f"{eng_sk + lvl}", f"Logic ({lvl}) + Engineering [Industrial Mechanic] (R{eng_sk}) = {eng_sk + lvl}d6 ({lvl * 2}d6 native).", gm_whisper=False),

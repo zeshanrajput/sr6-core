@@ -8,12 +8,12 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 2
-  lifetime_karma: 55
-  nuyen: 160
-  lifetime_nuyen: 89410
+  karma: 1
+  lifetime_karma: 66
+  nuyen: 8660
+  lifetime_nuyen: 99910
   heat: 1
-  submersion: 4
+  submersion: 5
 attributes:
   body: 5
   agility: 7
@@ -131,6 +131,9 @@ meta_echoes: &id001
 - name: Sprite Conduit
   ref: sprite_conduit
   grade: 4
+- name: Living Network
+  ref: living_network
+  grade: 5
 echoes: *id001
 knowledge_skills:
 - name: Mindspeech
@@ -164,7 +167,7 @@ contacts:
     canonical_name: River People
     is_canonical: false
     connection: 7
-    loyalty: 8
+    loyalty: 7
     favors: 0
     type: NOLA MUG / Technomancer Network
     region: NOLA
@@ -175,6 +178,7 @@ contacts:
     notes: Character Creation — Emergent Group
     history:
     - 'Character Creation — Emergent Group (Met: C7 L8)'
+    - 'Month 1 MUG decay (2-SRM cadence: SRM 2081-19 & SRM 2081-20)'
   Cleo:
     name: Cleo
     canonical_name: Cleo
@@ -232,7 +236,7 @@ contacts:
     is_canonical: true
     connection: 3
     loyalty: 2
-    favors: 0
+    favors: 2
     type: Triad Johnson
     region: SEA
     types:
@@ -246,6 +250,7 @@ contacts:
     - 'SRM.2081.19 (Met: C3 L0, +3 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
     - Auto-Promoted to Loyalty 2 (-2 FP)
+    - SRM.2081.22 (+2 FP)
   Donovan Pyke:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
@@ -399,11 +404,31 @@ contacts:
     history:
     - 'PM 2081-01 (AshE only) — Scruffy female human technomancer from Puyallup with
       red hair and freckles (Met: C2 L2, +1 FP)'
+  Teddy Chin:
+    name: Teddy Chin
+    canonical_name: Teddy Chin
+    is_canonical: true
+    connection: 2
+    loyalty: 3
+    favors: 0
+    type: Triad Fixer / Negotiator
+    region: SEA
+    types:
+    - Criminal
+    - Magic
+    types_str: Criminal, Magic
+    description: 'Uses: Triad deals, negotiations, street rumors, nightclub contacts
+      (Shadowrun Missions Seattle) | Types: Criminal, Magic'
+    notes: 'Uses: Triad deals, negotiations, street rumors, nightclub contacts (Shadowrun
+      Missions Seattle) | Types: Criminal, Magic'
+    history:
+    - 'SRM.2081.22 (Met: C2 L2, +3 FP)'
+    - Auto-Promoted to Loyalty 3 (-3 FP)
 reputation:
-  Seattle: 3
+  Seattle: 6
   Vory: -2
   Desert Wars Mercenary Community: 1
-total_reputation: 2
+total_reputation: 5
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
