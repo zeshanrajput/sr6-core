@@ -54,9 +54,109 @@
 
 | # | Track | Style / Cut | Duration | Media / Stream |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
-| **2** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **3** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+| **1** | **`義 (Yi)`** *(New Single)* | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
+| **2** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
+| **3** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **4** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+
+---
+
+## 🫖 New Single: `義 (Yi)` *(Post-SRM 2081-22)*
+
+*(OOC Timeline: Post-SRM 2081-22 · Bloodrocution)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 21.4K Reshares · #Yi #Darkwave #Embers #SeattleRain*
+>
+> **FOR AUNTIE.** 🫖💛💜
+>
+> You asked if we were going to write a song about you. It took a few nights in the studio—and a lot of quiet tea—to figure out how to say it right. Thank you for standing beside our mother in the dark, for showing up to our shows, and for keeping the roof dry. Even when the work makes our hands shake. We are yours, always. —*Ash & E*
+
+![Single cover art for Yi — Aisling and Étaín in indigo and gold silk cheongsam at a cedar tea table beside a steaming celadon cup](../images/yi_cover.webp){width="55%"}
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Official Single — <em>義 (Yi)</em> (3:20 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/yi.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>義 (Yi)</em></summary>
+
+```text
+[Verse]
+Front row under stage lights you clap
+Speakers hum while the snare drums snap
+An hour later cedar walls
+Same calm voice as the contract falls
+
+[Pre-Chorus]
+Warm tea in clay
+Cold steel on the tray
+You never look away
+
+[Chorus]
+You pour the tea
+You shelter me
+The hands that clap for us tonight
+Still ask us to take a life
+We love you and our hands still shake
+
+[Verse]
+You stood with our mother in cold
+Poured us warmth when the night felt old
+We know how to shoot when doors close
+Still it aches when the order grows
+
+[Pre-Chorus]
+Warm tea in clay
+Cold steel on the tray
+You never look away
+
+[Chorus]
+You pour the tea
+You shelter me
+The hands that clap for us tonight
+Still ask us to take a life
+We love you and our hands still shake
+
+[Bridge]
+You wear the shark outside the gate
+So lanterns burn and kids can wait
+We'd rather let them walk away
+Still when you call we always stay
+
+[Chorus]
+You pour the tea
+You shelter me
+The hands that clap for us tonight
+Still ask us to take a life
+We love you and our hands still shake
+
+[Outro]
+You shelter me
+The hands still shake
+Warm tea in clay
+```
+
+</details>
+
+### 💬 Public Comment Thread (`@AshE_Official` — *義 (Yi)*)
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f43f5e; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@NiNi_GoldenDragon</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Redmond // Octagon</span><br>
+    ...Not the shark song I expected, little sparks. The oolong is still warm on South Hill whenever you two are ready to come in out of the rain. 🫖
+  </div>
+  <div style="border-left: 3px solid #fb923c; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified Fixer/ShadowSEA</span><br>
+    That contralto in the low register hits like a brick, kid. Don't let anyone tell you different—and tell Ni Ni I'm stealing a cup of that oolong at New Year's.
+  </div>
+</div>
+```
 
 ---
 
@@ -74,7 +174,7 @@
 
 > **Reposted by `@SeattleGridGossip`** · *ShadowSEA Tabloid · 14.8K Reshares · #AshE #NextWeek #NightMarket #TableSix #RainCityFit*
 >
-> **SO MUCH FOR "NOT A DATE"!!** 👀🍜 Fresh off dropping their viral Seattle hit ***Next Week***, `@AshE_Official` swore up and down that Table Six at Obso-1337 wasn't a date—yet our street cam just caught the chart-topping duo walking through the **Seattle Night Market** in the pouring rain with those exact same Capitol Hill deckers! The girls are holding steaming cups of tea while the boys haul hot takeout noodles under the lanterns. *(Style note: effortless Rain City chic from the twins in matte-obsidian **Vashon Island** rain shells layered right over their signature cream crossover knit and tailored slate-indigo vest—while the boys kept it strictly Capitol Hill thrift-core in knit beanies and surplus jackets. Looks like someone's firewall finally let them through—`200 OK`? 😉)*
+> **SO MUCH FOR "NOT A DATE"!!** 👀🍜 Fresh off dropping their viral Seattle hit ***Next Week***, `@AshE_Official` swore up and down that Table Six at Obso-1337 wasn't a date—yet our street cam just caught those exact same Capitol Hill deckers picking the twins up straight outside a **Chinatown recording studio** and walking through the **Seattle Night Market** in the pouring rain! The girls are holding steaming cups of tea while the boys haul hot takeout noodles under the lanterns. *(Style note: effortless Rain City chic from the twins in matte-obsidian **Vashon Island** rain shells layered right over **never-before-seen Indigo & Gold embroidered silk cheongsam**—while the boys kept it strictly Capitol Hill thrift-core in knit beanies and surplus jackets. Chinatown studio + bespoke silk qipao in full shoot styling?! New single incoming, Embers?! 👀🔥)*
 
 ![Street-cam candid at the rainy Seattle Night Market showing M0dem, Aisling, Étaín, and Rout3r under glowing red lanterns with steaming tea and takeout](../images/night_market_double_date.webp){width="85%"}
 
@@ -139,7 +239,7 @@
   </div>
   <div style="border-left: 3px solid #f472b6; padding: 8px 12px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@AshE_ClosetTrack</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Fan Fashion Tracker</span><br>
-    ID'd in 11 minutes!! Ash is in the Vashon Island Obsidian Cropped Shell (¥850) &amp; E is in the Longline Trench cut (¥1,100) — both layered over their signature Indigo &amp; Gold looks!! 🔥
+    ID'd in 11 minutes!! Ash is in the Vashon Island Obsidian Cropped Shell (¥850) &amp; E is in the Longline Trench cut (¥1,100) — AND WAIT A SECOND: what are those **unreleased Indigo &amp; Gold embroidered silk cheongsam** with luminous micro-circuit trim underneath?! Zero catalog matches—100% custom studio/cover-shoot wardrobe!! 🔥👀
     <div style="margin-top: 6px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
       ↳ <strong>@AshE_Official (E)</strong>: Eleven minutes?! How did you—Ash, are we being tracked by a fashion bot?!
     </div>
@@ -149,7 +249,7 @@
   </div>
   <div style="border-left: 3px solid #a78bfa; padding: 8px 12px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@RainCitySynth</strong> <span style="color: #c4b5fd; font-size: 0.85em;">✓ Seattle Music Media</span><br>
-    From <code>403 Forbidden</code> to <code>200 OK</code> in two weeks flat. Calling it now: <code>@AshE_Official</code> is Seattle's breakout act of 2081.
+    Leaving a Chinatown studio in custom Indigo &amp; Gold cheongsam? New single is definitely locked and loaded—calling it now, <code>@AshE_Official</code> is Seattle's breakout act of 2081.
   </div>
 </div>
 </details>
