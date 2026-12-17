@@ -29,8 +29,8 @@
 | **Miss Sidewinder** | `Tier B (Contact C3/L2)` | Bellevue Elf PhysAd; Stouffer-Madison overnight truce | `PM 2081-01` |
 | **Cham** | `Tier B (AI Solidarity)` | Reformed AI/MechaCham; AshE took friendly fire protecting his escape | `PM 2081-02` |
 | **Donovan Pyke** | `Tier B (Fixer C8/L2)` | Seattle broker; twins walked out on lunch, later caught in his escrow crossfire | `PM 2081-02`, `PM 2081-01` |
-| **Ni Ni Xiaolu** | `Tier B (Johnson)` | Octagon Triad '426' Johnson; Golden Dragon tea & Redmond runs | `SRM 2081-19`, `SRM 2081-22`, `mefeed` |
-| **Teddy Chin** | `Tier B (Contact C2/L2)` | Triad Fixer / Negotiator (`3 FP`); Tacoma docks & Gao house runs | `SRM 2081-22` |
+| **Ni Ni Xiaolu** | `Tier B (Johnson)` | Octagon Triad '426' Johnson (Chinese Human Female, Shark Adept); Golden Dragon tea, Redmond runs, & South Hill estate co-hosted with **Chen Kwan-Ti** & **'Wildcat'** (New Year's Eve & Chinese New Year invites) | `SRM 2081-19`, `SRM 2081-22`, `mefeed` |
+| **Teddy Chin** | `Tier B (Contact C2/L2)` | Octagon Triad Fixer / Negotiator (`4 FP`, Korean Male, Cat Shaman); Tacoma docks & Gao house runs | `SRM 2081-22` |
 | **Help Desk** | `Tier B (Rival Decker / D.U.M.A.)` | Tacoma docks rival decker who traded T-Face footage with Ash and sent the D.U.M.A. virtual card & BD's note | `SRM 2081-22`, `mefeed` |
 | **Bernardelli Derringer ("BD") / D.U.M.A.** | `Tier B (Rival Mercenary Crew)` | *Down Under Manhunting Association* (*Extractions, Wetwork, Bounty Hunting, etc.*); thanked AshE for restraint & rendering aid at Tacoma docks; three-tier munitions doctrine | `SRM 2081-22`, `mefeed` |
 
