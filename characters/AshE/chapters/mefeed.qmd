@@ -155,16 +155,6 @@ Warm tea in clay
     <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified Fixer/ShadowSEA</span><br>
     That contralto in the low register hits like a brick, kid. Don't let anyone tell you different—and tell Ni Ni I'm stealing a cup of that oolong at New Year's.
   </div>
-  <div style="border-left: 3px solid #e879f9; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Streetdoc_Mercy</strong> <span style="color: #94a3b8; font-size: 0.85em;">· New Orleans // SHC</span><br>
-    Liked the new selfie &amp; rocking out to the new hit song on patrol—but while you waste your time on MeFeed, just ask yourself: <em>"What are you trying to find at the bottom of this scroll, is it worth the time and are you still in control?"</em> Look up, breathe in, feel the fresh air. Life's more than pixels. Dealing with social media addiction, come and find <code>@Streetdoc_Mercy</code> at the SHC. 💜
-    <div style="margin-top: 8px; padding-left: 12px; border-left: 2px solid #f472b6; color: #fce7f3;">
-      ↳ <strong>@AshE_Official (Ash)</strong>: Getting wellness-checked by <code>@Streetdoc_Mercy</code> on our own comment thread!! 😭💜 Embers, if you need a real doc who actually cares, go see her at the SHC!
-    </div>
-    <div style="margin-top: 4px; padding-left: 12px; border-left: 2px solid #facc15; color: #fef08a;">
-      ↳ <strong>@AshE_Official (E)</strong>: Noted, <code>@Streetdoc_Mercy</code>. I will look up and breathe in right after I close the diagnostics tab.
-    </div>
-  </div>
 </div>
 ```
 
@@ -277,7 +267,7 @@ Warm tea in clay
 >
 > You don't always get to choose which side of an escrow contract you're standing on when the door opens—but you *do* get to choose whether you pull the trigger or set the iron down and pour a cup of ice. This one is for **every** kid trying to make it to morning. —*Ash* 💜
 >
-> *(Addendum: Guest-list VIP passes for Friday's Underground set have been quietly routed to **`@SegFault_Puyallup`** and **`@Piper_Underground`**. Don't lose them in your junk folder. —*E* 💛)*
+> *(Addendum: Guest-list VIP passes for Friday's Underground set have been quietly routed to **`@SegFault_Puyallup`**, **`@Piper_Underground`**, and **`@Streetdoc_Mercy`**. Don't lose them in your junk folder. —*E* 💛)*
 
 ![Late-night hotel room session for Next Week — Étaín on keytar, Aisling singing and laughing, and SegFault eating takeout lo mein](../images/next_week_hotel_still.webp){width="85%"}
 
