@@ -1,5 +1,6 @@
 ---
 import mefeedAll from '../generated/mefeed.json';
+import { withBase } from '../lib/url';
 
 interface Props {
   activeByDefault?: boolean;
@@ -7,7 +8,11 @@ interface Props {
 
 const { activeByDefault = false } = Astro.props;
 const asheFeed = (mefeedAll as Record<string, any>)['AshE'] || { tracks: [] };
-const tracks = asheFeed.tracks || [];
+const tracks = (asheFeed.tracks || []).map((t: any) => ({
+  ...t,
+  audio_src: withBase(t.audio_src),
+  cover_src: withBase(t.cover_src),
+}));
 ---
 
 {tracks.length > 0 && (

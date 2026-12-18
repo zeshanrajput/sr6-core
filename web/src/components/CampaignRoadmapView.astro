@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/url';
+
 interface Props {
   roadmap: Record<string, any>;
 }
@@ -126,7 +128,7 @@ const fullK = mp.total_karma_queued || 0;
                     {(m.artifacts || []).length > 0 && (
                       <div class="rm-art-row">
                         {m.artifacts.map((a: any) => (
-                          <a href={a.html_route} class="rm-art-link">📑 {a.label}</a>
+                          <a href={withBase(a.html_route)} class="rm-art-link">📑 {a.label}</a>
                         ))}
                       </div>
                     )}

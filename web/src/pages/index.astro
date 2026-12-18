@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import portfolios from '../generated/portfolios.json';
 import AsheAudioBar from '../components/AsheAudioBar.astro';
+import { withBase } from '../lib/url';
 
 const activeChars = (portfolios as any[]).filter((p) => p.group === 'active');
 const retiredChars = (portfolios as any[]).filter((p) => p.group === 'retired');
@@ -15,8 +16,8 @@ const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#060911" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
     <title>SR6 Multi-Character Core &amp; Portfolios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,17 +59,17 @@ const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
               </div>
               <div>
                 <div class="hub-quick-links">
-                  <a href={`${p.url_prefix}/chapters/campaign_roadmap.html`}>🗺️ Missions</a>
-                  <a href={`${p.url_prefix}/chapters/mechanical_plan.html`}>📈 Plan &amp; Deltas</a>
-                  <a href={`${p.url_prefix}/chapters/contacts.html`}>🤝 Contacts</a>
-                  {p.has_mefeed && <a href={`${p.url_prefix}/chapters/mefeed.html`}>🎧 MeFeed</a>}
+                  <a href={withBase(`${p.url_prefix}/chapters/campaign_roadmap.html`)}>🗺️ Missions</a>
+                  <a href={withBase(`${p.url_prefix}/chapters/mechanical_plan.html`)}>📈 Plan &amp; Deltas</a>
+                  <a href={withBase(`${p.url_prefix}/chapters/contacts.html`)}>🤝 Contacts</a>
+                  {p.has_mefeed && <a href={withBase(`${p.url_prefix}/chapters/mefeed.html`)}>🎧 MeFeed</a>}
                 </div>
                 <div class="hub-actions">
-                  <a href={p.home_route} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
+                  <a href={withBase(p.home_route)} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
                     📖 Open Portfolio
                   </a>
                   {(p.pdfs || []).map((pdf: any) => (
-                    <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                    <a href={withBase(pdf.href)} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
                   ))}
                 </div>
               </div>
@@ -98,11 +99,11 @@ const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
                 </div>
               </div>
               <div class="hub-actions" style="margin-top:1rem;">
-                <a href={p.home_route} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
+                <a href={withBase(p.home_route)} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
                   📖 Read Anthology
                 </a>
                 {(p.pdfs || []).map((pdf: any) => (
-                  <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                  <a href={withBase(pdf.href)} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
                 ))}
               </div>
             </div>
@@ -123,9 +124,9 @@ const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
                 <div class="hub-role" style={`color: ${p.accent};`}>{p.role}</div>
               </div>
               <div class="hub-actions" style="margin-top:1rem;">
-                <a href={p.home_route} class="sr6-btn" style="flex:1;justify-content:center;">🔬 Open {p.name}</a>
+                <a href={withBase(p.home_route)} class="sr6-btn" style="flex:1;justify-content:center;">🔬 Open {p.name}</a>
                 {(p.pdfs || []).map((pdf: any) => (
-                  <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                  <a href={withBase(pdf.href)} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
                 ))}
               </div>
             </div>
@@ -139,7 +140,7 @@ const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
               <div class="hub-role" style="color:#38bdf8;">Double Clutch &amp; Hack &amp; Slash Engineering Reference</div>
             </div>
             <div class="hub-actions" style="margin-top:1rem;">
-              <a href="/reference/anthrodrone_chassis_guide.html" class="sr6-btn" style="flex:1;justify-content:center;">
+              <a href={withBase('/reference/anthrodrone_chassis_guide.html')} class="sr6-btn" style="flex:1;justify-content:center;">
                 🤖 Open Reference Guide
               </a>
             </div>
