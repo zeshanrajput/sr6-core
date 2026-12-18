@@ -152,9 +152,9 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     assert a_vals["Matrix Initiative"] == "14 + 4D6 (VR)"
     assert a_vals["Unarmed"] == "AR 8 (Aisling 9) / 2S"
     assert a_vals["Primary Melee Weapon"] == "Drone Ramming (Man-at-Arms)"
-    assert a_vals["Primary Melee Stats"] == "DV 5P | AR 15 (Aisling 9)"
+    assert a_vals["Primary Melee Stats"] == "DV 5P | AR 18 (Aisling 9)"
     assert "Unarmed (Anthro Cyberlimbs STR 3) | DV 2S | AR 8 (Aisling 9)" in a_vals["Melee Weapons"]
-    assert "Drone Ramming (BOD/2) | DV 5P | AR 15 (Aisling 9)" in a_vals["Melee Weapons"]
+    assert "Drone Ramming (BOD/2) | DV 5P | AR 18 (Aisling 9)" in a_vals["Melee Weapons"]
     assert "Scratch-Built Junk RCC (DR1, DP3/FW2, 3+10 Slots)" in a_vals["Devices/DR"]
     progs_all = " ".join(a_vals.get(f"Programs {i}", "") for i in range(1, 5))
     assert "Encryption" in progs_all and "CRB" not in progs_all
@@ -203,7 +203,7 @@ def test_fillable_pdf_ashe_split_sheets():
         assert "Trodes" not in progs_all
         assert "Software Tags" not in progs_all
 
-        assert len(vals["Contacts"].splitlines()) <= 8
+        assert len(vals["Contacts"].splitlines()) <= 9
         assert "Double Clutch" not in vals["Augmentations"]
         assert "DIY/hull" not in vals["Augmentations"]
         assert all(len(line) <= 68 for line in vals["Augmentations"].splitlines())

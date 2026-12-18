@@ -706,7 +706,9 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
             elif "small weapon mount" in low:
                 text = f"{base_mod} [Blight DART]" if "blight" in low or "dart" in low else base_mod
             elif "enhanced sensors" in low:
-                text = f"{base_mod} [Sen 4/7 Enl., 3-cap]"
+                m_es = re.search(r"(\d+)", base_mod)
+                r_es = int(m_es.group(1)) if m_es else 3
+                text = f"{base_mod} [Sen {r_es + 1}/{r_es + 4} Enl., {r_es}-cap]"
             elif "passive stealth" in low:
                 text = f"{base_mod} [+1 detect thresh]"
             elif "ram plate" in low:
@@ -725,6 +727,12 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
 
     if sensor_parts:
         items.append("Sensors: " + ", ".join(sensor_parts))
+
+    # Deduplicate superseded lower-rating Enhanced Sensors entries (keep last/highest)
+    es_indices = [i for i, it in enumerate(items) if it.startswith("Enhanced Sensors")]
+    if len(es_indices) > 1:
+        for i in reversed(es_indices[:-1]):
+            items.pop(i)
 
     if len(items) <= 8:
         return items

@@ -155,3 +155,15 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Post-PM 2081-01 Qualities
 
 * **Candle in the Darkness** *(No Future, pp. 160–161 — `5K × 2 = 10 Karma` post-chargen; all non-group contacts treated as having Loyalty `+2` higher while upholding Honorbound)*
+
+---
+
+### Post-CMP 2083-14 Twin Chassis Modifications (DIY 50%)
+
+* **2× Enhanced Sensors (Rating 6)** *(Double Clutch, p. 142 — `7,500¥` DIY/hull [`3 -> 6` incremental], `15,000¥` total; `4/10` Electronics slots per hull for sensors, hardware Sensor `6` [`7` w/ Sensor Upgrade, `10` w/ Enlighten Automaton], `6`-capacity Sensor Array)*
+
+---
+
+### Post-CMP 2083-14 Bonded Ally Sprite Upgrade
+
+* **Aisling (Level 6 Music Ally Sprite)** *(Hack & Slash, pp. 73, 77–78 — `L4 → L6` upgrade for `8 Karma` [`4K/lvl`]; `ASDF 6/6/10/6`, `INIT 16 + 5D6`, `RES 7`, Skills: `Electronics 6`, `Con [Performance] 6`, Powers: `Captivate Audience`, `Harmonize`, `Override`, Echo: `Overclocking`)*

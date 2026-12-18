@@ -28,6 +28,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-10** | *CMP 2083-13: General's Daughter* | WarDoctor (GM) | 8 | ¥15,000 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+1 FP` Mokara Jones (`C3/L2`); *Work for the People* (`-2,000¥`, `+1K`); Minor 1: **Aisling** L3 Music Ally Sprite (`-16K`); Minor 2: Repair drones + `2× Small Weapon Mounts` (`-1,500¥` DIY) + `2× Enhanced Sensors R2→3` (`-5,000¥` DIY); Gear: Aisling `PA R6` (`-600¥`), `P-ICE Spines` (`-500¥`), `2× Parashield DART Pistol w/ Smartgun` (`-2,200¥`), `2× Instrument of Death [Stun Baton, Internal Synth]` (`-3,200¥`) |
 | **2026-12-11** | *PM 2081-01: Mayhem and Misdirection* | Jeffrey B. (JaGator) | 9 | ¥25,000 | Prime Mission (Veteran); `0` Rep, `0` Heat (`0¥` AshE); `+1 FP` Governor Corrine Potter (`C11/L2`), `+1 FP` Miss Sidewinder (`C3/L2`), `+1 FP` Piper (`C2/L2`), `+1 FP` SegFault (`C2/L2`, AshE only); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Passive Stealth` + `2× Ram Plate` + `2× Chameleon Coating 4`, `-21,500¥`); Gear: `2× Zapper Coating` (`-550¥`) + `2× Smart Materials (Melee)` (`-1,800¥`); Quality: *Candle in the Darkness* (`-10K`) |
 | **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE; `-1k¥` Mithral/Phoenix/Mercy), `+4 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
+| **2026-12-17** | *CMP 2083-14: A Day at the Beach* | WarDoctor (GM) | 7 | ¥11,500 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+2 FP` Dixie El-Aminar (`C4/L2`), `+2 FP` Ayanda "Shieldbearer" Mahlangu (`C3/L2`, incl. `+1` paydata), `+2 FP` Ebon Abinashor (`C1/L2`); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Repair drones + `2× Enhanced Sensors R3→6` (`-15,000¥` DIY); Extended Downtime: Aisling `L4→L6` (`-8K`) |
 
 ---
 
@@ -177,6 +178,24 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Upcoming Invitations (JaGator):**
   * *New Year's Eve (Puyallup):* Party at a home built of repurposed containers by the 8 rescued immigrants (RSVP with guest name and food restrictions).
   * *Chinese New Year (South Hill, Puyallup):* Party (+1 guest) at **Ni Ni Xiaolu**'s purified new South Hill estate, co-hosted with **Chen Kwan-Ti** and **'Wildcat'** (their ward).
+
+---
+
+`{python} mission("CMP.2083.14", date="2026-12-17", karma=7, nuyen=11500, rep={'Desert Wars Mercenary Community': 1}, heat=0, gm="WarDoctor (GM Credit)", difficulty="Standard")`
+
+* **GM:** WarDoctor (`GM Credit` — Veteran bonuses do not apply to GMs)
+* **Summary:** Ran *Desert Wars 02: A Day at the Beach* (`7 Karma`, `11,500¥`, `+1` Desert Wars Mercenary Community Reputation, `0` Heat, `+2 FP` Dixie El-Aminar, `+2 FP` Ayanda "Shieldbearer" Mahlangu [`+1` base + `+1` paydata for everyone; excluding Rei's personal `+1`], `+2 FP` Ebon Abinashor).
+* **Contacts:**
+  * `{python} contact("Dixie El-Aminar", connection=4, loyalty=2, fp=2, type_name="Fixer / Mage (Naga Female)", region="DW", types=["Street", "Magic"], notes="CMP 2083-14 — Naga Female Fixer/Mage")`
+  * `{python} contact("Ayanda \"Shieldbearer\" Mahlangu", connection=3, loyalty=2, fp=2, type_name="Media: DWN Producer (Wakyambi Female)", region="DW", types=["Corporate", "Street"], notes="CMP 2083-14 — Wakyambi Female DWN Producer (+1 base + 1 everyone paydata)")`
+  * `{python} contact("Ebon Abinashor", connection=1, loyalty=2, fp=2, type_name="Magic: Leviathan Dracoform", region="DW", types=["Magic"], notes="CMP 2083-14 — Leviathan Dracoform")`
+* **Downtime Actions (2 Minor Actions — CMP Mission):**
+  * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+  * *Minor Action 2 — Repair Twin Drones & Upgrade `Enhanced Sensors` (`R3 → R6`, 50% DIY, Double Clutch pp. 120, 142):*
+    * Free repair of both `Man-at-Arms` hulls via `Engineering [Industrial Mechanic] (R9)` + Shop.
+    * `2× Enhanced Sensors (R3 → R6)` (`2 × (6 - 3) × 2,500¥ = 15,000¥` DIY; `4/10` Electronics slots per hull for sensors [`7/10` total w/ Passive Stealth `1` + Chameleon Coating `2`]; upgrades hardware Sensor `3 → 6` [`7` passive w/ *Sensor Upgrade*, `10` w/ *Enlighten Automaton*], `6`-capacity Sensor Array): `{python} inc('Nuyen', -15000)`
+* **Extended Downtime — Ally Sprite Upgrade (Aisling `Level 4 → 6`, *Hack & Slash* p. 78):**
+  * `{python} inc('Karma', -8)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6 | Powers: Captivate Audience, Harmonize, Override | Echo: Overclocking | Upgraded L4 -> L6 (-8K)", tasks=999)`
 
 ---
 
