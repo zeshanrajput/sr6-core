@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/url';
+
 interface Props {
   mefeed: Record<string, any>;
 }
@@ -34,7 +36,7 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
     <div class="mf-hero-imgs">
       {profile.hero_images.map((img: any) => (
         <figure class="mf-hero-fig">
-          <img src={img.src} alt={img.caption} loading="lazy" />
+          <img src={withBase(img.src)} alt={img.caption} loading="lazy" />
         </figure>
       ))}
     </div>
@@ -59,7 +61,7 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
         <h3>💿 Indigo &amp; Gold — Debut EP</h3>
         {epTracks.map((t: any) => (
           <div class="mf-track-row">
-            <img src={t.cover_src} alt={t.title} class="mf-t-cover" />
+            <img src={withBase(t.cover_src)} alt={t.title} class="mf-t-cover" />
             <div class="mf-t-info">
               <div class="mf-t-title">
                 {t.track_number ? `${t.track_number}. ` : ''}{t.title}
@@ -79,7 +81,7 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
         <h3>📼 Singles, Pop-Ups &amp; From the Vault</h3>
         {vaultTracks.map((t: any) => (
           <div class="mf-track-row">
-            <img src={t.cover_src} alt={t.title} class="mf-t-cover" />
+            <img src={withBase(t.cover_src)} alt={t.title} class="mf-t-cover" />
             <div class="mf-t-info">
               <div class="mf-t-title">
                 {t.title}

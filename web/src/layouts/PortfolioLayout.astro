@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import portfolios from '../generated/portfolios.json';
 import AsheAudioBar from '../components/AsheAudioBar.astro';
+import { withBase } from '../lib/url';
 
 interface Props {
   title: string;
@@ -37,8 +38,8 @@ const isAshe = charId === 'AshE';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#060911" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
     <title>{title} — {portfolio?.handle || 'SR6 Core'}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -52,17 +53,17 @@ const isAshe = charId === 'AshE';
     <header class="sr6-topbar">
       <div style="display: flex; align-items: center; gap: 0.7rem;">
         <button type="button" id="sr6-drawer-btn" class="sr6-mobile-toggle" aria-label="Toggle Menu">☰</button>
-        <a href="/index.html" class="sr6-brand">
+        <a href={withBase('/index.html')} class="sr6-brand">
           <span class="sr6-brand-dot"></span>
           <span>SR6 // {portfolio?.handle?.toUpperCase() || 'PORTFOLIO'}</span>
         </a>
       </div>
 
       <nav class="sr6-switcher" aria-label="Character Switcher">
-        <a href="/index.html" class="sr6-switch-pill">Hub</a>
+        <a href={withBase('/index.html')} class="sr6-switch-pill">Hub</a>
         {(portfolios as any[]).map((p) => (
           <a
-            href={p.home_route}
+            href={withBase(p.home_route)}
             class={`sr6-switch-pill ${p.id === charId ? 'active' : ''}`}
           >
             {p.handle === 'lab' ? 'Character Lab' : p.handle}
@@ -72,7 +73,7 @@ const isAshe = charId === 'AshE';
 
       <div class="sr6-exports">
         {(portfolio?.pdfs || []).map((pdf: any) => (
-          <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+          <a href={withBase(pdf.href)} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
         ))}
       </div>
     </header>
@@ -95,7 +96,7 @@ const isAshe = charId === 'AshE';
                 (currentRoute.endsWith('/index.html') && item.route === portfolio.home_route);
               return (
                 <a
-                  href={item.route}
+                  href={withBase(item.route)}
                   class={`sr6-nav-link ${isActive ? 'active' : ''}`}
                   data-nav-item={item.title.toLowerCase()}
                 >
@@ -113,13 +114,13 @@ const isAshe = charId === 'AshE';
         {(prev || next) && (
           <nav class="sr6-pager" aria-label="Chapter Pagination">
             {prev ? (
-              <a href={prev.route} class="sr6-pager-card prev">
+              <a href={withBase(prev.route)} class="sr6-pager-card prev">
                 <div class="sr6-pager-lbl">← Previous</div>
                 <div class="sr6-pager-title">{prev.title}</div>
               </a>
             ) : <div />}
             {next && (
-              <a href={next.route} class="sr6-pager-card next">
+              <a href={withBase(next.route)} class="sr6-pager-card next">
                 <div class="sr6-pager-lbl">Next →</div>
                 <div class="sr6-pager-title">{next.title}</div>
               </a>

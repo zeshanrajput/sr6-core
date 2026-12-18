@@ -178,6 +178,18 @@ def test_astro_site_compiler_and_rendered_html_hygiene():
             assert Path(must_exist).exists(), f"Missing expected built file: {must_exist}"
 
         # Ensure zero unexpanded `{python}` tags or Quarto `:::` fences leaked into built HTML
+        # and all root-relative URLs include the `/sr6-core` GitHub Pages base path
+        hub_html = (site_dir / "index.html").read_text(encoding="utf-8")
+        assert "/sr6-core/_astro/" in hub_html
+        assert "/sr6-core/characters/AshE/index.html" in hub_html
+        bad_prefixes = (
+            'href="/characters/',
+            'href="/index.html"',
+            'href="/_astro/',
+            'src="/_astro/',
+            'href="/favicon',
+            'href="/reference/',
+        )
         for html_file in site_dir.rglob("*.html"):
             if "roll20_chat_log" in html_file.name:
                 continue
@@ -185,3 +197,5 @@ def test_astro_site_compiler_and_rendered_html_hygiene():
             assert "`{python}" not in txt, f"Leaked inline python in {html_file}"
             assert "```{python}" not in txt, f"Leaked python block in {html_file}"
             assert "```{=html}" not in txt, f"Leaked raw html fence in {html_file}"
+            for bp in bad_prefixes:
+                assert bp not in txt, f"Unprefixed root-relative URL ({bp}) in {html_file}"
