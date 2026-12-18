@@ -1,0 +1,10 @@
+# Campaign Roadmap & Missions Tracker
+
+This page tracks **AshE's** (**Étaín & Aisling Takahashi**) campaign career progress across sanctioned **Shadowrun Missions (SRM)** organized play modules, convention mission packs (CMPs), prime missions, and session logs across the 2081 and 2083 arcs.
+
+```{python}
+#| echo: false
+#| output: asis
+from sr6core.publishing.campaign_roadmap import render_campaign_roadmap
+print(f"```{{=html}}\n{render_campaign_roadmap('AshE')}\n```")
+```

@@ -701,6 +701,8 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
             base_mod = re.sub(r"\s*\((?:Double Clutch|Body Shop|Firing Squad|CRB|SR6)\b.*$", "", text, flags=re.IGNORECASE).strip()
             if "secondary propulsion (wheeled)" in low:
                 text = f"{base_mod} [Acc 10, Spd 15/120]"
+            elif "smart tires" in low:
+                text = f"{base_mod} [+5 Acc, +10 Spd Int, Run-Flat]"
             elif "realistic features" in low:
                 text = f"{base_mod} [Perc Thresh 1]"
             elif "small weapon mount" in low:
@@ -1086,11 +1088,11 @@ def build_pdf_field_map(
     is_ally_sprite = bool(char_data.get("_sprite_is_ally", False))
     if is_virtual_sprite and char_data.get("_sprite_asdf"):
         s_lvl = int(char_data.get("_sprite_level") or bundle_attrs.get("willpower", 3))
-        s_res = int(char_data.get("attributes", {}).get("resonance", s_lvl))
+        s_wil = int(char_data.get("attributes", {}).get("willpower", s_lvl))
         s_fw = int(asdf.get("firewall", s_lvl))
         matrix_cm = 8 + (s_fw + 1) // 2
-        s_mdef = s_fw + s_res
-        lp_label = f"{sprite_type} {'Ally ' if is_ally_sprite else ''}Sprite (MDef {s_mdef}d6, CM {matrix_cm})"
+        s_mdef = s_fw + s_wil
+        lp_label = f"{sprite_type} {'Ally ' if is_ally_sprite else ''}Sprite (MDef {s_mdef}d6 [FW {s_fw}], CM {matrix_cm})"
         if matrix_devs:
             d0 = matrix_devs[0]
             d0_name = _clean_pdf_text(d0.get("name", "Commlink"))
@@ -1109,7 +1111,12 @@ def build_pdf_field_map(
         base_mdef = mdef_obj.get("pool", 25)
         all_in_mdef = mdef_obj.get("all_in_pool", base_mdef)
         cm_sfx = f", CM {matrix_cm}" if (is_ai and matrix_cm) else ""
-        lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx})"
+        has_ln = any(
+            "living network" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
+            for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
+        )
+        ln_sfx = ", Living Net PAN" if has_ln else ""
+        lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx}{ln_sfx})"
         if matrix_devs:
             d0 = matrix_devs[0]
             d0_name = _clean_pdf_text(d0.get("name", "Commlink"))
@@ -1289,7 +1296,12 @@ def build_pdf_field_map(
 
         mob_short = _clean_pdf_text(mob_raw or ", ".join(primary_v.get("profile_notes", [])[:2]))
         mob_short = mob_short.replace(" (Iron-Man thrusters)", "").replace("Vector Thrust (LAV):", "LAV:")
-        v_notes = " | ".join(p for p in (pool_summary, mob_short) if p)
+        split_extra = ""
+        if char_data.get("_split_role") == "primary":
+            split_extra = "Enl:+3 Sen | Aisling TW BH: Elec/Search/Eng/Perf +3"
+        elif is_virtual_sprite:
+            split_extra = "Enl:+3 Sen | TW Bought Hits: Elec/Search/Eng/Perf +3"
+        v_notes = " | ".join(p for p in (pool_summary, mob_short, split_extra) if p)
         sensor_s = _format_val(primary_v.get("hardware_sensor", primary_v.get("base_sensor")), primary_v.get("enlightened_sensor", primary_v.get("sensor")))
         v_chassis_arm = primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor")))
         v_shield_dr = int(primary_v.get("shield_dr", 0))

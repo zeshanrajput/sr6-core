@@ -1,0 +1,115 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import MechanicalPlanView from '../components/MechanicalPlanView.astro';
+import CampaignRoadmapView from '../components/CampaignRoadmapView.astro';
+import ContactsView from '../components/ContactsView.astro';
+import MeFeedView from '../components/MeFeedView.astro';
+
+import pages from '../generated/pages.json';
+import plans from '../generated/plans.json';
+import roadmaps from '../generated/roadmaps.json';
+import contacts from '../generated/contacts.json';
+import mefeed from '../generated/mefeed.json';
+import portfolios from '../generated/portfolios.json';
+import refGuide from '../generated/reference.json';
+
+export function getStaticPaths() {
+  const paths: any[] = [];
+  for (const page of pages as any[]) {
+    paths.push({
+      params: { slug: page.slug },
+      props: { page, redirectTo: '' },
+    });
+    if (page.slug.endsWith('/index')) {
+      paths.push({
+        params: { slug: page.slug.replace(/\/index$/, '') },
+        props: { page, redirectTo: '' },
+      });
+    }
+  }
+
+  if ((refGuide as any)?.route) {
+    paths.push({
+      params: { slug: 'reference/anthrodrone_chassis_guide' },
+      props: {
+        page: {
+          char_id: 'AshE',
+          title: (refGuide as any).title,
+          route: (refGuide as any).route,
+          toc: (refGuide as any).toc || [],
+          html: (refGuide as any).html || '',
+          special_view: '',
+          prev: null,
+          next: null,
+        },
+        redirectTo: '',
+      },
+    });
+  }
+
+  // Legacy redirects at exact `/index.html` directory paths
+  const legacyRedirects = [
+    { slug: 'characters/lab/AshE/index', to: '../../AshE/index.html' },
+    { slug: 'characters/lab/venn/index', to: '../../venn/index.html' },
+    { slug: 'characters/yuriko/index', to: '../reiko/index.html' },
+    { slug: 'characters/union/index', to: '../venn/index.html' },
+  ];
+  for (const r of legacyRedirects) {
+    paths.push({
+      params: { slug: r.slug },
+      props: { page: null, redirectTo: r.to },
+    });
+    if (r.slug.endsWith('/index')) {
+      paths.push({
+        params: { slug: r.slug.replace(/\/index$/, '') },
+        props: { page: null, redirectTo: r.to },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { page, redirectTo } = Astro.props;
+const cid = page?.char_id || 'AshE';
+const portfolio = (portfolios as any[]).find((p) => p.id === cid);
+const special = page?.special_view || '';
+const isWide = ['mechanical_plan', 'roadmap', 'contacts', 'mefeed'].includes(special);
+
+const planData = (plans as Record<string, any>)[cid];
+const roadmapData = (roadmaps as Record<string, any>)[cid];
+const contactsData = (contacts as Record<string, any>)[cid];
+const mefeedData = (mefeed as Record<string, any>)[cid];
+---
+
+{redirectTo ? (
+  <html>
+    <head>
+      <meta http-equiv="refresh" content={`0; url=${redirectTo}`} />
+      <link rel="canonical" href={redirectTo} />
+    </head>
+    <body><a href={redirectTo}>Redirecting...</a></body>
+  </html>
+) : (
+  <PortfolioLayout
+    title={page.title}
+    charId={cid}
+    currentRoute={page.route}
+    toc={page.toc}
+    prev={page.prev}
+    next={page.next}
+    wide={isWide}
+  >
+    {special === 'mechanical_plan' && planData ? (
+      <MechanicalPlanView plan={planData} />
+    ) : special === 'roadmap' && roadmapData ? (
+      <CampaignRoadmapView roadmap={roadmapData} />
+    ) : special === 'contacts' && contactsData ? (
+      <ContactsView directory={contactsData} charName={portfolio?.name || cid} />
+    ) : special === 'mefeed' && mefeedData ? (
+      <MeFeedView mefeed={mefeedData} />
+    ) : (
+      <article class="sr6-prose" set:html={page.html} />
+    )}
+  </PortfolioLayout>
+)}

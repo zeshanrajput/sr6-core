@@ -65,51 +65,45 @@ Under SR6 Digital Intelligence rules (*Hack & Slash*, pp. 114–120), Living Per
 
 ### Standardized Matrix & Threading Action Pools{#matrix-action-pools}
 
-Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`6`)** and bonded **Resonance Focus (R4)** adds `+4` (**`10` effective Resonance**), every Matrix skill test and Complex Form threads off **`10`** from Day 1:
+Because **Natural Hacker** (*Hack & Slash*, p. 80) substitutes **Resonance (`{python} RES`)** and bonded **Resonance Focus (R4)** adds `+4` (**`{python} EFF_RES` effective Resonance**), every Matrix skill test and Complex Form threads off **`{python} EFF_RES`** *(Overclock is excluded from active play; retained solely for downtime Matrix purchasing)*:
 
-| Action Group | Formula | Day-1 Pool | Notes |
-| :--- | :--- | :---: | :--- |
-| **Electronics Actions** (`Computer`, `Hardware`, `Software`, `Erase Signature`) | `Electronics 6 + RES 6 + Focus 4 + Overclock 2` | **`18d6 (1w)`** | `Overclock` converts 1 die to Wild Die |
-| **Matrix Search** | `Electronics 6 + RES 6 + Focus 4 + Overclock 2 + PA R6 (3)` | **`21d6 (1w)`** | `Personal Assistant (R6)` adds `+3` dice on Search |
-| **Cracking Actions** (`Hacking`, `Electronic Warfare`, `Cybercombat`) | `Cracking 5 + RES 6 + Focus 4 + Overclock 2` | **`17d6 (1w)`** | Thread *Hyperthreaded: Attack + Sleaze Attribution* first |
-| **Complex Forms** (`Attack/Sleaze Attr.`, `Hyperthreading`, `Enlighten Automaton`) | `Electronics 6 + RES 6 + Focus 4` | **`16d6`** | `4` bought hits; **Overclock does not apply** |
-| **Complex Form (`Resonance Spike`)** | `Cracking 5 + RES 6 + Focus 4` | **`15d6`** | Fade `4 - 2 (Sourceror) = 2` |
-| **Tasking** (`Compile / Register Sprite`) | `Tasking 5 + RES 6 + Focus 4` | **`15d6`** | Compiles Day-1 **Level 6 Machine Sprite** proxy |
-| **Fade Resistance** | `Willpower 5 + Logic 4` *(Sourceror Stream)* | **`9d6`** | Ignores wounds; `Resonance Focus` does not apply |
-| **Matrix Social** (`Online Fame R6`) | `Charisma 4 - 1 (unskilled) + Online Fame 6` | **`9d6`** | Matrix `Con` / `Influence` (`+1` Heat if invoked) |
-| **Meatspace Skill** (`Engineering: Drones`) | `Soft Engineering 9 + Real Logic 4` | **`13d6`** | Uses Real `LOG 4` (not `Natural Hacker`) |
+| Action Group | Formula | Active Pool | Aisling Bought-Hit TW | Notes |
+| :--- | :--- | :---: | :---: | :--- |
+| **Electronics Actions** (`Computer`, `Hardware`, `Software`, `Erase Signature`) | `Electronics 6 + RES 6 + Focus 4` | **`16d6`** | **`+3`** *(`12d6`)* | **`19d6`** w/ Aisling Teamwork (`+3` BH) |
+| **Matrix Search** | `Electronics 6 + RES 6 + Focus 4 + PA R6 (3)` | **`19d6`** | **`+3`** *(`15d6`)* | **`22d6`** w/ Aisling Teamwork (`+3` BH) |
+| **Cracking Actions** (`Hacking`, `Electronic Warfare`, `Cybercombat`) | `Cracking 5 + RES 6 + Focus 4` | **`15d6`** | — *(`5d6` -> `+1`)* | Thread *Hyperthreaded: Attack + Sleaze Attribution* first |
+| **Complex Forms** (`Attack/Sleaze Attr.`, `Hyperthreading`, `Enlighten Automaton`) | `Electronics 6 + RES 6 + Focus 4` | **`16d6`** | — | `4` bought hits; Sourceror `-2` Fade (min `1`) |
+| **Complex Form (`Resonance Spike`)** | `Cracking 5 + RES 6 + Focus 4` | **`15d6`** | — | Fade `4 - 2 (Sourceror) = 2` (`3` Hyperthreaded ×2) |
+| **Tasking** (`Compile / Register Sprite`) | `Tasking 5 + RES 6 + Focus 4` | **`15d6`** | — | Compiles Level 6 Defender / Modular / Crack Sprites |
+| **Fade Resistance (Complex Forms / Compiling)** | `WIL 5 + LOG 4` *(+Grade `5` Sprite Conduit)* | **`9d6`** / **`14d6`** | — | `9d6` CFs; **`14d6`** Compiling/Registering (*Sprite Conduit*) |
+| **Matrix Social** (`Online Fame R6`) | `CHA 4 - 1 (unskilled) + Online Fame 6` | **`9d6`** | — | Matrix `Con` / `Influence` (`+1` Heat if invoked) |
+| **Meatspace Skill** (`Engineering: Drones`) | `Soft Engineering 9 + Real Logic 4` | **`13d6`** | **`+3`** *(`15d6`)* | **`16d6`** w/ Aisling Teamwork (`+3` BH) |
+| **Performance** (`Con [Performance] R9`) | `Autosoft 9 + Real CHA 4` *(`19d6` Override)* | **`13d6`** / **`19d6`** | **`+3`** *(`15d6`)* | **`16d6`** Real CHA / **`22d6`** Override w/ Aisling TW |
 
 ::: {.callout-note icon=false}
-### Threading vs. Overclock & Hyperthreading Notes
-* **Overclocking Scope (*Hack & Slash*, p. 58):** *Overclock* (`+2` dice, `1` Wild Die) applies strictly to **Matrix Actions** (`Electronics`, `Cracking`), **never** to Complex Forms or Tasking.
-* **Two Pre-Built Hyperthreaded Combos (*Hack & Slash*, p. 131):** With **Sourceror** granting `floor(Submersion / 2)` (`{python} SUBMERSION // 2` at Submersion Grade `{python} SUBMERSION`) penalty-free sustained complex form slots, AshE binds **`Hyperthreaded: Attack + Sleaze Attribution`** (`1/1/7/5 → 4/4/7/5 → 5/5/9/9` with programs & Resonance points) or **`Hyperthreaded: Enlighten Automaton (x2)`** (boosting both twin `Man-at-Arms` Sensor arrays `2 → 4` simultaneously).
+### Sustained Slots & Bought-Hit Teamwork Protocol
+* **Sourceror Free Sustaining Slots (*Hack & Slash*, p. 131):** With **Sourceror** granting `floor(Submersion / 2)` (**`{python} SUBMERSION // 2`** free slots at Submersion Grade **`{python} SUBMERSION`**), Étaín sustains **`Hyperthreaded: Attack + Sleaze Attribution`** (`1/1/7/5 → 4/4/7/5 → 5/5/9/9`) and **`Hyperthreaded: Enlighten Automaton (x2)`** (boosting both twin `Man-at-Arms` Sensors `6 HW / 7 Passive → 10` simultaneously, within the `+4` augmented cap) with zero penalty.
+* **Tabletop Bought-Hit Teamwork (Zero Roll Spam):** When **Aisling** (`Level 6 Music Ally Sprite`) assists Étaín, buy hits (`floor(Pool / 4)`) rather than rolling extra dice in chat: **`+3` dice** on **Electronics** (`12d6`), **Matrix Search** (`15d6` w/ PA R6), **Engineering [Drones]** (`15d6`), and **Con [Performance]** (`15d6`).
 :::
 
-### Matrix Defense, Damage Soak & P-ICE Protocols{#matrix-defense-umbrella}
+### Matrix Defense, `Living Network` PAN & Damage Soak{#matrix-defense-umbrella}
 
 * **Matrix Defense Rating (`18 DR` / `20 DR` w/ `Armor`):** Active `DP 9 + FW 9` = **`18 DR`** (**`20 DR`** with the Rigger *Armor* program, *CRB* p. 198).
-* **Standard Matrix Defense (`19d6` / `4` Bought Hits):** `Active Firewall (9) + Natural Hacker RES (6) + Resonance Focus (4)` = **`19d6`**. Applies to all Matrix defense tests (*Backdoor Entry*, *Brute Force*, *Probe*, *Data Spike*, Complex Forms, Sprite Powers).
-* **Full Matrix Defense (`31d6` / `7` Bought Hits — ONLY vs. Cybercombat & Resonance Spike, *SRMG v2.4*, p. 32):** Adds **`Personal Assistant (R6)`** (`+3` bought hits) and **`Directional Shield`** (`+9` Active Data Processing via Minor Anytime Action, *Hack & Slash*, p. 58) = `19 + 3 + 9` = **`31d6`**. Per *SRMG v2.4* p. 32, Full Matrix Defense applies strictly against Cybercombat and *Resonance Spike*.
-* **Matrix Soak (`11d6` — Firewall `9` + Rigger `Armor` `+2` in Hot-Sim VR, *CRB*, p. 198) & P-ICE: Spines (*Hack & Slash*, p. 57):** Matrix damage resistance uses **`Firewall (9)` + Rigger `Armor` (`+2` in Hot-Sim VR) = `11d6`**. AI/EI do not have biofeedback or dumpshock soak—if their Matrix Condition Monitor fills, they are immediately disrupted. Any attacker testing against AshE's PAN Firewall suffers **`1` Matrix damage** on a hit or **`1` Matrix damage per net hit against them** (min `1`) from **P-ICE: Spines** (*H&S*, p. 57).
-* **Running Silent vs. Matrix Perception (`Matrix-Stealth` — `19d6` / `22d6` w/ PA R6):** Defending against Matrix Perception while Running Silent (*CRB*, p. 182) uses `RES (6) + Focus (4) + Run Silent, Run Deep (9)` = **`19d6`** (`4` BH), or **`22d6`** (`5` BH) when `Personal Assistant (R6)` (`+3`) is included.
-* **Hot-Sim VR Initiative (`14 + 5D6`):** `(DP 9 + INT 5) + 4D6 + Overclocking (+1D6)` = **`14 + 5D6`** (`2` Major Actions/turn).
-* **PAN & Hardware Bridge:** For active PAN hardware, commlinks, and loaded cyberprograms, see [core/character_purchases.qmd](../core/character_purchases.qmd).
+* **`Living Network` PAN Master (Submersion Grade 5 — *CRB* p. 195 Errata; *H&S* p. 69):** Étaín's Living Persona (**`Firewall 9`**, **`Natural Hacker RES 10`**) now serves directly as the **PAN master** for both twin `Shiawase Man-at-Arms` chassis and slaved gear—providing **`19d6`** base Matrix Defense (**`22d6`** w/ `Personal Assistant R6`, **`25d6`** w/ L6 Defender Sprite `Shield`), superseding the `Fairlight Caliban` (`16d6`).
+* **Full Matrix Defense (`31d6` / `7` Bought Hits — ONLY vs. Cybercombat & Resonance Spike, *SRMG v2.4*, p. 32):** Adds **`Personal Assistant (R6)`** (`+3` bought hits) and **`Directional Shield`** (`+9` Active Data Processing via Minor Anytime Action, *Hack & Slash*, p. 58) = `19 + 3 + 9` = **`31d6`**.
+* **Matrix Soak (`11d6` Persona / `10d6` Caliban Armorlink) & P-ICE: Spines (*Hack & Slash*, p. 57):** Living Persona Matrix damage resistance uses **`Firewall (9)` + Rigger `Armor` (`+2` in Hot-Sim VR) = `11d6`** (autonomous `Caliban` PAN devices soak with `FW 4 + Armorlink 6 = 10d6`, or redirect damage onto an L6 Defender Sprite's `FW 9`, `13`-box CM via `Shield`). Any attacker testing against the PAN Firewall suffers **`1` Matrix damage** per net hit against them (min `1`) from **P-ICE: Spines**.
+* **Running Silent vs. Matrix Perception (`Matrix-Stealth` — `19d6` / `22d6` w/ PA R6):** Uses `RES (6) + Focus (4) + Run Silent, Run Deep (9)` = **`19d6`** (`4` BH), or **`22d6`** (`5` BH) w/ `Personal Assistant (R6)`.
+* **Hot-Sim VR Initiative:** Étaín **`14 + 5D6`** (`DP 9 + INT 5 + Overclocking`); Aisling **`16 + 5D6`** (`DP 10 + INT 6 + Overclocking`).
 
-#### Fairlight Caliban PAN Defense Architecture (`D/F` Swap, Commlink Upgrades & Defender Sprite){#caliban-pan-defense}
+#### Autonomous `Fairlight Caliban` Fallback & Aisling Sprite Defense{#caliban-pan-defense}
 
-Until **Submersion Grade 5 (*Living Network*)**, each twin's `Shiawase Man-at-Arms` chassis and carried gear are slaved to their own **Fairlight Caliban (Rating 6)** commlink PAN:
-
-* **Attribute Swap + Fairlight Brand (`D/F 2/4`):** Swapping the base `3/2` array (*CRB*, p. 176) to `2/3` and applying Fairlight's `+1` Firewall brand bonus yields **`D 2 / F 4`**.
-* **Securelink (Rating 3 — *Hack & Slash*, p. 44):** Adds **`+3` Firewall** when resisting **Hack** actions, raising Effective Firewall to **`7`** (`4 + 3`).
-* **Armorlink (Rating 6 — *Hack & Slash*, p. 43):** Adds **`+6` bonus dice** to **Matrix Damage Resistance (Soak)** tests for the commlink **and all devices connected to its PAN** (including the slaved `Man-at-Arms` hulls), giving **`10d6`** (`FW 4 + Armorlink 6`) PAN Matrix Soak.
-* **Personal Assistant (Rating 6):** Adds **`+3` bonus dice** to Matrix defense tests.
-* **Level 6 Defender Sprite (`Shield` — *Hack & Slash*, pp. 72, 74):** Spending 1 Task activates `Shield` on up to **`6` icons/devices**, adding **`+6` bonus dice** to all Matrix defense tests (and opposed tests vs. Complex Forms/Sprite Powers) and redirecting any Matrix damage suffered onto the Defender Sprite (`FW 9`, `13`-box CM) with **zero Sprite Rep penalty**.
+Each twin still carries a **Fairlight Caliban (Rating 6)** (`D/F 2/4`, `Securelink 3` [`FW 7` vs. Hack], `Armorlink 6` [`+6d6` Matrix Soak], `Personal Assistant R6`, `P-ICE Spines`, `MeFeed`) for civilian feeds and autonomous operation if separated from Étaín's `Living Network`:
 
 | Target / Scenario | Formula | Pool | Notes |
 | :--- | :--- | :---: | :--- |
-| **Unattended PAN / Slaved `Man-at-Arms` vs. Hack** | `DR 6 + FW 7 (4 + Securelink 3) + PA 3` | **`16d6`** | **`22d6`** with L6 Defender Sprite `Shield` (`+6`) |
-| **Slaved PAN Matrix Damage Soak** | `FW 4 + Armorlink 6` | **`10d6`** | Intercepted by Defender Sprite (`FW 9`) while `Shield` is active |
-| **Étaín Living Persona (Matrix Defense / Soak)** | `FW 9 + RES 10` / `FW 9 + Rigger Armor 2` | **`19d6`** / **`11d6`** | **`31d6`** Full Matrix Defense w/ `PA 3 + Directional Shield 9` |
+| **Étaín `Living Network` PAN / Persona Defense** | `FW 9 + RES 10` *(+ `PA 3`)* | **`19d6`** / **`22d6`** | **`25d6`** w/ L6 Defender `Shield`; **`31d6`** Full Def (Cybercombat/Spike) |
+| **Aisling L6 Sprite Persona Defense / Soak** | `FW 6 + WIL 6` / `FW 6` | **`12d6`** / **`6d6`** | `DR 16` (`DP 10 + FW 6`); `FW 6` beats base Caliban `FW 4` (`15d6` w/ PA, `18d6` w/ Shield) |
+| **Autonomous `Caliban` PAN vs. Hack / Soak** | `DR 6 + FW 7 (4+Securelink 3) + PA 3` / `FW 4 + Armorlink 6` | **`16d6`** / **`10d6`** | **`22d6`** w/ L6 Defender `Shield`; autonomous fallback when unslaved |
 
 ---
 
@@ -148,7 +142,7 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
 
 | Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Ally Pilot 6) | Notes |
 | :--- | :---: | :---: | :--- |
-| **Piloting / Drone Ramming** | **`19d6`** (**AR 14**) | **`15d6`** (**AR 10**) | `Maneuvering 9 + Pilot`; Ram deals **`5P*`** base (`BOD/2`, `+1/Speed Int`) |
+| **Piloting / Drone Ramming** | **`19d6`** (**AR 27** / `30` Enl.) | **`15d6`** (**AR 23** / `26` Enl.) | `Maneuvering 9 + Pilot`; Ram AR = `Pilot + Sensor (7/10) + Ram Plate 10`, **`5P*`** base (`+1/Speed Int`, half blowback) |
 | **Evasion** | **`19d6`** (`23d6` Full Def) | **`15d6`** (`19d6` Full Def) | `Evasion 9 + Pilot` |
 | **Stealth** | **`19d6`** | **`15d6`** | `Stealth 9 + Pilot` |
 | **Perception (`Clearsight`)** | **`16d6`** / **`19d6`** *(Enl.)* | **`16d6`** / **`19d6`** *(Enl.)* | `Clearsight 9 + Sensor 7 (or 10 Enlightened)` |
@@ -163,7 +157,7 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
 | Attribute / Telemetry | Stock Stats (Per Hull ×2) | Slot Budget / Notes |
 | :--- | :---: | :--- |
 | **Chassis Category** | Medium Anthro Drone (`1.4m`) | *Double Clutch*, p. 117 (`4,500¥ × 2 = 9,000¥`) |
-| **Handling / Accel / Speed** | `3/3` / `5` / `5/10` m/round | Stock factory drivetrain |
+| **Handling / Accel / Speed** | `3/3` / `15` / `25/120` m/round *(Wheeled + Smart Tires)* | Stock `5 / 5/10` → `Wheeled` (`10 / 15/120`) + `Smart Tires` (`+5 Accel`, `+10 Speed Int`) |
 | **Body / Armor** | `10` / `8` (**Physical DR `18`**) | Single `13`-box CM; Stun `≤ 10` immune |
 | **Hardpoints & Mounts** | `1×` Factory Right-Arm Std Weapon Mount + `3×` Std Hardpoints total | `3` Standard Hardpoints per hull |
 | **Modification Slots** | `10` Chassis / `10` Powertrain / `10` Electronics | `30` total factory slots per hull |

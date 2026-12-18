@@ -138,9 +138,9 @@ def _build_dart_pistol_weapon(
     enl_pool = targeting_rating + enlightened_sensor + pilot_origins_bonus + 1
     po_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
     toxin_txt = (
-        "Street-Cooked Narcoject (Power 15S)."
+        "Narcoject (15S Immediate)"
         if "narcoject" in ammo_label.lower()
-        else "Street-Cooked Blight (Power 9S vs Drain Resistance)."
+        else "Blight (9S vs Drain; strips Magic/Edge)"
     )
     return {
         "name": f"Parashield DART Pistol ({ammo_label})",
@@ -151,16 +151,10 @@ def _build_dart_pistol_weapon(
         "attackRating": "13/14/12/-/-",
         "modes": "SA",
         "ammunition": "100-dart / 250-dart box mag",
-        "page": "CRB pp.258, 261 / Double Clutch p.142",
-        "wifi": ["Internal Smartgun (+1d6)"],
-        "accessories": [
-            "Internal Smartgun",
-            mount_label,
-            f"Targeting [Parashield DART Pistol] (R{targeting_rating})",
-        ],
-        "description": (
-            f"{mount_label} (under sleeve). {toxin_txt} Pool {pool}d6 ({enl_pool}d6 Enlightened)."
-        ),
+        "page": "",
+        "wifi": ["Smartgun (+1d6)"],
+        "accessories": ["Internal Smartgun"],
+        "description": toxin_txt,
     }
 
 
@@ -200,7 +194,6 @@ def _build_ranged_arsenal(
         )
     if any(isinstance(g, dict) and "fichetti" in str(g.get("name", "")).lower() for g in (parent_gear or [])):
         fichetti_pool = max(1, eff_sen - 1 + pilot_origins_bonus + 1)
-        fichetti_enl_pool = max(1, enl_sen - 1 + pilot_origins_bonus + 1)
         ranged.append(
             {
                 "name": "Fichetti Security 600",
@@ -211,12 +204,10 @@ def _build_ranged_arsenal(
                 "attackRating": "12/11/8/-/-",
                 "modes": "SA",
                 "ammunition": "30(c) Capsule Rounds (DMSO Blight)",
-                "page": "CRB p.253 / SRM 2081-20",
+                "page": "",
                 "wifi": ["Smartgun (+1d6)"],
-                "accessories": ["Smartgun System", "30x Capsule Rounds (DMSO Blight)"],
-                "description": (
-                    f"HTR salvage; 30x DMSO Blight capsule rounds. Pool {fichetti_pool}d6 ({fichetti_enl_pool}d6 Enlightened)."
-                ),
+                "accessories": ["Smartgun System"],
+                "description": "DMSO Blight capsules (9S Contact vs Drain)",
             }
         )
     return ranged
@@ -241,10 +232,8 @@ def _build_grenade_arsenal(
                 "close": "8S",
                 "near": "6S",
                 "blast": "15m",
-                "page": "CRB p.262",
-                "description": (
-                    f"2x Stun Grenades (10S/8S/6S, 15m blast). Cyberlimb throw {throw_pool}d6."
-                ),
+                "page": "",
+                "description": "10S / 8S / 6S (15m blast)",
             }
         )
     return grenades
@@ -265,38 +254,23 @@ def _build_melee_weapons(
     ram_pool = 9 + pilot_rating + pilot_origins_bonus
     ram_plate_ar = 10 if has_ram_plate else 0
     ram_ar = pilot_rating + sensor_rating + ram_plate_ar
-    ram_ar_enl = pilot_rating + enlightened_sensor + ram_plate_ar
     cc_pool = 9 + sensor_rating + pilot_origins_bonus
-    cc_enl_pool = 9 + enlightened_sensor + pilot_origins_bonus
-    po_txt = f" + Pilot Origins (+{pilot_origins_bonus}, -1 Thresh)" if pilot_origins_bonus else ""
-    po_cc_txt = f" + Pilot Origins (+{pilot_origins_bonus})" if pilot_origins_bonus else ""
-    ram_plate_desc = " Ram Plate (+10 AR, halves blowback DV: BOD/8 vehicles, BOD/16 non-vehicles)." if has_ram_plate else ""
-    ram_accs = ["Ram Plate (Standard Hardpoint)"] if has_ram_plate else []
+    ram_accs = ["Ram Plate"] if has_ram_plate else []
     iod_base_ar = 8 + (2 if has_personalized_grip else 0)
     iod_ar = iod_base_ar + (2 if has_smart_materials else 0)
     iod_dmg = "6S(e)" if has_zapper_coating else "5S(e)"
-    iod_accs = ["Internal Synth Link", "Stun Baton (-4 Conceal)"]
+    iod_accs: List[str] = []
     if has_personalized_grip:
         iod_accs.append("Personalized Grip (+2 AR)")
     if has_zapper_coating:
-        iod_accs.append("Zapper Coating (+1 DV, 3 chg)")
+        iod_accs.append("Zapper Coating (3 chg)")
     if has_smart_materials:
-        iod_accs.append("Smart Materials (+2 AR Minor, +1 Edge)")
-    iod_wifi = ["Stun Baton: 1 chg/10s"]
+        iod_accs.append("Smart Materials (+2 AR Minor)")
+    iod_wifi: List[str] = []
     if has_zapper_coating:
-        iod_wifi.append("Zapper Coating: 1 chg/15m")
+        iod_wifi.append("Zapper Coating (1/15m)")
     if has_smart_materials:
-        iod_wifi.append("Smart Materials: +1 Edge melee")
-    iod_page = "CRB p.249 / NF p.156"
-    if has_zapper_coating or has_smart_materials or has_personalized_grip:
-        iod_page += " / FS pp.63,66"
-    dv_desc = "5S(e) base / 6S(e) w/ Zapper Coating (3 charges)" if has_zapper_coating else "5S(e)"
-    ar_desc_parts = ["Base 6 - 1 IoD + 3 Man-at-Arms STR"]
-    if has_personalized_grip:
-        ar_desc_parts.append("+ 2 Personalized Grip")
-    if has_smart_materials:
-        ar_desc_parts.append("+ 2 Smart Materials (Minor Action, +1 Edge wireless)")
-    ar_desc = f"AR {iod_base_ar}" + (f" ({iod_ar} w/ Smart Materials)" if has_smart_materials else "") + " = " + " ".join(ar_desc_parts)
+        iod_wifi.append("Smart Materials (+1 Edge)")
     weapons = [
         {
             "name": "Unarmed",
@@ -307,12 +281,10 @@ def _build_melee_weapons(
             "damage": "2S",
             "attackRating": "5/-/-/-/-",
             "precomputed_ar": True,
-            "page": "CRB p.109 / DC p.144",
+            "page": "",
             "wifi": [],
             "accessories": [],
-            "description": (
-                f"Man-at-Arms cyberlimbs (STR 3). Pool {cc_pool}d6 ({cc_enl_pool}d6 Enlightened)."
-            ),
+            "description": "",
         },
         {
             "name": "Drone Ramming (Man-at-Arms)",
@@ -323,13 +295,10 @@ def _build_melee_weapons(
             "damage": "5P*",
             "attackRating": f"{ram_ar}/-/-/-/-",
             "precomputed_ar": True,
-            "page": "CRB p.201 / DC p.144" if has_ram_plate else "CRB p.201",
+            "page": "",
             "wifi": [],
             "accessories": ram_accs,
-            "description": (
-                f"Pool {ram_pool}d6; AR {ram_ar} ({ram_ar_enl} Enlightened); DV 5P +1/Speed Int."
-                + (" Ram Plate: +10 AR, half blowback." if has_ram_plate else "")
-            ),
+            "description": "+1 DV/Speed Int; half collision blowback" if has_ram_plate else "+1 DV/Speed Int",
         },
     ]
     if instrument_weapon_name:
@@ -343,16 +312,10 @@ def _build_melee_weapons(
                 "damage": iod_dmg,
                 "attackRating": f"{iod_ar}/-/-/-/-",
                 "precomputed_ar": True,
-                "page": iod_page,
+                "page": "",
                 "wifi": iod_wifi,
                 "accessories": iod_accs,
-                "description": (
-                    f"Instrument of Death (Stun Baton, -4 Conceal). "
-                    f"{'5S(e) base / 6S(e) w/ Zapper (3 chg)' if has_zapper_coating else '5S(e)'}; "
-                    f"AR {iod_base_ar}"
-                    + (f" ({iod_ar} w/ Smart Materials)" if has_smart_materials else "")
-                    + "."
-                ),
+                "description": "",
             }
         )
     return weapons
@@ -474,7 +437,7 @@ def build_split_character_dossiers(
             if m_sen:
                 p_hw_sen = max(p_hw_sen, int(m_sen.group(1)))
     p_eff_sen = p_hw_sen + 1
-    p_enl_sen = (p_hw_sen * 2) + 1
+    p_enl_sen = min((p_hw_sen * 2) + 1, p_hw_sen + 4)
     has_iod = any("instrument of death" in str(g.get("name", "")).lower() for g in (parent_data.get("gear") or []) if isinstance(g, dict))
     has_ram_plate = any(
         "ram plate" in str(g.get("name", "")).lower()
@@ -613,17 +576,17 @@ def build_split_character_dossiers(
         (
             {
                 "name": f"{sprite_type} Ally Sprite (Level {level})",
-                "notes": "Hack & Slash pp.73, 77-78 / SRMG v2.4 pp.64-65. Permanently bonded Ally Sprite; all powers are active simultaneously.",
+                "notes": "Bonded Ally Sprite; all powers active simultaneously.",
             }
             if is_ally
             else {
                 "name": f"{sprite_type} Sprite (Level {level})",
-                "notes": "Hack & Slash p.73. Possesses 1 active sprite power at a time (Override default); swap power via 1 Task + Major Action.",
+                "notes": "1 active power; swap costs 1 Task + Major Action.",
             }
         ),
         {
             "name": "Override Pilot",
-            "notes": f"CRB p.194. Uses Level ({level}) as inhabited Man-at-Arms Pilot rating.",
+            "notes": f"Uses Level ({level}) as Man-at-Arms Pilot rating.",
         },
     ]
     for pq in p_quals.get("positive") or []:
@@ -653,8 +616,9 @@ def build_split_character_dossiers(
             m_sen = re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", str(g.get("name", "")), re.IGNORECASE)
             if m_sen:
                 v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
-    v_eff_sen = v_hw_sen + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
-    v_enl_sen = (v_hw_sen * 2) + (1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0)
+    v_su_b = 1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0
+    v_eff_sen = v_hw_sen + v_su_b
+    v_enl_sen = min((v_hw_sen * 2) + v_su_b, v_hw_sen + 4)
     v_ranged = _build_ranged_arsenal(
         parent_data.get("gear") or [],
         has_dart=bool(v_dart),

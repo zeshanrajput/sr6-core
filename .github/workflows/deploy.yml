@@ -1,4 +1,4 @@
-name: Build & Deploy Unified SR6 Books & PDF Sheets
+name: Build & Deploy Unified SR6 Portfolios & PDF Sheets
 
 on:
   push:
@@ -36,17 +36,17 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install dependencies
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Python dependencies
         run: |
           uv sync
           echo "$GITHUB_WORKSPACE/.venv/bin" >> $GITHUB_PATH
-
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Run Full Ecosystem Sync
-        run: |
-          uv run sr6 sync-all || echo "Ecosystem sync finished with non-fatal warnings"
 
       - name: Fetch Character Media Assets
         env:
@@ -66,69 +66,18 @@ jobs:
           done
           rm -rf media_downloads
 
-      - name: Render Character Books
-        env:
-          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+      - name: Run Full Ecosystem Sync & Compile Astro Data Bundles
         run: |
-          (cd characters/reiko && quarto render)
-          (cd characters/velvet && quarto render)
-          (cd characters/lab/venn && quarto render)
-          (cd characters/AshE && quarto render)
-          (cd characters/lab && quarto render)
-          (cd reference && quarto render anthrodrone_chassis_guide.md --to html -M theme:darkly -M embed-resources:true -M toc:true)
+          uv run sr6 sync-all || echo "Ecosystem sync finished with non-fatal warnings"
+          uv run sr6 site-data
 
-      - name: Assemble Static Distribution
+      - name: Build Static Astro Portfolio Site
+        working-directory: web
         run: |
-          mkdir -p _site/characters/reiko _site/characters/velvet _site/characters/venn _site/characters/AshE _site/characters/lab _site/characters/lab/venn _site/characters/lab/AshE _site/reference
-          # Copy Hub / Landing Portal to Web Root
-          cp index.html _site/
-          # Copy rendered Character Lab Holding Book & source markdown
-          cp -r characters/lab/_book/* _site/characters/lab/
-          cp characters/lab/README.md characters/lab/scorecard.md characters/lab/sparks_template.md _site/characters/lab/
-          cp reference/anthrodrone_chassis_guide.html reference/anthrodrone_chassis_guide.md _site/reference/
-          # Copy rendered character books
-          cp -r characters/reiko/_book/* _site/characters/reiko/
-          cp -r characters/velvet/_book/* _site/characters/velvet/
-          cp -r characters/lab/venn/_book/* _site/characters/venn/
-          cp -r characters/AshE/_book/* _site/characters/AshE/
-          # Redirect legacy /lab/AshE and /lab/venn paths to canonical URLs (preserving audio/media routes)
-          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../../AshE/"><link rel="canonical" href="../../AshE/"></head><body><a href="../../AshE/">Redirecting to AshE...</a></body></html>\n' > _site/characters/lab/AshE/index.html
-          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../../venn/"><link rel="canonical" href="../../venn/"></head><body><a href="../../venn/">Redirecting to Venn...</a></body></html>\n' > _site/characters/lab/venn/index.html
-          # Ensure output/ directories (PDFs, roll20) are available at characters/<id>/output/
-          for c in reiko velvet AshE; do
-            if [ -d "characters/$c/output" ]; then
-              mkdir -p "_site/characters/$c/output"
-              cp -r "characters/$c/output"/* "_site/characters/$c/output/" 2>/dev/null || true
-            fi
-          done
-          if [ -d "characters/lab/venn/output" ]; then
-            mkdir -p "_site/characters/venn/output" "_site/characters/lab/venn/output"
-            cp -r characters/lab/venn/output/* "_site/characters/venn/output/" 2>/dev/null || true
-            cp -r characters/lab/venn/output/* "_site/characters/lab/venn/output/" 2>/dev/null || true
-          fi
-          for c in ouro mad_dalek; do
-            if [ -d "characters/lab/$c/output" ]; then
-              mkdir -p "_site/characters/lab/$c/output"
-              cp -r "characters/lab/$c/output"/* "_site/characters/lab/$c/output/" 2>/dev/null || true
-            fi
-          done
-          # Copy media assets for active & prototype books (audio streams directly from narrative-audio-v1 release)
-          for char in reiko velvet AshE; do
-            if [ -d "characters/$char/media" ]; then
-              mkdir -p "_site/characters/$char/media"
-              cp -r characters/$char/media/* "_site/characters/$char/media/" 2>/dev/null || true
-            fi
-          done
-          if [ -d "characters/lab/venn/media" ]; then
-            mkdir -p "_site/characters/venn/media"
-            cp -r characters/lab/venn/media/* "_site/characters/venn/media/" 2>/dev/null || true
-          fi
-          # Legacy alias redirects
-          mkdir -p _site/characters/yuriko _site/characters/union
-          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../reiko/"><link rel="canonical" href="../reiko/"></head><body><a href="../reiko/">Redirecting to Reiko...</a></body></html>\n' > _site/characters/yuriko/index.html
-          printf '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=../venn/"><link rel="canonical" href="../venn/"></head><body><a href="../venn/">Redirecting to Venn...</a></body></html>\n' > _site/characters/union/index.html
+          npm ci
+          npm run build
 
-      - name: Rewrite Audio URLs to GitHub Release
+      - name: Rewrite Narrative Audio URLs to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

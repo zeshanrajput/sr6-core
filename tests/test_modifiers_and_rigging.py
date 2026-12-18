@@ -387,7 +387,7 @@ def test_weapon_attack_table_renderer():
     assert "8.58°" in table_md
     assert "28.07°" in table_md
     assert "**Amalgam Cestas" in table_md
-    assert "**33 (39) / — / — / — / —**" in table_md
+    assert "**36 (42) / — / — / — / —**" in table_md
 
     table_venn = get_weapon_attack_table("venn")
     assert "**Colt Manhunter**" in table_venn

@@ -1,0 +1,191 @@
+---
+interface Props {
+  mefeed: Record<string, any>;
+}
+
+const { mefeed } = Astro.props;
+const profile = mefeed.profile || {};
+const tracks = mefeed.tracks || [];
+const posts = mefeed.posts || [];
+const epTracks = tracks.filter((t: any) => (t.collection || '').includes('Indigo & Gold'));
+const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('Indigo & Gold'));
+---
+
+<div class="mf-wrap">
+  <!-- Creator Profile Card -->
+  <div class="mf-profile">
+    <div class="mf-prof-top">
+      <div>
+        <span class="mf-handle">{profile.handle || '@AshE_Official'}</span>
+        <span class="mf-verified">✓ {profile.verified_badge || 'VERIFIED CREATOR // ShadowSEA'}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <span class="mf-chip pink">🔥 FANDOM: {profile.fandom || 'EMBERS'}</span>
+        <span class="mf-chip gold">🎧 {profile.headline_release}</span>
+      </div>
+    </div>
+    <p class="mf-bio">
+      <strong>Bio:</strong> {profile.bio_ash} —<em>Ash</em> 💜<br />
+      <span class="mf-addendum"><em>Editorial Addendum: {profile.bio_etain}</em> —<em>E</em> 💛</span>
+    </p>
+  </div>
+
+  {(profile.hero_images || []).length > 0 && (
+    <div class="mf-hero-imgs">
+      {profile.hero_images.map((img: any) => (
+        <figure class="mf-hero-fig">
+          <img src={img.src} alt={img.caption} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  )}
+
+  <!-- Interactive Discography Jukebox -->
+  <section class="mf-jukebox">
+    <div class="mf-jb-hdr">
+      <div>
+        <h2>🎧 Official Discography &amp; Continuous Jukebox</h2>
+        <p>Click <strong>▶ Play in Bar</strong> on any track to keep listening while browsing chapters, roadmaps, or plans.</p>
+      </div>
+      {profile.playlist_url && (
+        <a href={profile.playlist_url} target="_blank" rel="noopener" class="sr6-btn sr6-btn-primary">
+          Indigo &amp; Gold Playlist on Flow Music ↗
+        </a>
+      )}
+    </div>
+
+    <div class="mf-album-grid">
+      <div class="mf-album-col">
+        <h3>💿 Indigo &amp; Gold — Debut EP</h3>
+        {epTracks.map((t: any) => (
+          <div class="mf-track-row">
+            <img src={t.cover_src} alt={t.title} class="mf-t-cover" />
+            <div class="mf-t-info">
+              <div class="mf-t-title">
+                {t.track_number ? `${t.track_number}. ` : ''}{t.title}
+                {t.video_src && <span class="mf-mv-tag">🎬 MV</span>}
+              </div>
+              <div class="mf-t-style">{t.style} • {t.duration}</div>
+            </div>
+            <div class="mf-t-actions">
+              <button type="button" class="mf-play-btn" data-play-track={t.id}>▶ Play in Bar</button>
+              {t.flow_url && <a href={t.flow_url} target="_blank" rel="noopener" class="mf-flow-lnk">Flow ↗</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mf-album-col">
+        <h3>📼 Singles, Pop-Ups &amp; From the Vault</h3>
+        {vaultTracks.map((t: any) => (
+          <div class="mf-track-row">
+            <img src={t.cover_src} alt={t.title} class="mf-t-cover" />
+            <div class="mf-t-info">
+              <div class="mf-t-title">
+                {t.title}
+                {t.video_src && <span class="mf-mv-tag">🎬 MV</span>}
+              </div>
+              <div class="mf-t-style">{t.style} • {t.timeline}</div>
+            </div>
+            <div class="mf-t-actions">
+              <button type="button" class="mf-play-btn" data-play-track={t.id}>▶ Play in Bar</button>
+              {t.flow_url && <a href={t.flow_url} target="_blank" rel="noopener" class="mf-flow-lnk">Flow ↗</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Feed Timeline -->
+  <div class="sr6-pill-bar" id="mf-filter-bar" style="margin-top:2rem;">
+    <button type="button" class="sr6-filter-pill active" data-mf-tag="all">All Posts ({posts.length})</button>
+    <button type="button" class="sr6-filter-pill" data-mf-tag="Music">🎵 Music Drops</button>
+    <button type="button" class="sr6-filter-pill" data-mf-tag="Music Video">🎬 Music Videos</button>
+    <button type="button" class="sr6-filter-pill" data-mf-tag="Run Fallout">⚡ Run Fallout</button>
+    <button type="button" class="sr6-filter-pill" data-mf-tag="ShadowSEA Drama">📸 ShadowSEA Drama</button>
+    <button type="button" class="sr6-filter-pill" data-mf-tag="From the Vault">📼 Vault</button>
+  </div>
+
+  <div class="mf-feed-list">
+    {posts.map((post: any) => (
+      <article class="mf-post-card sr6-prose" data-mf-post data-tags={(post.tags || []).join('|')}>
+        <div class="mf-post-hdr">
+          <h2 style="margin:0;border:none;padding:0;">{post.title}</h2>
+          <div class="mf-post-tags">
+            {(post.tags || []).map((tg: string) => <span class="mf-ptag">{tg}</span>)}
+          </div>
+        </div>
+        <div class="mf-post-body" set:html={post.html} />
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mf-profile { border: 1px solid rgba(192, 132, 252, 0.38); border-radius: 14px; padding: 1.25rem; background: linear-gradient(135deg, rgba(30, 20, 56, 0.82), rgba(15, 23, 42, 0.88)); margin-bottom: 1.1rem; }
+  .mf-prof-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .mf-handle { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: #fff; }
+  .mf-verified { margin-left: 0.55rem; padding: 0.18rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+  .mf-chip { padding: 0.22rem 0.68rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+  .mf-chip.pink { background: rgba(244, 114, 182, 0.16); border: 1px solid rgba(244, 114, 182, 0.4); color: #f9a8d4; }
+  .mf-chip.gold { background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); color: #fcd34d; }
+  .mf-bio { margin: 0; color: #e2e8f0; font-size: 0.92rem; }
+  .mf-addendum { color: #cbd5e1; font-size: 0.86rem; }
+  .mf-hero-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1.5rem; }
+  .mf-hero-fig { margin: 0; }
+  .mf-hero-fig img { width: 100%; border-radius: 10px; border: 1px solid var(--border-subtle); display: block; }
+  .mf-jukebox { background: var(--bg-card); border: 1px solid rgba(168, 85, 247, 0.32); border-radius: 14px; padding: 1.2rem; }
+  .mf-jb-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .mf-jb-hdr h2 { margin: 0; font-size: 1.22rem; color: #fff; }
+  .mf-jb-hdr p { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--text-muted); }
+  .mf-album-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
+  .mf-album-col h3 { font-size: 0.92rem; font-family: var(--font-mono); color: #e9d5ff; margin: 0 0 0.6rem; }
+  .mf-track-row { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.65rem; border-radius: 9px; background: rgba(6, 9, 17, 0.55); border: 1px solid var(--border-subtle); margin-bottom: 0.45rem; }
+  .mf-t-cover { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+  .mf-t-info { flex: 1; min-width: 0; }
+  .mf-t-title { font-weight: 700; font-size: 0.88rem; color: #fff; display: flex; align-items: center; gap: 0.35rem; }
+  .mf-mv-tag { font-size: 0.66rem; padding: 0.08rem 0.35rem; border-radius: 4px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  .mf-t-style { font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mf-t-actions { display: flex; align-items: center; gap: 0.35rem; }
+  .mf-play-btn { background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(168, 85, 247, 0.5); color: #f3e8ff; font-size: 0.75rem; font-weight: 700; padding: 0.28rem 0.58rem; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .mf-play-btn:hover { background: #a855f7; color: #fff; }
+  .mf-flow-lnk { font-size: 0.73rem; color: #fcd34d !important; font-weight: 600; white-space: nowrap; }
+  .mf-feed-list { display: flex; flex-direction: column; gap: 1.35rem; }
+  .mf-post-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem 1.5rem; }
+  .mf-post-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-subtle); }
+  .mf-post-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .mf-ptag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.14rem 0.48rem; border-radius: 5px; background: rgba(168, 85, 247, 0.16); color: #e9d5ff; }
+  @media (max-width: 720px) { .mf-hero-imgs { grid-template-columns: 1fr; } }
+</style>
+
+<script is:inline>
+  function initMeFeedPage() {
+    document.querySelectorAll('[data-play-track]').forEach(function (btn) {
+      if (btn.dataset.bound === '1') return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var tid = btn.getAttribute('data-play-track');
+        window.dispatchEvent(new CustomEvent('sr6:play-track', { detail: { id: tid } }));
+      });
+    });
+
+    var bar = document.getElementById('mf-filter-bar');
+    if (bar && !bar.dataset.bound) {
+      bar.dataset.bound = '1';
+      bar.querySelectorAll('[data-mf-tag]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bar.querySelectorAll('[data-mf-tag]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var tg = btn.getAttribute('data-mf-tag');
+          document.querySelectorAll('[data-mf-post]').forEach(function (card) {
+            var tags = (card.getAttribute('data-tags') || '').split('|');
+            card.style.display = tg === 'all' || tags.indexOf(tg) !== -1 ? 'block' : 'none';
+          });
+        });
+      });
+    }
+  }
+  document.addEventListener('astro:page-load', initMeFeedPage);
+  initMeFeedPage();
+</script>

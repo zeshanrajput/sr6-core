@@ -1,0 +1,395 @@
+---
+interface Props {
+  plan: Record<string, any>;
+}
+
+const { plan } = Astro.props;
+const core = plan.summary?.core || {};
+const full = plan.summary?.full || {};
+const slotBudgets = plan.slot_budgets || {};
+const slotCats = slotBudgets.categories || [];
+const deltas = plan.performance_deltas || [];
+const buyNext = plan.buy_next || [];
+const queues = Object.values(plan.queues || {}) as Array<Record<string, any>>;
+const watchlist = plan.watchlist || [];
+---
+
+<div class="mp-wrap">
+  <div class="mp-header">
+    <div>
+      <div class="mp-eyebrow">THREE-TRACKER PROGRESSION &amp; PERFORMANCE DELTA ENGINE</div>
+      <h1 class="mp-title">Mechanical Plan // {plan.name}</h1>
+      <p class="mp-sub">
+        Live-diffed against compiled dossier state • Banked: <strong>{plan.liquid_karma} Karma</strong> (Lifetime {plan.lifetime_karma}K) &amp;
+        <strong>¥{Number(plan.liquid_nuyen || 0).toLocaleString()}</strong> (Lifetime ¥{Number(plan.lifetime_nuyen || 0).toLocaleString()})
+        {plan.mug_contact && (
+          <span> • MUG/Coven: <strong>{plan.mug_contact} (Loyalty {plan.mug_loyalty})</strong></span>
+        )}
+      </p>
+    </div>
+    {(plan.credits || []).length > 0 && (
+      <div class="mp-credits">
+        {plan.credits.map((cr: any) => (
+          <div class="mp-credit-pill">
+            🎁 {cr.name}: <strong>¥{Number(cr.nuyen).toLocaleString()}</strong>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <!-- Dual Milestone Progress Hero Cards -->
+  <div class="mp-hero-grid">
+    <div class="mp-hero-card core">
+      <div class="mp-card-top">
+        <div>
+          <div class="mp-tier-lbl">01 // CORE OPERATIONAL MILESTONE</div>
+          <div class="mp-run-est">~{core.estimated_runs_to_complete} runs remaining • {core.srm_majors_remaining} Mainline SRM Major(s)</div>
+        </div>
+        <div class="mp-big-pct">{core.overall_pct}%</div>
+      </div>
+      <div class="mp-bar"><div class="mp-bar-fill core" style={`width: ${core.overall_pct}%`}></div></div>
+      <div class="mp-stat-row">
+        <div class="mp-stat-box">
+          <div class="mp-stat-lbl">KARMA PROGRESS ({core.karma_pct}%)</div>
+          <div class="mp-stat-val">{core.karma_completed} / {core.karma_total} K</div>
+          <div class="mp-stat-rem">{core.karma_remaining}K left ({core.karma_net_after_bank}K after bank)</div>
+        </div>
+        <div class="mp-stat-box">
+          <div class="mp-stat-lbl">NUYEN PROGRESS ({core.nuyen_pct}%)</div>
+          <div class="mp-stat-val">¥{Number(core.nuyen_completed || 0).toLocaleString()} / ¥{Number(core.nuyen_total || 0).toLocaleString()}</div>
+          <div class="mp-stat-rem">
+            ¥{Number(core.nuyen_remaining_net || 0).toLocaleString()} net left
+            {core.credits_applied > 0 && ` (after ¥${Number(core.credits_applied).toLocaleString()} credit)`}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mp-hero-card full">
+      <div class="mp-card-top">
+        <div>
+          <div class="mp-tier-lbl">02 // FULL CAREER CAPSTONE</div>
+          <div class="mp-run-est">~{full.estimated_runs_to_complete} runs remaining • {full.srm_majors_remaining} Mainline SRM Major(s)</div>
+        </div>
+        <div class="mp-big-pct">{full.overall_pct}%</div>
+      </div>
+      <div class="mp-bar"><div class="mp-bar-fill full" style={`width: ${full.overall_pct}%`}></div></div>
+      <div class="mp-stat-row">
+        <div class="mp-stat-box">
+          <div class="mp-stat-lbl">KARMA PROGRESS ({full.karma_pct}%)</div>
+          <div class="mp-stat-val">{full.karma_completed} / {full.karma_total} K</div>
+          <div class="mp-stat-rem">{full.karma_remaining}K remaining to RES/MAG 10 apex</div>
+        </div>
+        <div class="mp-stat-box">
+          <div class="mp-stat-lbl">NUYEN PROGRESS ({full.nuyen_pct}%)</div>
+          <div class="mp-stat-val">¥{Number(full.nuyen_completed || 0).toLocaleString()} / ¥{Number(full.nuyen_total || 0).toLocaleString()}</div>
+          <div class="mp-stat-rem">¥{Number(full.nuyen_remaining_net || 0).toLocaleString()} net remaining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Next Downtime Affordability Recommender -->
+  {buyNext.length > 0 && (
+    <section class="mp-section">
+      <h2 class="mp-h2">⚡ Next Downtime Upgrade Targets</h2>
+      <div class="mp-next-grid">
+        {buyNext.map((bn: any) => {
+          const badgeCls = bn.affordable_now ? 'now' : (bn.affordable_after_1_run ? 'soon' : 'queued');
+          const badgeTxt = bn.affordable_now ? 'AFFORDABLE NOW' : (bn.affordable_after_1_run ? '1 RUN AWAY' : 'QUEUED');
+          return (
+            <div class="mp-next-card">
+              <div class="mp-next-top">
+                <span class="mp-pri-chip">{bn.priority}</span>
+                <span class={`mp-aff-badge ${badgeCls}`}>{badgeTxt}</span>
+              </div>
+              <div class="mp-next-title">{bn.label}</div>
+              <div class="mp-next-cost">
+                {bn.karma_needed > 0 && <span>{bn.karma_needed} Karma</span>}
+                {(bn.nuyen_needed > 0 || bn.credit_applied > 0) && (
+                  <span>
+                    ¥{Number(bn.nuyen_needed).toLocaleString()} net
+                    {bn.credit_applied > 0 && ` (¥${Number(bn.credit_applied).toLocaleString()} credit applied)`}
+                  </span>
+                )}
+                <span class="mp-gate-tag">{bn.action_gate.replace('_', ' ')}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- Chassis Modification Slot Gauges -->
+  {slotCats.length > 0 && (
+    <section class="mp-section">
+      <h2 class="mp-h2">🛠️ {slotBudgets.chassis_label}</h2>
+      <div class="mp-slots-grid">
+        {slotCats.map((cat: any) => {
+          const plannedDeltaPct = Math.max(0, cat.capstone_pct - cat.used_pct);
+          return (
+            <div class="mp-slot-card">
+              <div class="mp-slot-hdr">
+                <strong>{cat.name}</strong>
+                <span class="mp-slot-nums">
+                  <span style="color:#38bdf8">{cat.used}/{cat.capacity} Active</span>
+                  <span style="color:var(--text-muted)"> • {cat.capstone_used}/{cat.capacity} Planned</span>
+                </span>
+              </div>
+              <div class="mp-slot-track">
+                <div class="mp-slot-active" style={`width: ${cat.used_pct}%`} title={`Active: ${cat.used}`}></div>
+                <div class="mp-slot-planned" style={`width: ${plannedDeltaPct}%`} title={`Planned Capstone: ${cat.capstone_used}`}></div>
+              </div>
+              <div class="mp-slot-chips">
+                {(cat.installed || []).map((inst: any) => (
+                  <span class="mp-mod-chip active">{inst.name} [{inst.slots}]</span>
+                ))}
+                {(cat.planned || []).filter((pl: any) => pl.delta_slots > 0).map((pl: any) => (
+                  <span class="mp-mod-chip planned">+{pl.delta_slots} {pl.name}</span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- Current vs Milestone vs Capstone Performance Deltas -->
+  {deltas.length > 0 && (
+    <section class="mp-section">
+      <h2 class="mp-h2">📊 Current vs. Expected Performance Deltas</h2>
+      <div style="overflow-x: auto;">
+        <table class="sr6-table">
+          <thead>
+            <tr>
+              <th>Tactical Benchmark</th>
+              <th>Current Active Level</th>
+              <th>Core Milestone Target</th>
+              <th>Full Career Capstone</th>
+              <th>Net Delta</th>
+            </tr>
+          </thead>
+          <tbody>
+            {deltas.map((d: any) => (
+              <tr>
+                <td>
+                  <div style="font-weight:700;color:#f8fafc;">{d.metric}</div>
+                  <span class="mp-cat-tag">{d.category}</span>
+                </td>
+                <td><code>{d.current}</code></td>
+                <td style="color:#7dd3fc;font-weight:600;">{d.milestone}</td>
+                <td style="color:#fcd34d;font-weight:600;">{d.capstone}</td>
+                <td><span class="mp-delta-pill">{d.delta_note}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <!-- Three-Queue Filterable Trackers -->
+  <section class="mp-section">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+      <h2 class="mp-h2" style="margin:0;">📋 Three-Queue Upgrade Roadmap</h2>
+      <div class="sr6-pill-bar" style="margin:0;" id="mp-filter-bar">
+        <button type="button" class="sr6-filter-pill active" data-mp-filter="pending">Pending &amp; In Progress</button>
+        <button type="button" class="sr6-filter-pill" data-mp-filter="core">Core Milestone Only</button>
+        <button type="button" class="sr6-filter-pill" data-mp-filter="all">Show All (Incl. Completed)</button>
+      </div>
+    </div>
+
+    {queues.map((q) => (
+      <div class="mp-queue-block">
+        <div class="mp-queue-hdr">
+          <h3>{q.label}</h3>
+          {q.gate_summary && <span class="mp-queue-sub">{q.gate_summary}</span>}
+        </div>
+        <div class="mp-items-list">
+          {(q.items || []).map((it: any) => (
+            <div
+              class={`mp-item-row ${it.status}`}
+              data-mp-item
+              data-status={it.status}
+              data-tier={it.tier}
+            >
+              <div class="mp-item-main">
+                <div class="mp-item-title-line">
+                  <span class="mp-pri-chip">{it.priority}</span>
+                  <span class={`mp-status-dot ${it.status}`}>
+                    {it.status === 'completed' ? '✓ COMPLETED' : (it.status === 'in_progress' ? `${it.pct}% IN PROGRESS` : 'PENDING')}
+                  </span>
+                  {it.tier === 'core' ? (
+                    <span class="mp-tier-chip core">Core</span>
+                  ) : (
+                    <span class="mp-tier-chip cap">Capstone</span>
+                  )}
+                  <strong class="mp-item-name">{it.name}</strong>
+                </div>
+                {it.tactical_role && <p class="mp-item-role">{it.tactical_role}</p>}
+                {it.progress_note && <div class="mp-item-note">{it.progress_note}</div>}
+
+                {(it.sub_items || []).length > 0 && (
+                  <div class="mp-subitems">
+                    {it.sub_items.map((sub: any) => (
+                      <span class={`mp-sub-chip ${sub.done ? 'done' : ''}`}>
+                        {sub.done ? '✓' : '○'} {sub.label} ({sub.karma}K)
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="mp-item-costs">
+                {it.karma_total > 0 && (
+                  <div class="mp-cost-pill karma">
+                    {it.status === 'completed' ? `${it.karma_total}K Spent` : `${it.karma_remaining}K left`}
+                    {it.karma_done > 0 && it.karma_remaining > 0 && ` (${it.karma_done}/${it.karma_total}K)`}
+                  </div>
+                )}
+                {it.nuyen_total > 0 && (
+                  <div class="mp-cost-pill nuyen">
+                    {it.status === 'completed'
+                      ? `¥${Number(it.nuyen_total).toLocaleString()} Spent`
+                      : `¥${Number(it.nuyen_remaining_net).toLocaleString()} net`}
+                  </div>
+                )}
+                {it.credit_applied > 0 && it.status !== 'completed' && (
+                  <div class="mp-credit-mini">-¥{Number(it.credit_applied).toLocaleString()} credit</div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {watchlist.length > 0 && (
+    <section class="mp-section">
+      <h2 class="mp-h2">🔭 Deferred / Opportunity-Cost Watchlist</h2>
+      <div class="mp-next-grid">
+        {watchlist.map((w: any) => (
+          <div class="mp-next-card" style="opacity:0.85;">
+            <div class="mp-next-top">
+              <strong style="color:#e2e8f0;">{w.name}</strong>
+              <span class="mp-pri-chip">{w.cost}</span>
+            </div>
+            <p style="margin:0.4rem 0 0;font-size:0.83rem;color:var(--text-muted);">{w.notes}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</div>
+
+<style>
+  .mp-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); letter-spacing: 0.08em; }
+  .mp-title { font-family: var(--font-display); font-size: 2rem; margin: 0.2rem 0 0.4rem; }
+  .mp-sub { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+  .mp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; }
+  .mp-credit-pill { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; padding: 0.45rem 0.85rem; border-radius: 9px; font-size: 0.84rem; }
+  .mp-hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.1rem; margin-bottom: 1.8rem; }
+  .mp-hero-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; }
+  .mp-hero-card.core { border-top: 3px solid #38bdf8; }
+  .mp-hero-card.full { border-top: 3px solid #a855f7; }
+  .mp-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+  .mp-tier-lbl { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #e2e8f0; }
+  .mp-run-est { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .mp-big-pct { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 800; color: #fff; }
+  .mp-bar { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+  .mp-bar-fill.core { height: 100%; background: linear-gradient(90deg, #06b6d4, #38bdf8); }
+  .mp-bar-fill.full { height: 100%; background: linear-gradient(90deg, #a855f7, #f59e0b); }
+  .mp-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .mp-stat-box { background: rgba(6, 9, 17, 0.55); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 0.7rem; }
+  .mp-stat-lbl { font-size: 0.69rem; font-family: var(--font-mono); color: var(--text-muted); }
+  .mp-stat-val { font-size: 1.02rem; font-weight: 700; color: #f8fafc; margin: 0.15rem 0; }
+  .mp-stat-rem { font-size: 0.76rem; color: var(--text-muted); }
+  .mp-section { margin-top: 2rem; }
+  .mp-h2 { font-family: var(--font-display); font-size: 1.28rem; margin: 0 0 0.9rem; color: #fff; }
+  .mp-next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+  .mp-next-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 11px; padding: 0.95rem 1.05rem; }
+  .mp-next-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+  .mp-pri-chip { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.48rem; border-radius: 5px; background: rgba(255,255,255,0.08); color: #e2e8f0; }
+  .mp-aff-badge { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.16rem 0.5rem; border-radius: 999px; }
+  .mp-aff-badge.now { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+  .mp-aff-badge.soon { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .mp-aff-badge.queued { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+  .mp-next-title { font-weight: 700; font-size: 0.92rem; color: #f8fafc; margin-bottom: 0.4rem; }
+  .mp-next-cost { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; color: #7dd3fc; align-items: center; }
+  .mp-gate-tag { font-size: 0.71rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 0.1rem 0.42rem; border-radius: 4px; text-transform: uppercase; }
+  .mp-slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+  .mp-slot-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 11px; padding: 0.95rem; }
+  .mp-slot-hdr { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 0.5rem; }
+  .mp-slot-nums { font-family: var(--font-mono); font-size: 0.78rem; }
+  .mp-slot-track { display: flex; height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 0.65rem; }
+  .mp-slot-active { background: #38bdf8; }
+  .mp-slot-planned { background: repeating-linear-gradient(45deg, #a855f7, #a855f7 5px, #7e22ce 5px, #7e22ce 10px); opacity: 0.8; }
+  .mp-slot-chips { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+  .mp-mod-chip { font-size: 0.72rem; padding: 0.14rem 0.45rem; border-radius: 5px; }
+  .mp-mod-chip.active { background: rgba(56, 189, 248, 0.14); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .mp-mod-chip.planned { background: rgba(168, 85, 247, 0.13); color: #e9d5ff; border: 1px dashed rgba(168, 85, 247, 0.4); }
+  .mp-cat-tag { font-size: 0.69rem; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; }
+  .mp-delta-pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 6px; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+  .mp-queue-block { background: rgba(11, 16, 29, 0.6); border: 1px solid var(--border-subtle); border-radius: 13px; padding: 1.1rem; margin-bottom: 1.25rem; }
+  .mp-queue-hdr { margin-bottom: 0.85rem; }
+  .mp-queue-hdr h3 { margin: 0; font-size: 1.06rem; color: #f8fafc; }
+  .mp-queue-sub { font-size: 0.79rem; color: var(--text-muted); }
+  .mp-items-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .mp-item-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.85rem 1rem; border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid #64748b; }
+  .mp-item-row.completed { border-left-color: #10b981; opacity: 0.72; }
+  .mp-item-row.in_progress { border-left-color: #f59e0b; }
+  .mp-item-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .mp-status-dot { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 4px; }
+  .mp-status-dot.completed { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+  .mp-status-dot.in_progress { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+  .mp-status-dot.pending { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+  .mp-tier-chip { font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.42rem; border-radius: 4px; text-transform: uppercase; }
+  .mp-tier-chip.core { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+  .mp-tier-chip.cap { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+  .mp-item-name { color: #fff; font-size: 0.95rem; }
+  .mp-item-role { margin: 0.35rem 0 0; font-size: 0.83rem; color: var(--text-secondary); }
+  .mp-item-note { font-family: var(--font-mono); font-size: 0.76rem; color: #fcd34d; margin-top: 0.3rem; }
+  .mp-subitems { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+  .mp-sub-chip { font-size: 0.75rem; padding: 0.16rem 0.5rem; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: #e2e8f0; }
+  .mp-sub-chip.done { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; text-decoration: line-through; }
+  .mp-item-costs { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; white-space: nowrap; }
+  .mp-cost-pill { font-family: var(--font-mono); font-size: 0.79rem; font-weight: 700; padding: 0.22rem 0.58rem; border-radius: 6px; }
+  .mp-cost-pill.karma { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+  .mp-cost-pill.nuyen { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+  .mp-credit-mini { font-size: 0.71rem; color: #fcd34d; font-family: var(--font-mono); }
+</style>
+
+<script is:inline>
+  function initMpFilters() {
+    var bar = document.getElementById('mp-filter-bar');
+    if (!bar || bar.dataset.bound === '1') return;
+    bar.dataset.bound = '1';
+
+    function applyFilter(mode) {
+      document.querySelectorAll('[data-mp-item]').forEach(function (row) {
+        var st = row.getAttribute('data-status');
+        var tier = row.getAttribute('data-tier');
+        var show = true;
+        if (mode === 'pending') show = st !== 'completed';
+        else if (mode === 'core') show = tier === 'core' && st !== 'completed';
+        row.style.display = show ? 'flex' : 'none';
+      });
+    }
+
+    bar.querySelectorAll('[data-mp-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        bar.querySelectorAll('[data-mp-filter]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        applyFilter(btn.getAttribute('data-mp-filter'));
+      });
+    });
+
+    applyFilter('pending');
+  }
+  document.addEventListener('astro:page-load', initMpFilters);
+  initMpFilters();
+</script>

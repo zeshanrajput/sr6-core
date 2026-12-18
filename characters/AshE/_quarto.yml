@@ -23,6 +23,7 @@ book:
         - core/character_build.qmd
         - core/aisling_character_build.qmd
         - chapters/character_sheet.qmd
+        - chapters/campaign_roadmap.qmd
         - core/character_log.qmd
         - core/character_purchases.qmd
         - chapters/twenty_questions.qmd
