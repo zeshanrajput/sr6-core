@@ -9,9 +9,9 @@ identity:
   age: ~ 1
   system: shadowrun6e
   karma: 1
-  lifetime_karma: 66
-  nuyen: 8660
-  lifetime_nuyen: 99910
+  lifetime_karma: 74
+  nuyen: 3160
+  lifetime_nuyen: 111410
   heat: 1
   submersion: 5
 attributes:
@@ -424,11 +424,63 @@ contacts:
     history:
     - 'Octagon Triad, C2, Korean Male, Cat Shaman (Met: C2 L2, +4 FP)'
     - Auto-Promoted to Loyalty 3 (-3 FP)
+  Dixie El-Aminar:
+    name: Dixie El-Aminar
+    canonical_name: Dixie El-Aminar
+    is_canonical: false
+    connection: 4
+    loyalty: 2
+    favors: 2
+    type: Fixer / Mage (Naga Female)
+    region: DW
+    types:
+    - Street
+    - Magic
+    types_str: Street, Magic
+    description: CMP 2083-14 — Naga Female Fixer/Mage
+    notes: CMP 2083-14 — Naga Female Fixer/Mage
+    history:
+    - 'CMP 2083-14 — Naga Female Fixer/Mage (Met: C4 L2, +2 FP)'
+  Ayanda "Shieldbearer" Mahlangu:
+    name: Ayanda "Shieldbearer" Mahlangu
+    canonical_name: Ayanda "Shieldbearer" Mahlangu
+    is_canonical: false
+    connection: 3
+    loyalty: 2
+    favors: 2
+    type: 'Media: DWN Producer (Wakyambi Female)'
+    region: DW
+    types:
+    - Corporate
+    - Street
+    types_str: Corporate, Street
+    description: CMP 2083-14 — Wakyambi Female DWN Producer (+1 base + 1 everyone
+      paydata)
+    notes: CMP 2083-14 — Wakyambi Female DWN Producer (+1 base + 1 everyone paydata)
+    history:
+    - 'CMP 2083-14 — Wakyambi Female DWN Producer (+1 base + 1 everyone paydata) (Met:
+      C3 L2, +2 FP)'
+  Ebon Abinashor:
+    name: Ebon Abinashor
+    canonical_name: Ebon Abinashor
+    is_canonical: false
+    connection: 1
+    loyalty: 2
+    favors: 2
+    type: 'Magic: Leviathan Dracoform'
+    region: DW
+    types:
+    - Magic
+    types_str: Magic
+    description: CMP 2083-14 — Leviathan Dracoform
+    notes: CMP 2083-14 — Leviathan Dracoform
+    history:
+    - 'CMP 2083-14 — Leviathan Dracoform (Met: C1 L2, +2 FP)'
 reputation:
   Seattle: 6
   Vory: -2
-  Desert Wars Mercenary Community: 1
-total_reputation: 5
+  Desert Wars Mercenary Community: 2
+total_reputation: 6
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
@@ -466,6 +518,9 @@ drones:
   - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
     total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
     Speed Int 1)
+  - Enhanced Sensors (Rating 6) (Double Clutch, p. 142 — 7,500¥ DIY/hull [3 -> 615,000¥
+    total; 4/10 Electronics slots per hull for sensors, hardware Sensor 6 [7 w/ Sensor
+    Upgrade, 10 w/ Enlighten Automaton], 6-capacity Sensor Array)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -502,6 +557,9 @@ drones:
   - Chameleon Coating (Rating 4) (Double Clutch, p. 138 — 9,000¥ DIY/hull, 18,000¥
     total; 2 Electronics slots each, Optical Invisible (Imp.) 4 while stationary /
     Speed Int 1)
+  - Enhanced Sensors (Rating 6) (Double Clutch, p. 142 — 7,500¥ DIY/hull [3 -> 615,000¥
+    total; 4/10 Electronics slots per hull for sensors, hardware Sensor 6 [7 w/ Sensor
+    Upgrade, 10 w/ Enlighten Automaton], 6-capacity Sensor Array)
 weapons: []
 armors: []
 matrix_devices:

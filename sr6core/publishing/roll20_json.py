@@ -2885,14 +2885,14 @@ def build_roll20_payload(
                         "name": "Enhanced Sensors Array",
                         "level": max(
                             [maa_prof["hardware_sensor"]]
-                            + [int(m.group(1)) for m in [re.search(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)] if m]
+                            + [int(r) for r in re.findall(r"enhanced sensors\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)]
                         ),
                         "quality": "STANDARD",
                         "essence": 0.0,
                         "page": "Double Clutch p.142",
                         "description": (
                             f"Base Sensor 2 upgraded to Hardware Sensor "
-                            f"{max([maa_prof['hardware_sensor']] + [int(m.group(1)) for m in [re.search(r'enhanced sensors\\s*\\((?:rating|r)?\\s*(\\d+)\\)', maa_mods_blob, re.IGNORECASE)] if m])} "
+                            f"{max([maa_prof['hardware_sensor']] + [int(r) for r in re.findall(r'enhanced sensors\\s*\\((?:rating|r)?\\s*(\\d+)\\)', maa_mods_blob, re.IGNORECASE)])} "
                             f"(Passive {maa_prof['augmented_sensor']} w/ Sensor Upgrade, "
                             f"{maa_prof['enlightened_sensor']} w/ Enlighten Automaton)."
                         ),
@@ -6644,7 +6644,7 @@ def build_npc_roll20_abilities(npc: Any, *, gm_whisper: bool = False) -> List[Di
             {
                 "name": "Init",
                 "istokenaction": True,
-                "action": f"{prefix}&{{template:rolls-computed}}{{{{header=@{{character_name}}}}}}{{{{base=Initiative ({init_base} + {init_dice}D6)}}}}{{{{dice=[[{init_base}+{init_dice}d6 &{{tracker}}]]}}}}{{{{desc=Actions: {data.get('actions') or 'A1,I2'} | DR: {dr}}}}}",
+                "action": f"{prefix}&{{template:rolls-computed}}{{{{header=@{{character_name}}}}}}{{{{base=Initiative ({init_base} + {init_dice}D6)}}}}{{{{dice=[[{init_base}+{init_dice}d6 &{{tracker}}]]}}}}{{{{desc=Actions: {data.get('actions') or f'A1,I{1 + init_dice}'} | DR: {dr}}}}}",
             }
         )
         abilities.append(
@@ -6659,6 +6659,16 @@ def build_npc_roll20_abilities(npc: Any, *, gm_whisper: bool = False) -> List[Di
                 ),
             }
         )
+        soak_desc = f"Body ({bod}) | Defense Rating: {dr}"
+        powers_list = [str(p) for p in (data.get("powers") or data.get("critter_powers") or [])]
+        for p_str in powers_list:
+            m_ha = re.search(r"Hardened Armor(?:\s*\([^)]*\))?\s+(\d+)", p_str, re.IGNORECASE)
+            if m_ha:
+                ha_val = int(m_ha.group(1))
+                soak_desc += f" | Hardened Armor {ha_val} ({(ha_val + 1) // 2} auto-hits)"
+                break
+        if any(p_str.strip().lower().startswith("regeneration") for p_str in powers_list):
+            soak_desc += " | Regeneration"
         abilities.append(
             {
                 "name": "Soak",
@@ -6666,7 +6676,7 @@ def build_npc_roll20_abilities(npc: Any, *, gm_whisper: bool = False) -> List[Di
                 "action": _roll20_computed_macro(
                     "Damage Resistance (BOD)",
                     bod,
-                    f"Body ({bod}) | Defense Rating: {dr}",
+                    soak_desc,
                     include_wounds=False,
                     gm_whisper=gm_whisper,
                 ),

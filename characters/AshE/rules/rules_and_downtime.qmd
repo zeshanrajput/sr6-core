@@ -139,21 +139,21 @@ Until **Submersion Grade 5 (*Living Network*)**, each twin's `Shiawase Man-at-Ar
 
 * **Inhabited Override (*Hack & Slash*, p. 68 / *CRB*, p. 194):** Étaín substitutes **Resonance `6`** (**`10`** with R4 Focus) for the Man-at-Arms `Pilot 2` rating (`Override` is not jumping in, so *Enlighten Automaton* remains fully legal on both hulls).
 * **Pilot Origins (Inherent — Control Rig R1 Equivalent, *Hack & Slash*, pp. 114, 119):** Grants **`+1d6`** on vehicle/drone tests and **reduces vehicle test thresholds by `1`** only when **jumped in**; it does **not** apply while using *Override*.
-* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120) & Enhanced Sensors (Rating 3, *Double Clutch*, p. 142):** Hardware Sensor `3` + `Sensor Upgrade` (`+1`) = **`4`** passive, or **`7`** with `3` hits on *Enlighten Automaton*.
+* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120) & Enhanced Sensors (Rating 6, *Double Clutch*, p. 142):** Hardware Sensor `6` + `Sensor Upgrade` (`+1`) = **`7`** passive, or **`10`** with `3` hits on *Enlighten Automaton*.
 * **Physical Protection (*CRB*, p. 197; *Double Clutch*, p. 117):** Both stock hulls carry **`Body 10 / Armor 8` (`Physical DR 18`)**, single `13`-box Condition Monitor, and complete immunity to non-electrical Stun damage `≤ 10`.
 
 ### Standardized Drone Action Pools (2-Sheet Roll20 Architecture)
 
 Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain_roll20.json`) for Étaín's Living Persona, Matrix/Resonance pools, and physical `Man-at-Arms` token, and **Sheet 2 (`Aisling`)** (`aisling_roll20.json`) for Aisling's Virtual PC / sprite pools and twin physical `Man-at-Arms` token:
 
-| Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Ally Pilot 3) | Notes |
+| Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Ally Pilot 6) | Notes |
 | :--- | :---: | :---: | :--- |
-| **Piloting / Drone Ramming** | **`19d6`** (**AR 14**) | **`12d6`** (**AR 7**) | `Maneuvering 9 + Pilot`; Ram deals **`5P*`** base (`BOD/2`, `+1/Speed Int`) |
-| **Evasion** | **`19d6`** (`23d6` Full Def) | **`12d6`** (`16d6` Full Def) | `Evasion 9 + Pilot` |
-| **Stealth** | **`19d6`** | **`12d6`** | `Stealth 9 + Pilot` |
-| **Perception (`Clearsight`)** | **`13d6`** / **`16d6`** *(Enl.)* | **`13d6`** / **`16d6`** *(Enl.)* | `Clearsight 9 + Sensor 4 (or 7 Enlightened)` |
-| **DART Pistols (`Targeting`)** | **`14d6`** / **`17d6`** *(Enl.)* | **`14d6`** / **`17d6`** *(Enl.)* | `Targeting [Parashield DART Pistol] 9 + Sensor 4 (or 7 Enl.) + Smartgun 1` |
-| **Close Combat (`IoD` / `Unarmed`)** | **`13d6`** / **`16d6`** *(Enl.)* | **`13d6`** / **`16d6`** *(Enl.)* | `Close Combat 9 + Sensor 4 (or 7 Enl.)` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` / `6S(e)` Zapper, AR `8` / `10` Smart Materials + `+1` Edge wireless) |
+| **Piloting / Drone Ramming** | **`19d6`** (**AR 14**) | **`15d6`** (**AR 10**) | `Maneuvering 9 + Pilot`; Ram deals **`5P*`** base (`BOD/2`, `+1/Speed Int`) |
+| **Evasion** | **`19d6`** (`23d6` Full Def) | **`15d6`** (`19d6` Full Def) | `Evasion 9 + Pilot` |
+| **Stealth** | **`19d6`** | **`15d6`** | `Stealth 9 + Pilot` |
+| **Perception (`Clearsight`)** | **`16d6`** / **`19d6`** *(Enl.)* | **`16d6`** / **`19d6`** *(Enl.)* | `Clearsight 9 + Sensor 7 (or 10 Enlightened)` |
+| **DART Pistols (`Targeting`)** | **`17d6`** / **`20d6`** *(Enl.)* | **`17d6`** / **`20d6`** *(Enl.)* | `Targeting [Parashield DART Pistol] 9 + Sensor 7 (or 10 Enl.) + Smartgun 1` |
+| **Close Combat (`IoD` / `Unarmed`)** | **`16d6`** / **`19d6`** *(Enl.)* | **`16d6`** / **`19d6`** *(Enl.)* | `Close Combat 9 + Sensor 7 (or 10 Enl.)` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` / `6S(e)` Zapper, AR `8` / `10` Smart Materials + `+1` Edge wireless) |
 | **Physical Soak / DR** | **`10d6`** (`DR 18`) | **`10d6`** (`DR 18`) | `Body 10 + Armor 8`; Stun `≤ 10` immune |
 
 ### Chassis Profile: Factory Stock (`Double Clutch`, p. 117)
@@ -173,7 +173,7 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
 ## 4. SRM Monthly Expenses & Downtime Cadence Protocol{#downtime-protocol}
 
 * **Source:** *Shadowrun Missions Guide v2.4*, pp. 17–20, 59–60.
-* **MUG Decay Protocol (River People `C7 / L8`):** Submersions cost `10 + Grade - Loyalty` (`-8K` Month 1, decaying `-1` Loyalty per 2 SRMs down to `-4K` floor). Remember: **1 Major Action** per Mainline SRM only (CMPs grant `2` Minor Actions only).
+* **MUG Decay Protocol (River People `C7 / L8` starting → currently `L7`):** Submersions cost `10 + Grade - Loyalty` (`-8K` Month 1, decaying `-1` Loyalty per 2 SRMs down to `-4K` floor). Remember: **1 Major Action** per Mainline SRM only (CMPs grant `2` Minor Actions only).
 * **Monthly Obligations (Every 2nd SRM):**
   * **Low Lifestyle:** `¥2,000/mo` (`~` sanctuary node + Seattle hardware bay).
   * **Hooder (Rating 3) & Working for the People (Minor Action):** **Hooder R3** requires `¥3,000` over the month (`¥1,000 × 3`). Running **Working for the People** (`¥2,000` donated $\rightarrow$ **+1 Karma**) on both missions (`¥4,000/mo`) automatically satisfies the `¥3,000/mo` Hooder obligation with zero extra nuyen owed.
