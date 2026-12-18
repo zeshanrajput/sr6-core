@@ -162,6 +162,13 @@ def run_sync_all():
     except Exception as e:
         print(f"  [Lab Scorecard] Warning ({e})")
 
+    try:
+        from sr6core.publishing.site_compiler import compile_astro_site_data
+        site_res = compile_astro_site_data()
+        print(f"  [Astro Bundles] Compiled {site_res['portfolios']} portfolios ({site_res['pages']} pages) -> {site_res['generated_dir']}")
+    except Exception as e:
+        print(f"  [Astro Bundles] Warning ({e})")
+
     print("============================================================")
     print("      SR6 ECOSYSTEM SYNC COMPLETED SUCCESSFULLY!")
     print("============================================================\n")
@@ -187,6 +194,8 @@ def main():
     build_parser.add_argument("--rebuild-yaml", action="store_true", default=True, help="Recompile master YAML files completely from Markdown Trio (default: True)")
     build_parser.add_argument("--skip-rebuild-yaml", action="store_false", dest="rebuild_yaml", help="Skip recompiling master YAML files")
 
+    subparsers.add_parser("site-data", help="Compile pre-rendered JSON bundles and static assets for the Astro web portfolio")
+
     # -------------------------------------------------------------
     # 2. VERB: char (Character portfolio management)
     # -------------------------------------------------------------
@@ -206,9 +215,13 @@ def main():
     adv_parser.add_argument("char_id", type=str, help="Character ID")
     adv_parser.add_argument("item_ref", type=str, help="CommLink6 item reference ID")
     pressure_parser = char_sub.add_parser("pressure", help="Calculate deterministic resource pressure telemetry")
-    pressure_parser.add_argument("char_id", type=str, help="Character ID (reiko, velvet, venn)")
+    pressure_parser.add_argument("char_id", type=str, help="Character ID (reiko, velvet, venn, AshE)")
     pressure_parser.add_argument("--json", action="store_true", help="Output as JSON")
     pressure_parser.add_argument("--yaml", action="store_true", help="Output as prompt-ready YAML")
+
+    plan_parser = char_sub.add_parser("plan", help="Evaluate mechanical plan progress, runway, slot budgets, and performance deltas")
+    plan_parser.add_argument("char_id", type=str, help="Character ID (e.g. AshE, velvet)")
+    plan_parser.add_argument("--json", action="store_true", help="Output as JSON")
 
     # top-level pressure convenience command
     p_cmd = subparsers.add_parser("pressure", help="Calculate deterministic resource pressure telemetry for a character")
@@ -391,6 +404,11 @@ def main():
     s_ingest.add_argument("--title", type=str, default=None, help="Session title")
     s_ingest.add_argument("--model", type=str, default="small.en", help="Whisper model (default: small.en)")
     s_ingest.add_argument("--device", type=str, choices=["cuda", "cpu"], default=None, help="Compute device")
+
+    s_audit = session_sub.add_parser("audit-rolls", help="Audit Roll20 session chat log rolls and chat-spam hygiene against exported sheets")
+    s_audit.add_argument("char_id", type=str, help="Character ID (e.g. AshE, velvet)")
+    s_audit.add_argument("chat_log", type=str, help="Path to roll20_chat_log.md")
+    s_audit.add_argument("--json", action="store_true", help="Output as JSON")
 
     # db subcommand
     db_parser = subparsers.add_parser("db", help="Manage rules database & CommLink6 dataset imports")
@@ -631,10 +649,21 @@ def main():
             console.print("  • [Lab Scorecard] Updated characters/lab/scorecard.md")
         except Exception as sc_err:
             console.print(f"  • [Lab Scorecard] Warning: {sc_err}")
+        try:
+            from sr6core.publishing.site_compiler import compile_astro_site_data
+            site_res = compile_astro_site_data()
+            console.print(f"  • [Astro Bundles] Compiled {site_res['portfolios']} portfolios ({site_res['pages']} pages)")
+        except Exception as site_err:
+            console.print(f"  • [Astro Bundles] Warning: {site_err}")
         console.print("\n[bold green][OK] Full SR6 Build Completed Successfully![/bold green]\n")
 
     elif args.command == "sync-all":
         run_sync_all()
+
+    elif args.command == "site-data":
+        from sr6core.publishing.site_compiler import compile_astro_site_data
+        res = compile_astro_site_data()
+        print(f"[OK] Compiled {res['portfolios']} portfolios ({res['pages']} pages) into {res['generated_dir']}")
 
     elif args.command == "search":
         db = RulesDB()
@@ -1034,6 +1063,15 @@ def main():
                 print(format_resource_pressure_yaml(telemetry))
             else:
                 print(format_resource_pressure_card(telemetry))
+
+        elif args.subcommand == "plan":
+            from sr6core.character.mechanical_plan import evaluate_mechanical_plan, format_mechanical_plan_cli
+            import json
+            plan_res = evaluate_mechanical_plan(args.char_id)
+            if getattr(args, "json", False):
+                print(json.dumps(plan_res, indent=2))
+            else:
+                print(format_mechanical_plan_cli(plan_res))
 
     elif args.command == "pressure":
         from sr6core.character.resource_pressure import calculate_resource_pressure, format_resource_pressure_card, format_resource_pressure_yaml
@@ -1669,6 +1707,14 @@ def main():
                 output_dir=args.output,
                 filename_stem=getattr(args, "name", None)
             )
+        elif getattr(args, "subcommand", None) == "audit-rolls":
+            from sr6core.publishing.roll_auditor import audit_roll20_chat_log, format_roll_audit_markdown
+            import json
+            res = audit_roll20_chat_log(args.char_id, args.chat_log)
+            if getattr(args, "json", False):
+                print(json.dumps(res, indent=2))
+            else:
+                print(format_roll_audit_markdown(res))
 
 
 

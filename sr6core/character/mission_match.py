@@ -43,8 +43,8 @@ def parse_character_missions_log(log_path: str) -> Dict[str, Any]:
     missions = []
     lifestyles = []
 
-    mission_regex = re.compile(r'mission\(\s*["\']([^"\']+)["\'](?P<kwargs>[^\)]*)\)')
-    lifestyle_regex = re.compile(r'lifestyle\(\s*["\']?([^"\'\),]+)?["\']?(?P<kwargs>[^\)]*)\)')
+    mission_regex = re.compile(r'mission\(\s*["\']([^"\']+)["\'](?P<kwargs>.*)\)')
+    lifestyle_regex = re.compile(r'lifestyle\(\s*["\']?([^"\'\),]+)?["\']?(?P<kwargs>.*)\)')
 
     for idx, line in enumerate(lines, 1):
         m = mission_regex.search(line)
@@ -393,23 +393,44 @@ def calculate_runway(char_id: str) -> Dict[str, Any]:
     net_nuyen_base = base_nuyen - rent_drag
     net_nuyen_veteran = veteran_nuyen - rent_drag
 
-    # Check mechanical plan for pending Karma/Nuyen costs
-    repo_dir = Path(cinfo.get("repo_dir") or Path(cinfo["path"]).parent)
-    plan_path = repo_dir / "reference" / "mechanical_plan.md"
-    pending_plan = []
-    total_plan_karma = 0
-    total_plan_nuyen = 0
+    # Evaluate mechanical plan for pending Karma/Nuyen costs (YAML spec or Markdown fallback)
+    from sr6core.character.mechanical_plan import evaluate_mechanical_plan
 
-    if plan_path.exists():
-        with open(plan_path, "r", encoding="utf-8") as f:
-            content = f.read()
-        # Find markdown table rows with Karma costs
-        table_rows = re.findall(r'\|\s*\*\*?([0-9A-Za-z]+)\*\*?\s*\|([^\|]+)\|([^\|]+)\|\s*([0-9]+)\s*Karma', content)
-        for step, name, cat, k_cost in table_rows:
-            k_int = int(k_cost)
-            clean_name = re.sub(r'[\*\`]', '', name).split('<br>')[0].strip()
-            total_plan_karma += k_int
-            pending_plan.append({"step": step, "name": clean_name, "category": cat.strip(), "karma": k_int})
+    pending_plan: List[Dict[str, Any]] = []
+    total_plan_karma = 0
+    core_plan_karma = 0
+    total_plan_nuyen = 0
+    core_plan_nuyen = 0
+    plan_overall_pct = 0.0
+    core_overall_pct = 0.0
+    has_plan_flag = False
+
+    try:
+        plan_eval = evaluate_mechanical_plan(char_id)
+        if plan_eval.get("has_plan"):
+            has_plan_flag = True
+            full_s = plan_eval["summary"]["full"]
+            core_s = plan_eval["summary"]["core"]
+            total_plan_karma = int(full_s.get("karma_remaining") or 0)
+            core_plan_karma = int(core_s.get("karma_remaining") or 0)
+            total_plan_nuyen = int(full_s.get("nuyen_remaining_net") or 0)
+            core_plan_nuyen = int(core_s.get("nuyen_remaining_net") or 0)
+            plan_overall_pct = float(full_s.get("overall_pct") or 0.0)
+            core_overall_pct = float(core_s.get("overall_pct") or 0.0)
+            for q_block in (plan_eval.get("queues") or {}).values():
+                for it in q_block.get("items") or []:
+                    if it.get("status") != "completed":
+                        pending_plan.append(
+                            {
+                                "step": it["priority"],
+                                "name": it["name"],
+                                "category": q_block["id"],
+                                "karma": it["karma_remaining"],
+                                "nuyen": it["nuyen_remaining_net"],
+                            }
+                        )
+    except Exception:
+        pass
 
     return {
         "char_id": char_id,
@@ -433,10 +454,17 @@ def calculate_runway(char_id: str) -> Dict[str, Any]:
             "net_veteran": int(net_nuyen_veteran)
         },
         "mechanical_plan": {
-            "has_plan": len(pending_plan) > 0,
-            "pending_steps": pending_plan[:6],
+            "has_plan": has_plan_flag,
+            "pending_steps": pending_plan[:8],
             "total_karma_queued": total_plan_karma,
-            "achievable": total_plan_karma <= veteran_karma,
-            "runway_consumption_pct": round((total_plan_karma / veteran_karma) * 100, 1) if veteran_karma > 0 else 0
+            "core_karma_queued": core_plan_karma,
+            "total_nuyen_queued": total_plan_nuyen,
+            "core_nuyen_queued": core_plan_nuyen,
+            "overall_completion_pct": plan_overall_pct,
+            "core_completion_pct": core_overall_pct,
+            "achievable": total_plan_karma <= max_karma,
+            "core_achievable": core_plan_karma <= veteran_karma,
+            "runway_consumption_pct": round((total_plan_karma / veteran_karma) * 100, 1) if veteran_karma > 0 else 0,
+            "core_runway_consumption_pct": round((core_plan_karma / veteran_karma) * 100, 1) if veteran_karma > 0 else 0,
         }
     }

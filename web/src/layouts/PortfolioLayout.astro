@@ -1,0 +1,240 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import portfolios from '../generated/portfolios.json';
+import AsheAudioBar from '../components/AsheAudioBar.astro';
+
+interface Props {
+  title: string;
+  charId: string;
+  currentRoute: string;
+  toc?: Array<{ level: number; id: string; text: string }>;
+  prev?: { title: string; route: string } | null;
+  next?: { title: string; route: string } | null;
+  wide?: boolean;
+}
+
+const {
+  title,
+  charId,
+  currentRoute,
+  toc = [],
+  prev = null,
+  next = null,
+  wide = false,
+} = Astro.props;
+
+const portfolio = (portfolios as any[]).find((p) => p.id === charId) || (portfolios as any[])[0];
+const accent = portfolio?.accent || '#a855f7';
+const hasToc = toc.length > 1 && !wide;
+const isAshe = charId === 'AshE';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060911" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{title} — {portfolio?.handle || 'SR6 Core'}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body style={`--accent: ${accent}; --accent-soft: ${accent}26; --accent-border: ${accent}6b;`}>
+    <header class="sr6-topbar">
+      <div style="display: flex; align-items: center; gap: 0.7rem;">
+        <button type="button" id="sr6-drawer-btn" class="sr6-mobile-toggle" aria-label="Toggle Menu">☰</button>
+        <a href="/index.html" class="sr6-brand">
+          <span class="sr6-brand-dot"></span>
+          <span>SR6 // {portfolio?.handle?.toUpperCase() || 'PORTFOLIO'}</span>
+        </a>
+      </div>
+
+      <nav class="sr6-switcher" aria-label="Character Switcher">
+        <a href="/index.html" class="sr6-switch-pill">Hub</a>
+        {(portfolios as any[]).map((p) => (
+          <a
+            href={p.home_route}
+            class={`sr6-switch-pill ${p.id === charId ? 'active' : ''}`}
+          >
+            {p.handle === 'lab' ? 'Character Lab' : p.handle}
+          </a>
+        ))}
+      </nav>
+
+      <div class="sr6-exports">
+        {(portfolio?.pdfs || []).map((pdf: any) => (
+          <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+        ))}
+      </div>
+    </header>
+
+    <div class={`sr6-shell ${hasToc ? '' : 'no-toc'}`}>
+      <aside id="sr6-sidebar" class="sr6-sidebar">
+        <input
+          type="search"
+          id="sr6-nav-search"
+          class="sr6-nav-filter"
+          placeholder="Filter chapters & dossiers..."
+          aria-label="Filter chapters"
+        />
+        {(portfolio?.nav || []).map((group: any) => (
+          <div class="sr6-nav-part" data-nav-group>
+            <div class="sr6-nav-part-title">{group.part}</div>
+            {group.items.map((item: any) => {
+              const isActive =
+                item.route === currentRoute ||
+                (currentRoute.endsWith('/index.html') && item.route === portfolio.home_route);
+              return (
+                <a
+                  href={item.route}
+                  class={`sr6-nav-link ${isActive ? 'active' : ''}`}
+                  data-nav-item={item.title.toLowerCase()}
+                >
+                  <span>{item.title}</span>
+                </a>
+              );
+            })}
+          </div>
+        ))}
+      </aside>
+
+      <main class={`sr6-main ${wide ? 'wide' : ''}`}>
+        <slot />
+
+        {(prev || next) && (
+          <nav class="sr6-pager" aria-label="Chapter Pagination">
+            {prev ? (
+              <a href={prev.route} class="sr6-pager-card prev">
+                <div class="sr6-pager-lbl">← Previous</div>
+                <div class="sr6-pager-title">{prev.title}</div>
+              </a>
+            ) : <div />}
+            {next && (
+              <a href={next.route} class="sr6-pager-card next">
+                <div class="sr6-pager-lbl">Next →</div>
+                <div class="sr6-pager-title">{next.title}</div>
+              </a>
+            )}
+          </nav>
+        )}
+      </main>
+
+      {hasToc && (
+        <aside class="sr6-toc" aria-label="On This Page">
+          <div class="sr6-toc-title">On This Page</div>
+          {toc.map((h) => (
+            <a href={`#${h.id}`} class={`lvl-${h.level}`}>{h.text}</a>
+          ))}
+        </aside>
+      )}
+    </div>
+
+    <AsheAudioBar activeByDefault={isAshe} />
+
+    <script is:inline>
+      function initPageEnhancements() {
+        // Mobile sidebar drawer
+        var btn = document.getElementById('sr6-drawer-btn');
+        var sb = document.getElementById('sr6-sidebar');
+        if (btn && sb && !btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', function () {
+            sb.classList.toggle('open');
+          });
+        }
+
+        // Sidebar chapter quick-filter
+        var search = document.getElementById('sr6-nav-search');
+        if (search && !search.dataset.bound) {
+          search.dataset.bound = '1';
+          search.addEventListener('input', function () {
+            var q = search.value.trim().toLowerCase();
+            document.querySelectorAll('[data-nav-group]').forEach(function (grp) {
+              var anyVisible = false;
+              grp.querySelectorAll('[data-nav-item]').forEach(function (lnk) {
+                var match = !q || (lnk.getAttribute('data-nav-item') || '').indexOf(q) !== -1;
+                lnk.style.display = match ? 'flex' : 'none';
+                if (match) anyVisible = true;
+              });
+              grp.style.display = anyVisible ? 'block' : 'none';
+            });
+          });
+        }
+
+        // Quarto `.sr6-tabset` initializer (splits child H3 sections into interactive tabs)
+        document.querySelectorAll('.sr6-tabset').forEach(function (box) {
+          if (box.dataset.tabsReady === '1') return;
+          box.dataset.tabsReady = '1';
+          var headings = Array.from(box.querySelectorAll(':scope > h3'));
+          if (headings.length < 2) return;
+
+          var bar = document.createElement('div');
+          bar.className = 'sr6-tab-bar';
+          var panels = [];
+
+          headings.forEach(function (h3, idx) {
+            var panel = document.createElement('div');
+            panel.style.display = idx === 0 ? 'block' : 'none';
+            var sib = h3.nextSibling;
+            while (sib && !(sib.nodeType === 1 && sib.tagName === 'H3')) {
+              var nextSib = sib.nextSibling;
+              panel.appendChild(sib);
+              sib = nextSib;
+            }
+            var tabBtn = document.createElement('button');
+            tabBtn.type = 'button';
+            tabBtn.className = 'sr6-tab-btn' + (idx === 0 ? ' active' : '');
+            tabBtn.textContent = h3.textContent || 'Tab ' + (idx + 1);
+            tabBtn.addEventListener('click', function () {
+              bar.querySelectorAll('.sr6-tab-btn').forEach(function (b, bi) {
+                b.classList.toggle('active', bi === idx);
+              });
+              panels.forEach(function (p, pi) {
+                p.style.display = pi === idx ? 'block' : 'none';
+              });
+            });
+            bar.appendChild(tabBtn);
+            panels.push(panel);
+            h3.remove();
+          });
+
+          box.innerHTML = '';
+          box.appendChild(bar);
+          panels.forEach(function (p) { box.appendChild(p); });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initPageEnhancements);
+      initPageEnhancements();
+    </script>
+    <script>
+      import renderMathInElement from 'katex/contrib/auto-render';
+
+      function renderLatex() {
+        const target = document.querySelector('.sr6-main');
+        if (!target) return;
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+
+      document.addEventListener('astro:page-load', renderLatex);
+      renderLatex();
+    </script>
+  </body>
+</html>

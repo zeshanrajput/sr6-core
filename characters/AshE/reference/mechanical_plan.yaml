@@ -1,0 +1,381 @@
+# Structured Mechanical Plan & Target Architecture: AshE (Étaín & Aisling)
+# Evaluated dynamically against AshE_master.yaml and core/aisling_character_build.qmd.
+
+character_id: AshE
+title: "AshE (Étaín & Aisling) — Three-Tracker Mechanical Plan"
+mug_contact: "River People"
+mug_loyalty_floor: 4
+hull_multiplier: 2
+diy_discount: 0.5
+
+credits:
+  - id: santa_diy_parts
+    name: "Santa Gift: DIY Drone Parts Credit"
+    nuyen: 10000
+    applies_to: ["N1"]
+    active: true
+
+slot_budgets:
+  chassis_label: "Shiawase Bi-Drone Man-at-Arms (Per Hull ×2)"
+  categories:
+    - id: electronics
+      name: "Electronics Slots"
+      capacity: 10
+      installed:
+        - { name: "Enhanced Sensors", match_mod: "enhanced sensors", slots_per_rating: 1, base_rating_offset: 2, fallback_slots: 4 }
+        - { name: "Chameleon Coating", match_mod: "chameleon coating", fixed_slots: 2 }
+        - { name: "Passive Stealth Features", match_mod: "passive stealth", fixed_slots: 1 }
+      planned:
+        - { item_id: "N1", name: "Enhanced Sensors (to R9)", target_total_slots: 7, replaces_match: "enhanced sensors" }
+    - id: chassis
+      name: "Chassis Slots"
+      capacity: 10
+      installed:
+        - { name: "Realistic Features", match_mod: "realistic features", slots_per_rating: 1, base_rating_offset: 0, fallback_slots: 1 }
+        - { name: "Increased Structural Integrity", match_mod: "structural integrity", slots_per_rating: 1, base_rating_offset: 0, fallback_slots: 0 }
+      planned:
+        - { item_id: "N2_M", name: "Structural Integrity (R2 Milestone)", add_slots: 2, replaces_match: "structural integrity" }
+        - { item_id: "N2_C", name: "Structural Integrity (R5 Max)", target_total_slots: 5, replaces_match: "structural integrity" }
+        - { item_id: "N4", name: "Realistic Features (to R4)", target_total_slots: 4, replaces_match: "realistic features" }
+    - id: powertrain
+      name: "Powertrain Slots"
+      capacity: 10
+      installed:
+        - { name: "Secondary Propulsion (Wheeled)", match_mod: "wheeled", fixed_slots: 2 }
+        - { name: "Smart Tires (0 slots)", match_mod: "smart tires", fixed_slots: 0 }
+      planned:
+        - { item_id: "N9", name: "Vector Thrust + Top Speed 3 + Accel 2 (Swaps Wheeled)", target_total_slots: 10, replaces_match: "wheeled" }
+    - id: hardpoints
+      name: "Standard Hardpoints"
+      capacity: 3
+      installed:
+        - { name: "Factory Right-Arm Std Mount (Narcoject DART)", always: true, fixed_slots: 1 }
+        - { name: "Left-Arm Small Mount (Blight DART — 0 Std Hardpoint)", match_mod: "small weapon mount", fixed_slots: 0 }
+        - { name: "Ram Plate (Forearm Shield)", match_mod: "ram plate", fixed_slots: 1 }
+      planned:
+        - { item_id: "N8", name: "Small Drone Rack", add_slots: 1 }
+
+queues:
+  major:
+    label: "Tracker 1: Major Downtime Action Queue (Submersion Echoes)"
+    gate_summary: "1 Major Action per Mainline SRM • River People MUG Decay (10 + Grade - Loyalty)"
+    items:
+      - id: S1
+        priority: "G1"
+        name: "Submersion 1: Resonance Power (Override)"
+        tier: core
+        karma_cost: 0
+        action_gate: chargen
+        check: { type: echo, match: "override" }
+        tactical_role: "Substitutes RES (10 w/ Focus) as Man-at-Arms Pilot without jumping in."
+      - id: S2
+        priority: "G2"
+        name: "Submersion 2: Overclocking"
+        tier: core
+        karma_cost: 0
+        action_gate: chargen
+        check: { type: echo, match: "overclocking" }
+        tactical_role: "+1 Minor Action and +1D6 Hot-Sim VR Initiative (14 + 5D6)."
+      - id: S3
+        priority: "G3"
+        name: "Submersion 3: New Sprite Type"
+        tier: core
+        karma_cost: 5
+        action_gate: srm_major
+        check: { type: echo, match: "new sprite type" }
+        tactical_role: "Unlocks Defender, Modular, Music, Assassin, and Primal sprites."
+      - id: S4
+        priority: "G4"
+        name: "Submersion 4: Sprite Conduit"
+        tier: core
+        karma_cost: 6
+        action_gate: srm_major
+        check: { type: echo, match: "sprite conduit" }
+        tactical_role: "Unlocks permanent Aisling Ally Sprite bond and +Grade Compiling/Registering Fade soak."
+      - id: S5
+        priority: "G5"
+        name: "Submersion 5: Living Network"
+        tier: core
+        karma_cost: 8
+        action_gate: srm_major
+        check: { type: echo, match: "living network" }
+        tactical_role: "Living Persona (FW 9, 19d6/22d6) acts as PAN master for both twin hulls."
+      - id: S6
+        priority: "G6"
+        name: "Submersion 6: Transcendent Network"
+        tier: core
+        grade: 6
+        karma_cost: 9
+        srm_cadence_slot: 1
+        action_gate: srm_major
+        prereq: "Living Network (Met)"
+        check: { type: echo, match: "transcendent network" }
+        tactical_role: "Shared party Edge pool (= Grade), M-TOC telemetry, +1 Minor Action on Send Message, and 3rd free Sourceror sustained CF slot."
+      - id: S7
+        priority: "G7"
+        name: "Submersion 7: Software Emulator"
+        tier: capstone
+        grade: 7
+        karma_cost: 11
+        srm_cadence_slot: 2
+        action_gate: srm_major
+        prereq: "Resonance 7 (K4)"
+        check: { type: echo, match: "software emulator" }
+        tactical_role: "Emulates (RES/2) programs/autosofts natively on Living Persona without device dependency."
+      - id: S8
+        priority: "G8"
+        name: "Submersion 8: Sprite Link"
+        tier: capstone
+        grade: 8
+        karma_cost: 12
+        srm_cadence_slot: 3
+        action_gate: srm_major
+        prereq: "Resonance 8 (K6a)"
+        check: { type: echo, match: "sprite link" }
+        tactical_role: "+1 bonus Minor Action on sprite Teamwork + Fading transfer; unlocks 4th free Sourceror sustained CF slot."
+      - id: S9
+        priority: "G9"
+        name: "Submersion 9: Syntax Error"
+        tier: capstone
+        grade: 9
+        karma_cost: 14
+        srm_cadence_slot: 4
+        action_gate: srm_major
+        prereq: "Resonance 9 (K6b)"
+        check: { type: echo, match: "syntax error" }
+        tactical_role: "Minor Anytime +Grade (+9d6) Matrix Defense to any icon in LOS & unravels hostile sustained CFs/powers."
+      - id: S10
+        priority: "G10"
+        name: "Submersion 10: Hybrid Sprites"
+        tier: capstone
+        grade: 10
+        karma_cost: 16
+        srm_cadence_slot: 5
+        action_gate: srm_major
+        prereq: "Resonance 10 (K6c)"
+        check: { type: echo, match: "hybrid sprite" }
+        tactical_role: " Capstone Resonance mastery + 5th free Sourceror sustained CF slot."
+
+  karma:
+    label: "Tracker 2: Parallel Karma Queue (No Major Action Required)"
+    gate_summary: "Funded by SRM + CMP Karma + Monthly Work for the People (+1K/run via Hooder R3)"
+    items:
+      - id: K0_FF
+        priority: "K0a"
+        name: "Quality: Fast Friend"
+        tier: core
+        karma_cost: 16
+        action_gate: between_runs
+        check: { type: quality, match: "fast friend" }
+        tactical_role: "All newly acquired contacts start at Loyalty 2."
+      - id: K0_CD
+        priority: "K0b"
+        name: "Quality: Candle in the Darkness"
+        tier: core
+        karma_cost: 10
+        action_gate: between_runs
+        check: { type: quality, match: "candle in the darkness" }
+        tactical_role: "+2 effective Loyalty across all non-group contacts."
+      - id: K2_BASE
+        priority: "K2a"
+        name: "Aisling Bond & Level 3 -> 6 Progression (Override + Overclocking)"
+        tier: core
+        karma_cost: 28
+        action_gate: extended_downtime
+        check: { type: sprite_level, min_level: 6 }
+        tactical_role: "Active Level 6 Music Ally Sprite (ASDF 6/6/10/6, RES 7, INIT 16+5D6, Pilot 6)."
+      - id: K2_FILL
+        priority: "K2b"
+        name: "Aisling L6 Full Skill & Power Fill-Out"
+        tier: core
+        action_gate: extended_downtime
+        check:
+          type: sprite_components
+          components:
+            - { kind: skill, match: "influence", label: "Influence R6", karma: 4 }
+            - { kind: skill, match: "cracking", label: "Cracking R6", karma: 2 }
+            - { kind: native_skill, match: "engineering", label: "Native Engineering R6", karma: 2 }
+            - { kind: power, match: "phantom", label: "Power: Phantom", karma: 2 }
+            - { kind: power, match: "diagnostics", label: "Power: Diagnostics", karma: 2 }
+            - { kind: power, match: "fractal dream", label: "Power: Fractal Dream", karma: 2 }
+        tactical_role: "Completes Aisling's full L6 social/cracking/teamwork toolkit (+3/+4 Bought-Hit Teamwork & Diagnostics +6d6)."
+      - id: K3_CORE
+        priority: "K3a"
+        name: "Core Tactical Complex Forms (Top 4 Priority)"
+        tier: core
+        action_gate: minor
+        check:
+          type: complex_form_list
+          forms:
+            - { name: "Diffusion [Firewall]", match: "diffusion", karma: 5 }
+            - { name: "Enhance Autosofts", match: "enhance autosoft", karma: 5 }
+            - { name: "Cleaner", match: "cleaner", karma: 5 }
+            - { name: "Resonance Wires", match: "resonance wires", karma: 5 }
+        tactical_role: "Shreds R5+ Host Firewalls (Fade 2), adds +2–3d6 to all R9 autosofts, scrubs OS, and bridges offline hosts."
+      - id: K4
+        priority: "K4"
+        name: "Natural Resonance 6 -> 7"
+        tier: core
+        karma_cost: 35
+        action_gate: between_runs
+        check: { type: attribute, attr: "resonance", target: 7 }
+        tactical_role: "+1 to all Matrix/Tasking/Defense/Pilot pools and unlocks Submersion 7 (Software Emulator)."
+      - id: K5
+        priority: "K5"
+        name: "Matrix Specializations (Software, Complex Forms, Hacking)"
+        tier: core
+        action_gate: between_runs
+        check:
+          type: skill_specs
+          specs:
+            - { skill: "electronics", spec: "software", label: "Electronics (Software)", karma: 5 }
+            - { skill: "electronics", spec: "complex forms", label: "Electronics (Complex Forms)", karma: 5 }
+            - { skill: "cracking", spec: "hacking", label: "Cracking (Hacking)", karma: 5 }
+        tactical_role: "Uncaps Aisling L8 (Software 8) and adds +2d6 at 2.5K/die on Threading & Hacking."
+      - id: K3_EXT
+        priority: "K3b"
+        name: "Extended Infiltration & Repair Complex Forms"
+        tier: capstone
+        action_gate: minor
+        check:
+          type: complex_form_list
+          forms:
+            - { name: "Technoregeneration", match: "technoregeneration", karma: 5 }
+            - { name: "Puppeteer", match: "puppeteer", karma: 5 }
+            - { name: "Editor", match: "editor", karma: 5 }
+            - { name: "Diffusion [Sleaze]", match: "diffusion [sleaze]", karma: 5 }
+        tactical_role: "In-field Matrix hull healing, access-free Control Device, and silent file editing."
+      - id: K6
+        priority: "K6"
+        name: "Apex Natural Resonance Scaling (7 -> 8 -> 9 -> 10)"
+        tier: capstone
+        action_gate: between_runs
+        check:
+          type: attribute_steps
+          attr: "resonance"
+          steps:
+            - { target: 8, label: "Resonance 7 -> 8", karma: 40 }
+            - { target: 9, label: "Resonance 8 -> 9", karma: 45 }
+            - { target: 10, label: "Resonance 9 -> 10", karma: 50 }
+        tactical_role: "+3d6 across every Matrix, Tasking, Defense, and Override Pilot test; unlocks Grades 8–10."
+      - id: K7
+        priority: "K7"
+        name: "Aisling Level 7 -> 10 & Software Cap Scaling"
+        tier: capstone
+        karma_cost: 56
+        action_gate: extended_downtime
+        check: { type: sprite_level, min_level: 10 }
+        tactical_role: "Software Expertise (5K) + Electronics 7 (35K) + Aisling L6->L10 (16K) for L10 Ally Sprite."
+
+  nuyen:
+    label: "Tracker 3: Nuyen & Twin DIY Hardware Queue (Minor Actions)"
+    gate_summary: "50% DIY Workshop Pricing (Double Clutch p. 120) • Doubled Across Both Twin Man-at-Arms Hulls"
+    items:
+      - id: N0_KIT
+        priority: "N0"
+        name: "Completed Twin Baseline Mods & PAN Hardware"
+        tier: core
+        nuyen_cost: 69650
+        action_gate: minor
+        check: { type: drone_mod, match: "smart tires" }
+        tactical_role: "2× Wheeled (10k¥), Realistic R1 (10k¥), Chameleon R4 (18k¥), Passive Stealth (1k¥), Ram Plate (2.5k¥), Small Mounts (1.5k¥), Smart Tires (1.2k¥), DARTs/IoDs/Armorlink/Securelink/Autosofts."
+      - id: N1
+        priority: "N1"
+        name: "Enhanced Sensors (Stock R2 -> R9 Across Twin Hulls)"
+        tier: core
+        action_gate: minor
+        check:
+          type: drone_mod_rating
+          match: "enhanced sensors"
+          base_rating: 2
+          target_rating: 9
+          cost_per_rating_total: 5000
+        tactical_role: "Drives DART Targeting (17d6 -> 20d6 passive / 23d6 Enlightened) & Clearsight/Keytar (16d6 -> 19d6 / 22d6 Enl.). Pairs w/ Santa 10k¥ DIY parts credit."
+      - id: N2_M
+        priority: "N2a"
+        name: "Increased Structural Integrity (R2 Milestone — Body 12)"
+        tier: core
+        action_gate: minor
+        check:
+          type: drone_mod_rating
+          match: "structural integrity"
+          base_rating: 0
+          target_rating: 2
+          cost_per_rating_total: 5000
+        tactical_role: "Pushes twin hulls to Body 12 (Physical DR 20, 14 CM boxes, Stun <= 12 immunity) for 10k¥ total."
+      - id: N6
+        priority: "N6"
+        name: "Federated-Boeing Sky Commander (Command & Retrans Drone)"
+        tier: core
+        nuyen_cost: 12500
+        action_gate: between_runs
+        check: { type: drone_or_gear, match: "sky commander" }
+        tactical_role: "Pilot 4, Sensor 5, ECM 6, +2 stealth detection threshold, and standard Satellite Link + Retrans Unit."
+      - id: N3
+        priority: "N3"
+        name: "Street Kit & Utility Autosofts (Laser Jacks, Smartsoft, Biotech R9)"
+        tier: core
+        nuyen_cost: 5750
+        action_gate: between_runs
+        check: { type: drone_or_gear, match: "biotech" }
+        tactical_role: "2× Laser Jacks, Smartsoft (250¥), and Biotech R9 Autosoft (4,500¥ via Reiko) for field trauma care."
+      - id: N2_C
+        priority: "N2b"
+        name: "Increased Structural Integrity (R2 -> R5 Max — Body 15)"
+        tier: capstone
+        action_gate: minor
+        check:
+          type: drone_mod_rating
+          match: "structural integrity"
+          base_rating: 2
+          target_rating: 5
+          cost_per_rating_total: 5000
+        tactical_role: "Caps twin hulls at Body 15 (Physical DR 23, 16 CM boxes, Stun <= 15 immunity)."
+      - id: N4
+        priority: "N4"
+        name: "Realistic Features (R1 -> R4 Social Mimicry)"
+        tier: capstone
+        action_gate: minor
+        check:
+          type: drone_mod_rating
+          match: "realistic features"
+          base_rating: 1
+          target_rating: 4
+          cost_per_rating_total: 10000
+        tactical_role: "Raises Perception threshold to recognize twins as anthroform drones from 1 to 4."
+      - id: N7
+        priority: "N7"
+        name: "Oracle (Rating 4) Data Structure (+4K Bond)"
+        tier: capstone
+        nuyen_cost: 20000
+        karma_cost: 4
+        action_gate: minor
+        check: { type: drone_or_gear, match: "oracle" }
+        tactical_role: "+4d6 Matrix Perception & Matrix Search data structure."
+      - id: N8
+        priority: "N8"
+        name: "Small Drone Racks & MCT Gnats Perimeter Swarm"
+        tier: capstone
+        nuyen_cost: 4000
+        action_gate: minor
+        check: { type: drone_mod, match: "drone rack" }
+        tactical_role: "1 Standard Hardpoint per hull + micro-recon perimeter Gnats."
+      - id: N9
+        priority: "N9"
+        name: "Vector Thrust Flight Capstone + Top Speed 3 & Accel 2"
+        tier: capstone
+        nuyen_cost: 144000
+        action_gate: minor
+        check: { type: drone_mod, match: "vector thrust" }
+        tactical_role: "Swaps Wheeled/Rotor for 50/300 LAV flight + tuning across all 10 Powertrain slots."
+
+watchlist:
+  - name: "Secondary Propulsion: Rotor (Interim Flight)"
+    cost: "50,000¥ DIY total (25k¥/hull)"
+    notes: "Optional interim flight step (4 Powertrain slots) if aerial mobility is needed before Vector Thrust."
+  - name: "Paragon: Delphi (The Oracle)"
+    cost: "20 Karma (10K × 2)"
+    notes: "-1 Edge Boost cost on Threading CFs, -2 Matrix Init; weigh against 4× CFs or RES scaling."
+  - name: "Crimson Wasps / Used Synthetic Dazzler Arm"
+    cost: "12,000¥ – 15,000¥"
+    notes: "Low priority; Parashield DART pistols (Narcoject / Blight) already cover ranged takedowns cleanly."

@@ -1,0 +1,239 @@
+---
+interface Props {
+  roadmap: Record<string, any>;
+}
+
+const { roadmap } = Astro.props;
+const runway = roadmap.runway || {};
+const mp = runway.mechanical_plan || {};
+const coreK = mp.core_karma_queued || mp.total_karma_queued || 0;
+const fullK = mp.total_karma_queued || 0;
+---
+
+<div class="rm-wrap">
+  <div class="rm-banner">
+    <div class="rm-banner-top">
+      <div>
+        <div class="rm-eyebrow">SANCTIONED SHADOWRUN MISSIONS (SRM) PORTFOLIO TRACKER</div>
+        <h1 class="rm-title">Campaign Roadmap // {roadmap.name}</h1>
+        <p class="rm-sub">
+          2081 Seattle &amp; 2083 New Orleans Arcs • {roadmap.table_played_count} Table Runs
+          {roadmap.gm_credit_count > 0 && ` • ${roadmap.gm_credit_count} GM Credit Runs`}
+        </p>
+      </div>
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+        {roadmap.is_retired && <span class="rm-badge retired">RETIRED // ARCHIVED</span>}
+        <span class="rm-badge main">
+          {roadmap.played_count} / {roadmap.total_missions} COMPLETED ({roadmap.completion_pct}%)
+        </span>
+      </div>
+    </div>
+
+    <div class="rm-progress"><div class="rm-progress-fill" style={`width: ${roadmap.completion_pct}%`}></div></div>
+
+    <div class="rm-kpis">
+      <div class="rm-kpi">
+        <div class="rm-kpi-lbl">REMAINING RUNWAY</div>
+        <div class="rm-kpi-val" style="color:#fbbf24;">{runway.remaining_missions} Missions</div>
+        <div class="rm-kpi-sub">{runway.remaining_srms} Major SRMs • {runway.remaining_cmps} CMPs • {runway.remaining_pms} PM</div>
+      </div>
+      <div class="rm-kpi">
+        <div class="rm-kpi-lbl">PROJECTED KARMA</div>
+        <div class="rm-kpi-val" style="color:#38bdf8;">~{runway.projected_karma?.expected_veteran} K</div>
+        <div class="rm-kpi-sub">{runway.projected_karma?.conservative} base – {runway.projected_karma?.max_with_work_for_people} max</div>
+      </div>
+      <div class="rm-kpi">
+        <div class="rm-kpi-lbl">PROJECTED NET NUYEN</div>
+        <div class="rm-kpi-val" style="color:#34d399;">¥{Number(runway.projected_nuyen?.net_veteran || 0).toLocaleString()}</div>
+        <div class="rm-kpi-sub">After -¥{Number(runway.projected_nuyen?.rent_drag || 0).toLocaleString()} rent drag</div>
+      </div>
+      <div class="rm-kpi">
+        <div class="rm-kpi-lbl">MECHANICAL PIPELINE</div>
+        <div class="rm-kpi-val" style="color:#c084fc;">
+          {coreK !== fullK && coreK > 0 ? `${coreK}K Core / ${fullK}K Full` : `${fullK} Karma`}
+        </div>
+        <div class="rm-kpi-sub">
+          {mp.core_completion_pct ? `Core ${mp.core_completion_pct}% done (${mp.core_runway_consumption_pct}% runway)` : `${mp.runway_consumption_pct}% of runway`}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter & Search Controls -->
+  <div class="sr6-pill-bar" id="rm-controls">
+    <button type="button" class="sr6-filter-pill active" data-rm-filter="all">All Missions</button>
+    <button type="button" class="sr6-filter-pill" data-rm-filter="played">✓ Played &amp; GM Credit ({roadmap.played_count})</button>
+    <button type="button" class="sr6-filter-pill" data-rm-filter="available">Available</button>
+    <button type="button" class="sr6-filter-pill" data-rm-filter="srm">Mainline SRMs (1 Major)</button>
+    <button type="button" class="sr6-filter-pill" data-rm-filter="peer">Also Open for Active Peer</button>
+    <input type="search" id="rm-search" class="sr6-search-input" placeholder="Search code, title, or GM..." aria-label="Search missions" />
+  </div>
+
+  {(roadmap.sections || []).map((sec: any) => (
+    <section class="rm-sec" data-rm-section>
+      <h2 class="rm-sec-title">{sec.title}</h2>
+      {(sec.arcs || []).map((arc: any) => (
+        <div class="rm-arc-card" style={`border-left: 4px solid ${arc.accent};`} data-rm-arc>
+          <div class="rm-arc-hdr">
+            <div>
+              <h3>{arc.name}</h3>
+              <span class="rm-arc-sub">{arc.total} Missions in Arc</span>
+            </div>
+            <span class="rm-arc-pct">{arc.played}/{arc.total} ({arc.pct}%)</span>
+          </div>
+          <div class="rm-missions-grid">
+            {(arc.missions || []).map((m: any) => {
+              const rinfo = m.run_info;
+              const searchBlob = `${m.code} ${m.title} ${rinfo?.gm || ''} ${m.synopsis || ''}`.toLowerCase();
+              return (
+                <div
+                  class={`rm-m-card ${m.played ? (m.is_gm_credit ? 'gm' : 'played') : 'avail'}`}
+                  data-rm-mission
+                  data-played={m.played ? '1' : '0'}
+                  data-type={m.type}
+                  data-peer={(m.also_open_peers || []).length > 0 && !m.played ? '1' : '0'}
+                  data-search={searchBlob}
+                >
+                  <div>
+                    <div class="rm-m-top">
+                      <span class="rm-m-code">{m.code}</span>
+                      {m.played ? (
+                        m.is_gm_credit ? (
+                          <span class="rm-status gm">✓ GM CREDIT</span>
+                        ) : (
+                          <span class="rm-status played">✓ PLAYED</span>
+                        )
+                      ) : (
+                        <span class="rm-status avail">AVAILABLE</span>
+                      )}
+                    </div>
+                    <div class="rm-m-title" title={m.title}>{m.title}</div>
+
+                    {m.played && rinfo ? (
+                      <div class="rm-m-meta">
+                        {rinfo.date || 'Logged'} • +{rinfo.karma}K • +¥{Number(rinfo.nuyen || 0).toLocaleString()}
+                        {rinfo.gm && ` • GM: ${rinfo.gm}`}
+                      </div>
+                    ) : (
+                      <div class="rm-m-meta">
+                        {m.action_grant}
+                        {!roadmap.is_retired && (m.also_open_peers || []).length > 0 && (
+                          <span class="rm-peer-tag"> • Also Open: {m.also_open_peers.join(', ')}</span>
+                        )}
+                      </div>
+                    )}
+
+                    {(m.artifacts || []).length > 0 && (
+                      <div class="rm-art-row">
+                        {m.artifacts.map((a: any) => (
+                          <a href={a.html_route} class="rm-art-link">📑 {a.label}</a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {m.synopsis && (
+                    <details class="rm-syn">
+                      <summary>Briefing / Hook</summary>
+                      <p>{m.synopsis.slice(0, 240)}{m.synopsis.length > 240 ? '…' : ''}</p>
+                    </details>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+</div>
+
+<style>
+  .rm-banner { background: var(--bg-card); border: 1px solid var(--border-subtle); border-top: 3px solid #06b6d4; border-radius: 14px; padding: 1.35rem; margin-bottom: 1.3rem; }
+  .rm-banner-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.9rem; }
+  .rm-eyebrow { font-family: var(--font-mono); font-size: 0.73rem; color: #38bdf8; letter-spacing: 0.08em; }
+  .rm-title { font-family: var(--font-display); font-size: 1.9rem; margin: 0.15rem 0 0.3rem; }
+  .rm-sub { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+  .rm-badge { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; padding: 0.42rem 0.75rem; border-radius: 8px; }
+  .rm-badge.main { background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.45); color: #67e8f9; }
+  .rm-badge.retired { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.45); color: #d8b4fe; }
+  .rm-progress { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem; }
+  .rm-progress-fill { height: 100%; background: linear-gradient(90deg, #06b6d4, #a855f7); }
+  .rm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; }
+  .rm-kpi { background: rgba(6, 9, 17, 0.6); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.8rem; text-align: center; }
+  .rm-kpi-lbl { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+  .rm-kpi-val { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 800; margin: 0.2rem 0; }
+  .rm-kpi-sub { font-size: 0.75rem; color: var(--text-muted); }
+  .rm-sec-title { font-family: var(--font-mono); font-size: 0.95rem; color: #fbbf24; letter-spacing: 0.06em; margin: 1.6rem 0 0.8rem; }
+  .rm-arc-card { background: rgba(11, 16, 29, 0.72); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.05rem; margin-bottom: 1.1rem; }
+  .rm-arc-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+  .rm-arc-hdr h3 { margin: 0; font-size: 1.05rem; color: #f8fafc; }
+  .rm-arc-sub { font-size: 0.77rem; color: var(--text-muted); }
+  .rm-arc-pct { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #7dd3fc; }
+  .rm-missions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 0.7rem; }
+  .rm-m-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid #334155; border-radius: 9px; padding: 0.75rem 0.85rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .rm-m-card.played { border-left-color: #06b6d4; background: rgba(6, 182, 212, 0.05); }
+  .rm-m-card.gm { border-left-color: #a855f7; background: rgba(168, 85, 247, 0.07); }
+  .rm-m-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+  .rm-m-code { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #38bdf8; }
+  .rm-status { font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; padding: 0.1rem 0.42rem; border-radius: 4px; }
+  .rm-status.played { background: rgba(6, 182, 212, 0.2); color: #67e8f9; }
+  .rm-status.gm { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; }
+  .rm-status.avail { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
+  .rm-m-title { font-weight: 700; font-size: 0.91rem; color: #f1f5f9; margin-top: 0.25rem; }
+  .rm-m-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .rm-peer-tag { color: #fcd34d; font-weight: 600; }
+  .rm-art-row { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-top: 0.5rem; }
+  .rm-art-link { font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.48rem; border-radius: 5px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd !important; text-decoration: none !important; }
+  .rm-art-link:hover { background: rgba(56, 189, 248, 0.28); }
+  .rm-syn { margin-top: 0.5rem; font-size: 0.77rem; }
+  .rm-syn summary { cursor: pointer; color: #7dd3fc; }
+  .rm-syn p { margin: 0.3rem 0 0; color: var(--text-muted); font-style: italic; }
+</style>
+
+<script is:inline>
+  function initRoadmapFilters() {
+    var ctrl = document.getElementById('rm-controls');
+    if (!ctrl || ctrl.dataset.bound === '1') return;
+    ctrl.dataset.bound = '1';
+
+    var currentMode = 'all';
+    var searchEl = document.getElementById('rm-search');
+
+    function updateView() {
+      var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      document.querySelectorAll('[data-rm-arc]').forEach(function (arc) {
+        var visibleInArc = 0;
+        arc.querySelectorAll('[data-rm-mission]').forEach(function (card) {
+          var played = card.getAttribute('data-played') === '1';
+          var mtype = card.getAttribute('data-type');
+          var peer = card.getAttribute('data-peer') === '1';
+          var sblob = card.getAttribute('data-search') || '';
+
+          var ok = true;
+          if (currentMode === 'played') ok = played;
+          else if (currentMode === 'available') ok = !played;
+          else if (currentMode === 'srm') ok = mtype === 'SRM' && !played;
+          else if (currentMode === 'peer') ok = peer;
+          if (ok && q && sblob.indexOf(q) === -1) ok = false;
+
+          card.style.display = ok ? 'flex' : 'none';
+          if (ok) visibleInArc++;
+        });
+        arc.style.display = visibleInArc > 0 ? 'block' : 'none';
+      });
+    }
+
+    ctrl.querySelectorAll('[data-rm-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ctrl.querySelectorAll('[data-rm-filter]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentMode = btn.getAttribute('data-rm-filter') || 'all';
+        updateView();
+      });
+    });
+    searchEl && searchEl.addEventListener('input', updateView);
+  }
+  document.addEventListener('astro:page-load', initRoadmapFilters);
+  initRoadmapFilters();
+</script>

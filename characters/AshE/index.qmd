@@ -30,11 +30,11 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 ### [CHARACTER_DOSSIER]
 
 * **Street Handle:** AshE (`@AshE_Official` · *Indigo & Gold* EP)
-* **Primary PC:** Takahashi Étaín *(The Veil / Skybox Weaver)*
-* **Bonded Twin:** Takahashi Aisling *(The Hearth / Level 3 Music Ally Sprite)*
+* **Primary PC:** Takahashi Étaín *(The Veil / Skybox Weaver — Submersion Grade 5 `Living Network`)*
+* **Bonded Twin:** Takahashi Aisling *(The Hearth / Level 6 Music Ally Sprite)*
 * **Classification:** Emergent Intelligence (AI-Pilot AI)
 * **Stream & Alignment:** Sourcerors
-* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms` (`Wheeled`, `Realistic Features R1`, `Chameleon Coating R4`)
+* **Physical Shells:** Twin `Shiawase Bi-Drone Man-at-Arms` (`Wheeled + Smart Tires`, `Enhanced Sensors R6`, `Chameleon Coating R4`, `Passive Stealth`, `Ram Plate`, `Realistic Features R1`)
 * **System Status:** ONLINE // ACTIVE PLAY
 :::
 

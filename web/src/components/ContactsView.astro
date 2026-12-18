@@ -1,0 +1,183 @@
+---
+interface Props {
+  directory: Record<string, any>;
+  charName: string;
+}
+
+const { directory, charName } = Astro.props;
+const contacts = directory.contacts || [];
+const regions = directory.regions || [];
+const domains = directory.domains || [];
+---
+
+<div class="ct-wrap">
+  <div class="ct-hdr">
+    <div>
+      <div class="ct-eyebrow">LEGWORK ROLODEX &amp; FAVOR CHIP LEDGER</div>
+      <h1 class="ct-title">Contact Network // {charName}</h1>
+      <p class="ct-sub">
+        <strong>{directory.total_contacts}</strong> Active Contacts •
+        <strong>{directory.total_favors}</strong> Banked Favor Points (FP)
+        {directory.has_candle_in_the_darkness && <span class="ct-qual-badge">🕯️ Candle in the Darkness (+2 Eff. Loyalty)</span>}
+        {directory.has_fast_friend && <span class="ct-qual-badge">🤝 Fast Friend (L2 Floor)</span>}
+      </p>
+    </div>
+  </div>
+
+  <div class="sr6-pill-bar" id="ct-controls">
+    <button type="button" class="sr6-filter-pill active" data-ct-domain="all">All Domains</button>
+    {domains.map((d: string) => (
+      <button type="button" class="sr6-filter-pill" data-ct-domain={d.toLowerCase()}>{d}</button>
+    ))}
+    <button type="button" class="sr6-filter-pill" data-ct-fp="1">★ Has Favor Points</button>
+    <select id="ct-region" class="sr6-search-input" style="min-width:120px;" aria-label="Filter by region">
+      <option value="all">All Regions</option>
+      {regions.map((r: string) => <option value={r}>{r}</option>)}
+    </select>
+    <input type="search" id="ct-search" class="sr6-search-input" placeholder="Search contact, role, notes..." aria-label="Search contacts" />
+  </div>
+
+  <div class="ct-grid">
+    {contacts.map((c: any) => {
+      const domBlob = (c.domains || []).map((x: string) => x.toLowerCase()).join(',');
+      const sBlob = `${c.name} ${c.role} ${c.notes} ${c.region} ${domBlob}`.toLowerCase();
+      return (
+        <div
+          class={`ct-card ${c.favors > 0 ? 'has-fp' : ''}`}
+          data-ct-card
+          data-domains={domBlob}
+          data-region={c.region}
+          data-fp={c.favors}
+          data-search={sBlob}
+        >
+          <div>
+            <div class="ct-card-top">
+              <div>
+                <div class="ct-name">{c.name}</div>
+                <div class="ct-role">{c.role}</div>
+              </div>
+              <span class="ct-region">{c.region}</span>
+            </div>
+
+            <div class="ct-stats">
+              <div class="ct-stat">
+                <span class="lbl">CONN</span>
+                <span class="val">{c.connection}</span>
+              </div>
+              <div class="ct-stat">
+                <span class="lbl">LOYALTY</span>
+                <span class="val">
+                  {c.effective_loyalty}
+                  {c.effective_loyalty !== c.base_loyalty && <small>({c.base_loyalty}+2)</small>}
+                </span>
+              </div>
+              <div class="ct-stat">
+                <span class="lbl">C+L POOL</span>
+                <span class="val" style="color:#38bdf8;">{c.social_dice_pool}d6</span>
+              </div>
+              <div class="ct-stat">
+                <span class="lbl">FAVORS</span>
+                <span class="val" style={`color:${c.favors > 0 ? '#fbbf24' : '#64748b'};`}>{c.favors} FP</span>
+              </div>
+            </div>
+
+            {(c.domains || []).length > 0 && (
+              <div class="ct-tags">
+                {c.domains.map((d: string) => <span class="ct-tag">{d}</span>)}
+                {c.is_group && <span class="ct-tag grp">Group / MUG</span>}
+              </div>
+            )}
+
+            {c.notes && <p class="ct-notes">{c.notes}</p>}
+          </div>
+
+          {(c.history || []).length > 0 && (
+            <details class="ct-hist">
+              <summary>Ledger History ({c.history.length})</summary>
+              <ul>
+                {c.history.map((h: string) => <li>{h}</li>)}
+              </ul>
+            </details>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .ct-eyebrow { font-family: var(--font-mono); font-size: 0.73rem; color: var(--accent); letter-spacing: 0.08em; }
+  .ct-title { font-family: var(--font-display); font-size: 1.9rem; margin: 0.15rem 0 0.35rem; }
+  .ct-sub { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .ct-qual-badge { font-size: 0.76rem; padding: 0.16rem 0.55rem; border-radius: 999px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.38); color: #fcd34d; }
+  .ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.9rem; }
+  .ct-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .ct-card.has-fp { border-top: 2px solid #f59e0b; }
+  .ct-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.7rem; }
+  .ct-name { font-weight: 800; font-size: 1rem; color: #fff; }
+  .ct-role { font-size: 0.79rem; color: var(--text-muted); margin-top: 0.1rem; }
+  .ct-region { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; padding: 0.14rem 0.45rem; border-radius: 5px; background: rgba(255,255,255,0.07); color: #cbd5e1; }
+  .ct-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; background: rgba(6, 9, 17, 0.55); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0.45rem; text-align: center; margin-bottom: 0.65rem; }
+  .ct-stat .lbl { display: block; font-family: var(--font-mono); font-size: 0.63rem; color: var(--text-muted); }
+  .ct-stat .val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 800; color: #f8fafc; }
+  .ct-stat .val small { font-size: 0.68rem; color: #c084fc; margin-left: 2px; }
+  .ct-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.5rem; }
+  .ct-tag { font-size: 0.7rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 4px; background: rgba(56, 189, 248, 0.12); color: #7dd3fc; }
+  .ct-tag.grp { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; }
+  .ct-notes { font-size: 0.8rem; color: var(--text-secondary); margin: 0.25rem 0 0; }
+  .ct-hist { margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-muted); }
+  .ct-hist summary { cursor: pointer; color: #94a3b8; }
+  .ct-hist ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+</style>
+
+<script is:inline>
+  function initContactsFilter() {
+    var ctrl = document.getElementById('ct-controls');
+    if (!ctrl || ctrl.dataset.bound === '1') return;
+    ctrl.dataset.bound = '1';
+
+    var activeDomain = 'all';
+    var fpOnly = false;
+    var regSel = document.getElementById('ct-region');
+    var searchEl = document.getElementById('ct-search');
+
+    function apply() {
+      var reg = regSel ? regSel.value : 'all';
+      var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      document.querySelectorAll('[data-ct-card]').forEach(function (card) {
+        var doms = (card.getAttribute('data-domains') || '').split(',');
+        var cr = card.getAttribute('data-region');
+        var fp = parseInt(card.getAttribute('data-fp') || '0', 10);
+        var sb = card.getAttribute('data-search') || '';
+
+        var ok = true;
+        if (activeDomain !== 'all' && doms.indexOf(activeDomain) === -1) ok = false;
+        if (fpOnly && fp <= 0) ok = false;
+        if (reg !== 'all' && cr !== reg) ok = false;
+        if (ok && q && sb.indexOf(q) === -1) ok = false;
+        card.style.display = ok ? 'flex' : 'none';
+      });
+    }
+
+    ctrl.querySelectorAll('[data-ct-domain]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ctrl.querySelectorAll('[data-ct-domain]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeDomain = btn.getAttribute('data-ct-domain') || 'all';
+        apply();
+      });
+    });
+
+    var fpBtn = ctrl.querySelector('[data-ct-fp]');
+    fpBtn && fpBtn.addEventListener('click', function () {
+      fpOnly = !fpOnly;
+      fpBtn.classList.toggle('active', fpOnly);
+      apply();
+    });
+
+    regSel && regSel.addEventListener('change', apply);
+    searchEl && searchEl.addEventListener('input', apply);
+  }
+  document.addEventListener('astro:page-load', initContactsFilter);
+  initContactsFilter();
+</script>

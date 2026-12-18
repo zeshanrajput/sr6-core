@@ -251,52 +251,79 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Hack & Slash p.47",
     ),
     "natural hacker": (
-        "You use your innate connection to the Resonance to get things done in the Matrix. It's all you need.\n"
-        "• Cost: 15 Karma\n"
-        "• Game Effect: Whenever you take a Matrix action or a defense test against a Matrix action, complex form, or sprite power, you may choose to use your Resonance attribute in place of any other non-Matrix attribute used on that test. You may not replace Attack, Sleaze, Data Processing, or Firewall with Resonance using this quality.",
+        "Use Resonance in place of any non-Matrix mental attribute on Matrix actions and Matrix defense tests.",
         "Hack & Slash p.83",
     ),
+    "sourceror": (
+        "All Complex Form Threading tests reduce Fade Value by 2 (min 1); grants floor(Grade/2) free sustained CF slots and Control Virtual Life.",
+        "Hack & Slash p.131",
+    ),
+    "sourcerors": (
+        "All Complex Form Threading tests reduce Fade Value by 2 (min 1); grants floor(Grade/2) free sustained CF slots and Control Virtual Life.",
+        "Hack & Slash p.131",
+    ),
+    "online fame": (
+        "Gain +Rating dice on Influence or Con tests in the Matrix (+1 personal Heat at run end if invoked).",
+        "Hack & Slash p.83",
+    ),
+    "fast friend": (
+        "Newly acquired contacts start at Loyalty 2 instead of 1.",
+        "Smooth Operations p.162",
+    ),
+    "candle in the darkness": (
+        "Add +2 effective Loyalty to all individual (non-group) contacts.",
+        "Smooth Operations p.161",
+    ),
+    "gear acquisition syndrome": (
+        "Must spend 1,000 nuyen/level monthly on gear category or lose specialization/expertise bonuses until satisfied.",
+        "Sixth World Companion p.137",
+    ),
+    "attack attribution": (
+        "Sustained (Fade: Hits). Willing persona gains Attack equal to Electronics + Resonance hits (replaces lower Attack; enables Cracking actions).",
+        "Hack & Slash p.62",
+    ),
+    "sleaze attribution": (
+        "Sustained (Fade: Hits). Willing persona gains Sleaze equal to Electronics + Resonance hits (replaces lower Sleaze; enables illegal Electronics actions).",
+        "Hack & Slash p.66",
+    ),
+    "hyperthreading": (
+        "Thread and sustain multiple Complex Forms simultaneously as one set (+1 Fade per extra form before stream reduction).",
+        "Hack & Slash p.131",
+    ),
+    "captivate audience": (
+        "Sprite Power — Captivate Audience: Con (Performance) + Resonance vs. Intuition + Firewall; distracted targets suffer -Net Hits to Perception/Matrix Perception.",
+        "Hack & Slash p.73",
+    ),
+    "narcoject": (
+        "Injection Toxin: Immediate, Power 15S Stun (no side effects).",
+        "CRB p.122",
+    ),
     "stream: technoshamans": (
-        "Technoshamans integrate the spiritual with their abilities. They are experts on sprites, phenomenal at interacting with Resonance creatures.\n"
-        "• Drain/Fade Attribute: Willpower + Charisma\n"
-        "• Complex Form: Loto (Fade 4, Duration Instant)\n"
-        "• Game Effect: All Compiling and Decompiling acts reduce Fade Value by 2. Gain the ability to compile hybrid sprites; +1 additional service when earning at least 1 hit on the Compiling test.",
+        "Fade: WIL + CHA | CF: Loto | Compiling & Decompiling reduce Fade by 2; +1 service on Compiling; may compile hybrid sprites.",
         "Hack & Slash p.131 / CRB p.191",
     ),
     "designer": (
-        "Some AIs are experts at restructuring firmware to achieve maximum hardware efficiency.\n"
-        "• Cost: 6 Karma\n"
-        "• Game Effect: Your self-designed home device grants an additional +1 modifier to the Data Processing or Pilot attribute and 2 points of noise reduction.",
+        "Self-designed home device grants +1 Data Processing or Pilot and 2 points of Noise Reduction.",
         "Hack & Slash p.119",
     ),
     "sensor upgrade": (
-        "The AI is an expert at tweaking the sensor settings of devices linked to it.\n"
-        "• Cost: 5 Karma\n"
-        "• Game Effect: Adds +1 to the Sensor rating of any vehicle, drone, or device that is linked to its icon. All functions of a single sensor array gain this bonus, if applicable. Also applies to any device the AI is currently running on.",
+        "Adds +1 Sensor rating to any linked or inhabited vehicle, drone, or sensor array.",
         "Hack & Slash p.120",
     ),
     "pilot origins": (
-        "An AI with this quality likely evolved from a drone pilot program and retained its abilities.\n"
-        "• Cost: 8 Karma per Level (max 3)\n"
-        "• Game Effect: The AI may jump into drones and vehicles, controlling them like a rigger. Each level of this quality grants the bonus of a control rig of an equal rating. The AI is also capable of loading, converting, and using drone autosofts equal to its Data Processing (AI-driven drones use the attributes, skills, and Matrix Initiative of the AI). Piloting is by pure calculation and data processing.",
+        "Jump into drones/vehicles with Rating Control Rig bonus; load and run drone autosofts up to Data Processing rating.",
         "Hack & Slash p.120",
     ),
     "buddy system": (
-        "You don't feel safe enough to concentrate clearly without someone to watch your back.\n"
-        "• Bonus: 7 Karma\n"
-        "• Game Effect: Whenever you are alone, you may only gain a maximum of one Edge per combat round. If you are in VR mode, having an agent program or sprite nearby (or a SimShare hitchhiker) is enough to prevent the penalty.",
+        "Gain max 1 Edge/round when alone (negated in VR by nearby agent, sprite, or hitchhiker).",
         "Hack & Slash p.84",
     ),
     "sprite bane": (
-        "A certain type of spirit/sprite has an inherent dislike for you.\n"
-        "• Bonus: 12 Karma\n"
-        "• Game Effect: Choose a type of spirit or sprite (Primal Sprite). Spirits/sprites from that category gain a bonus point of Edge when you attempt a Tasking test against them. In combat, Primal Sprites will attack you first and relentlessly. Character suffers a -2 dice pool penalty when interacting with or compiling/registering them.",
+        "Chosen sprite type gains +1 Edge against your Tasking tests, prioritizes you in combat, and imposes -2 dice on interactions/compiling.",
         "CRB p.79 / Berlin p.79",
     ),
     "hooder": (
-        "You're driven to do what you can to help others.\n"
-        "• Bonus: 5 Karma per level (max level 3). Rating 2 (10 Karma).\n"
-        "• Game Effect: You must donate at least 1,000 nuyen per level of this quality every month. The donation cannot go to other members of your team, and you take a -2 dice pool modifier on Negotiation tests to increase pay for runs that help the needy.",
+        "Donate 1,000 nuyen/level monthly to non-teammates; -2 dice on Negotiation for extra pay on runs helping the needy.",
         "Sixth World Companion p.137",
     ),
     "new sprite type": (
@@ -348,7 +375,7 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "CRB p.194",
     ),
     "blight": (
-        "Toxin (Street-Cooked)\n• Vector: Injection\n• Speed: Immediate\n• Power: 9 Stun (vs. Drain Resistance)\n• Effect: Strips Magic/powers & blocks Edge.",
+        "Injection Toxin: Immediate, Power 9S Stun (vs. Drain Resistance); strips Magic/powers & blocks Edge.",
         "Body Shop pp.112-113",
     ),
     "enhance autosofts": (
@@ -408,9 +435,7 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Hack & Slash p.66",
     ),
     "enlighten automaton": (
-        "Fade: Hits | Duration: Sustained\n"
-        "Target a drone/vehicle not currently jumped into and make an Electronics + Resonance test. "
-        "Increase the target's Pilot and/or Sensor rating by your hits (up to double its base rating).",
+        "Sustained (Fade: Hits). Increase non-jumped drone/vehicle Pilot and/or Sensor by hits (up to 2x rating, +4 aug cap).",
         "Hack & Slash p.64",
     ),
     "resonance spike": (
@@ -475,6 +500,9 @@ def _clean_rule_markdown(content: str) -> str:
             continue
         lines.append(s)
     cleaned = "\n".join(lines).strip()
+    # Rejoin two-column PDF hyphenation artifacts (e.g. "Electron- ics" -> "Electronics")
+    cleaned = re.sub(r"([A-Za-z])-\s+([a-z])", r"\1\2", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     # Collapse 3+ newlines into 2
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned
@@ -1892,9 +1920,17 @@ def build_roll20_payload(
         _base_d = _parse_int(attrs_block.get("agility"), 3)
         _base_f = _parse_int(attrs_block.get("body"), 3)
         _cf_blob = " ".join(str(cf.get("name", cf)).lower() for cf in (char_data.get("complex_forms") or []))
+        _all_progs = (
+            list(char_data.get("programs") or [])
+            + list(char_data.get("commlink_apps") or [])
+            + list(extra_purchases.get("programs", []))
+        )
+        for _md in (char_data.get("matrix_devices") or []):
+            if isinstance(_md, dict):
+                _all_progs.extend(_md.get("programs") or [])
         _prog_blob = " ".join(
             str(p.get("name", p) if isinstance(p, dict) else p).lower()
-            for p in ((char_data.get("programs") or []) + extra_purchases.get("programs", []))
+            for p in _all_progs
         )
         _focus_r = next(
             (
@@ -2005,29 +2041,25 @@ def build_roll20_payload(
         _atk_a, _slz_a, _dp_a, _fw_a = _ap["active"]
         _std_d = _ap["std_def"]
         _full_d = _ap["full_def"]
-        _dr_line = (
-            f"{_ap['dr']} ({_ap['dr_armor']} w/ Armor program)"
-            if _ap["has_armor"]
-            else f"{_ap['dr']}"
-        )
+        _dr_line = f"{_ap['dr']}/{_ap['dr_armor']} w/ Armor" if _ap["has_armor"] else f"{_ap['dr']}"
         _mat_soak = _fw_a + (2 if _ap["has_armor"] else 0)
-        _soak_line = (
-            f"• Matrix Soak: {_mat_soak}d6 (Firewall {_fw_a} + Rigger Armor +2 in hot sim, CRB p.198; AI/EI have no biofeedback/dumpshock soak)."
-            if _ap["has_armor"]
-            else f"• Matrix Soak: {_fw_a}d6 (Firewall only; AI/EI have no biofeedback/dumpshock soak)."
+        _has_ln = any(
+            "living network" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
+            for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
         )
+        _pan_tag = f"Living Network PAN ({_std_d + _ap['pa_bh']}d6 w/ PA)" if _has_ln else f"Persona {_std_d}d6"
         qualities_list.append(
             {
                 "name": "Matrix Defense Umbrella",
-                "choice": f"{_std_d}d6 Standard / {_full_d}d6 Full Defense (vs. Cybercombat & Res Spike)",
+                "choice": f"{_std_d}d6 Std ({_pan_tag}) / {_full_d}d6 Full (Cybercombat/Spike)",
                 "positive": True,
                 "rating": "",
-                "page": "CRB p.180-181, 198 / SRMG v2.4 p.32 / H&S p.57-58",
+                "page": "CRB p.181 / SRMG p.32 / H&S p.58, 69",
                 "description": (
-                    f"• Living Persona ASDF: {'/'.join(map(str, _ap['base']))} -> Attribution ({_ap['cf_bh']} BH) + Programs -> {'/'.join(map(str, _ap['active']))} (Matrix AR {_ap['ar']}, Matrix DR {_dr_line}).\n"
-                    f"• Standard Matrix Defense (All Matrix Actions, Complex Forms & Sprite Powers): {_std_d}d6 ({_std_d // 4} Bought Hits) = Firewall ({_fw_a}) + Natural Hacker Resonance ({res_eff}) + Resonance Focus (+{_ap['focus_r']}).\n"
-                    f"• Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): {_full_d}d6 ({_full_d // 4} Bought Hits) = {_std_d}d6 Standard + Personal Assistant R6 (+{_ap['pa_bh']} Bought Hits) + Directional Shield (+{_ap['dir_shield']} Data Processing, Minor Anytime Action).\n"
-                    f"{_soak_line}"
+                    f"ASDF {'/'.join(map(str, _ap['active']))} (AR {_ap['ar']}, DR {_dr_line}) | "
+                    f"Std/PAN Defense {_std_d}d6 ({_std_d + _ap['pa_bh']}d6 w/ PA R6) | "
+                    f"Full Defense {_full_d}d6 (vs Cybercombat/Res Spike only) | "
+                    f"Matrix Soak {_mat_soak}d6."
                 ),
             }
         )
@@ -2997,10 +3029,29 @@ def build_roll20_payload(
             else:
                 vtype = "DRONE_SMALL"
 
-        acc_out = [
-            {"name": _stringify_accessory_item(m)}
-            for m in (v.get("modifications") or v.get("accessories") or [])
-        ]
+        def _clean_drone_mod_label(raw_mod: Any) -> Tuple[str, str, int]:
+            s = _stringify_accessory_item(raw_mod).strip()
+            # Strip trailing purchase-ledger metadata paren `(Double Clutch, p. ...)`
+            s = re.sub(r"\s*\((?:Double Clutch|CRB|SR6|Hack|Firing Squad|Sixth World|SRMG)[^)]*.*$", "", s, flags=re.I).strip()
+            m_rat = re.search(r"^(.*?)\s*\((?:Rating|R)\s*(\d+)\)\s*$", s, flags=re.I)
+            if m_rat:
+                base = m_rat.group(1).strip()
+                rat = int(m_rat.group(2))
+                return f"{base} (R{rat})", base.lower(), rat
+            return s, s.lower(), 0
+
+        _dedup_mods: Dict[str, Tuple[int, str]] = {}
+        _mod_order: List[str] = []
+        for m in (v.get("modifications") or v.get("accessories") or []):
+            lbl, key, rat = _clean_drone_mod_label(m)
+            if not lbl:
+                continue
+            if key not in _dedup_mods:
+                _mod_order.append(key)
+                _dedup_mods[key] = (rat, lbl)
+            elif rat >= _dedup_mods[key][0]:
+                _dedup_mods[key] = (rat, lbl)
+        acc_out = [{"name": _dedup_mods[k][1]} for k in _mod_order]
         page_str = _format_page(
             v.get("source") or (db_row or {}).get("source"),
             v.get("page") or "",
@@ -3064,7 +3115,7 @@ def build_roll20_payload(
                 sensor_val = v_prof["hardware_sensor"]
                 has_su = any("sensor upgrade" in str(q.get("name", q)).lower() for q in (char_data.get("qualities") or {}).get("positive", []))
                 aug_sen = sensor_val + (1 if has_su else 0)
-                enl_sen = aug_sen + sensor_val
+                enl_sen = min((sensor_val * 2) + (1 if has_su else 0), sensor_val + 4)
                 auto_r = 9
                 # Pilot Origins' Control Rig bonus only applies when jumped in, not when using Override.
                 po_b = 0
@@ -3089,11 +3140,9 @@ def build_roll20_payload(
                 ]
                 owner_lbl = street_name if char_data.get("_is_virtual_sprite") else "Étaín"
                 desc_str = (
-                    f"{desc_str}\n"
-                    f"Double Clutch p. 117 | Anthroform Chassis (Body {body_val}, Armor {armor_val}, Physical DR {body_val + armor_val}, immune non-electrical Stun <= {body_val}).\n"
-                    f"Override Pilot: {pilot_val} ({pilot_val + rf_b} w/ Resonance Focus R{rf_b}) | Sensor: {sensor_val} HW -> {aug_sen} Passive ({enl_sen} Enlightened).\n"
-                    f"{owner_lbl} Override Pools (R{auto_r} Autosofts{' + Pilot Origins +' + str(po_b) + ' [-1 Thresh]' if po_b else ''}): Piloting/Evasion/Stealth {auto_r + pilot_val + rf_b + po_b}d6, Perception/Targeting {auto_r + aug_sen + po_b}d6 ({auto_r + enl_sen + po_b}d6 Enlightened)."
-                ).strip()
+                    f"DR {body_val + armor_val} (non-elec Stun <= {body_val} immune) | "
+                    f"Pilot {pilot_val + rf_b} | Sensor {aug_sen} ({enl_sen} Enl)."
+                )
             else:
                 hw_sen = v_prof["hardware_sensor"]
                 sensor_val = v_prof["augmented_sensor"]
@@ -3127,9 +3176,11 @@ def build_roll20_payload(
                     f"If Sprite-inhabited (set Pilot Mod +{sprite_mod} -> Pilot {sprite_pilot}): Piloting/Evasion {sprite_pilot + shared_auto}d6, Stealth {sprite_pilot + stealth_auto}d6."
                 ).strip()
 
-        _is_wheeled = any("wheeled" in str(m).lower() for m in (v.get("modifications") or []))
-        _accel_out = 10 if _is_wheeled else _parse_int(v.get("accel") or v.get("acceleration") or (db_row or {}).get("accel"), 10)
-        _speed_int_out = 15 if _is_wheeled else _parse_int(v.get("speed_interval"), 20)
+        _mod_blob = " ".join(str(m).lower() for m in (v.get("modifications") or []))
+        _is_wheeled = "wheeled" in _mod_blob
+        _has_smart_tires = "smart tires" in _mod_blob
+        _accel_out = (15 if _has_smart_tires else 10) if _is_wheeled else _parse_int(v.get("accel") or v.get("acceleration") or (db_row or {}).get("accel"), 10)
+        _speed_int_out = (25 if _has_smart_tires else 15) if _is_wheeled else _parse_int(v.get("speed_interval"), 20)
         _speed_out = 120 if _is_wheeled else _parse_int(v.get("speed") or (db_row or {}).get("speed"), 100)
         out_veh = {
             "name": vname,
@@ -3343,19 +3394,20 @@ def build_roll20_payload(
         base_loyalty = _parse_int(c.get("loyalty"), 1)
         loyalty = (base_loyalty + 2) if (has_candle and not is_group) else base_loyalty
         connection = _parse_int(c.get("connection", c.get("influence", 1)), 1)
-        cdesc = str(c.get("notes") or c.get("description") or "").strip()
-        desc_extras = []
-        hist = c.get("history") or []
-        if hist:
-            first_hist = str(hist[0]).split(" (")[0].strip()
-            if first_hist and first_hist.lower() not in cdesc.lower():
-                desc_extras.append(first_hist)
-        if has_fast_friend and base_loyalty >= 2 and not is_group and "character creation" not in (cdesc + " " + " ".join(str(h) for h in hist)).lower():
-            desc_extras.append("Fast Friend (L2 start)")
+        raw_cdesc = str(c.get("notes") or c.get("description") or "").strip()
+        # Strip verbose SRM boilerplate ("Uses: ... (Shadowrun Missions ...) | Types: ...")
+        cdesc_parts = [
+            p.strip()
+            for p in raw_cdesc.split("|")
+            if p.strip()
+            and not p.strip().lower().startswith("uses:")
+            and not p.strip().lower().startswith("types:")
+        ]
+        cdesc = " | ".join(cdesc_parts)
+        cdesc = re.sub(r"^(?:Character Creation|(?:SRM|CMP|PM|SMH)[.\s-]*\d{4}[.\s-]*\d+)\s*[—\-:]\s*", "", cdesc).strip()
         if has_candle and not is_group:
-            desc_extras.append(f"Base Loyalty {base_loyalty}* -> Effective {loyalty} (Candle in the Darkness +2)")
-        if desc_extras:
-            cdesc = f"{cdesc} | {' | '.join(desc_extras)}" if cdesc else " | ".join(desc_extras)
+            candle_tag = f"L{base_loyalty}->{loyalty} (Candle in the Darkness +2)"
+            cdesc = f"{cdesc} | {candle_tag}" if cdesc else candle_tag
 
         contacts_list.append(
             {
@@ -4115,6 +4167,8 @@ def build_roll20_payload(
             cf_final_desc = "\n".join([base_cf] + extras_cf)
             if "dissonance spike" in pos_qual_blob and "Shadow Cast" not in page_str:
                 page_str = f"{page_str} / Shadow Cast p.85"
+        elif CANONICAL_RULE_DESCRIPTIONS.get(cf_name.lower()):
+            cf_final_desc = rule_desc
         elif rule_desc and len(char_cf_desc) < 90:
             cf_final_desc = rule_desc
         else:
@@ -4150,11 +4204,7 @@ def build_roll20_payload(
                         "duration": "Sustained",
                         "fading": -1,
                         "page": "Hack & Slash p.62, 66, 131",
-                        "description": (
-                            "Hyperthreaded combo (1 sustaining slot via Sourceror). Threads Attack Attribution + "
-                            "Sleaze Attribution simultaneously on Living Persona: raises both ATK & SLZ from 1 by "
-                            "hits on Electronics + Resonance (Sourceror reduces Fading by 2, min 1)."
-                        ),
+                        "description": "1 sustaining slot (Sourceror -2 Fade, min 1). Raises both ATK & SLZ to Electronics + Resonance hits.",
                         "influences": list(ht_base_infs),
                     }
                 )
@@ -4172,10 +4222,7 @@ def build_roll20_payload(
                         "duration": "Immediate",
                         "fading": 3,
                         "page": "CRB p.190, Hack & Slash p.131",
-                        "description": (
-                            "CRB 190, HnS 131. FV: 3 (4 [base] + 1 [hyperthreading] - 2 [sourceror]). "
-                            "Cracking + Resonance vs. Willpower + Firewall; each net hit causes 2 boxes of unresisted Matrix damage."
-                        ),
+                        "description": "FV 3 (Sourceror). Cracking + Resonance vs. WIL + FW; 2 unresisted Matrix DV per net hit.",
                         "influences": spike_infs,
                     }
                 )
@@ -4205,6 +4252,7 @@ def build_roll20_payload(
             if combo_enl.lower() not in seen_cfs:
                 seen_cfs.add(combo_enl.lower())
                 _enl_hw_sen = int(drones_list[0].get("sensor") or 2) if drones_list else 2
+                _enl_cap_sen = min(_enl_hw_sen * 2, _enl_hw_sen + 4)
                 complex_forms_list.append(
                     {
                         "name": combo_enl,
@@ -4212,9 +4260,8 @@ def build_roll20_payload(
                         "fading": -1,
                         "page": "Hack & Slash p.64, 131",
                         "description": (
-                            f"Hyperthreaded combo (1 sustaining slot via Sourceror). Simultaneously boosts Sensor "
-                            f"({_enl_hw_sen} -> {_enl_hw_sen * 2} HW) or Pilot on both twin Man-at-Arms chassis up to 2x base rating "
-                            "(1:1 per hit; Sourceror reduces Fading by 2, min 1)."
+                            f"1 sustaining slot (Sourceror -2 Fade, min 1). Boosts Sensor ({_enl_hw_sen} -> {_enl_cap_sen}) "
+                            "or Pilot on both twin Man-at-Arms."
                         ),
                         "influences": list(ht_base_infs),
                     }

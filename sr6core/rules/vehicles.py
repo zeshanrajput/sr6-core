@@ -111,12 +111,14 @@ def parse_vehicle_modifications(drone_dict: Dict[str, Any], char_data: Optional[
         sens_res = _resolve_sensor_upgrade(sensor, m_str)
         if sens_res is not None:
             target_hardware, _ = sens_res
-            hardware_sensor = max(hardware_sensor, target_hardware)
-            if target_hardware > sensor:
-                sensor_bonus = max(sensor_bonus, (target_hardware - sensor) + (1 if any("Network Sensor Upgrade" in n for n in notes_list) else 0))
-                notes_list.append(f"Enhanced Sensors ({sensor} -> {target_hardware} SEN)")
-            else:
-                notes_list.append(f"Enhanced Sensors (Rating {target_hardware})")
+            if target_hardware >= hardware_sensor:
+                hardware_sensor = target_hardware
+                notes_list = [n for n in notes_list if not n.startswith("Enhanced Sensors (")]
+                if target_hardware > sensor:
+                    sensor_bonus = max(sensor_bonus, (target_hardware - sensor) + (1 if any("Network Sensor Upgrade" in n for n in notes_list) else 0))
+                    notes_list.append(f"Enhanced Sensors ({sensor} -> {target_hardware} SEN)")
+                else:
+                    notes_list.append(f"Enhanced Sensors (Rating {target_hardware})")
 
         # 4. Secondary Propulsion (Rotor)
         if "rotor" in m_lower:
@@ -626,7 +628,7 @@ def calculate_vehicle_mod_slots(
             continue
 
         # 7. Realistic Features
-        real_m = re.search(r"realistic\s+features\s+(\d+)", m_low)
+        real_m = re.search(r"realistic\s+features(?:\s*\(?(?:rating|r)?\s*)?(\d+)", m_low)
         if real_m:
             r_val = int(real_m.group(1))
             is_gnat = "gnat" in name.lower() or "gnat" in ref
@@ -781,7 +783,7 @@ def calculate_vehicle_mod_slots(
             continue
 
         # 12. Chameleon Coating
-        cham_m = re.search(r"chameleon\s+coating(?:\s+(\d+))?", m_low)
+        cham_m = re.search(r"chameleon\s+coating(?:\s*\(?(?:rating|r)?\s*(\d+)\)?)?", m_low)
         if cham_m:
             r_val = int(cham_m.group(1)) if cham_m.group(1) else 2
             categorized["electronic"].append({
@@ -798,14 +800,24 @@ def calculate_vehicle_mod_slots(
         sens_res = _resolve_sensor_upgrade(base_sensor, m_str)
         if sens_res is not None:
             target_sen, slots_cost = sens_res
-            categorized["electronic"].append({
-                "name": m_str,
-                "category": "electronic",
-                "rating": target_sen,
-                "slots_cost": slots_cost,
-                "notes": f"Enhanced Sensors Rating {target_sen} ({slots_cost} slots)",
-                "rule_ref": "DC p. 120, 142"
-            })
+            existing_sen = [
+                e for e in categorized["electronic"]
+                if str(e.get("notes", "")).startswith("Enhanced Sensors Rating ")
+            ]
+            max_existing = max((int(e.get("rating") or 0) for e in existing_sen), default=0)
+            if target_sen >= max_existing:
+                categorized["electronic"] = [
+                    e for e in categorized["electronic"]
+                    if not str(e.get("notes", "")).startswith("Enhanced Sensors Rating ")
+                ]
+                categorized["electronic"].append({
+                    "name": m_str,
+                    "category": "electronic",
+                    "rating": target_sen,
+                    "slots_cost": slots_cost,
+                    "notes": f"Enhanced Sensors Rating {target_sen} ({slots_cost} slots)",
+                    "rule_ref": "DC p. 120, 142"
+                })
             continue
 
         # 14. ECM

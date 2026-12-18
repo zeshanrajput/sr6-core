@@ -15,7 +15,7 @@ kokoro-multi-lang-v1_0/
 converted_md/
 shadowrun_rules_vault/
 reports/
-data/
+/data/
 _book/
 **/_book/
 .quarto/
@@ -56,11 +56,17 @@ scratch/
 *theorycraft.json
 *theorycraft.txt
 
-# Generated build outputs (recreated dynamically by `sr6 sync-all`)
+# Generated build outputs (recreated dynamically by `sr6 sync-all` / `sr6 site-data`)
 characters/*/output/
 characters/lab/*/output/
 app/character_data.json
 app/index.html
+web/node_modules/
+web/dist/
+web/.astro/
+web/src/generated/
+web/public/characters/
+web/public/reference/
 
 # Raster JPEG images (auto-converted to .webp via `sr6 sync-all` / `sr6 story sync`)
 *.jpg

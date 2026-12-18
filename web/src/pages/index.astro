@@ -1,0 +1,175 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import portfolios from '../generated/portfolios.json';
+import AsheAudioBar from '../components/AsheAudioBar.astro';
+
+const activeChars = (portfolios as any[]).filter((p) => p.group === 'active');
+const retiredChars = (portfolios as any[]).filter((p) => p.group === 'retired');
+const labChars = (portfolios as any[]).filter((p) => p.group === 'lab');
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060911" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>SR6 Multi-Character Core &amp; Portfolios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="hub-container">
+      <header class="hub-hero">
+        <span class="hub-badge">SR6 Unified Monorepo • Astro + Python Engine</span>
+        <h1>Shadowrun 6e Portfolios &amp; Engine</h1>
+        <p>
+          Authoritative rules derivations, Roll20 VTT exports, fillable PDF dossiers, live mechanical plan trackers,
+          campaign roadmaps, and narrative anthologies.
+        </p>
+      </header>
+
+      <section class="hub-sec">
+        <h2 class="hub-sec-title">Active Table Portfolios &amp; Anthologies</h2>
+        <div class="hub-grid">
+          {activeChars.map((p) => (
+            <div class="hub-card" style={`border-top: 3px solid ${p.accent};`}>
+              <div>
+                <div class="hub-card-top">
+                  <div class="hub-name">{p.name}</div>
+                  <span class="hub-tag">{p.metatype}</span>
+                </div>
+                <div class="hub-role" style={`color: ${p.accent};`}>{p.role}</div>
+                <div class="hub-kpis">
+                  <span><strong>{p.metrics.lifetime_karma}K</strong> Lifetime ({p.metrics.karma}K Avail)</span>
+                  <span><strong>¥{Number(p.metrics.nuyen).toLocaleString()}</strong> Liquid</span>
+                  {p.metrics.grade > 0 && <span><strong>{p.metrics.grade_label} {p.metrics.grade}</strong></span>}
+                  {p.metrics.played_missions > 0 && <span><strong>{p.metrics.played_missions}</strong> Missions</span>}
+                  {p.metrics.core_plan_pct !== null && <span><strong>{p.metrics.core_plan_pct}%</strong> Core Plan</span>}
+                </div>
+              </div>
+              <div>
+                <div class="hub-quick-links">
+                  <a href={`${p.url_prefix}/chapters/campaign_roadmap.html`}>🗺️ Missions</a>
+                  <a href={`${p.url_prefix}/chapters/mechanical_plan.html`}>📈 Plan &amp; Deltas</a>
+                  <a href={`${p.url_prefix}/chapters/contacts.html`}>🤝 Contacts</a>
+                  {p.has_mefeed && <a href={`${p.url_prefix}/chapters/mefeed.html`}>🎧 MeFeed</a>}
+                </div>
+                <div class="hub-actions">
+                  <a href={p.home_route} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
+                    📖 Open Portfolio
+                  </a>
+                  {(p.pdfs || []).map((pdf: any) => (
+                    <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="hub-sec">
+        <h2 class="hub-sec-title">Retired Characters &amp; Completed Anthologies</h2>
+        <div class="hub-grid">
+          {retiredChars.map((p) => (
+            <div class="hub-card" style={`border-top: 3px solid ${p.accent};`}>
+              <div>
+                <div class="hub-card-top">
+                  <div class="hub-name">{p.name}</div>
+                  <div style="display:flex;gap:0.35rem;">
+                    <span class="hub-tag retired">RETIRED</span>
+                    <span class="hub-tag">{p.metatype}</span>
+                  </div>
+                </div>
+                <div class="hub-role" style={`color: ${p.accent};`}>{p.role} • {p.metrics.narrative_chapters} Chapters</div>
+                <div class="hub-kpis">
+                  <span><strong>{p.metrics.lifetime_karma}K</strong> Career Karma</span>
+                  <span><strong>{p.metrics.grade_label} {p.metrics.grade}</strong></span>
+                  <span><strong>{p.metrics.played_missions}</strong> Missions</span>
+                </div>
+              </div>
+              <div class="hub-actions" style="margin-top:1rem;">
+                <a href={p.home_route} class="sr6-btn sr6-btn-primary" style="flex:1;justify-content:center;">
+                  📖 Read Anthology
+                </a>
+                {(p.pdfs || []).map((pdf: any) => (
+                  <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="hub-sec">
+        <h2 class="hub-sec-title">Character Lab, Prototypes &amp; Technical Guides</h2>
+        <div class="hub-grid">
+          {labChars.map((p) => (
+            <div class="hub-card" style={`border-top: 3px solid ${p.accent};`}>
+              <div>
+                <div class="hub-card-top">
+                  <div class="hub-name">{p.name}</div>
+                  <span class="hub-tag">{p.id === 'lab' ? 'WORKSHOP' : 'PROTOTYPE'}</span>
+                </div>
+                <div class="hub-role" style={`color: ${p.accent};`}>{p.role}</div>
+              </div>
+              <div class="hub-actions" style="margin-top:1rem;">
+                <a href={p.home_route} class="sr6-btn" style="flex:1;justify-content:center;">🔬 Open {p.name}</a>
+                {(p.pdfs || []).map((pdf: any) => (
+                  <a href={pdf.href} class="sr6-btn" target="_blank" rel="noopener">📄 {pdf.label}</a>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div class="hub-card" style="border-top: 3px solid #38bdf8;">
+            <div>
+              <div class="hub-card-top">
+                <div class="hub-name">Anthrodrone Chassis Guide</div>
+                <span class="hub-tag">REFERENCE</span>
+              </div>
+              <div class="hub-role" style="color:#38bdf8;">Double Clutch &amp; Hack &amp; Slash Engineering Reference</div>
+            </div>
+            <div class="hub-actions" style="margin-top:1rem;">
+              <a href="/reference/anthrodrone_chassis_guide.html" class="sr6-btn" style="flex:1;justify-content:center;">
+                🤖 Open Reference Guide
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <AsheAudioBar activeByDefault={false} />
+
+    <style>
+      .hub-container { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
+      .hub-hero { text-align: center; padding: 2.2rem 1.5rem; border-radius: 18px; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-subtle); margin-bottom: 2.4rem; }
+      .hub-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(168, 85, 247, 0.4); color: #e9d5ff; text-transform: uppercase; letter-spacing: 0.06em; }
+      .hub-hero h1 { font-family: var(--font-display); font-size: 2.55rem; font-weight: 900; margin: 0.75rem 0 0.6rem; color: #fff; }
+      .hub-hero p { max-width: 680px; margin: 0 auto; color: var(--text-muted); font-size: 1.02rem; }
+      .hub-sec { margin-bottom: 2.3rem; }
+      .hub-sec-title { font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.9rem; }
+      .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.1rem; }
+      .hub-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; }
+      .hub-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+      .hub-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: #fff; }
+      .hub-tag { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 5px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-subtle); color: var(--text-secondary); text-transform: uppercase; }
+      .hub-tag.retired { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.45); color: #e9d5ff; }
+      .hub-role { font-weight: 600; font-size: 0.91rem; margin: 0.3rem 0 0.75rem; }
+      .hub-kpis { display: flex; flex-wrap: wrap; gap: 0.45rem 0.85rem; font-size: 0.8rem; color: var(--text-secondary); padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(6, 9, 17, 0.5); border: 1px solid var(--border-subtle); margin-bottom: 0.85rem; }
+      .hub-quick-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+      .hub-quick-links a { font-size: 0.77rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 6px; background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.28); color: #bae6fd !important; text-decoration: none !important; }
+      .hub-quick-links a:hover { background: rgba(56, 189, 248, 0.24); }
+      .hub-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    </style>
+  </body>
+</html>
