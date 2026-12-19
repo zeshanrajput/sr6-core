@@ -52,12 +52,147 @@
 
 ### 📼 `From the Vault` — Singles, Demos & Pop-Ups
 
+> **Full Vault on Flow Music:** [**`From the Vault — AshE Singles & Pop-Ups` ↗**](https://www.flowmusic.app/playlist/8da01908-b629-4e11-a811-0c736fd4c0c1)
+
 | # | Track | Style / Cut | Duration | Media / Stream |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **`義 (Yi)`** *(New Single)* | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
-| **2** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
-| **3** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **4** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+| **1** | **`根回し (Nemawashi)`** *(New Single)* | Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B | `3:04` | `nemawashi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810) |
+| **2** | **`義 (Yi)`** | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
+| **3** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
+| **4** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **5** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+
+---
+
+## 🌸 New Single: `根回し (Nemawashi)` *(Post-CMP 2081-05)*
+
+*(OOC Timeline: Post-CMP 2081-05 · Late Night Radio)*
+
+> **Posted by `@AshE_Official`** · *Neo-Tokyo Local Grid · 18.2K Reshares · #Nemawashi #NeoTokyo #Embers #IndigoAndGold*
+>
+> **TENDING THE ROOTS.** 🌸💜💛
+>
+> We spent a week in Neo-Tokyo singing wildly off-key in a karaoke booth built for three, riding the midnight overpass under wet sodium lamps, and trying on silk furisode under stone lanterns. Turns out *nemawashi* isn't just boardroom patience—it's digging around the roots until something new decides to bloom. Stay bright, Embers! —*Ash & E*
+
+![Single cover art for Nemawashi — Aisling and Étaín in Tokyo-Seoul streetwear and kimono palettes under glowing lanterns](../images/nemawashi_cover.webp){width="55%"}
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Official Single — <em>根回し (Nemawashi)</em> (3:04 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/nemawashi.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>根回し (Nemawashi)</em></summary>
+
+```text
+[Intro]
+[Sparkling koto plucks over glossy Rhodes chords and a crisp skipping two-step hi-hat]
+
+[Verse 1 - Vocal A, bright bubbly soprano, rhythmic talk-sing]
+Sticky table, singing out of key,
+Tangled mic cord, booth made just for three.
+[Verse 1 - Vocal B, cool velvety alto, dry witty bounce]
+Half the city sleeping on the beat,
+Dragged you by the sleeve back to your seat.
+
+[Pre-Chorus - Dual Female Vocals, smooth legato R&B lift]
+Wet lamps on the overpass,
+Wheels hum on the bend.
+Red bike pulling up beside,
+Don't want the road to end.
+[Sudden 1-beat instrumental stop]
+
+[Chorus - Dual Female Vocals, bright airy stacked harmonies]
+Ne-ma-wa-shi, tend the root! (Tend the root!)
+Ne-ma-wa-shi, watch it bloom! (Watch it bloom!)
+Laughing in a tiny room,
+We make it glow, we make it true.
+Ne-ma-wa-shi, keep it close~
+Midnight roots in indigo!
+
+[Verse 2 - Vocal A, bright bubbly soprano, playful bounce]
+Sky-blue silk across the cedar screen,
+Crimson cord and laughing in between.
+[Verse 2 - Vocal B, cool velvety alto, warm grounded tone]
+Lanterns glowing softly on the stone,
+Where our mother never walked alone.
+
+[Pre-Chorus - Dual Female Vocals, smooth legato R&B lift]
+Wet lamps on the overpass,
+Wheels hum on the bend.
+Starry eyes across the steam,
+Don't want the road to end.
+[Sudden 1-beat instrumental stop]
+
+[Chorus - Dual Female Vocals, bright airy stacked harmonies]
+Ne-ma-wa-shi, tend the root! (Tend the root!)
+Ne-ma-wa-shi, watch it bloom! (Watch it bloom!)
+Laughing in a tiny room,
+We make it glow, we make it true.
+Ne-ma-wa-shi, keep it close~
+All our wild nights turn to gold!
+
+[Bridge - Beat Switch, delicate koto and warm 808 halftime groove]
+[Vocal A, soft intimate soprano]
+Staring at the teacup, bone and clay...
+[Vocal B, warm calm alto]
+Grab the mic and laugh the doubt away.
+[Dual Female Vocals, rising R&B harmony]
+Every clumsy note keeps us right here,
+Pour another cup and pull us near.
+
+[Dance Break - Sparkling koto pluck solo over bouncy Jersey-club kick pattern and retro keytar chops]
+
+[Final Chorus - Dual Female Vocals, euphoric stacked harmonies, bright D major lift]
+Ne-ma-wa-shi, tend the root! (Tend the root!)
+Ne-ma-wa-shi, watch it bloom! (Watch it bloom!)
+Laughing in a tiny room,
+We make it glow, we make it true.
+Ne-ma-wa-shi, keep it close~
+Let the whole bright city glow!
+
+[Outro - Airy dual vocal tag fading into koto plucks and warm Rhodes]
+Ne-ma-wa-shi, stay right here~
+Tend the root, we're blooming now...
+```
+
+</details>
+
+### 💬 Public Comment Thread (`@AshE_Official` — *根回し (Nemawashi)*)
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@HarajukuStitch_NT</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Neo-Tokyo Streetwear &amp; Idol Archive</span><br>
+    OKAY stop everything and talk about the dual-palette swap!! Ash in that cropped cream &amp; champagne-gold track-bolero + charcoal pleated mini + studded cuff mirroring E's gold, while E pulls off the slate-indigo cropped bomber + Y2K cobra-buckle cargos mirroring Ash's indigo?? And then cutting straight into twilight <em>furisode</em>?! Whoever styled the indigo crane silk deserves a raise. 🔥👘
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SynthKoi_2081</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    THAT ELECTRIC <em>SHAMISEN</em> BRIDGE AT 2:32 OVER A UK GARAGE BEAT SHOULD BE ILLEGAL. Also wait—did E actually smile in the temple teaser?? someone check the telemetry, the ice queen is defrosting 😭💛
+  </div>
+  <div style="border-left: 3px solid #94a3b8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Nagai_Archive</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Cultural Preservation // Neo-Tokyo</span><br>
+    An unexpectedly graceful use of <em>nemawashi</em>. One rarely sees young artists understand that tending the roots precedes every true bloom—though rare grafts do tend to draw the gardener's eye when they flower in old soil. Do enjoy your stay in the capital.
+  </div>
+  <div style="border-left: 3px solid #a78bfa; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Satomi_T</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Computationalist // Chiba Campus</span><br>
+    <em>"Where our mother never walked alone."</em> You two have a habit of putting things on public feeds that make me want to confiscate your commlinks. The <em>obi</em> knot is actually straight for once, I'll grant you that. Next time you're in town, call ahead and bring real <em>wagashi</em> to dinner.
+  </div>
+  <div style="border-left: 3px solid #60a5fa; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Hoshizora_Silk</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Neo-Tokyo // Private Grid</span><br>
+    The silk suited you both far better than the rack ever did. Come back for tea before the frost settles. 🌌
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> EMBERS you caught the palette swap in like 4 minutes flat!! And yes the electric <em>shamisen</em> bridge broke our studio brain too 😭💜<br>
+    <strong>E:</strong> My facial-telemetry smiles remain within nominal parameters. Also, Oba, fresh <em>wagashi</em> does not survive trans-Pacific customs—and <strong>@Nagai_Archive</strong>, we are not bonsai. 💛
+  </div>
+</div>
+```
 
 ---
 

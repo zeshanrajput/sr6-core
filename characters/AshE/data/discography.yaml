@@ -5,8 +5,9 @@ profile:
   handle: "@AshE_Official"
   verified_badge: "VERIFIED CREATOR // ShadowSEA"
   fandom: "EMBERS"
-  headline_release: "INDIGO & GOLD EP + 義 (YI) OUT NOW"
+  headline_release: "INDIGO & GOLD EP + 根回し (NEMAWASHI) OUT NOW"
   playlist_url: "https://www.flowmusic.app/playlist/b225b0f2-5ed1-4821-8ec4-b585b272431e"
+  vault_playlist_url: "https://www.flowmusic.app/playlist/8da01908-b629-4e11-a811-0c736fd4c0c1"
   bio_ash: "Hey Embers!! Indie synth-pop, electric Strat riffs, live-action-meets-2D-anime AMVs, and unapologetic Seattle shadow-lore deep dives. Debut EP Indigo & Gold and new single 義 (Yi) out NOW! Stay bright, keep the static weird, and remember: there is literally nothing suspicious in the diagnostics log."
   bio_etain: "Ballistic paper-crane telemetry claims remain peer-reviewed and non-negotiable. Also stop DMing us asking for our home node address."
   hero_images:
@@ -15,6 +16,18 @@ profile:
     - { src: "/characters/AshE/images/etain_synth.webp", caption: "Étaín — Keytar Synth & Production (Solar-Gold)" }
 
 tracks:
+  - id: "nemawashi"
+    title: "根回し (Nemawashi)"
+    collection: "From the Vault — Singles & Pop-Ups"
+    featured: true
+    style: "Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B"
+    duration: "3:04"
+    audio_src: "/characters/AshE/media/nemawashi.m4a"
+    cover_src: "/characters/AshE/images/nemawashi_cover.webp"
+    flow_url: "https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810"
+    timeline: "Post-CMP 2081-05 (Late Night Radio)"
+    dedication: "For Neo-Tokyo — tending the roots"
+
   - id: "yi"
     title: "義 (Yi)"
     collection: "From the Vault — Singles & Pop-Ups"

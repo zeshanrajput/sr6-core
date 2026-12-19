@@ -9,8 +9,13 @@ Reference guide for assembling full-length AshE music videos from Google Flow (`
 - **Google Flow (`flow.google.com`) — Image Anchors & B-Roll:**
   - Upload canonical `.webp` sheets directly to project **Uploads / Images** (`<= 3` ingredients per shot). Never use `/character` for existing cast—it re-renders identity.
   - Keep the user in-the-loop for uploads/prompt submission when Google origin/reCAPTCHA gates appear; use the `browser` subagent for batch downloads.
-- **`flowmusic.app` — Natural Lip-Synced Singing:**
-  - `flowmusic.app` is locked to a single performer per generation; run **multiple staggered 45–60s takes per performer** (e.g., Verse/Chorus, then Bridge/Final Chorus) to harvest enough clean synced footage.
+- **`flowmusic.app` — Natural Lip-Synced Singing (Primary Lip-Sync Source):**
+  - `flowmusic.app` is locked to a single performer per generation; run **multiple staggered 30–60s takes per performer** (e.g., Verse/Chorus, then Bridge/Final Chorus) to harvest enough clean synced footage.
+  - **Queue 1 render at a time:** Never run concurrent Flow Music video jobs; concurrent jobs trigger silent/backend failures.
+  - **Prefer `30s` cuts (`375 credits`) over `60s` (`750 credits`):** Preserves credits and reduces `abra` / `mv_v2_control` backend timeouts.
+  - **Off-peak retries for transient backend errors:** `abra` / `mv_v2_control` failures charge **0 credits**; retry at off-peak hours rather than looping immediately.
+  - **Avoid Song Editor (Beta) vocal inpainting:** Vocal line replacement swaps vocal timbre mid-chorus; generate fresh full-track cuts instead.
+  - **Beat-synced auto-cuts & strobe bursts:** On fast-BPM tracks (`~132 BPM`), Flow Music auto-cuts on 2-bar/4-bar boundaries (`~1.82s` / `~3.64s`) and injects beat-synced strobe/chromatic-blur transitions; triage with FFT + scene-cut detection and inset `0.15–0.25s` to extract clean singing windows.
   - Always prompt with **locked single-venue + exact wardrobe/lighting** (*"locked inside the single lounge venue, no daytime cuts, no outdoor scenes"*) to prevent random outdoor cutaways.
   - Prefer native `flowmusic.app` singing takes over post-hoc synthetic lip-sync (`Sync.so` / `MuseTalk`).
 

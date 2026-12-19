@@ -35,6 +35,7 @@
 | **Bernardelli Derringer ("BD") / D.U.M.A.** | `Tier B (Rival Mercenary Crew)` | *Down Under Manhunting Association* (*Extractions, Wetwork, Bounty Hunting, etc.*); thanked AshE for restraint & rendering aid at Tacoma docks; three-tier munitions doctrine | `SRM 2081-22`, `mefeed` |
 | **Shiko** | `Tier A (Contact C3/L2, +3 FP)` | Evo A.I. (*Waifu Origins*; small Japanese woman in a kimono, eyes replaced by visions of a night sky). Initially viewed metahumans as *"messy piles of fluids and meat"* until `CMP 2081-05` (*Project Asclepius*) shifted her perspective. By 2084 (*SOTA 2084*, pp. 118–119), leaves Evo to work with **Kaleidoscope** against the **Null Sect** out of Neo-Tokyo, Vladivostok, and Seattle | `CMP 2081-05` |
 | **Ueda Masanori** | `Tier A (Contact C2/L2, +3 FP)` | Former Shiawase finance executive & *Project Asclepius* whistleblower rescued alive from Fukai Ana | `CMP 2081-05` |
+| **Phoenix (`Alaesya Bright`)** | `Tier A (Fellow PC — Fire Wraith)` | Elven singer/runner (`Tir Tairngire` passport; former Neo-Tokyo *Walküre* idol, sold-out Budokan reunion; *Red Line Breaker* single); Awakened mage linked to *Suzaku* at Kyoto's *Jōnangū Shrine*. Caught up with the twins sightseeing in Kyoto post-Fukai Ana | `SRM 2081-19`, `SRM 2081-20`, `SRM 2081-22`, `CMP 2081-05` |
 
 ---
 
