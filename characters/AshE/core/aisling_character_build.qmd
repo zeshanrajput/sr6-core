@@ -22,9 +22,13 @@ sprite:
     - Captivate Audience
     - Harmonize
     - Override
+    - Phantom
+    - Diagnostics
+    - Fractal Dream
   extra_skills:
     - Influence
     - Cracking
+    - Engineering
   echoes:
     - Overclocking
 split_rules:
@@ -39,6 +43,10 @@ split_rules:
     - "Parashield DART Pistol"
     - "Très Chic"
     - "Instrument of Death"
+    - "Snow Suit"
+    - "Snow Shoes"
+    - "Parachute"
+    - "Kringle Clan"
   roll20_exclude_programs:
     - "Overclock"
   shared_positive_qualities:
@@ -138,7 +146,7 @@ Music Sprites possess two native skills at **Rating = Level (`6`)** (*Hack & Sla
 
 * **Electronics:** `{python} assign('Electronics', Level)` (`12d6` with Logic/Intuition `6`; `15d6` Matrix Search w/ PA R6)
 * **Con [Performance]:** `{python} assign('Con', Level)` (`13d6` native; `15d6` with `Con [Performance] (R9)` + `Charisma 6`, or `16d6` with `Resonance 7`)
-* **Added Skills (Post-CMP 2081-05, `6K` total):** **`Influence 6`** (`4K`) and **`Cracking 6`** (`2K`).
+* **Added Skills (Post-CMP 2081-05 & SMH 2081-01, `8K` total):** **`Influence 6`** (`4K`), **`Cracking 6`** (`2K`), and **`Engineering 6`** (`2K`).
 
 ---
 
@@ -149,7 +157,10 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 1. **`Captivate Audience` (`15d6` / `16d6`):** *Hack & Slash* p. 73. `Con [Performance] (9) + Resonance (7)` vs. `Intuition + Firewall`. Targets who fail to resist pay double Edge for all boosts/actions for net hits rounds.
 2. **`Harmonize` (`16d6`):** *Hack & Slash* p. 74. `Con [Performance] (9) + Resonance (7)` reduces Matrix noise within 100m by hits (even unnegatable noise), adds hits to healing/repair tests, and heals 1 box/round for sprites/AIs.
 3. **`Override` (`13d6`):** *CRB* p. 194. `Electronics (6) + Resonance (7)` vs. `Device Rating + Firewall`. Substitutes `Level (6)` as the inhabited `Shiawase Bi-Drone Man-at-Arms` Pilot rating.
-4. **Echo — `Overclocking`:** *Hack & Slash* pp. 64, 77. Grants **`+1` Minor Action** and **`+1D6` Initiative Dice** in Hot-Sim VR (`16 + 5D6`).
+4. **`Phantom` (`13d6`):** *CRB* p. 194. `Electronics (6) + Resonance (7)`. Conceals a persona/device; hits = Matrix Perception threshold to spot.
+5. **`Diagnostics` (`13d6`):** *CRB* p. 194. `Electronics (6) + Resonance (7)`. Grants `+1` die/hit on Electronics, Engineering, or Piloting/repair tests for that device.
+6. **`Fractal Dream` (`13d6`):** *Hack & Slash* p. 74. `Cracking (6) + Resonance (7)` vs. `Intuition + Data Processing`. VR targets only (*SRMG v2.4* p. 66); traps persona/crashes IC for net hits combat rounds.
+7. **Echo — `Overclocking`:** *Hack & Slash* pp. 64, 77. Grants **`+1` Minor Action** and **`+1D6` Initiative Dice** in Hot-Sim VR (`16 + 5D6`).
 
 ---
 
@@ -159,13 +170,13 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
   * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)`.
   * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 7 + Smartgun 1 = 17d6`, `20d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `10/-/-/-/-` [`6 - 1 IoD + 3 STR + 2 Personalized Grip`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `19`, `15d6`).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`6 + 9 = 15d6`), `Con [Performance] (R9)` (`6 + 9 = 15d6`), `Close Combat (R9)`.
-  * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Japanese (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`, `Knowsoft (Gross Metahuman Fluids)`, `Knowsoft (Traditional Japanese Entertaining)`.
+  * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Japanese (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`, `Knowsoft (Gross Metahuman Fluids)`, `Knowsoft (Traditional Japanese Entertaining)`, `Knowsoft (Mrs. Claus' Cookie Recipes)`.
   * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`15d6`** (`Sleaze 6 + Run Silent, Run Deep 9`).
-* **Chassis Augmentations (`0.0` Essence):** `Secondary Propulsion (Wheeled)` (`Accel 10, Speed 15/120`), `Realistic Features (Rating 1)`, `Small Weapon Mount` (mounts second Blight DART pistol), `Enhanced Sensors (Rating 6)`.
+* **Chassis Augmentations (`0.0` Essence):** `Secondary Propulsion (Wheeled)` (`Accel 10, Speed 15/120`), `Realistic Features (Rating 4)`, `Small Weapon Mount` (mounts second Blight DART pistol), `Enhanced Sensors (Rating 6)`.
 * **Inventory, Commlink PAN & RCC Custody:**
   * Carries **`Fairlight Caliban (R6)`** (`D/F 3/2` [`+1 FW = 3`], `Armorlink 6`, `Securelink 3` $\rightarrow$ Effective FW `6` vs. Hack, `+6d6` Matrix damage resist, `Personal Assistant R6`, `P-ICE Spines`, `MeFeed`, Hot-Sim Sim Module, AshE-branded trodes).
   * Carries **`Scratch-Built Junk RCC`** (`DR 1, DP 3, FW 2`) + **`Software Tags (×10)`**.
-  * Carries her half of shared tactical supplies: `2× Parashield DART Pistol` (1 Narcoject, 1 Blight), `1× Fichetti Security 600` (`30× DMSO Blight`, carried), `10× Narcoject`, `2× Blight`, `2× Stun Grenade`, `1× Très Chic + Accessories`.
+  * Carries her half of shared tactical supplies: `2× Parashield DART Pistol` (1 Narcoject, 1 Blight), `1× Fichetti Security 600` (`30× DMSO Blight`, carried), `10× Narcoject`, `2× Blight`, `2× Stun Grenade`, `1× Très Chic + Accessories`, plus stowed holiday/winter gear (`Snow Suit`, `Snow Shoes`, `Parachute`, `Kringle Clan Armor`, `Kringle Clan Stocking Cap` — NOT worn as armor over Chameleon Coating).
   * **No `Overclock`:** Removed from both sheets and all macros (kept owned in `character_purchases.qmd` solely for SRM downtime Matrix purchasing).
 
 ---

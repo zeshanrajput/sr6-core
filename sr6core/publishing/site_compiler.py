@@ -644,7 +644,7 @@ def compile_astro_site_data(
             bp["prev"] = {"title": book_pages[i - 1]["title"], "route": book_pages[i - 1]["route"]} if i > 0 else None
             bp["next"] = {"title": book_pages[i + 1]["title"], "route": book_pages[i + 1]["route"]} if i + 1 < len(book_pages) else None
 
-        # Also compile Session Archive artifacts (`sessions/*/coaching_report.md`, `roll20_chat_log.md`, `transcript.md`)
+        # Also compile Session Archive artifacts (`sessions/*/roll20_chat_log.md`, `transcript.md`)
         # as unlisted navigable pages so Roadmap & Log links render natively inside the Astro shell!
         sessions_dir = bdir / "sessions"
         session_pages: List[Dict[str, Any]] = []
@@ -652,7 +652,7 @@ def compile_astro_site_data(
             for s_folder in sorted(sessions_dir.iterdir()):
                 if not s_folder.is_dir():
                     continue
-                for fname in ("coaching_report.md", "roll20_chat_log.md", "transcript.md"):
+                for fname in ("roll20_chat_log.md", "transcript.md"):
                     sf = s_folder / fname
                     if not sf.is_file():
                         continue

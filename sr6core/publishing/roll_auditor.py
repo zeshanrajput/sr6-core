@@ -5,7 +5,7 @@ Parses `sessions/<mission>/roll20_chat_log.md`, extracts every roll executed by 
 character's Roll20 sheet(s) (including split primary + virtual sheets like Étaín + Aisling),
 verifies rolled dice pools against compiled Roll20 weapon/skill/macro baselines,
 flags chat-spam lines (> 220 chars after the Hits block), and emits a ready-to-paste
-Markdown audit table for `coaching_report.md`.
+Markdown VTT roll audit table.
 """
 
 from __future__ import annotations
@@ -273,7 +273,7 @@ def audit_roll20_chat_log(char_id: str, chat_log_path: str) -> Dict[str, Any]:
 
 
 def format_roll_audit_markdown(audit: Dict[str, Any]) -> str:
-    """Format `audit_roll20_chat_log` results as a Markdown Coaching Report Section 1 table."""
+    """Format `audit_roll20_chat_log` results as a Markdown VTT roll audit table."""
     lines = [
         f"## Roll20 VTT Roll & Chat Hygiene Audit (`{Path(audit['chat_log']).parent.name}`)",
         "",

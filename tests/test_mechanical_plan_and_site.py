@@ -35,7 +35,7 @@ def test_ashe_mechanical_plan_progress_and_deltas():
     cats = {c["id"]: c for c in plan["slot_budgets"]["categories"]}
     assert cats["electronics"]["used"] == 7
     assert cats["electronics"]["capacity"] == 10
-    assert cats["chassis"]["used"] == 1
+    assert cats["chassis"]["used"] == 4
     assert cats["powertrain"]["used"] == 2
     assert cats["hardpoints"]["used"] == 2
     assert cats["hardpoints"]["capacity"] == 3
@@ -66,7 +66,6 @@ def test_ashe_campaign_roadmap_gm_credits_and_artifacts():
     assert srm22["played"] is True
     assert srm22["is_gm_credit"] is False
     art_labels = {a["label"] for a in srm22["artifacts"]}
-    assert "Coaching Report" in art_labels
     assert "Roll20 Log" in art_labels
 
     cmp13 = next(m for m in all_missions if m["id"] == "CMP.2083.13")

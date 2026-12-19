@@ -30,6 +30,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE; `-1k¥` Mithral/Phoenix/Mercy), `+4 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
 | **2026-12-17** | *CMP 2083-14: A Day at the Beach* | WarDoctor (GM) | 7 | ¥11,500 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+2 FP` Dixie El-Aminar (`C4/L2`), `+2 FP` Ayanda "Shieldbearer" Mahlangu (`C3/L2`, incl. `+1` paydata), `+2 FP` Ebon Abinashor (`C1/L2`); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Repair drones + `2× Enhanced Sensors R3→6` (`-15,000¥` DIY); Extended Downtime: Aisling `L4→L6` (`-8K`) |
 | **2026-12-18** | *CMP 2081-05: Late Night Radio* | Jeffrey B. (JaGator) | 9 | ¥17,000 | Veteran (`+1K`, `+2,000¥`); `+1` Neo-Tokyo Rep, `0` Heat (`0¥` AshE), `+3 FP` Ueda Masanori (`C2/L2`), `+3 FP` Shiko (`C3/L2`, Evo A.I., incl. `+1` DI bonus); `2×` Free Knowsofts; `6×` L5 Modular Sprites registered; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Learn `Diffusion [Firewall]` (`-5K`); Extended Downtime: Aisling L6 Fill-Out (`Influence 6`, `Cracking 6`, `-6K`); `Japanese R5` (`-2,500¥`); `¥15,660` banked |
+| **2026-12-19** | *SMH 2081-01: Drek the Halls* | Kira_Capalu | 8 | ¥10,400 | Veteran (`+1K`, `+2,000¥`); `+1` Seattle Rep, `0` Heat (`0¥` AshE), `+1 FP` Kringle Krampus (`C6/L2`), `+1 FP` Kringle Kris (`C6/L2`), `+1 FP` Jolene Price (`C7/L2`); Santa's Present (`¥10,000` 'Real Girl kits' DIY credit), Kringle Clan Armor + winter loot (stowed as gear), `Knowsoft: Mrs. Claus' Cookie Recipes`; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: `2× Realistic Features R1→R4` (`-20,000¥` net DIY); Extended Downtime: Aisling full L6 fill-out (`-8K`); `¥4,060` banked |
 
 ---
 
@@ -97,7 +98,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 * **GM:** Jeffrey B. (`JaGator`)
 * **Team:** Mithral, Phoenix (`Fire Wraith`), Rei (`Snowcrash`), Ninja (`ArrogantNinja`)
-* **Artifacts:** [Transcript](./sessions/SRM_2081-20/transcript.md) | [Roll20 Chat Log](./sessions/SRM_2081-20/roll20_chat_log.md) | [Coaching Report](./sessions/SRM_2081-20/coaching_report.md)
+* **Artifacts:** [Transcript](./sessions/SRM_2081-20/transcript.md) | [Roll20 Chat Log](./sessions/SRM_2081-20/roll20_chat_log.md)
 * **Summary:** Hired at the **Obso-1337 Cafe** (receiving `2× Fairlight Caliban` R6 commlinks, `D/F 3/2` swapped to **`2/4`** w/ `+1 FW` Fairlight brand, `3` Program Slots, Hot-Sim Sim Module, AshE-branded trodes) to infiltrate a **Fairlight Excalibur** campus in Seattle and retrieve Mitsuhama corporate tax/ownership records from an offline basement host. After Matrix recon, the crew bypassed campus/building security and descended to the basement host, where they were pulled into a deep Resonance node/VR environment (`Scenes 6–7`). Navigating the Resonance well, confronting a rogue spirit, and extracting only the requested tax records without stealing extra paydata, the team exfiltrated past an HTR response (recovering `2× Fichetti Security 600` sidearms loaded with 30× DMSO Blight capsule rounds) and delivered the goods to **Ayane Misutoraru** (personal secretary to MCT Chairwoman **Samba Oi**) at the Mitsuhama complex (`8 Karma` [7 + 1 Veteran], `10,000¥`, `0` Rep, `0` Heat after `2,000¥` bribes, `+1 FP` Ayane Misutoraru, `+1 FP` M0dem & Rout3r, `2× Fairlight Caliban` R6).
 * **Contacts:**
   * `{python} contact("Ayane Misutoraru", connection=6, loyalty=2, fp=1, type_name="Corporate: MCT (Personal Secretary to Chairwoman Samba Oi)", region="SEA", types=["Corporate"], notes="SRM 2081-20 — Nipponese female human")`
@@ -140,7 +141,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 * **GM:** Jeffrey B. (`JaGator`)
 * **Team:** OliK (`Mako`), ArrogantNinja (`Ninja`), Hibiki (`June`), Connor (`Mercy`)
-* **Artifacts:** [Transcript](./sessions/PM_2081-01/transcript.md) | [Roll20 Chat Log](./sessions/PM_2081-01/roll20_chat_log.md) | [Coaching Report](./sessions/PM_2081-01/coaching_report.md)
+* **Artifacts:** [Transcript](./sessions/PM_2081-01/transcript.md) | [Roll20 Chat Log](./sessions/PM_2081-01/roll20_chat_log.md)
 * **Summary:** Hired via **Donovan Pyke** at a Bellevue crab shack to intercept a competing assassination plot targeting **Indigenous Peoples' Day** VIPs (**Salish Ambassador John Capilano** and Gaeatronics Seattle head **Leandro Ironwind**) and eliminate the opposing Mr. Johnson (**Thomas Chan** of Wuxing). After Matrix legwork with **Piper** and **June's** T-TOC PAN, the crew hit **Big Sidewinder's** Underground crew first (where Aisling dropped decker **ChaOS** non-lethally with a *Parashield DART Pistol* [`Narcoject`], while Mako killed gnome MysAd **Burn** and Ninja killed ork samurai **Hound**), infiltrated **Wuxing Towers** (`Room 75B`, Red Tower), and finally cornered **Miss Sidewinder's** Bellevue/hotel team (including 19-year-old Puyallup technomancer **SegFault**) at the **Stouffer-Madison Hotel**, resolving the standoff via a bloodless overnight truce over Narcoject cocktails. At the Arena, **Governor Corrine Potter** publicly thanked the anonymous shadowrunners on every network in Free Seattle for keeping Seattle safe for its indigenous and corporate friends (`9 Karma` including Veteran, `25,000¥`, `0` Rep, `0` Heat after `-1,000¥` each from Mercy/Ninja/June, `+1 FP` Governor Corrine Potter, `+1 FP` Miss Sidewinder, `+1 FP` Piper, `+1 FP` SegFault [AshE only]).
 * **Contacts:**
   * `{python} contact("Governor Corrine Potter", connection=11, loyalty=2, fp=1, type_name="Government: Seattle Governor (Female Politician)", region="SEA", types=["Government"], notes="PM 2081-01 — Governor of the Free City of Seattle")`
@@ -165,7 +166,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 * **GM:** Jeffrey B. (`JaGator`)
 * **Team:** Mithral, Phoenix (`FireWraith`), Rei, Ninja (`ArrogantNinja`), Mercy
-* **Artifacts:** [Transcript](./sessions/SRM_2081-22/transcript.md) | [Roll20 Chat Log](./sessions/SRM_2081-22/roll20_chat_log.md) | [Coaching Report](./sessions/SRM_2081-22/coaching_report.md)
+* **Artifacts:** [Transcript](./sessions/SRM_2081-22/transcript.md) | [Roll20 Chat Log](./sessions/SRM_2081-22/roll20_chat_log.md)
 * **Summary:** Picked up by **Teddy Chin** for Part 1 at the **Tacoma** docks (`Fife` / `Tacoma Maritime` customs holding area, container `2525`) to recover a smuggled girl. AshE ran Matrix legwork (`Matrix Search` 6/7 hits, `Probe`/`Backdoor Entry` 6/8/6 hits, `Subvert Infrastructure` 10 hits) and `Clearsight`/`Stealth` recon, then fought through a non-lethal ambush by a rival shadowrunner team hired by **David Gao** (`Parashield DART Pistol` Narcoject `7` hits, `Threat Analysis` `6`/`5` hits, `Retro Keytar` `2` hits). In Part 2, **Ni Ni Xiaolu** and **Teddy Chin** hired the crew to assault **David Gao**'s house and underground ritual chamber, where Gao was revealed to be possessed by a **Blood Spirit**. During the chaotic ritual firefight, `Aisling` spotted targets (`Clearsight` `8` hits) and `Étaín` fired `Parashield DART Pistol (Blight)` (`8` and `6` hits), while **Phoenix** and **Mercy** unloaded grenades into the chamber—killing the hostage and catching party members in the blast. Disturbed by the hostage's death, the twins walked out before debrief (`10 Karma`, `10,500¥`, `+3 Seattle Reputation`, `0 Heat` [`0¥` AshE; `-1,000¥` each from Mithral, Phoenix, Mercy], `+4 FP` Teddy Chin, `+2 FP` Ni Ni Xiaolu).
 * **Contacts:**
   * `{python} contact("Teddy Chin", loyalty=2, fp=4, notes="Octagon Triad, C2, Korean Male, Cat Shaman")`
@@ -204,7 +205,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 * **GM:** Jeffrey B. (`JaGator`, `Veteran` Difficulty)
 * **Team:** Cassie (`Kira Capalu`), Phoenix (`Fire Wraith`), Jolthead (`Jolthead`), Rook (`runnerblank`), Mercy (`connor2847`)
-* **Artifacts:** [Transcript](./sessions/CMP_2081-05/transcript.md) | [Roll20 Chat Log](./sessions/CMP_2081-05/roll20_chat_log.md) | [Coaching Report](./sessions/CMP_2081-05/coaching_report.md)
+* **Artifacts:** [Transcript](./sessions/CMP_2081-05/transcript.md) | [Roll20 Chat Log](./sessions/CMP_2081-05/roll20_chat_log.md)
 * **Summary:** In Neo-Tokyo, the crew met **Takeda Mamoru** (*Tanaka-san*) for a wetwork contract to eliminate former Shiawase executive **Ueda Masanori** inside **Fukai Ana** corporate prison and scrub his stolen data—a job AshE immediately noticed carried an observer's Resonance signature (`Matrix Perception` 8 hits, GM whisper: *"You will recognize this resonance signature if you see her again"*). While **Cassie**, **Phoenix**, **Jolthead**, and **Rook** infiltrated the prison and endured Fukai Ana's bleak conditions, **Étaín and Aisling** stayed outside running relentless Matrix legwork (`Matrix Search` 9/9/6/9/8/10/10/6 hits, `Probe` 10 hits), sculpting Phoenix's Matrix avatar, and covering **Mercy** during the final extraction (`Disarm Data Bomb` 5 hits). When **Shiko** (an Evo A.I. tied to that same Resonance signature) counter-offered to extract Ueda Masanori alive with his **Project Asclepius** data, the team flipped on Takeda Mamoru, extracted both Ueda and the data cleanly without triggering the Renraku hit squad, and walked away with `9 Karma` (`2` survive + `5` Ueda/data + `1` extra + `1` Veteran), `17,000¥` (`15,000¥` + `2,000¥` Veteran), `+1 Neo-Tokyo Reputation`, `0 Heat` (`0¥` AshE), `+3 FP` Ueda Masanori, and **`+3 FP` Shiko** (`+2` base + `+1` DI meta-sapient bonus per *SOTA 2084*, p. 118).
 * **Neo-Tokyo Network News:** *Renraku Red Samurai teams were seen at the abandoned Yokohama Jokakuin school. Renraku declined questions about its legitimate activities. The Divine Heritage Party has again expressed displeasure about the supposed will of the Emperor to be more accepting of Kawaruhito.*
 * **Contacts:**
@@ -227,6 +228,31 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
   * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
   * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+
+---
+
+`{python} mission("SMH.2081.01", date="2026-12-19", karma=8, nuyen=10400, rep={'Seattle': 1}, heat=0, gm="Kira_Capalu", difficulty="Veteran", team="Esme & Messe (JaGator), Snow (Wyntr), Imugi (Inirlan), Mercy (Connor)")`
+
+* **GM:** `Kira_Capalu` (`Veteran` Difficulty)
+* **Team:** Esme & Messe (`JaGator`), Snow (`Wyntr`), Imugi (`Inirlan`), Mercy (`Connor`)
+* **Artifacts:** [Transcript](./sessions/SMH_2081-01/transcript.md) | [Roll20 Chat Log](./sessions/SMH_2081-01/roll20_chat_log.md)
+* **Summary:** Hired by **Kringle Krampus** to rescue **Kringle Kris (Santa Claus)** from a cursed mask before Christmas morning, the crew flew north, survived a hot drop, repaired their downed transport (`Engineering` `10` hits + `Harmonize`), and cracked Santa's workshop host (`Diffusion [Firewall]` `10`/`9`/`7` hits, `Backdoor Entry` `7` hits, `Disarm Data Bomb` `6` hits) to pull the naughty/nice list and slip inside. After subduing the possessed Santa without killing him, Esme broke the curse, and Santa handed out early presents (**'Real Girl kits'** — `¥10,000` parts credit toward `Realistic Features`), **Kringle Clan Armor**, and a ride back to Seattle (`8 Karma` [7 + 1 Veteran], `10,400¥` [6,000¥ base + 2,400¥ paydata + 2,000¥ Veteran], `+1 Seattle Reputation`, `0 Heat` [`0¥` AshE; Snow, Esme, and Imugi bribed], `+1 FP` Kringle Krampus, `+1 FP` Kringle Kris, `+1 FP` Jolene Price).
+* **Contacts:**
+  * `{python} contact("Kringle Krampus", connection=6, loyalty=2, fp=1, type_name="Magic: Immortal Elf / Boogeyman (Magical Info Broker)", region="SEA", types=["Magic"], notes="SMH 2081-01 — Immortal Elf & Boogeyman; Magical Info Broker")`
+  * `{python} contact("Kringle Kris", connection=6, loyalty=2, fp=1, type_name="Gear: Immortal Elf (Santa Claus)", region="SEA", types=["Street", "Magic"], notes="SMH 2081-01 — Immortal Elf; Gear specialty")`
+  * `{python} contact("Jolene Price", fp=1)` *(canonical SRM contact, Connection 7, NOLA Riverboat Alliance Leader)*
+* **Downtime Actions (2 Minor Actions — Holiday Mission):**
+  * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+  * *Minor Action 2 — DIY Twin Chassis Upgrade (`2× Realistic Features R1 → R4`, Double Clutch p. 131):* `30,000¥` gross DIY minus `10,000¥` Santa's *'Real Girl kits'* parts credit = **`20,000¥` net** (`4/10` Chassis slots per hull, Perception Threshold `4`; banks `¥4,060` toward `Enhanced Sensors R6 → R9`): `{python} inc('Nuyen', -20000)`
+* **Extended Downtime — Aisling L6 Full Fill-Out (*Hack & Slash* p. 78):**
+  * `{python} inc('Karma', -8)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6, Engineering 6 | Powers: Captivate Audience, Harmonize, Override, Phantom, Diagnostics, Fractal Dream | Echo: Overclocking | Post-SMH 2081-01 full L6 fill-out (-8K: Engineering 2K, Phantom 2K, Diagnostics 2K, Fractal Dream 2K)", tasks=999)`
+* **Mission Loot & Gifted Software (`0¥`, stowed as gear — NOT worn as armor to avoid interfering with Chameleon Coating):**
+  * `2× Snow Suit` (`0¥`, stowed as gear)
+  * `2× Snow Shoes` (`0¥`, stowed as gear)
+  * `2× Parachute` (`0¥`, stowed as gear)
+  * `2× Kringle Clan Armor (Jacket)` (`0¥`, `+3 DR`, Cap `9`, Electrochromic Santa Suit, Cold Resistance `2` — stowed as gear)
+  * `2× Kringle Clan Stocking Cap` (`0¥`, `+1 DR`, Cap `2`, Cumulative, Electrochromic Santa Hat — stowed as gear)
+  * `Knowsoft: Mrs. Claus' Cookie Recipes` (`0¥`)
 
 ---
 

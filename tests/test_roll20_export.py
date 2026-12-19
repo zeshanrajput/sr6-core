@@ -716,8 +716,8 @@ def test_ashe_split_two_pc_roll20_export():
     # 2. Aisling native skills & 3 permanent Ally Sprite powers
     a_skills = {s["id"]: s for s in aisling_payload["skills"] if s["id"] not in ("knowledge", "language")}
     assert a_skills["electronics"]["rating"] == 6
-    assert a_skills["engineering"]["rating"] == 7
-    assert {"name": "Industrial Mechanic", "expertise": False} in a_skills["engineering"]["specializations"]
+    assert a_skills["engineering"]["rating"] == 6
+    assert {"name": "Industrial Mechanic", "expertise": True} in a_skills["engineering"]["specializations"]
     assert a_skills["influence"]["rating"] == 6
     assert a_skills["cracking"]["rating"] == 6
     assert a_skills["con"]["rating"] == 6
@@ -831,7 +831,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_map = {c["name"]: c for c in payload["contacts"]}
         c_names = list(c_map.keys())
-        assert len(c_names) == 20
+        assert len(c_names) == 23
         assert c_names == sorted(c_names, key=str.lower)
         assert c_map["Cleo"]["loyalty"] == 3
         assert "Candle in the Darkness" in c_map["Cleo"]["description"]
@@ -897,7 +897,7 @@ def test_ashe_split_two_pc_roll20_export():
 
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 13
+    assert len(a_sync["abilities"]) == 16
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1

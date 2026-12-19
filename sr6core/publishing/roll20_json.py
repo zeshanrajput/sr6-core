@@ -374,6 +374,10 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Sprite Power — Diagnostics: Evaluate the inner workings of an electronic device. Make an Electronics + Level test; the assisted character gains +1 die per hit to Electronics, Engineering, or Piloting/repair tests on that device.",
         "CRB p.194",
     ),
+    "fractal dream": (
+        "Sprite Power — Fractal Dream: Target a VR persona or IC and make a Cracking + Resonance vs. Intuition + Data Processing test. Target vanishes into a hot-sim Resonance experience for net hits combat rounds (crashes IC; VR targets only per SRMG v2.4 p.66; physical disconnect causes 8 boxes biofeedback + Zapped/Dazed).",
+        "Hack & Slash p.74",
+    ),
     "blight": (
         "Injection Toxin: Immediate, Power 9S Stun (vs. Drain Resistance); strips Magic/powers & blocks Edge.",
         "Body Shop pp.112-113",
@@ -4324,6 +4328,9 @@ def build_roll20_payload(
                 sp_dur = "Sustained"
             elif _sp_low == "diagnostics":
                 sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (+1 die/hit to device tests)"]
+                sp_dur = "Sustained"
+            elif _sp_low == "fractal dream":
+                sp_infs = [f"Cracking ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Intuition + Data Processing (VR only; crashes IC)"]
                 sp_dur = "Sustained"
             complex_forms_list.append(
                 {

@@ -182,3 +182,26 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 * **Knowsoft (Gross Metahuman Fluids)** *(CMP 2081-05 GM Gift — `0¥` cost)*
 * **Knowsoft (Traditional Japanese Entertaining)** *(CMP 2081-05 GM Gift — `0¥` cost)*
 * **Soft Language: Japanese (R5)** *(CRB, p. 269 — `2,500¥`; `500¥ × Rating 5`)*
+
+---
+
+### Post-SMH 2081-01 Twin Chassis Modifications (DIY 50%)
+
+* **2× Realistic Features (Rating 4)** *(Double Clutch, p. 131 — `R1 → R4`: `30,000¥` gross DIY minus `10,000¥` Santa's 'Real Girl kits' parts credit = `20,000¥` net; `4/10` Chassis slots per hull, Perception Threshold `4` to recognize as artificial)*
+
+---
+
+### Post-SMH 2081-01 Bonded Ally Sprite Full Fill-Out
+
+* **Aisling (Level 6 Music Ally Sprite — Full Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `8 Karma`: `Engineering 6` [`2K`], `Phantom` [`2K`], `Diagnostics` [`2K`], `Fractal Dream` [`2K`])*
+
+---
+
+### Post-SMH 2081-01 Mission Loot & Knowsoft (`0¥`, Gear Only)
+
+* **2× Snow Suit** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
+* **2× Snow Shoes** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
+* **2× Parachute** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
+* **2× Kringle Clan Armor (Jacket)** *(SMH 2081-01 Reward — `0¥`, `+3 DR`, Cap `9`, Electrochromic Santa Suit, Cold Resistance `2`; stowed as gear, NOT worn over Chameleon Coating)*
+* **2× Kringle Clan Stocking Cap** *(SMH 2081-01 Reward — `0¥`, `+1 DR`, Cap `2`, Cumulative, Electrochromic Santa Hat; stowed as gear)*
+* **Knowsoft (Mrs. Claus' Cookie Recipes)** *(SMH 2081-01 GM Gift — `0¥` cost)*

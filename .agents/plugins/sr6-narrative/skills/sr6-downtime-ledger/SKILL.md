@@ -162,12 +162,6 @@ Game Masters format recaps differently (bullet points, news broadcasts, inline p
      - *Contact Dynamics*: Relational friction or newly earned Favor Points with Tier B bespoke foils or Tier A campaign figures.
      - *Hardware & Karmic Mortgages*: Fresh bioware installations, cyberware lease rent, or initiation/submersion spiritual reckonings.
    - Deliver the story pitches formatted for direct insertion into `characters/<char_id>/reference/storyboard.md` (Story Queue table: Story ID, Central Premise, Thematic Vertical, Tier B Foil, Tabletop Mechanical Anchor).
-6. **Post-Session Performance Feedback & Automated Roll20 Pool-Mismatch Audit:**
-   - Cross-reference `transcript.md` and `roll20_chat_log.md` against `rules/rules_and_downtime.qmd` and `*_master.yaml` (including newly unlocked Echoes/Qualities such as *Sprite Conduit* for Compiling/Registering Fade) and write the complete debrief to **`characters/<char_id>/sessions/<session_id>/coaching_report.md`** (linked in `character_log.qmd`):
-     - **Scorecard:** Overall rating (`/10`) plus Tactical & Creative Play, Roleplay & Table Teamwork, and Mechanical & VTT Hygiene sub-scores.
-     - **Areas of Strength:** Cite specific high-impact table plays, teamwork loops, and character-voice moments from the transcript and chat log.
-     - **Automated VTT Roll & Rules Audit:** Compare every PC roll in `roll20_chat_log.md` against expected pools in `rules_and_downtime.qmd` to flag dice-pool anomalies (e.g., Fade/Drain inflation from Roll20 Effects, accidental Wild Dice, wrong Initiative button, or missing power descriptions), alongside post-session fixes and next-session priorities from `reference/mechanical_plan.md`.
-
 ---
 
 ## Roll20 VTT Sync Protocol (Hybrid Learn-First)
@@ -211,4 +205,4 @@ In long-running campaigns, runners can acquire multiple specializations across s
 - [ ] `reference/mechanical_plan.md` (and `reference/visual_anchors.md` if hardware changed) updated.
 - [ ] Run `uv run sr6 sync-all`, `uv run sr6 characters audit <char_id>` (PASS), `uv run sr6 char pressure <char_id>`, and `uv run pytest`.
 - [ ] Roll20 VTT sheets/tokens updated (via Learn-First in-place edits or verified `doImport`) and verified persisted (if requested).
-- [ ] Deliver Writers' Room `storyboard.md` pitches and write the Post-Session Performance Feedback + VTT Roll Audit to `sessions/<session_id>/coaching_report.md`.
+- [ ] Deliver Writers' Room `storyboard.md` pitches (coaching sessions are conducted interactively in chat on demand).

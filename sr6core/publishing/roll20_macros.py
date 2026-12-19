@@ -472,6 +472,8 @@ def build_split_sheet_macros(
             macros.append(Roll20Macro("Power-Death-Mark", f"{crack_sk + res}d6 — {pwr_tag}", "Sprite Power: Death Mark", f"{crack_sk + res}", "vs INT + FW (link-lock + biofeedback)"))
         if "diagnostics" in power_names:
             macros.append(Roll20Macro("Power-Diagnostics", f"{elec_sk + res}d6 — {pwr_tag}", "Sprite Power: Diagnostics", f"{elec_sk + res}", "+1 die/hit on device"))
+        if "fractal dream" in power_names:
+            macros.append(Roll20Macro("Power-Fractal-Dream", f"{crack_sk + res}d6 — {pwr_tag}", "Sprite Power: Fractal Dream", f"{crack_sk + res}", "vs INT + DP (VR only; crashes IC)"))
 
         macros.extend(
             [
@@ -639,7 +641,7 @@ def build_split_sheet_macros(
                     f"{{{{name=@{{character_name}} — ?{{Hyperthreaded Combo?|Attack + Sleaze Attribution|Enlighten Automaton (x2 Twins)|Diffusion (Firewall + Sleaze)|Enhance Autosofts + Enlighten}}}}}}"
                     f"{{{{1. Threading ({elec_p}d6)=[[({elec_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
                     f"{{{{2. Fade Soak ({fade_p}d6)=[[({fade_p}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
-                    f"{{{{Sourceror Fade=DV max(1, Hits - 2) | Enlighten cap: Sensor {enl_sen}}}}}"
+                    f"{{{{Sourceror Fade=DV max(1, Hits - 2)}}}}"
                 ),
             ),
             Roll20Macro(

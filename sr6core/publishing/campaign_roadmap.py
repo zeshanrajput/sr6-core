@@ -5,7 +5,7 @@ Provides:
 - `build_campaign_roadmap_data(char_id)`: Structured telemetry dictionary for Astro & CLI:
   - Career mission progress, SRM Major-Action vs. CMP/PM Minor-Action runway KPIs
   - GM Credit vs. Table Play run distinction
-  - Auto-discovered `sessions/<mission_folder>/` artifact links (Transcript, Roll20 Log, Coaching Report)
+  - Auto-discovered `sessions/<mission_folder>/` artifact links (Transcript, Roll20 Log)
   - Cross-roster active runner eligibility (e.g., whether Velvet or AshE can also play an unplayed mission)
 - `render_campaign_roadmap(char_id)`: Responsive HTML dashboard for Quarto / static embeds.
 """
@@ -41,7 +41,7 @@ CMP_PACKS = [
 
 def _discover_session_artifacts(repo_dir: Path, norm_code: str) -> List[Dict[str, str]]:
     """
-    Locate session review artifacts (`transcript.md`, `roll20_chat_log.md`, `coaching_report.md`)
+    Locate session review artifacts (`transcript.md`, `roll20_chat_log.md`)
     under `<repo_dir>/sessions/<FOLDER>/` matching `norm_code` (e.g. `SRM.2081.22` -> `SRM_2081-22`).
     """
     sessions_dir = repo_dir / "sessions"
@@ -66,7 +66,6 @@ def _discover_session_artifacts(repo_dir: Path, norm_code: str) -> List[Dict[str
     rel_folder = matched_dir.name
     out: List[Dict[str, str]] = []
     for fname, label in (
-        ("coaching_report.md", "Coaching Report"),
         ("roll20_chat_log.md", "Roll20 Log"),
         ("transcript.md", "Transcript"),
     ):
