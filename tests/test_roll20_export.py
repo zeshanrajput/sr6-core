@@ -718,6 +718,8 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_skills["electronics"]["rating"] == 6
     assert a_skills["engineering"]["rating"] == 7
     assert {"name": "Industrial Mechanic", "expertise": False} in a_skills["engineering"]["specializations"]
+    assert a_skills["influence"]["rating"] == 6
+    assert a_skills["cracking"]["rating"] == 6
     assert a_skills["con"]["rating"] == 6
     a_know = {s["name"] for s in aisling_payload["skills"] if s["id"] == "knowledge"}
     for expected_k in ("Resonance Realms", "Foundation Navigation", "UnITy", "Dissonance: Theories and Application"):
@@ -829,7 +831,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_map = {c["name"]: c for c in payload["contacts"]}
         c_names = list(c_map.keys())
-        assert len(c_names) == 18
+        assert len(c_names) == 20
         assert c_names == sorted(c_names, key=str.lower)
         assert c_map["Cleo"]["loyalty"] == 3
         assert "Candle in the Darkness" in c_map["Cleo"]["description"]

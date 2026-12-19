@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 1
-  lifetime_karma: 74
-  nuyen: 3160
-  lifetime_nuyen: 111410
+  karma: 0
+  lifetime_karma: 84
+  nuyen: 15660
+  lifetime_nuyen: 128410
   heat: 1
   submersion: 5
 attributes:
@@ -118,6 +118,13 @@ complex_forms:
   notes: Target a device with a Pilot rating not jumped into (Electronics + RES);
     increase Pilot and/or Sensor by hits up to double original rating (Hack & Slash
     p. 64).
+- name: Diffusion [Firewall]
+  ref: diffusion_[firewall]
+  fading: 4
+  duration: Sustained
+  target: Device
+  notes: Sourceror Fade 2; reduces target Firewall by net hits against hard hosts
+    (CRB p. 190)
 meta_echoes: &id001
 - name: 'Resonance Power: Override'
   ref: resonance_power:_override
@@ -476,11 +483,56 @@ contacts:
     notes: CMP 2083-14 — Leviathan Dracoform
     history:
     - 'CMP 2083-14 — Leviathan Dracoform (Met: C1 L2, +2 FP)'
+  Ueda Masanori:
+    name: Ueda Masanori
+    canonical_name: Ueda Masanori
+    is_canonical: false
+    connection: 2
+    loyalty: 3
+    favors: 0
+    type: 'Corporate: Former Shiawase Executive (Male Human)'
+    region: JP
+    types:
+    - Corporate
+    types_str: Corporate
+    description: CMP 2081-05 — Male Human, former Shiawase executive rescued from
+      Fukai Ana
+    notes: CMP 2081-05 — Male Human, former Shiawase executive rescued from Fukai
+      Ana
+    history:
+    - 'CMP 2081-05 — Male Human, former Shiawase executive rescued from Fukai Ana
+      (Met: C2 L2, +3 FP)'
+    - Auto-Promoted to Loyalty 3 (-3 FP)
+  Shiko:
+    name: Shiko
+    canonical_name: Shiko
+    is_canonical: false
+    connection: 3
+    loyalty: 3
+    favors: 0
+    type: 'Matrix: Evo A.I. (Waifu Origins)'
+    region: JP
+    types:
+    - Matrix
+    - Corporate
+    types_str: Matrix, Corporate
+    description: 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing
+      meta-sapients, SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono;
+      eyes missing, replaced by visions of a night sky.'
+    notes: 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing
+      meta-sapients, SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono;
+      eyes missing, replaced by visions of a night sky.'
+    history:
+    - 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing meta-sapients,
+      SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono; eyes missing,
+      replaced by visions of a night sky. (Met: C3 L2, +3 FP)'
+    - Auto-Promoted to Loyalty 3 (-3 FP)
 reputation:
   Seattle: 6
   Vory: -2
   Desert Wars Mercenary Community: 2
-total_reputation: 6
+  Neo-Tokyo: 1
+total_reputation: 7
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms

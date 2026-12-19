@@ -172,3 +172,14 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
   * **Low Lifestyle:** `¥2,000/mo` (`~` sanctuary node + Seattle hardware bay).
   * **Hooder (Rating 3) & Working for the People (Minor Action):** **Hooder R3** requires `¥3,000` over the month (`¥1,000 × 3`). Running **Working for the People** (`¥2,000` donated $\rightarrow$ **+1 Karma**) on both missions (`¥4,000/mo`) automatically satisfies the `¥3,000/mo` Hooder obligation with zero extra nuyen owed.
 * **DIY Workshop Upgrades (*Double Clutch*, p. 120):** All post-chargen hull mods use **50% DIY parts pricing** via AshE's `Engineering [Industrial Mechanic] Shop` (up to `3` drones modified per Minor Downtime Action; install incrementally by paying rating differences).
+
+---
+
+## 5. Active Registered Sprite Stable{#sprite-stable}
+
+```{python}
+#| echo: false
+#| output: asis
+from sr6core.rules.conjuring import render_sprite_stable
+print(render_sprite_stable("AshE"))
+```

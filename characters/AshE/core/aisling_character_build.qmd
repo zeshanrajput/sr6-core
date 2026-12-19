@@ -22,6 +22,9 @@ sprite:
     - Captivate Audience
     - Harmonize
     - Override
+  extra_skills:
+    - Influence
+    - Cracking
   echoes:
     - Overclocking
 split_rules:
@@ -135,6 +138,7 @@ Music Sprites possess two native skills at **Rating = Level (`6`)** (*Hack & Sla
 
 * **Electronics:** `{python} assign('Electronics', Level)` (`12d6` with Logic/Intuition `6`; `15d6` Matrix Search w/ PA R6)
 * **Con [Performance]:** `{python} assign('Con', Level)` (`13d6` native; `15d6` with `Con [Performance] (R9)` + `Charisma 6`, or `16d6` with `Resonance 7`)
+* **Added Skills (Post-CMP 2081-05, `6K` total):** **`Influence 6`** (`4K`) and **`Cracking 6`** (`2K`).
 
 ---
 
@@ -155,7 +159,7 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
   * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)`.
   * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 7 + Smartgun 1 = 17d6`, `20d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `10/-/-/-/-` [`6 - 1 IoD + 3 STR + 2 Personalized Grip`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `19`, `15d6`).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`6 + 9 = 15d6`), `Con [Performance] (R9)` (`6 + 9 = 15d6`), `Close Combat (R9)`.
-  * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`.
+  * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Japanese (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`, `Knowsoft (Gross Metahuman Fluids)`, `Knowsoft (Traditional Japanese Entertaining)`.
   * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`15d6`** (`Sleaze 6 + Run Silent, Run Deep 9`).
 * **Chassis Augmentations (`0.0` Essence):** `Secondary Propulsion (Wheeled)` (`Accel 10, Speed 15/120`), `Realistic Features (Rating 1)`, `Small Weapon Mount` (mounts second Blight DART pistol), `Enhanced Sensors (Rating 6)`.
 * **Inventory, Commlink PAN & RCC Custody:**

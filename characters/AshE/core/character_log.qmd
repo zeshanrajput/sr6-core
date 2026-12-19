@@ -29,6 +29,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-11** | *PM 2081-01: Mayhem and Misdirection* | Jeffrey B. (JaGator) | 9 | ¥25,000 | Prime Mission (Veteran); `0` Rep, `0` Heat (`0¥` AshE); `+1 FP` Governor Corrine Potter (`C11/L2`), `+1 FP` Miss Sidewinder (`C3/L2`), `+1 FP` Piper (`C2/L2`), `+1 FP` SegFault (`C2/L2`, AshE only); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: DIY Twin Chassis (`2× Passive Stealth` + `2× Ram Plate` + `2× Chameleon Coating 4`, `-21,500¥`); Gear: `2× Zapper Coating` (`-550¥`) + `2× Smart Materials (Melee)` (`-1,800¥`); Quality: *Candle in the Darkness* (`-10K`) |
 | **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE; `-1k¥` Mithral/Phoenix/Mercy), `+4 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
 | **2026-12-17** | *CMP 2083-14: A Day at the Beach* | WarDoctor (GM) | 7 | ¥11,500 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+2 FP` Dixie El-Aminar (`C4/L2`), `+2 FP` Ayanda "Shieldbearer" Mahlangu (`C3/L2`, incl. `+1` paydata), `+2 FP` Ebon Abinashor (`C1/L2`); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Repair drones + `2× Enhanced Sensors R3→6` (`-15,000¥` DIY); Extended Downtime: Aisling `L4→L6` (`-8K`) |
+| **2026-12-18** | *CMP 2081-05: Late Night Radio* | Jeffrey B. (JaGator) | 9 | ¥17,000 | Veteran (`+1K`, `+2,000¥`); `+1` Neo-Tokyo Rep, `0` Heat (`0¥` AshE), `+3 FP` Ueda Masanori (`C2/L2`), `+3 FP` Shiko (`C3/L2`, Evo A.I., incl. `+1` DI bonus); `2×` Free Knowsofts; `6×` L5 Modular Sprites registered; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Learn `Diffusion [Firewall]` (`-5K`); Extended Downtime: Aisling L6 Fill-Out (`Influence 6`, `Cracking 6`, `-6K`); `Japanese R5` (`-2,500¥`); `¥15,660` banked |
 
 ---
 
@@ -196,6 +197,36 @@ This ledger records complete campaign mission history, Karma earned and spent, l
     * `2× Enhanced Sensors (R3 → R6)` (`2 × (6 - 3) × 2,500¥ = 15,000¥` DIY; `4/10` Electronics slots per hull for sensors [`7/10` total w/ Passive Stealth `1` + Chameleon Coating `2`]; upgrades hardware Sensor `3 → 6` [`7` passive w/ *Sensor Upgrade*, `10` w/ *Enlighten Automaton*], `6`-capacity Sensor Array): `{python} inc('Nuyen', -15000)`
 * **Extended Downtime — Ally Sprite Upgrade (Aisling `Level 4 → 6`, *Hack & Slash* p. 78):**
   * `{python} inc('Karma', -8)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6 | Powers: Captivate Audience, Harmonize, Override | Echo: Overclocking | Upgraded L4 -> L6 (-8K)", tasks=999)`
+
+---
+
+`{python} mission("CMP.2081.05", date="2026-12-18", karma=9, nuyen=17000, rep={'Neo-Tokyo': 1}, heat=0, gm="Jeffrey B. (JaGator)", difficulty="Veteran", team="Cassie (Kira Capalu), Phoenix (Fire Wraith), Jolthead (Jolthead), Rook (runnerblank), Mercy (connor2847)")`
+
+* **GM:** Jeffrey B. (`JaGator`, `Veteran` Difficulty)
+* **Team:** Cassie (`Kira Capalu`), Phoenix (`Fire Wraith`), Jolthead (`Jolthead`), Rook (`runnerblank`), Mercy (`connor2847`)
+* **Artifacts:** [Transcript](./sessions/CMP_2081-05/transcript.md) | [Roll20 Chat Log](./sessions/CMP_2081-05/roll20_chat_log.md) | [Coaching Report](./sessions/CMP_2081-05/coaching_report.md)
+* **Summary:** In Neo-Tokyo, the crew met **Takeda Mamoru** (*Tanaka-san*) for a wetwork contract to eliminate former Shiawase executive **Ueda Masanori** inside **Fukai Ana** corporate prison and scrub his stolen data—a job AshE immediately noticed carried an observer's Resonance signature (`Matrix Perception` 8 hits, GM whisper: *"You will recognize this resonance signature if you see her again"*). While **Cassie**, **Phoenix**, **Jolthead**, and **Rook** infiltrated the prison and endured Fukai Ana's bleak conditions, **Étaín and Aisling** stayed outside running relentless Matrix legwork (`Matrix Search` 9/9/6/9/8/10/10/6 hits, `Probe` 10 hits), sculpting Phoenix's Matrix avatar, and covering **Mercy** during the final extraction (`Disarm Data Bomb` 5 hits). When **Shiko** (an Evo A.I. tied to that same Resonance signature) counter-offered to extract Ueda Masanori alive with his **Project Asclepius** data, the team flipped on Takeda Mamoru, extracted both Ueda and the data cleanly without triggering the Renraku hit squad, and walked away with `9 Karma` (`2` survive + `5` Ueda/data + `1` extra + `1` Veteran), `17,000¥` (`15,000¥` + `2,000¥` Veteran), `+1 Neo-Tokyo Reputation`, `0 Heat` (`0¥` AshE), `+3 FP` Ueda Masanori, and **`+3 FP` Shiko** (`+2` base + `+1` DI meta-sapient bonus per *SOTA 2084*, p. 118).
+* **Neo-Tokyo Network News:** *Renraku Red Samurai teams were seen at the abandoned Yokohama Jokakuin school. Renraku declined questions about its legitimate activities. The Divine Heritage Party has again expressed displeasure about the supposed will of the Emperor to be more accepting of Kawaruhito.*
+* **Contacts:**
+  * `{python} contact("Ueda Masanori", connection=2, loyalty=2, fp=3, type_name="Corporate: Former Shiawase Executive (Male Human)", region="JP", types=["Corporate"], notes="CMP 2081-05 — Male Human, former Shiawase executive rescued from Fukai Ana")`
+  * `{python} contact("Shiko", connection=3, loyalty=2, fp=3, type_name="Matrix: Evo A.I. (Waifu Origins)", region="JP", types=["Matrix", "Corporate"], notes="CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing meta-sapients, SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono; eyes missing, replaced by visions of a night sky.")`
+* **Downtime Actions (2 Minor Actions — CMP Mission):**
+  * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
+  * *Minor Action 2 — Learn Complex Form (`Diffusion [Firewall]`, CRB p. 190):* `{python} inc('Karma', -5)` `{python} complex_form("Diffusion [Firewall]", fading=4, duration="Sustained", target="Device", notes="Sourceror Fade 2; reduces target Firewall by net hits against hard hosts (CRB p. 190)")`
+* **Extended Downtime — Aisling L6 Skill Fill-Out (*Hack & Slash* p. 78):**
+  * `{python} inc('Karma', -6)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6 | Powers: Captivate Audience, Harmonize, Override | Echo: Overclocking | Post-CMP 2081-05 fill-out (-6K: Influence 4K, Cracking 2K)", tasks=999)`
+* **Mission-Gifted Software (`0¥`):**
+  * `Knowsoft: Gross Metahuman Fluids` (`0¥`)
+  * `Knowsoft: Traditional Japanese Entertaining` (`0¥`)
+* **Post-Session Software Purchase (Zero Action Cost):**
+  * `Soft Language: Japanese (R5)` (`2,500¥`): `{python} inc('Nuyen', -2500)`
+* **In-Session Downtime — Register 6× Level 5 Modular Sprites (Zero Downtime Action Cost, Bought Hits `15d6 → 3 vs 2`):**
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
+  * `{python} add_sprite("Modular", 5, tasks=1, details="Swappable Modular Power | Electronics 5, Engineering 5, Cracking 5 | 6/7/6/7 ASDF | Registered via bought hits (3 vs 2)")`
 
 ---
 

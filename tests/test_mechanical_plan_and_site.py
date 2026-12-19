@@ -100,7 +100,7 @@ def test_roll20_chat_spam_purged_and_living_network_active():
     # Drone accessories deduplicated (no simultaneous R3 and R6 Enhanced Sensors, no ¥ ledger prose)
     d_accs = [a["name"] for a in etain["drones"][0]["accessories"]]
     assert "Enhanced Sensors (R6)" in d_accs
-    assert not any("R3" in a or "Rating 3" in a or "DIY/hull" in a for a in d_accs)
+    assert not any("Enhanced Sensors (R3" in a or "Enhanced Sensors (Rating 3" in a or "DIY/hull" in a for a in d_accs)
     assert etain["drones"][0]["accelOn"] == 15
     assert etain["drones"][0]["speedIntOn"] == 25
 

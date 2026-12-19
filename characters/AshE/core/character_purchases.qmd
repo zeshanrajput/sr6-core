@@ -167,3 +167,18 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 ### Post-CMP 2083-14 Bonded Ally Sprite Upgrade
 
 * **Aisling (Level 6 Music Ally Sprite)** *(Hack & Slash, pp. 73, 77–78 — `L4 → L6` upgrade for `8 Karma` [`4K/lvl`]; `ASDF 6/6/10/6`, `INIT 16 + 5D6`, `RES 7`, Skills: `Electronics 6`, `Con [Performance] 6`, Powers: `Captivate Audience`, `Harmonize`, `Override`, Echo: `Overclocking`)*
+
+---
+
+### Post-CMP 2081-05 Bonded Ally Sprite Fill-Out & Complex Form
+
+* **Diffusion [Firewall] (Complex Form)** *(CRB, p. 190 — `5 Karma`, Minor Action 2; Fade `4` [`2` w/ Sourceror], reduces target Firewall by net hits against hard hosts)*
+* **Aisling (Level 6 Music Ally Sprite — Skill Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `6 Karma`: `Influence 6` [`4K`], `Cracking 6` [`2K`])*
+
+---
+
+### Post-CMP 2081-05 Knowsofts & Linguasofts
+
+* **Knowsoft (Gross Metahuman Fluids)** *(CMP 2081-05 GM Gift — `0¥` cost)*
+* **Knowsoft (Traditional Japanese Entertaining)** *(CMP 2081-05 GM Gift — `0¥` cost)*
+* **Soft Language: Japanese (R5)** *(CRB, p. 269 — `2,500¥`; `500¥ × Rating 5`)*

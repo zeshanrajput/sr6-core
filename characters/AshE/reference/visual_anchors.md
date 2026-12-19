@@ -62,6 +62,7 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
 * `images/ref_mercy_matrix.webp` — **Mercy (`Matrix / Oni Form`):** 16:9 dual-panel studio turnaround (Renraku `JUN0-TMS-AI` Matrix persona; glowing crimson oni horns, asymmetrical black-and-crimson floral kimono with red obi sash, and metallic Renraku cyber-oni half-mask).
 * `images/ref_m0dem.webp` — **M0dem:** 16:9 dual-panel studio turnaround (early-20s East Asian Capitol Hill decker, black knit beanie, brushed-titanium left-temple datajack w/ cyan micro-LED, subtle matte-silver neural-interface seams, wrist data-port inset, dark bomber jacket over medium-grey zip hoodie, dark jeans, scuffed matte-black handheld cyberdeck).
 * `images/ref_rout3r.webp` — **Rout3r:** 16:9 dual-panel studio turnaround (early-20s Caucasian Capitol Hill decker, ribbed heather-grey knit beanie over tousled sandy-brown hair, gunmetal right-temple datajack w/ amber-orange micro-LED, subtle cybereye iris rings & jawline/knuckle dermal seams, olive-drab field jacket over black hoodie, dark jeans, brushed-metal handheld cyberdeck).
+* **Shiko (Evo A.I. — Canonical Matrix Description, no image sheet yet):** Small Japanese woman in a kimono; unremarkable except for her eyes, which are missing—replaced by visions of a night sky.
 
 ---
 
