@@ -124,13 +124,13 @@ When recording and ingesting tabletop sessions into character logs, character pu
      ```bash
      uv run sr6 session ingest "<video_or_audio_path>" --char <char_id> --mission <session_id> --title "<title>"
      ```
-   - Outputs `transcript.md` and `transcript.json` (tracked in Git). Use the transcript to capture verbatim dialogue, authentic roleplay moments, player improvisation, and table divergence from the written module.
+   - Outputs `transcript.md` and `transcript.json` (gitignored / local-only; never committed or published). Use the transcript locally to capture verbatim dialogue, authentic roleplay moments, player improvisation, and table divergence from the written module.
 2. **Official Mission Document (Module / Ebook / Docx):**
    - Run `uv run sr6 missions get "<code_or_title>"` (and inspect the source `.docx` when exact NPC/location spellings are needed).
    - Supplies canonical scene backdrops, NPC motivations, original job parameters, paydata, and intended plot branches.
 3. **Roll20 Chat Archive (`roll20_chat_log.md`):**
    - Delegate to the `browser` subagent (`https://app.roll20.net/campaigns/chatarchive/<campaign_id>`) to extract the complete chronological session chat log (timestamps, speakers, emotes, roll templates/hits, and GM notes; flag any hidden GM rolls).
-   - Save to `characters/<char_id>/sessions/<session_id>/roll20_chat_log.md` and link it alongside `transcript.md` in `character_log.qmd`.
+   - Save to `characters/<char_id>/sessions/<session_id>/roll20_chat_log.md` (gitignored / local-only; never committed, published, or linked in `character_log.qmd`).
 4. **GM Reward Log & Chat Recap:**
    - Post-game chat messages (Discord / Roll20). Serves as the authoritative single source of truth for actual tabletop payout: base Karma, difficulty modifiers, net nuyen, split loot/gear, contact Favor Points (FP), Reputation, and Heat.
 

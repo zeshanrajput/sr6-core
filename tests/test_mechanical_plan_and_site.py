@@ -65,8 +65,7 @@ def test_ashe_campaign_roadmap_gm_credits_and_artifacts():
     srm22 = next(m for m in all_missions if m["id"] == "SRM.2081.22")
     assert srm22["played"] is True
     assert srm22["is_gm_credit"] is False
-    art_labels = {a["label"] for a in srm22["artifacts"]}
-    assert "Roll20 Log" in art_labels
+    assert srm22["artifacts"] == []
 
     cmp13 = next(m for m in all_missions if m["id"] == "CMP.2083.13")
     assert cmp13["played"] is True
@@ -136,20 +135,19 @@ def test_astro_site_compiler_and_rendered_html_hygiene():
     assert len(mefeed["AshE"]["tracks"]) >= 8
     assert len(mefeed["AshE"]["posts"]) >= 8
 
-    # Session artifact routes must all rewrite `.md` -> `.html` (no 404s)
+    # Session transcripts and chat logs must NOT be published on roadmaps or pages
     roadmaps = json.loads((gen_dir / "roadmaps.json").read_text(encoding="utf-8"))
     artifact_count = 0
     for rm in roadmaps.values():
         for sec in rm.get("sections", []):
             for arc in sec.get("arcs", []):
                 for m in arc.get("missions", []):
-                    for art in m.get("artifacts", []):
-                        artifact_count += 1
-                        assert art["html_route"].endswith(".html"), f"Non-HTML artifact route: {art['html_route']}"
-    assert artifact_count > 0
+                    artifact_count += len(m.get("artifacts", []))
+    assert artifact_count == 0
 
     # LaTeX math spans must survive markdown-it without mangling
     pages = json.loads((gen_dir / "pages.json").read_text(encoding="utf-8"))
+    assert not any("/sessions/" in p["route"] for p in pages)
     ashe_build = next(p for p in pages if p["slug"] == "characters/AshE/core/character_build")
     assert "$\\rightarrow$" in ashe_build["html"]
     assert "$\\text{Resonance} \\times 2 = 12$" in ashe_build["html"]

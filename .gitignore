@@ -51,8 +51,10 @@ characters/reiko/reference/Rei_oniisama/
 characters/reiko/reference/BunnyR/
 scratch/
 
-# Raw transcripts & external character creator dumps
+# Raw transcripts, session chat logs & external character creator dumps (kept local-only)
 **/transcript.json
+**/transcript.md
+**/roll20_chat_log.md
 *theorycraft.json
 *theorycraft.txt
 

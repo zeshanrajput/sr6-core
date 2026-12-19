@@ -644,45 +644,8 @@ def compile_astro_site_data(
             bp["prev"] = {"title": book_pages[i - 1]["title"], "route": book_pages[i - 1]["route"]} if i > 0 else None
             bp["next"] = {"title": book_pages[i + 1]["title"], "route": book_pages[i + 1]["route"]} if i + 1 < len(book_pages) else None
 
-        # Also compile Session Archive artifacts (`sessions/*/roll20_chat_log.md`, `transcript.md`)
-        # as unlisted navigable pages so Roadmap & Log links render natively inside the Astro shell!
-        sessions_dir = bdir / "sessions"
+        # Session transcripts and Roll20 chat logs are kept local-only (not compiled or published)
         session_pages: List[Dict[str, Any]] = []
-        if sessions_dir.is_dir():
-            for s_folder in sorted(sessions_dir.iterdir()):
-                if not s_folder.is_dir():
-                    continue
-                for fname in ("roll20_chat_log.md", "transcript.md"):
-                    sf = s_folder / fname
-                    if not sf.is_file():
-                        continue
-                    raw_s = sf.read_text(encoding="utf-8")
-                    if fname == "roll20_chat_log.md" and not raw_s.lstrip().startswith("#"):
-                        # Wrap plain-text chat log lines in a code block for crisp monospace readability
-                        s_html = f"<h1>Roll20 Chat Log — {html.escape(s_folder.name)}</h1><pre class='sr6-chatlog'><code>{html.escape(raw_s)}</code></pre>"
-                        s_title = f"{s_folder.name} — Roll20 Chat Log"
-                        s_toc: List[Dict[str, Any]] = []
-                    else:
-                        clean_s = _transform_quarto_syntax(raw_s)
-                        s_html, h1_s, s_toc = _render_markdown_with_toc(clean_s)
-                        s_title = h1_s or f"{s_folder.name} — {fname.replace('.md', '').replace('_', ' ').title()}"
-                    stem = Path(fname).stem
-                    # Emit BOTH `.md` raw copy in public AND `.html` Astro page route (and rewrite roadmap links to `.html`)
-                    session_pages.append(
-                        {
-                            "char_id": pid,
-                            "part": "Session Archive",
-                            "title": s_title,
-                            "route": f"{url_prefix}/sessions/{s_folder.name}/{stem}.html",
-                            "slug": f"{url_prefix.strip('/')}/sessions/{s_folder.name}/{stem}",
-                            "special_view": "",
-                            "unlisted": True,
-                            "toc": s_toc,
-                            "html": s_html,
-                            "prev": {"title": "Campaign Roadmap", "route": f"{url_prefix}/chapters/campaign_roadmap.html"} if has_roadmap else None,
-                            "next": None,
-                        }
-                    )
 
         # Point roadmap artifact `rel_path` links to `.html` pages
         if pid in roadmaps_out:

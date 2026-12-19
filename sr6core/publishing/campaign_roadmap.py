@@ -41,37 +41,10 @@ CMP_PACKS = [
 
 def _discover_session_artifacts(repo_dir: Path, norm_code: str) -> List[Dict[str, str]]:
     """
-    Locate session review artifacts (`transcript.md`, `roll20_chat_log.md`)
-    under `<repo_dir>/sessions/<FOLDER>/` matching `norm_code` (e.g. `SRM.2081.22` -> `SRM_2081-22`).
+    Session transcripts and Roll20 chat logs are kept local-only for copyright hygiene
+    and are not published or linked on the roadmap.
     """
-    sessions_dir = repo_dir / "sessions"
-    if not sessions_dir.is_dir():
-        return []
-
-    parts = norm_code.split(".")
-    candidates = [norm_code, norm_code.replace(".", "_"), norm_code.replace(".", "-")]
-    if len(parts) == 3:
-        candidates.insert(0, f"{parts[0]}_{parts[1]}-{parts[2]}")
-
-    matched_dir: Optional[Path] = None
-    for cand in candidates:
-        p = sessions_dir / cand
-        if p.is_dir():
-            matched_dir = p
-            break
-
-    if not matched_dir:
-        return []
-
-    rel_folder = matched_dir.name
-    out: List[Dict[str, str]] = []
-    for fname, label in (
-        ("roll20_chat_log.md", "Roll20 Log"),
-        ("transcript.md", "Transcript"),
-    ):
-        if (matched_dir / fname).is_file():
-            out.append({"label": label, "file": fname, "rel_path": f"sessions/{rel_folder}/{fname}", "folder": rel_folder})
-    return out
+    return []
 
 
 def build_campaign_roadmap_data(char_id: str) -> Dict[str, Any]:
