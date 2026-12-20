@@ -199,9 +199,9 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ### Post-SMH 2081-01 Mission Loot & Knowsoft (`0¥`, Gear Only)
 
-* **2× Snow Suit** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
-* **2× Snow Shoes** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
-* **2× Parachute** *(SMH 2081-01 Mission Gear — `0¥`, stowed as gear)*
-* **2× Kringle Clan Armor (Jacket)** *(SMH 2081-01 Reward — `0¥`, `+3 DR`, Cap `9`, Electrochromic Santa Suit, Cold Resistance `2`; stowed as gear, NOT worn over Chameleon Coating)*
-* **2× Kringle Clan Stocking Cap** *(SMH 2081-01 Reward — `0¥`, `+1 DR`, Cap `2`, Cumulative, Electrochromic Santa Hat; stowed as gear)*
+* **2× S/K Cold-Suit** *(SMH 2081-01 Mission Gear — `0¥` handout [`800¥`, `Avail 2`], `DR +0`, Cold Resistance `2`, Cap `4`, `+1` Edge to `Outdoors [Cold Weather]`; stowed as gear, cannot be worn over/under other armor)*
+* **2× Snowshoes** *(SMH 2081-01 Mission Gear — `0¥` handout, eliminates Hobbled in snow; stowed as gear)*
+* **2× Parachute** *(SMH 2081-01 Mission Gear — `0¥` handout [`750¥`, `Avail 2`], Wireless: `+1` Edge to `Athletics [Free Fall]`; stowed as gear)*
+* **2× Kringle Clan Armor Jacket** *(SMH 2081-01 Reward — `0¥`, `DR +3`, Cap `9`, Electrochromic [Santa Suit], Cold Resistance `2`; stowed as gear, NOT worn over Chameleon Coating)*
+* **2× Kringle Clan Armor Cap** *(SMH 2081-01 Reward — `0¥`, `DR +1`, Cap `2`, Cumulative, Electrochromic [Santa Hat]; stowed as gear)*
 * **Knowsoft (Mrs. Claus' Cookie Recipes)** *(SMH 2081-01 GM Gift — `0¥` cost)*

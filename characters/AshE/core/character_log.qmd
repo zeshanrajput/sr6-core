@@ -30,7 +30,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE; `-1k¥` Mithral/Phoenix/Mercy), `+4 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
 | **2026-12-17** | *CMP 2083-14: A Day at the Beach* | WarDoctor (GM) | 7 | ¥11,500 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+2 FP` Dixie El-Aminar (`C4/L2`), `+2 FP` Ayanda "Shieldbearer" Mahlangu (`C3/L2`, incl. `+1` paydata), `+2 FP` Ebon Abinashor (`C1/L2`); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Repair drones + `2× Enhanced Sensors R3→6` (`-15,000¥` DIY); Extended Downtime: Aisling `L4→L6` (`-8K`) |
 | **2026-12-18** | *CMP 2081-05: Late Night Radio* | Jeffrey B. (JaGator) | 9 | ¥17,000 | Veteran (`+1K`, `+2,000¥`); `+1` Neo-Tokyo Rep, `0` Heat (`0¥` AshE), `+3 FP` Ueda Masanori (`C2/L2`), `+3 FP` Shiko (`C3/L2`, Evo A.I., incl. `+1` DI bonus); `2×` Free Knowsofts; `6×` L5 Modular Sprites registered; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Learn `Diffusion [Firewall]` (`-5K`); Extended Downtime: Aisling L6 Fill-Out (`Influence 6`, `Cracking 6`, `-6K`); `Japanese R5` (`-2,500¥`); `¥15,660` banked |
-| **2026-12-19** | *SMH 2081-01: Drek the Halls* | Kira_Capalu | 8 | ¥10,400 | Veteran (`+1K`, `+2,000¥`); `+1` Seattle Rep, `0` Heat (`0¥` AshE), `+1 FP` Kringle Krampus (`C6/L2`), `+1 FP` Kringle Kris (`C6/L2`), `+1 FP` Jolene Price (`C7/L2`); Santa's Present (`¥10,000` 'Real Girl kits' DIY credit), Kringle Clan Armor + winter loot (stowed as gear), `Knowsoft: Mrs. Claus' Cookie Recipes`; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: `2× Realistic Features R1→R4` (`-20,000¥` net DIY); Extended Downtime: Aisling full L6 fill-out (`-8K`); `¥4,060` banked |
+| **2026-12-19** | *SMH 2081-01: Drek the Halls* | CDT Agent Kira Capalu | 8 | ¥10,400 | Veteran (`+1K`, `+2,000¥`); `+1` Seattle Rep, `0` Heat (`0¥` AshE), `+1 FP` Kringle Rampus (`C6/L2`), `+1 FP` Kringle Chris (`C6/L2`), `+1 FP` Jolene Price (`C7/L2`); Santa's Present (`¥10,000` 'Real Girl kits' DIY credit), Kringle Clan Armor + winter loot (stowed as gear), `Knowsoft: Mrs. Claus' Cookie Recipes`; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: `2× Realistic Features R1→R4` (`-20,000¥` net DIY); Extended Downtime: Aisling full L6 fill-out (`-8K`); `¥4,060` banked |
 
 ---
 
@@ -227,14 +227,14 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 ---
 
-`{python} mission("SMH.2081.01", date="2026-12-19", karma=8, nuyen=10400, rep={'Seattle': 1}, heat=0, gm="Kira_Capalu", difficulty="Veteran", team="Esme & Messe (JaGator), Snow (Wyntr), Imugi (Inirlan), Mercy (Connor)")`
+`{python} mission("SMH.2081.01", date="2026-12-19", karma=8, nuyen=10400, rep={'Seattle': 1}, heat=0, gm="CDT Agent Kira Capalu", difficulty="Veteran", team="Esme & Messe (JaGator), Snow (Wyntr), Imugi (Inirlan), Mercy (Connor)")`
 
-* **GM:** `Kira_Capalu` (`Veteran` Difficulty)
+* **GM:** CDT Agent Kira Capalu (`Veteran` Difficulty)
 * **Team:** Esme & Messe (`JaGator`), Snow (`Wyntr`), Imugi (`Inirlan`), Mercy (`Connor`)
-* **Summary:** Hired by **Kringle Krampus** to rescue **Kringle Kris (Santa Claus)** from a cursed mask before Christmas morning, the crew flew north, survived a hot drop, repaired their downed transport (`Engineering` `10` hits + `Harmonize`), and cracked Santa's workshop host (`Diffusion [Firewall]` `10`/`9`/`7` hits, `Backdoor Entry` `7` hits, `Disarm Data Bomb` `6` hits) to pull the naughty/nice list and slip inside. After subduing the possessed Santa without killing him, Esme broke the curse, and Santa handed out early presents (**'Real Girl kits'** — `¥10,000` parts credit toward `Realistic Features`), **Kringle Clan Armor**, and a ride back to Seattle (`8 Karma` [7 + 1 Veteran], `10,400¥` [6,000¥ base + 2,400¥ paydata + 2,000¥ Veteran], `+1 Seattle Reputation`, `0 Heat` [`0¥` AshE; Snow, Esme, and Imugi bribed], `+1 FP` Kringle Krampus, `+1 FP` Kringle Kris, `+1 FP` Jolene Price).
+* **Summary:** Hired by **Kringle Rampus** ("K. Rampus") to rescue **Kringle Chris (Santa Claus)** from a cursed mask before Christmas morning, the crew flew north, survived a hot drop, repaired their downed transport (`Engineering` `10` hits + `Harmonize`), and cracked Santa's workshop host (`Diffusion [Firewall]` `10`/`9`/`7` hits, `Backdoor Entry` `7` hits, `Disarm Data Bomb` `6` hits) to pull the naughty/nice list and slip inside. After subduing the possessed Santa without killing him, Esme broke the curse, and Santa handed out early presents (**'Real Girl kits'** — `¥10,000` parts credit toward `Realistic Features`), **Kringle Clan Armor**, and a ride back to Seattle (`8 Karma` [7 + 1 Veteran], `10,400¥` [6,000¥ base + 2,400¥ paydata + 2,000¥ Veteran], `+1 Seattle Reputation`, `0 Heat` [`0¥` AshE; Snow, Esme, and Imugi bribed], `+1 FP` Kringle Rampus, `+1 FP` Kringle Chris, `+1 FP` Jolene Price).
 * **Contacts:**
-  * `{python} contact("Kringle Krampus", connection=6, loyalty=2, fp=1, type_name="Magic: Immortal Elf / Boogeyman (Magical Info Broker)", region="SEA", types=["Magic"], notes="SMH 2081-01 — Immortal Elf & Boogeyman; Magical Info Broker")`
-  * `{python} contact("Kringle Kris", connection=6, loyalty=2, fp=1, type_name="Gear: Immortal Elf (Santa Claus)", region="SEA", types=["Street", "Magic"], notes="SMH 2081-01 — Immortal Elf; Gear specialty")`
+  * `{python} contact("Kringle Rampus", connection=6, loyalty=2, fp=1, type_name="Magic: Immortal Elf / Boogeyman (Magical Infobroker)", region="SEA", types=["Magic"], notes="SMH 2081-01 — 'K. Rampus'; Immortal Elf & Boogeyman; Magical Infobroker")`
+  * `{python} contact("Kringle Chris", connection=6, loyalty=2, fp=1, type_name="Gear: Immortal Elf (Santa Claus)", region="SEA", types=["Street", "Magic"], notes="SMH 2081-01 — Immortal Elf; Gear specialty")`
   * `{python} contact("Jolene Price", fp=1)` *(canonical SRM contact, Connection 7, NOLA Riverboat Alliance Leader)*
 * **Downtime Actions (2 Minor Actions — Holiday Mission):**
   * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
@@ -242,11 +242,11 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Extended Downtime — Aisling L6 Full Fill-Out (*Hack & Slash* p. 78):**
   * `{python} inc('Karma', -8)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6, Engineering 6 | Powers: Captivate Audience, Harmonize, Override, Phantom, Diagnostics, Fractal Dream | Echo: Overclocking | Post-SMH 2081-01 full L6 fill-out (-8K: Engineering 2K, Phantom 2K, Diagnostics 2K, Fractal Dream 2K)", tasks=999)`
 * **Mission Loot & Gifted Software (`0¥`, stowed as gear — NOT worn as armor to avoid interfering with Chameleon Coating):**
-  * `2× Snow Suit` (`0¥`, stowed as gear)
-  * `2× Snow Shoes` (`0¥`, stowed as gear)
-  * `2× Parachute` (`0¥`, stowed as gear)
-  * `2× Kringle Clan Armor (Jacket)` (`0¥`, `+3 DR`, Cap `9`, Electrochromic Santa Suit, Cold Resistance `2` — stowed as gear)
-  * `2× Kringle Clan Stocking Cap` (`0¥`, `+1 DR`, Cap `2`, Cumulative, Electrochromic Santa Hat — stowed as gear)
+  * `2× S/K Cold-Suit` (`DR +0`, Cold Resistance `2`, Cap `4`, `+1` Edge to `Outdoors [Cold Weather]`, `800¥` / `Avail 2`; stowed as gear)
+  * `2× Snowshoes` (eliminates *Hobbled* in snow; stowed as gear)
+  * `2× Parachute` (`Wireless: +1` Edge to `Athletics [Free Fall]`, `750¥` / `Avail 2`; stowed as gear)
+  * `2× Kringle Clan Armor Jacket` (`DR +3`, Cap `9`, Electrochromic [Santa Suit], Cold Resistance `2` — stowed as gear)
+  * `2× Kringle Clan Armor Cap` (`DR +1`, Cap `2`, Cumulative, Electrochromic [Santa Hat] — stowed as gear)
   * `Knowsoft: Mrs. Claus' Cookie Recipes` (`0¥`)
 
 ---

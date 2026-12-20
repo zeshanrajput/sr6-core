@@ -527,26 +527,26 @@ contacts:
       SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono; eyes missing,
       replaced by visions of a night sky. (Met: C3 L2, +3 FP)'
     - Auto-Promoted to Loyalty 3 (-3 FP)
-  Kringle Krampus:
-    name: Kringle Krampus
-    canonical_name: Kringle Krampus
+  Kringle Rampus:
+    name: Kringle Rampus
+    canonical_name: Kringle Rampus
     is_canonical: false
     connection: 6
     loyalty: 2
     favors: 1
-    type: 'Magic: Immortal Elf / Boogeyman (Magical Info Broker)'
+    type: 'Magic: Immortal Elf / Boogeyman (Magical Infobroker)'
     region: SEA
     types:
     - Magic
     types_str: Magic
-    description: SMH 2081-01 — Immortal Elf & Boogeyman; Magical Info Broker
-    notes: SMH 2081-01 — Immortal Elf & Boogeyman; Magical Info Broker
+    description: SMH 2081-01 — 'K. Rampus'; Immortal Elf & Boogeyman; Magical Infobroker
+    notes: SMH 2081-01 — 'K. Rampus'; Immortal Elf & Boogeyman; Magical Infobroker
     history:
-    - 'SMH 2081-01 — Immortal Elf & Boogeyman; Magical Info Broker (Met: C6 L2, +1
-      FP)'
-  Kringle Kris:
-    name: Kringle Kris
-    canonical_name: Kringle Kris
+    - 'SMH 2081-01 — ''K. Rampus''; Immortal Elf & Boogeyman; Magical Infobroker (Met:
+      C6 L2, +1 FP)'
+  Kringle Chris:
+    name: Kringle Chris
+    canonical_name: Kringle Chris
     is_canonical: false
     connection: 6
     loyalty: 2
@@ -742,15 +742,15 @@ gear:
   qty: 1
 - name: 'Soft Language: Japanese (R5)'
   qty: 1
-- name: Snow Suit
+- name: S/K Cold-Suit
   qty: 2
-- name: Snow Shoes
+- name: Snowshoes
   qty: 2
 - name: Parachute
   qty: 2
-- name: Kringle Clan Armor (Jacket)
+- name: Kringle Clan Armor Jacket
   qty: 2
-- name: Kringle Clan Stocking Cap
+- name: Kringle Clan Armor Cap
   qty: 2
 - name: Knowsoft (Mrs. Claus' Cookie Recipes)
   qty: 1
