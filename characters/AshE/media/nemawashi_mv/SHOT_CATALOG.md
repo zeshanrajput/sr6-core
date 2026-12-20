@@ -90,3 +90,130 @@ Aisling's take has **more strobe bursts** (9 rapid-cut clusters), so the cleanes
 - **We already have ~62–66s of clean, synced, 1080p Kimono shrine footage** covering **`01:15 – 02:55`** (Chorus 2 → Electric Shamisen Bridge → Final Chorus!).
 - Both twins look **incredible** — Étaín especially has genuine warmth and joy (`K1-06` *ema* plaque, `K1-16` prayer, `K1-22` & `K1-27` golden spark ribbons).
 - **Recommended MV assembly:** Stop fighting Flow Music's `AI2V` safety filter for Cut 1 and use **Google Flow (`Omni 1.2 Flash`)** with our 4 empty Stage plates + outfit turnarounds for the missing Tokyo B-roll (`00:00–01:15` intro/verse 1, midnight overpass w/ Mercy & Phoenix, karaoke booth, Shiko kimono fitting, *"Rather Be"* street walk), then intercut our salvaged `K1-*` and `K2-*` windows from `01:15–02:55`.
+
+---
+
+## 5. Google Flow B-Roll Shot List (`B01`–`B12`)
+
+Upload the verified `.webp` reference sheets directly to Google Flow project **Uploads / Images** (`<= 3` ingredients per shot — never `/character` for existing cast). Generate in **16:9**, grounded 35mm/50mm cinema lens, smooth camera movement, zero strobe flashes or glitch transitions.
+
+### Master Timeline Coverage Map (`00:00 – 03:04`)
+
+| Song Window | Section | Visual Source |
+| :--- | :--- | :--- |
+| `00:00 – 00:15` | Intro & Drop | `B01`, `B02` (Tokyo side street — *"Rather Be"* walk) |
+| `00:15 – 00:30` | Verse 1 | `B03`, `B04` (Karaoke booth + Phoenix & Mercy peanut gallery) *(swap in off-peak Flow Music streetwear lip-sync later if captured)* |
+| `00:30 – 00:45` | Pre-Chorus 1 | `B05`, `B06` (Midnight overpass — skates, crimson sportbike, Mercy vector-thrust flight) |
+| `00:45 – 01:02` | Chorus 1 | `B07`, `B08` (Street walk bounce + karaoke mic handoff) |
+| `01:02 – 01:15` | Verse 2 | `B09`, `B10` (Shiko kimono fitting + peanut gallery) |
+| `01:15 – 02:15` | Chorus 2 / Pre-Chorus 2 | Salvaged `K2-*` (Aisling shrine) intercut with `K1-*` (Étaín shrine) |
+| `02:15 – 02:24` | Bridge (Tea House) | `B11` (Shiko & twins pouring warm tea/sake across rising steam) |
+| `02:24 – 02:55` | Shamisen Bridge / Final Chorus | Salvaged `K1-*` (Étaín golden spark ribbons, prayer, finale) & `K2-*` |
+| `02:55 – 03:04` | Outro | `B12` (Twins walking arm-in-arm beneath red *torii* gate at twilight) |
+
+---
+
+### Batch 1 — Intro, Karaoke & Midnight Overpass (`B01`–`B06`)
+
+#### `B01` (`00:00 – 00:07`, Intro) — *Tokyo Side Street Glide*
+- **Ingredients (2):** `stage_nemawashi_tokyo_street.webp`, `ref_aisling_street.webp`
+- **Prompt:**
+  > Cinematic 35mm handheld tracking shot gliding backward down this exact rain-slick Neo-Tokyo side street at dusk, glowing warm paper lanterns and indigo neon reflections on wet asphalt. The petite young elven woman with auburn pigtails, freckles, subtle pastel-indigo cheek circuits, cropped cream-and-champagne-gold mesh-sleeve bolero, charcoal pleated mini-skirt, and platform sneakers walks backward toward the camera grinning brightly and swaying joyfully to an unheard beat. Candid music-video warmth, shallow depth of field, smooth steady gimbal motion, natural film grain, no strobe flashes, no text overlays.
+
+#### `B02` (`00:07 – 00:15`, Intro Drop) — *Twins Enter Karaoke Street*
+- **Ingredients (3):** `stage_nemawashi_tokyo_street.webp`, `ref_aisling_street.webp`, `ref_etain_street.webp`
+- **Prompt:**
+  > Cinematic 35mm tracking shot on this exact lantern-lit Neo-Tokyo side street at dusk. The braided auburn elven twin in a slate-indigo cropped bomber jacket with gold piping and charcoal Y2K cargo pants steps warmly beside her pigtail twin in the cream-and-gold bolero and pleated mini-skirt. Both share a genuine joyful laugh, bump shoulders playfully, and turn together toward a glowing neon karaoke doorway. Smooth handheld gimbal motion, rich indigo and amber bokeh, grounded photorealism, no strobe cuts, no text.
+
+#### `B03` (`00:15 – 00:22`, Verse 1A) — *Karaoke Booth Singing*
+- **Ingredients (3):** `stage_nemawashi_karaoke.webp`, `ref_aisling_street.webp`, `ref_etain_street.webp`
+- **Prompt:**
+  > Cozy 50mm candid medium shot inside this exact small Neo-Tokyo neon karaoke booth with warm amber and indigo bokeh and a cluttered wooden table. The pigtail twin in cream-and-gold streetwear belts playfully and slightly off-key into a wired handheld microphone while her braided twin in the slate-indigo bomber jacket laughs warmly and playfully tugs her sleeve back onto the velvet bench. Natural skin tones, joyful candid energy, steady camera push-in, photorealistic, no strobe flashes, no text.
+
+#### `B04` (`00:22 – 00:30`, Verse 1B) — *Karaoke Peanut Gallery*
+- **Ingredients (3):** `stage_nemawashi_karaoke.webp`, `ref_phoenix.webp`, `ref_mercy.webp`
+- **Prompt:**
+  > Warm candid 50mm shot inside this exact cozy Neo-Tokyo neon karaoke booth. The elven woman with fiery copper-red curls, ice-blue eyes, and a crimson leather moto jacket sits beside Mercy on the velvet booth couch, both laughing, clapping along, and cheering off-camera toward the karaoke mic with drinks on the low wooden table. Natural amber and indigo booth lighting, warm camaraderie, smooth slight pan, grounded photorealism, no strobe flashes, no text.
+
+#### `B05` (`00:30 – 00:37`, Pre-Chorus 1A) — *Midnight Overpass Skaters*
+- **Ingredients (3):** `stage_nemawashi_overpass.webp`, `ref_aisling_skater.webp`, `ref_etain_skater.webp`
+- **Prompt:**
+  > Dynamic low-angle 35mm tracking shot gliding alongside the elevated Neo-Tokyo highway overpass at midnight under wet sodium lamps and blurred skyline bokeh. Both elven twins carve smoothly side-by-side on motorized inline rollerblades along the glistening rain-damp lane, leaning into a gentle bend with joyful confident grins, wind catching their hair and jackets. Crisp motion blur on the asphalt and streetlights, smooth stabilized chase camera, photorealistic, no strobe flashes, no text.
+
+#### `B06` (`00:37 – 00:45`, Pre-Chorus 1B) — *Crimson Sportbike & Vector-Thrust Flight*
+- **Ingredients (3):** `stage_nemawashi_overpass.webp`, `ref_phoenix_bike.webp`, `ref_mercy.webp`
+- **Prompt:**
+  > Epic cinematic 35mm side-tracking chase shot on this exact midnight Neo-Tokyo elevated highway overpass under wet sodium lamps. The rider in a matte-black-and-crimson racing suit cruises effortlessly beside the lane on a glossy crimson-red sportbike with headlights glowing on the damp asphalt. Just above and behind the guardrail, Mercy glides smoothly forward in mid-air propelled by compact back-mounted vector-thrust nozzles emitting crisp blue-white exhaust plumes—NO WINGS, and NO jets coming from her hands or feet. Smooth stabilized camera, realistic reflections, exhilarating night-drive energy, no strobe flashes, no text.
+
+---
+
+### Batch 2 — Street Walk, Kimono Fitting, Tea House & Outro (`B07`–`B12`)
+
+#### `B07` (`00:45 – 00:53`, Chorus 1A) — *"Rather Be" Tokyo Street Walk*
+- **Ingredients (3):** `stage_nemawashi_tokyo_street.webp`, `ref_aisling_street.webp`, `ref_etain_street.webp`
+- **Prompt:**
+  > Joyful Pentatonix-style 35mm handheld tracking shot moving backward ahead of both elven twins as they bounce, sway, and grin down this exact lantern-lit Neo-Tokyo side street at dusk. Warm amber lantern light catches Aisling's cream-and-gold bolero and Étaín's slate-indigo bomber and subtle glowing dermal circuits. Playful natural eye contact with the camera, spontaneous candid chemistry, smooth gimbal glide, photorealistic, no strobe flashes, no text.
+
+#### `B08` (`00:53 – 01:02`, Chorus 1B) — *Karaoke Mic Handoff*
+- **Ingredients (3):** `stage_nemawashi_karaoke.webp`, `ref_aisling_street.webp`, `ref_etain_street.webp`
+- **Prompt:**
+  > Warm tight 50mm candid shot inside this exact small Neo-Tokyo neon karaoke booth. The twins lean shoulder-to-shoulder trading a wired handheld microphone back and forth, singing and laughing together under soft amber and indigo neon glow. Étaín wears a bright, unguarded smile, matching Aisling's sparkling energy. Natural hand motion, shallow depth of field, steady slow arc, photorealistic, no strobe flashes, no text.
+
+#### `B09` (`01:02 – 01:08`, Verse 2A) — *Shiko Kimono Fitting*
+- **Ingredients (2):** `ref_shiko.webp`, `ref_aisling_kimono.webp`
+- **Prompt:**
+  > Warm intimate 50mm medium shot inside a serene traditional Japanese tatami fitting room with sliding cedar shoji screens and soft lantern light. Shiko—a youthful Japanese woman with a layered black bob with midnight-indigo inner highlights, sakura hair clip, striking star-filled night-sky cybereyes, and pale sky-blue sakura *furisode*—gently helps Aisling adjust the obi sash of her cream, apricot, and pastel-indigo floral *furisode*. Both smile softly, tender sisterly atmosphere, slow subtle camera push-in, photorealistic, no strobe flashes, no text.
+
+#### `B10` (`01:08 – 01:15`, Verse 2B) — *Kimono Peanut Gallery*
+- **Ingredients (3):** `ref_etain_kimono.webp`, `ref_phoenix.webp`, `ref_mercy.webp`
+- **Prompt:**
+  > Warm candid 50mm shot inside a wooden Japanese tatami room with shoji screens and soft golden evening light. Étaín turns gracefully in her slate-indigo and solar-gold crane *furisode*, smiling warmly and genuinely proud, while Phoenix (copper-red curls, crimson moto jacket) and Mercy sit relaxed on the tatami mat cheering and applauding playfully like a supportive peanut gallery. Natural lighting, grounded photorealism, smooth gentle pan, no strobe flashes, no text.
+
+#### `B11` (`02:15 – 02:24`, Bridge) — *Floating World Tea House*
+- **Ingredients (3):** `ref_shiko.webp`, `ref_aisling_kimono.webp`, `ref_etain_kimono.webp`
+- **Prompt:**
+  > Quiet poetic 50mm cinematic shot across a low lacquered wooden tea table inside a warm candlelit Neo-Tokyo tatami tea house. Wisps of steam rise from delicate porcelain cups as Aisling (cream-apricot floral *furisode*) and Étaín (slate-indigo and gold crane *furisode*) sit beside Shiko (sky-blue sakura *furisode*, starry indigo night-sky cybereyes) sharing warm quiet laughter and pouring tea together. Slow meditative camera drift, rich warm shadows, photorealistic, no strobe flashes, no text.
+
+#### `B12` (`02:55 – 03:04`, Outro) — *Twilight Torii Walk-Off*
+- **Ingredients (3):** `stage_nemawashi_temple.webp`, `ref_aisling_kimono.webp`, `ref_etain_kimono.webp`
+- **Prompt:**
+  > Wide poetic 35mm pull-back shot from behind in this exact lantern-lit Tokyo shrine courtyard at deep indigo twilight. Both elven twins walk slowly away from the camera arm-in-arm along the stone path beneath the glowing red *torii* gate, silk *furisode* sleeves gently swaying as warm paper lanterns shimmer around them. Serene peaceful ending, smooth slow crane lift, rich cinematic color grade, no strobe flashes, no text.
+
+---
+
+## 6. Final Assembly Cut Sheet (`v5` — Whisper-Synced, 100% Google Flow + Supporter Scroll)
+
+Total runtime: **`03:20.38` (`200.375s` = `183.875s` song + `16.50s` Supporter Scroll Epilogue, `27` UNIQUE `24fps` Google Flow clips, `1280×720 @ 24fps`)**. Output: `characters/AshE/media/nemawashi_mv.mp4`.
+
+> **Zero reuse · Zero Flow Music shake · Zero baked-in subtitles (`B19` trimmed `<3.8s`) · Zero tambourine pop-in (`B08` trimmed `<3.5s`) · Exact `faster_whisper` lyric locks on `B16`, `B21`, `B25`, `B20`.**
+
+| Seg | Song Time | Dur | Source | Src Range | Label | Mode |
+| :---: | :---: | :---: | :--- | :---: | :--- | :---: |
+| `01` | `00:00.00–00:07.90` | `7.90s` | `broll/B13.mp4` | `0.00–7.90s` | `b13_aerial_intro` | Native 24fps |
+| `02` | `00:07.90–00:14.90` | `7.00s` | `broll/B03.mp4` | `0.50–7.50s` | `b03_karaoke_v1a` | Native 24fps |
+| `03` | `00:14.90–00:21.85` | `6.95s` | `broll/B04.mp4` | `0.80–7.75s` | `b04_crew_v1b` | Native 24fps |
+| `04` | `00:21.85–00:26.35` | `4.50s` | `broll/B05.mp4` | `0.50–5.00s` | `b05_skates_pre1a` | Native 24fps |
+| `05` | `00:26.35–00:30.35` | `4.00s` | `broll/B22.mp4` | `1.00–5.00s` | `b22_rain_puddle` | Native 24fps |
+| `06` | `00:30.35–00:36.45` | `6.10s` | `broll/B06_v1.mp4` | `0.50–6.60s` | `b06_bike_pre1b` | Native 24fps |
+| `07` | `00:36.45–00:43.45` | `7.00s` | `broll/B16.mp4` | `0.00–7.00s` | `b16_etain_ch1a_sing` | Native 24fps |
+| `08` | `00:43.45–00:50.95` | `7.50s` | `broll/B07.mp4` | `0.25–7.75s` | `b07_street_ch1b` | Native 24fps |
+| `09` | `00:50.95–00:57.90` | `6.95s` | `broll/B28.mp4` | `0.50–7.45s` | `b28_harajuku_ch1c` | Native 24fps |
+| `10` | `00:57.90–01:02.90` | `5.00s` | `broll/B24.mp4` | `1.00–6.00s` | `b24_silk_macro_v2a` | Native 24fps |
+| `11` | `01:02.90–01:07.40` | `4.50s` | `broll/B09.mp4` | `3.50–8.00s` | `b09_shiko_obi_v2a` | Native 24fps |
+| `12` | `01:07.40–01:12.40` | `5.00s` | `broll/B18.mp4` | `2.00–7.00s` | `b18_etain_ema_v2b` | Native 24fps |
+| `13` | `01:12.40–01:19.50` | `7.10s` | `broll/B17.mp4` | `0.40–7.50s` | `b17_skates_pre2a` | Native 24fps |
+| `14` | `01:19.50–01:26.70` | `7.20s` | `broll/B21.mp4` | `0.40–7.60s` | `b21_shiko_steam_pre2b` | Native 24fps |
+| `15` | `01:26.70–01:30.50` | `3.80s` | `broll/B19.mp4` | `0.00–3.80s` | `b19_omikuji_clean` | Native 24fps |
+| `16` | `01:30.50–01:34.10` | `3.60s` | `broll/B02.mp4` | `2.20–5.80s` | `b02_twins_laugh` | Native 24fps |
+| `17` | `01:34.10–01:41.50` | `7.40s` | `broll/B30.mp4` | `0.30–7.70s` | `b30_night_market` | Native 24fps |
+| `18` | `01:41.50–01:48.50` | `7.00s` | `broll/B10.mp4` | `0.50–7.50s` | `b10_etain_reveal` | Native 24fps |
+| `19` | `01:48.50–01:53.00` | `4.50s` | `broll/B25.mp4` | `0.50–5.00s` | `b25_tea_pour_br` | Native 24fps |
+| `20` | `01:53.00–01:56.50` | `3.50s` | `broll/B08.mp4` | `0.00–3.50s` | `b08_mic_no_tamb` | Native 24fps |
+| `21` | `01:56.50–02:03.50` | `7.00s` | `broll/B11.mp4` | `0.50–7.50s` | `b11_teahouse_hero` | Native 24fps |
+| `22` | `02:03.50–02:13.00` | `9.50s` | `broll/B23.mp4` | `0.00–8.00s` | `b23_shamisen_glide` | RIFE Stretch |
+| `23` | `02:13.00–02:23.00` | `10.00s` | `broll/B14.mp4` | `0.00–8.00s` | `b14_shamisen_petals` | RIFE Stretch |
+| `24` | `02:23.00–02:32.85` | `9.85s` | `broll/B29.mp4` | `0.00–8.00s` | `b29_matsuri_sparklers` | RIFE Stretch |
+| `25` | `02:32.85–02:40.00` | `7.15s` | `broll/B20.mp4` | `0.00–7.15s` | `b20_shrine_duet_sing` | Native 24fps |
+| `26` | `02:40.00–02:52.00` | `12.00s` | `broll/B15.mp4` | `0.00–8.00s` | `b15_shrine_mist_outro` | RIFE Stretch |
+| `27` | `02:52.00–03:03.88` | `11.88s` | `broll/B12.mp4` | `0.00–8.00s` | `b12_torii_walkoff` | RIFE Stretch |
+| `99` | `03:03.88–03:20.38` | `16.50s` | `epilogue` | `scroll` | `Supporter Scroll (GMs: JaGator, Kira_Capalu, Medtec28)` | PIL 24fps |

@@ -23,6 +23,7 @@ tracks:
     style: "Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B"
     duration: "3:04"
     audio_src: "/characters/AshE/media/nemawashi.m4a"
+    video_src: "/characters/AshE/media/nemawashi_mv.mp4"
     cover_src: "/characters/AshE/images/nemawashi_cover.webp"
     flow_url: "https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810"
     timeline: "Post-CMP 2081-05 (Late Night Radio)"
