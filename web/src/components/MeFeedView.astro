@@ -49,11 +49,18 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
         <h2>🎧 Official Discography &amp; Continuous Jukebox</h2>
         <p>Click <strong>▶ Play in Bar</strong> on any track to keep listening while browsing chapters, roadmaps, or plans.</p>
       </div>
-      {profile.playlist_url && (
-        <a href={profile.playlist_url} target="_blank" rel="noopener" class="sr6-btn sr6-btn-primary">
-          Indigo &amp; Gold Playlist on Flow Music ↗
-        </a>
-      )}
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        {profile.playlist_url && (
+          <a href={profile.playlist_url} target="_blank" rel="noopener" class="sr6-btn sr6-btn-primary">
+            Indigo &amp; Gold Playlist on Flow Music ↗
+          </a>
+        )}
+        {profile.vault_playlist_url && (
+          <a href={profile.vault_playlist_url} target="_blank" rel="noopener" class="sr6-btn">
+            From the Vault Playlist ↗
+          </a>
+        )}
+      </div>
     </div>
 
     <div class="mf-album-grid">
@@ -111,9 +118,12 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
 
   <div class="mf-feed-list">
     {posts.map((post: any) => (
-      <article class="mf-post-card sr6-prose" data-mf-post data-tags={(post.tags || []).join('|')}>
+      <article class="mf-post-card sr6-prose" id={post.id} data-mf-post data-tags={(post.tags || []).join('|')}>
         <div class="mf-post-hdr">
-          <h2 style="margin:0;border:none;padding:0;">{post.title}</h2>
+          <h2 style="margin:0;border:none;padding:0;display:flex;align-items:center;gap:0.45rem;">
+            {post.title}
+            <a href={`#${post.id}`} class="mf-anchor" title="Direct link to this post" aria-label={`Link to ${post.title}`}>#</a>
+          </h2>
           <div class="mf-post-tags">
             {(post.tags || []).map((tg: string) => <span class="mf-ptag">{tg}</span>)}
           </div>
@@ -154,7 +164,9 @@ const vaultTracks = tracks.filter((t: any) => !(t.collection || '').includes('In
   .mf-play-btn:hover { background: #a855f7; color: #fff; }
   .mf-flow-lnk { font-size: 0.73rem; color: #fcd34d !important; font-weight: 600; white-space: nowrap; }
   .mf-feed-list { display: flex; flex-direction: column; gap: 1.35rem; }
-  .mf-post-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem 1.5rem; }
+  .mf-post-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem 1.5rem; scroll-margin-top: 84px; }
+  .mf-anchor { color: var(--text-muted); text-decoration: none; font-size: 0.9em; opacity: 0.45; transition: opacity 0.15s, color 0.15s; }
+  .mf-post-card:hover .mf-anchor, .mf-anchor:hover, .mf-anchor:focus { opacity: 1; color: #c084fc; }
   .mf-post-hdr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-subtle); }
   .mf-post-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .mf-ptag { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.14rem 0.48rem; border-radius: 5px; background: rgba(168, 85, 247, 0.16); color: #e9d5ff; }

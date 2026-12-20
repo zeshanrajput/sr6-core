@@ -379,6 +379,7 @@ def _compile_mefeed_data(ashe_dir: Path, ns: Dict[str, Any]) -> Dict[str, Any]:
 
     mefeed_path = ashe_dir / "chapters" / "mefeed.qmd"
     posts: List[Dict[str, Any]] = []
+    seen_ids: set[str] = set()
     if mefeed_path.is_file():
         _, raw_body = _strip_frontmatter(mefeed_path.read_text(encoding="utf-8"))
         eval_body = _evaluate_qmd_python(raw_body, mefeed_path.parent, ns)
@@ -408,9 +409,17 @@ def _compile_mefeed_data(ashe_dir: Path, ns: Dict[str, Any]) -> Dict[str, Any]:
             if not tags:
                 tags.append("Feed Update")
 
+            base_id = _slugify_heading(plain_title) or f"post-{idx}"
+            post_id = base_id
+            n_dup = 2
+            while post_id in seen_ids:
+                post_id = f"{base_id}-{n_dup}"
+                n_dup += 1
+            seen_ids.add(post_id)
+
             posts.append(
                 {
-                    "id": f"post-{idx}",
+                    "id": post_id,
                     "title": plain_title,
                     "tags": tags,
                     "html": post_html,
@@ -580,7 +589,11 @@ def compile_astro_site_data(
             if special_view:
                 page_html = ""
                 h1_title = "Campaign Roadmap & Missions" if special_view == "roadmap" else "@AshE_Official // MeFeed Hub"
-                toc: List[Dict[str, Any]] = []
+                toc: List[Dict[str, Any]] = (
+                    [{"level": 2, "id": p["id"], "text": p["title"]} for p in mefeed_out.get("AshE", {}).get("posts", [])]
+                    if special_view == "mefeed"
+                    else []
+                )
             else:
                 if rel_f in trio_rendered_md:
                     eval_md = trio_rendered_md[rel_f]
