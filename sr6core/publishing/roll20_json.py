@@ -2861,10 +2861,9 @@ def build_roll20_payload(
                     "realistic features",
                     {
                         "name": "Realistic Features",
-                        "level": (
-                            int(m_rf.group(1))
-                            if (m_rf := re.search(r"realistic features\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE))
-                            else (4 if (has_sprite_symbiosis and not char_data.get("_is_virtual_sprite")) else 1)
+                        "level": max(
+                            [int(r) for r in re.findall(r"realistic features\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)]
+                            or [4 if (has_sprite_symbiosis and not char_data.get("_is_virtual_sprite")) else 1]
                         ),
                         "quality": "STANDARD",
                         "essence": 0.0,

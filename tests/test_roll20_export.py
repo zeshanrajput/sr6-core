@@ -767,7 +767,7 @@ def test_ashe_split_two_pc_roll20_export():
         sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
         assert sen_aug["level"] == 6
         rf_aug = next(a for a in payload["augmentations"] if a["name"] == "Realistic Features")
-        assert rf_aug["level"] == 1
+        assert rf_aug["level"] == 4
 
     # 4. Inventory split & RCC/Caliban custody
     e_items = {i["name"]: i["count"] for i in etain_payload["items"]}

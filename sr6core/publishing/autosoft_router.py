@@ -113,6 +113,8 @@ def match_autosoft_spec(name: str, category: str = "") -> Optional[AutosoftSpec]
         return AUTOSOFT_INDEX["mapsoft"]
     if low.startswith("shopsoft"):
         return AUTOSOFT_INDEX["shopsoft"]
+    if low.startswith("knowsoft"):
+        return AUTOSOFT_INDEX["knowsoft"]
 
     cleaned = _strip_soft_decorators(low).lower()
     if cleaned in AUTOSOFT_INDEX:

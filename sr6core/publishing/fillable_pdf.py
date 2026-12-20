@@ -347,13 +347,25 @@ def _build_skills_text(
 
         if routed_autosofts and getattr(routed_autosofts, "knowledge_autosofts", None):
             seen_plain_low = {p.lower() for p in plain_know}
+            seen_lang_low = {n.lower() for names in lang_by_tag.values() for n in names} | {
+                re.sub(r"\s*\(.*?\)", "", n).strip().lower() for n in native_items
+            }
             for k_soft in routed_autosofts.knowledge_autosofts:
-                if k_soft.get("id") != "knowledge":
-                    continue
+                k_id = k_soft.get("id")
                 k_soft_name = _clean_pdf_text(k_soft.get("name", "")).strip()
-                if k_soft_name and k_soft_name.lower() not in seen_plain_low:
-                    plain_know.append(k_soft_name)
-                    seen_plain_low.add(k_soft_name.lower())
+                if not k_soft_name:
+                    continue
+                if k_id == "language":
+                    m_r = re.search(r"\bR(\d+)\b", k_soft_name, re.IGNORECASE)
+                    rtg_str = f"R{m_r.group(1)}" if m_r else "Soft"
+                    base_lang = re.sub(r"\s*\([^)]*\)", "", k_soft_name).strip()
+                    if base_lang and base_lang.lower() not in seen_lang_low:
+                        lang_by_tag.setdefault(rtg_str, []).append(base_lang)
+                        seen_lang_low.add(base_lang.lower())
+                elif k_id == "knowledge":
+                    if k_soft_name.lower() not in seen_plain_low:
+                        plain_know.append(k_soft_name)
+                        seen_plain_low.add(k_soft_name.lower())
 
         if native_items:
             lines.append("Native: " + ", ".join(native_items))
@@ -734,6 +746,12 @@ def _format_chassis_mod_lines(mods: List[Any]) -> List[str]:
     es_indices = [i for i, it in enumerate(items) if it.startswith("Enhanced Sensors")]
     if len(es_indices) > 1:
         for i in reversed(es_indices[:-1]):
+            items.pop(i)
+
+    # Deduplicate superseded lower-rating Realistic Features entries (keep last/highest)
+    rf_indices = [i for i, it in enumerate(items) if it.startswith("Realistic Features")]
+    if len(rf_indices) > 1:
+        for i in reversed(rf_indices[:-1]):
             items.pop(i)
 
     if len(items) <= 8:

@@ -100,7 +100,7 @@ class PurchasesSyncEngine:
                     current_section = 'combat'
                 elif any(k in header for k in ('sin', 'license', 'identity', 'lifestyle')):
                     current_section = 'sins'
-                elif any(k in header for k in ('supplies', 'gear', 'electronics')):
+                elif any(k in header for k in ('supplies', 'gear', 'electronics', 'knowsoft', 'linguasoft', 'loot')):
                     current_section = 'supplies'
                 else:
                     current_section = header
@@ -357,10 +357,19 @@ class PurchasesSyncEngine:
                     item_cleaned = cls.clean_item_text(stripped)
                     if not item_cleaned:
                         continue
-                    head_part = re.sub(r'\s*\([^)]*\)', '', item_cleaned).strip()
-                    m_qty = re.search(r'[×x]\s*(\d+)\b', head_part, re.IGNORECASE)
-                    qty_val = int(m_qty.group(1)) if m_qty else 1
-                    item_name = re.sub(r'\s*[×x]\s*\d+\b', '', head_part, flags=re.IGNORECASE).strip()
+                    m_bold = re.search(r'\*\*(.*?)\*\*', stripped)
+                    if m_bold:
+                        head_part = m_bold.group(1).strip().rstrip(':')
+                    else:
+                        head_part = re.sub(r'\s*\([^)]*\)', '', item_cleaned).strip()
+                    m_prefix = re.match(r'^(\d+)\s*[×x]\s+', head_part, re.IGNORECASE) if '+' not in head_part else None
+                    if m_prefix:
+                        qty_val = int(m_prefix.group(1))
+                        item_name = head_part[m_prefix.end():].strip()
+                    else:
+                        m_qty = re.search(r'[×x]\s*(\d+)\b', head_part, re.IGNORECASE)
+                        qty_val = int(m_qty.group(1)) if m_qty else 1
+                        item_name = re.sub(r'\s*[×x]\s*\d+\b', '', head_part, flags=re.IGNORECASE).strip()
                     if item_name:
                         gear_items.append({"name": item_name, "qty": qty_val})
 

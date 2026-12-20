@@ -117,6 +117,8 @@ def _split_shared_gear(
             half_qty = max(1, qty // 2)
             clone = copy.deepcopy(item)
             clone["qty"] = half_qty
+            if "+" not in name:
+                clone["name"] = re.sub(r"^\d+\s*[×x]\s+", "", name, flags=re.IGNORECASE).strip()
             out_gear.append(clone)
         elif not is_virtual:
             out_gear.append(copy.deepcopy(item))

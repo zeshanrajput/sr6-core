@@ -722,34 +722,37 @@ gear:
   qty: 4
 - name: Parashield DART Pistol
   qty: 2
-- name: 2× Très Chic + 2× Très Chic Accessories
+- name: 2× Très Chic (Rating 2) + 2× Très Chic Accessories
   qty: 1
 - name: 2× Fairlight Caliban Commlink (Rating 6)
   qty: 1
   rating: 6
-- name: '2× Fichetti Security 600:'
+- name: Fichetti Security 600
+  qty: 2
+- name: 2× Instrument of Death (`Electric Stratocaster` & `Retro Keytar` — Professional
+    w/ Internal Synth Link + Stun Baton)
   qty: 1
-- name: 2× Parashield DART Pistol + 2× Internal Smartgun System
+- name: Zapper Coating
+  qty: 2
+- name: Smart Materials (Melee Weapons)
+  qty: 2
+- name: Knowsoft (Gross Metahuman Fluids)
   qty: 1
-- name: 2× Instrument of Death, AR 8/-/-/-/- [6 - 1 IoD + 3 STR], -4 Concealability,
-    10 charges w/ wireless recharge, net 0 Con [Performance] mod or +1 w/ wild die)
+- name: Knowsoft (Traditional Japanese Entertaining)
   qty: 1
-- name: 2× Zapper Coating when activated, 3 charges, wireless induction recharge 1/15
-    min)
+- name: 'Soft Language: Japanese (R5)'
   qty: 1
-- name: 2× Smart Materials
-  qty: 1
-- name: 2× Snow Suit
-  qty: 1
-- name: 2× Snow Shoes
-  qty: 1
-- name: 2× Parachute
-  qty: 1
-- name: 2× Kringle Clan Armor
-  qty: 1
-- name: 2× Kringle Clan Stocking Cap
-  qty: 1
-- name: Knowsoft
+- name: Snow Suit
+  qty: 2
+- name: Snow Shoes
+  qty: 2
+- name: Parachute
+  qty: 2
+- name: Kringle Clan Armor (Jacket)
+  qty: 2
+- name: Kringle Clan Stocking Cap
+  qty: 2
+- name: Knowsoft (Mrs. Claus' Cookie Recipes)
   qty: 1
 - name: Clearsight (R9)
   qty: 1

@@ -160,7 +160,7 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     assert "Encryption" in progs_all and "CRB" not in progs_all
     assert "Nexus Protocol" in progs_all and "000" not in progs_all
     assert "Secondary Propulsion (Wheeled)" in a_vals["Augmentations"]
-    assert "Realistic Features (Rating 1)" in a_vals["Augmentations"]
+    assert "Realistic Features (Rating 4)" in a_vals["Augmentations"]
 
     # Verify split PDF export produces both etain_sheet.pdf and aisling_sheet.pdf
     from pathlib import Path
