@@ -3200,6 +3200,15 @@ def build_roll20_payload(
                     wt_map = getattr(char_data["_routed_autosofts"], "weapon_targeting", None) or {}
                     if wt_map and "targeting" not in extra_autosofts:
                         extra_autosofts["targeting"] = max(int(v) for v in wt_map.values())
+                _sneak_blob = " ".join(
+                    str(q.get("description", "")) for q in qualities_list
+                ).lower()
+                if char_repo_path:
+                    _p_path = Path(char_repo_path) / "core" / "character_purchases.qmd"
+                    if _p_path.exists():
+                        _sneak_blob += " " + _p_path.read_text(encoding="utf-8").lower()
+                if "sneak-sneak" in _sneak_blob and "stealth" in extra_autosofts:
+                    extra_autosofts["stealth"] = int(extra_autosofts["stealth"]) + 2
                 acc_out = acc_out or [
                     {"name": "Anthroform Cyberlimbs (Strength 3)"},
                     {"name": "1x Factory Standard Weapon Mount (Right Arm)"},

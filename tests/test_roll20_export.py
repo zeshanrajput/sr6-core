@@ -737,7 +737,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert drone["clearsight"] == 9
         assert drone["evasion"] == 9
         assert drone["maneuvering"] == 9
-        assert drone["stealth"] == 9
+        assert drone["stealth"] == 11
         assert drone["targeting"] == 9
         sk_map = {s["id"]: s for s in payload["skills"] if s["id"] not in ("knowledge", "language")}
         assert sk_map["close_combat"]["rating"] == 9
@@ -817,6 +817,8 @@ def test_ashe_split_two_pc_roll20_export():
     assert "PAN Defense Umbrella" not in e_nb["description"]
     assert "Cracking-Cybercombat" in etain_macros and "ECM Warrior II" in etain_macros
     assert "Cracking-Cybercombat" in aisling_macros and "ECM Warrior II" in aisling_macros
+    assert "Stealth (21d6)" in etain_macros
+    assert "Stealth (17d6)" in aisling_macros
     assert "Pilot Origins" in e_quals
     assert "Pilot Origins" not in a_quals
     for shared_q in ("Sensor Upgrade", "Fast Friend", "Online Fame", "Candle in the Darkness", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):

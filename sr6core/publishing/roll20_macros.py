@@ -528,7 +528,7 @@ def build_split_sheet_macros(
                         f"Piloting / Drone Ramming ({9 + lvl + po_b}d6),{9 + lvl + po_b}|"
                         f"Evasion — Dodge ({9 + lvl + po_b}d6),{9 + lvl + po_b}|"
                         f"Evasion — Full Defense +4 ({9 + lvl + po_b + 4}d6),{9 + lvl + po_b + 4}|"
-                        f"Stealth ({9 + lvl + po_b}d6),{9 + lvl + po_b}}}"
+                        f"Stealth ({int((payload.get('drones') or [{}])[0].get('stealth') or 9) + lvl + po_b}d6),{int((payload.get('drones') or [{}])[0].get('stealth') or 9) + lvl + po_b}}}"
                     ),
                     f"DART: 15S Narco / 9S Blight | Strat: 6S(e), AR 10 | Ram: 5P*, AR {lvl + eff_sen + ram_plate_ar}",
                     gm_whisper=False,
@@ -707,7 +707,7 @@ def build_split_sheet_macros(
                     f"Piloting / Drone Ramming ({etain_pilot_p}d6),{etain_pilot_p}|"
                     f"Evasion — Dodge ({etain_pilot_p}d6),{etain_pilot_p}|"
                     f"Evasion — Full Defense +4 ({etain_pilot_p + 4}d6),{etain_pilot_p + 4}|"
-                    f"Stealth ({etain_pilot_p}d6),{etain_pilot_p}}}"
+                    f"Stealth ({int((payload.get('drones') or [{}])[0].get('stealth') or 9) + eff_res}d6),{int((payload.get('drones') or [{}])[0].get('stealth') or 9) + eff_res}}}"
                 ),
                 f"DART: 15S Narco / 9S Blight | Keytar: 6S(e), AR 10 | Ram: 5P*, AR {eff_res + eff_sen + ram_plate_ar}",
                 gm_whisper=False,
