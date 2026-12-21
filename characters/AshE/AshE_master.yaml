@@ -9,11 +9,11 @@ identity:
   age: ~ 1
   system: shadowrun6e
   karma: 1
-  lifetime_karma: 93
-  nuyen: 4060
-  lifetime_nuyen: 138810
+  lifetime_karma: 100
+  nuyen: 8060
+  lifetime_nuyen: 146810
   heat: 1
-  submersion: 5
+  submersion: 6
 attributes:
   body: 5
   agility: 7
@@ -141,6 +141,9 @@ meta_echoes: &id001
 - name: Living Network
   ref: living_network
   grade: 5
+- name: Transcendent Network
+  ref: transcendent_network
+  grade: 6
 echoes: *id001
 knowledge_skills:
 - name: Mindspeech
@@ -174,7 +177,7 @@ contacts:
     canonical_name: River People
     is_canonical: false
     connection: 7
-    loyalty: 7
+    loyalty: 6
     favors: 0
     type: NOLA MUG / Technomancer Network
     region: NOLA
@@ -186,6 +189,7 @@ contacts:
     history:
     - 'Character Creation — Emergent Group (Met: C7 L8)'
     - 'Month 1 MUG decay (2-SRM cadence: SRM 2081-19 & SRM 2081-20)'
+    - 'Month 2 MUG decay (2-SRM cadence: SRM 2081-22 & SRM 2081-08)'
   Cleo:
     name: Cleo
     canonical_name: Cleo
@@ -579,6 +583,44 @@ contacts:
     history:
     - 'SMH.2081.01 (Met: C7 L0, +1 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
+  Eddie Wei:
+    name: Eddie Wei
+    canonical_name: Eddie Wei
+    is_canonical: true
+    connection: 4
+    loyalty: 2
+    favors: 1
+    type: Triad Johnson
+    region: SEA
+    types:
+    - Criminal
+    - Matrix
+    types_str: Criminal, Matrix
+    description: 'Uses: Business and economics, getting jobs, triads (Shadowrun Missions
+      Seattle) | Types: Criminal, Matrix (Not available after 2081-24)'
+    notes: 'Uses: Business and economics, getting jobs, triads (Shadowrun Missions
+      Seattle) | Types: Criminal, Matrix (Not available after 2081-24)'
+    history:
+    - 'SRM.2081.08 (Met: C4 L2, +1 FP)'
+  Julian Müntefering:
+    name: Julian Müntefering
+    canonical_name: Julian Müntefering
+    is_canonical: true
+    connection: 1
+    loyalty: 2
+    favors: 1
+    type: Corporate Kid
+    region: SEA
+    types:
+    - Corporate
+    - Engineering
+    types_str: Corporate, Engineering
+    description: 'Uses: Corporate playground rumors, drones, rigging research (Shadowrun
+      Missions Seattle) | Types: Corporate, Engineering'
+    notes: 'Uses: Corporate playground rumors, drones, rigging research (Shadowrun
+      Missions Seattle) | Types: Corporate, Engineering'
+    history:
+    - 'SRM.2081.08 (Met: C1 L2, +1 FP)'
 reputation:
   Seattle: 7
   Vory: -2

@@ -64,6 +64,49 @@
 
 ---
 
+## 📸 Spotted in Bellevue: *"MYSTERY ADMIRER? WHO MADE E SCOWL LIKE THAT?!"* *(Post-SRM 2081-08)*
+
+*(OOC Timeline: Post-SRM 2081-08 · Child's Play)*
+
+> **Reposted by `@SeattleGridGossip`** · *ShadowSEA Tabloid · 14.8K Reshares · #AshE #BellevueMall #InYourEyes #WhoWasThat*
+>
+> **BELLEVUE MALL SIGNING HIJACKED!!** 🌹🍫🎤 Witnesses say a courier cut right through the atrium crowd during `@AshE_Official`'s signing event, dropped off a dozen **pollen-scrubbed Ecuadorian roses** and an upscale box of **single-origin dark chocolate truffles**, and blasted a *catastrophically* auto-tuned cover of Peter Gabriel's *"In Your Eyes"* off a portable speaker. Nobody could recognize the voice through the pitch-correction wreckage—but **E** marched straight back to the table looking ready to flatten a server rack (*still keeping the chocolate and roses, naturally*) while **Ash** nearly fell out of her chair laughing.
+
+![Paparazzi snap from the Bellevue Mall signing event showing Étaín marching back to the desk with a deep scowl, Ecuadorian roses, and a box of dark chocolate truffles while Aisling laughs behind the table](../images/bellevue_mall_paparazzi.webp){width="85%"}
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 19.6K Reshares · #FreeChocolate #AutoTuneCrimes #Embers*
+>
+> **Ash:** I am NOT going to explain why I was laughing so hard I almost dropped my paint marker—I didn't even need E to tell me what happened, I got the whole play-by-play in real time. 🤣💜<br>
+> **E:** For the record, I would never have accepted any of it if I hadn't personally known the courier—I wasn't about to tank someone's delivery metrics on the clock. The soy-free, sugar-free single-origin dark chocolate truffles have been confiscated as *acoustic-assault restitution*. To whoever committed that crime against pitch-correction software: stay off Seattle's grid. 💛
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    E storming back to the signing table with a death glare AND refusing to let go of the truffles is the single most E thing I have ever seen in my life 😭🍫
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@PitchCorrectSurvivor</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Bellevue Atrium Witness</span><br>
+    I was twenty feet away when that audio played and my commlink tried to auto-quarantine it as malware. Literally could not tell if it was a human, a parrot, or a dying modem.
+  </div>
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Julian_M</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified // Bellevue</span><br>
+    First of all, those were pollen-scrubbed Ecuadorian roses and single-origin truffles—glad you kept them. Second, that mall speaker clearly suffered severe signal interference on the vocal track. My studio take is way cleaner. DM me if you want a real remix? 😎🌹
+  </div>
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    oh don't worry bro, the truffles are insane—no notes, 10/10. me and <strong>@Piper_Underground</strong> are literally demolishing the box right now. thanks for the flowers too, nice touch. 🍫🌹
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> "signal interference" is doing a LOT of heavy lifting there, dude 😂💜<br>
+    <strong>E:</strong> <strong>@Julian_M</strong> We are a synth-pop duo, not a miracle-working audio restoration lab. The assets have been reallocated to a better home. My diagnostic opinion stands. 💛
+  </div>
+</div>
+```
+
+---
+
 ## 🌸 New Single: `根回し (Nemawashi)` *(Post-CMP 2081-05)*
 
 *(OOC Timeline: Post-CMP 2081-05 · Late Night Radio)*

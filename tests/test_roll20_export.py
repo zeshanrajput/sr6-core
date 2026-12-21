@@ -831,13 +831,13 @@ def test_ashe_split_two_pc_roll20_export():
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_map = {c["name"]: c for c in payload["contacts"]}
         c_names = list(c_map.keys())
-        assert len(c_names) == 23
+        assert len(c_names) == 25
         assert c_names == sorted(c_names, key=str.lower)
         assert c_map["Cleo"]["loyalty"] == 3
         assert "Candle in the Darkness" in c_map["Cleo"]["description"]
         assert c_map["Governor Corrine Potter (1 FP)"]["loyalty"] == 4
         assert c_map["SegFault (1 FP)"]["loyalty"] == 4
-        assert c_map["River People"]["loyalty"] == 7
+        assert c_map["River People"]["loyalty"] == 6
 
     # 7. Deterministic Effects Math & Clean Template Verification
     from sr6core.publishing.roll20_macros import compute_technomancer_effects, simulate_roll20_asdf

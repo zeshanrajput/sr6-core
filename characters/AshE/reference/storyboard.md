@@ -138,3 +138,10 @@
 3. **Recurring Queue — Piper & Guest PC MeFeed Ecosystem:**
    * **Piper** *(frequent tabletop contact; door to Seattle Underground & SCIRE)*: VIP concert passes alongside SegFault, `Work for the People` / `Hooder R3` micro-set flavor.
    * **Guest PC Comments:** Leave space on [mefeed.qmd](../chapters/mefeed.qmd) for other players' characters (e.g., JaGator's **BunnyR** asking about Reiko, **FUCHS**, etc.) to post in-character.
+
+---
+
+## Post-SRM 2081-08 Multimedia Pitch
+
+* **4. Bellevue Mall Ambush — *Mystery Admirer / Auto-Tune Crimes* (`POSTED` — `mefeed.qmd` + `bellevue_mall_paparazzi.webp`):**
+  * **Status:** **Published** as a comedic `@SeattleGridGossip` / `@AshE_Official` paparazzi post (no song needed; Imugi, Cassy-chan, and Julian kept anonymous). Features AshE's real album/promo art composited onto the signing-table prints.

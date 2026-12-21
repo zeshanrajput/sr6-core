@@ -203,7 +203,7 @@ def test_fillable_pdf_ashe_split_sheets():
         assert "Trodes" not in progs_all
         assert "Software Tags" not in progs_all
 
-        assert len(vals["Contacts"].splitlines()) <= 12
+        assert len(vals["Contacts"].splitlines()) <= 14
         assert "Double Clutch" not in vals["Augmentations"]
         assert "DIY/hull" not in vals["Augmentations"]
         assert all(len(line) <= 82 for line in vals["Augmentations"].splitlines())

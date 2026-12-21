@@ -30,7 +30,8 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 | **2026-12-16** | *SRM 2081-22: Bloodrocution* | Jeffrey B. (JaGator) | 10 | ¥10,500 | Veteran; `+3` Seattle Rep, `0` Heat (`0¥` AshE; `-1k¥` Mithral/Phoenix/Mercy), `+4 FP` Teddy Chin (`C2/L2`), `+2 FP` Ni Ni Xiaolu; Major: Submerge Grade 5 (*Living Network*, `-8K`), Minor: *Work for the People* (`-2,000¥`, `+1K`); Aisling `L3→L4` (`-4K`); Nuyen banked |
 | **2026-12-17** | *CMP 2083-14: A Day at the Beach* | WarDoctor (GM) | 7 | ¥11,500 | GM Credit (no Veteran bonus); `+1` Desert Wars Mercenary Community Rep, `0` Heat, `+2 FP` Dixie El-Aminar (`C4/L2`), `+2 FP` Ayanda "Shieldbearer" Mahlangu (`C3/L2`, incl. `+1` paydata), `+2 FP` Ebon Abinashor (`C1/L2`); Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Repair drones + `2× Enhanced Sensors R3→6` (`-15,000¥` DIY); Extended Downtime: Aisling `L4→L6` (`-8K`) |
 | **2026-12-18** | *CMP 2081-05: Late Night Radio* | Jeffrey B. (JaGator) | 9 | ¥17,000 | Veteran (`+1K`, `+2,000¥`); `+1` Neo-Tokyo Rep, `0` Heat (`0¥` AshE), `+3 FP` Ueda Masanori (`C2/L2`), `+3 FP` Shiko (`C3/L2`, Evo A.I., incl. `+1` DI bonus); `2×` Free Knowsofts; `6×` L5 Modular Sprites registered; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: Learn `Diffusion [Firewall]` (`-5K`); Extended Downtime: Aisling L6 Fill-Out (`Influence 6`, `Cracking 6`, `-6K`); `Japanese R5` (`-2,500¥`); `¥15,660` banked |
-| **2026-12-19** | *SMH 2081-01: Drek the Halls* | CDT Agent Kira Capalu | 8 | ¥10,400 | Veteran (`+1K`, `+2,000¥`); `+1` Seattle Rep, `0` Heat (`0¥` AshE), `+1 FP` Kringle Rampus (`C6/L2`), `+1 FP` Kringle Chris (`C6/L2`), `+1 FP` Jolene Price (`C7/L2`); Santa's Present (`¥10,000` 'Real Girl kits' DIY credit), Kringle Clan Armor + winter loot (stowed as gear), `Knowsoft: Mrs. Claus' Cookie Recipes`; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: `2× Realistic Features R1→R4` (`-20,000¥` net DIY); Extended Downtime: Aisling full L6 fill-out (`-8K`); `¥4,060` banked |
+| **2026-12-19** | *SMH 2081-01: Drek the Halls* | CDT Agent Kira Capalu | 8 | ¥10,400 | Veteran (`+1K`, `+2,000¥`); `+1` Seattle Rep, `0` Heat (`0¥` AshE), `+1 FP` Kringle Rampus (`C6/L2`), `+1 FP` Kringle Chris (`C6/L2`), `+1 FP` Jolene Price (`C7/L2`); Santa's Present (`¥10,000` 'Real Girl kits' DIY credit), Kringle Clan Armor + winter loot (stowed as gear), `Knowsoft: Mrs. Claus' Cookie Recipes`; Minor 1: *Work for the People* (`-2,000¥`, `+1K`); Minor 2: `2× Realistic Features R1→R4` (`-20,000¥` net DIY); Extended Downtime: Aisling L6 fill-out (`-6K`; `Fractal Dream` deferred for Submersion 6); `¥4,060` banked |
+| **2026-12-20** | *SRM 2081-08: Child's Play* | WarDoctor (GM) | 6 | ¥8,000 | GM Credit (no Veteran bonus); `0` Rep, `0` Heat, `+1 FP` Eddie Wei (`C4/L2`), `+1 FP` Julian Müntefering (`C1/L2`), River People `L7→L6`; `Knowledge Skill: Corpo-Brat Babysitting`; Major: Submerge Grade 6 (*Transcendent Network*, `-9K`), Minor: *Work for the People* (`-2,000¥`, `+1K`), Rent: Low Lifestyle (`-2,000¥`); `¥8,060` banked |
 
 ---
 
@@ -239,8 +240,8 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Downtime Actions (2 Minor Actions — Holiday Mission):**
   * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
   * *Minor Action 2 — DIY Twin Chassis Upgrade (`2× Realistic Features R1 → R4`, Double Clutch p. 131):* `30,000¥` gross DIY minus `10,000¥` Santa's *'Real Girl kits'* parts credit = **`20,000¥` net** (`4/10` Chassis slots per hull, Perception Threshold `4`; banks `¥4,060` toward `Enhanced Sensors R6 → R9`): `{python} inc('Nuyen', -20000)`
-* **Extended Downtime — Aisling L6 Full Fill-Out (*Hack & Slash* p. 78):**
-  * `{python} inc('Karma', -8)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6, Engineering 6 | Powers: Captivate Audience, Harmonize, Override, Phantom, Diagnostics, Fractal Dream | Echo: Overclocking | Post-SMH 2081-01 full L6 fill-out (-8K: Engineering 2K, Phantom 2K, Diagnostics 2K, Fractal Dream 2K)", tasks=999)`
+* **Extended Downtime — Aisling L6 Fill-Out (*Hack & Slash* p. 78):**
+  * `{python} inc('Karma', -6)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6, Engineering 6 | Powers: Captivate Audience, Harmonize, Override, Phantom, Diagnostics | Echo: Overclocking | Post-SMH 2081-01 L6 fill-out (-6K: Engineering 2K, Phantom 2K, Diagnostics 2K; Fractal Dream deferred 2K)", tasks=999)`
 * **Mission Loot & Gifted Software (`0¥`, stowed as gear — NOT worn as armor to avoid interfering with Chameleon Coating):**
   * `2× S/K Cold-Suit` (`DR +0`, Cold Resistance `2`, Cap `4`, `+1` Edge to `Outdoors [Cold Weather]`, `800¥` / `Avail 2`; stowed as gear)
   * `2× Snowshoes` (eliminates *Hobbled* in snow; stowed as gear)
@@ -248,6 +249,25 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * `2× Kringle Clan Armor Jacket` (`DR +3`, Cap `9`, Electrochromic [Santa Suit], Cold Resistance `2` — stowed as gear)
   * `2× Kringle Clan Armor Cap` (`DR +1`, Cap `2`, Cumulative, Electrochromic [Santa Hat] — stowed as gear)
   * `Knowsoft: Mrs. Claus' Cookie Recipes` (`0¥`)
+
+---
+
+`{python} mission("SRM.2081.08", date="2026-12-20", karma=6, nuyen=8000, rep={}, heat=0, gm="WarDoctor (GM Credit)", difficulty="Standard", team="ESMe (JaGator), Cassy-chan (Kira Capalu), Imugi (Inirlan), Cherry.EXE (connor2847), Ninja (ArrogantNinja)")`
+
+* **GM:** WarDoctor (`GM Credit` — Veteran bonuses do not apply to GMs)
+* **Team:** ESMe (`JaGator`), Cassy-chan (`Kira Capalu`), Imugi (`Inirlan`), Cherry.EXE (`connor2847`), Ninja (`ArrogantNinja`)
+* **Summary:** Ran *SRM 2081-08: Child's Play* (`6 Karma`, `8,000¥`, `0` Rep, `0` Heat, `+1 FP` Eddie Wei, `+1 FP` Julian Müntefering, `Knowledge Skill: Corpo-Brat Babysitting`). On Day 2 of the run, **Aisling and Étaín** appeared in a Bellevue Mall signing event when **Imugi** delivered **Julian Müntefering**'s pollen-scrubbed Ecuadorian roses, soy-free/sugar-free single-origin dark chocolate truffles, and a horribly auto-tuned recording of Julian singing Peter Gabriel's *"In Your Eyes"*—prompting Étaín to storm off while keeping the chocolate and roses, followed by an apologetic DM from **Cassy-chan** advising them not to date him.
+* **Contacts:**
+  * `{python} contact("Eddie Wei", loyalty=2, fp=1)` *(canonical SRM contact, Connection 4, Triad/Johnson)*
+  * `{python} contact("Julian Müntefering", loyalty=2, fp=1)` *(canonical SRM contact, Connection 1, Renraku Corpkid)*
+  * `{python} contact("River People", loyalty=6, force=True, notes="Month 2 MUG decay (2-SRM cadence: SRM 2081-22 & SRM 2081-08)")`
+* **2-SRM Monthly Expenses (Month 2 Concludes):**
+  * *Low Lifestyle Rent (2-SRM Cadence, `-2,000¥`):* `{python} lifestyle("Low", cost=2000, notes="2-SRM cadence: SRM 2081-22 & SRM 2081-08")`
+* **Downtime Actions (1 Major & 1 Minor — Mainline SRM):**
+  * *Major Action — Submersion Grade 6 (`Transcendent Network`, Hack & Slash p. 69):* `{python} submerge("Transcendent Network", group_loyalty=7)` *(River People MUG Loyalty 7: `10 + 6 - 7 = 9 Karma`; shared network Edge pool `= Grade` + bonus Minor Action on Send Message per SRMG M-TOC rules; Month 2 concludes, Loyalty decays `7 → 6`).*
+  * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation; `¥8,060` banked).*
+* **Mission Rewards (`0K`):**
+  * `Knowledge Skill: Corpo-Brat Babysitting` (`0K`)
 
 ---
 

@@ -20,7 +20,7 @@ def test_ashe_mechanical_plan_progress_and_deltas():
     plan = evaluate_mechanical_plan("AshE")
     assert plan["has_plan"] is True
     assert plan["mug_contact"] == "River People"
-    assert plan["mug_loyalty"] == 7
+    assert plan["mug_loyalty"] == 6
 
     core = plan["summary"]["core"]
     full = plan["summary"]["full"]

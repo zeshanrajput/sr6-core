@@ -191,9 +191,9 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ---
 
-### Post-SMH 2081-01 Bonded Ally Sprite Full Fill-Out
+### Post-SMH 2081-01 Bonded Ally Sprite Fill-Out
 
-* **Aisling (Level 6 Music Ally Sprite — Full Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `8 Karma`: `Engineering 6` [`2K`], `Phantom` [`2K`], `Diagnostics` [`2K`], `Fractal Dream` [`2K`])*
+* **Aisling (Level 6 Music Ally Sprite — Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `6 Karma`: `Engineering 6` [`2K`], `Phantom` [`2K`], `Diagnostics` [`2K`]; `Fractal Dream` [`2K`] temporarily deferred to fund Submersion 6)*
 
 ---
 
@@ -205,3 +205,9 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 * **2× Kringle Clan Armor Jacket** *(SMH 2081-01 Reward — `0¥`, `DR +3`, Cap `9`, Electrochromic [Santa Suit], Cold Resistance `2`; stowed as gear, NOT worn over Chameleon Coating)*
 * **2× Kringle Clan Armor Cap** *(SMH 2081-01 Reward — `0¥`, `DR +1`, Cap `2`, Cumulative, Electrochromic [Santa Hat]; stowed as gear)*
 * **Knowsoft (Mrs. Claus' Cookie Recipes)** *(SMH 2081-01 GM Gift — `0¥` cost)*
+
+---
+
+### Post-SRM 2081-08 Mission Reward
+
+* **Knowledge Skill: Corpo-Brat Babysitting** *(SRM 2081-08 GM Credit — `0K`)*
