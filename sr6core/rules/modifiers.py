@@ -819,6 +819,23 @@ class ModifierEngine:
             }
 
         dp_val = asdf.get("data_processing", 7)
+        slz_val = asdf.get("sleaze", 5)
+
+        # Dynamically inspect owned programs/gear/accessories for Armor, PA, Directional Shield
+        prog_blob_parts = []
+        for bk in ("programs", "software", "gear"):
+            bval = char_data.get(bk) or []
+            if isinstance(bval, list):
+                for bi in bval:
+                    prog_blob_parts.append(str(bi.get("name", bi) if isinstance(bi, dict) else bi).lower())
+        for md in (char_data.get("matrix_devices") or []):
+            if isinstance(md, dict):
+                for acc in (md.get("accessories") or []):
+                    prog_blob_parts.append(str(acc.get("name", acc) if isinstance(acc, dict) else acc).lower())
+        prog_blob = " ".join(prog_blob_parts)
+
+        has_armor_prog = "armor" in prog_blob
+        has_dir_shield = "directional shield" in prog_blob or not prog_blob
         # Personal Assistant Commlink App: rolls Rating x 2 (R6 -> 12 dice) and buys 3 hits for Full Matrix Defense
         pa_bonus = 3
         focus_mods = cls.get_focus_modifiers(char_data, "resonance")
@@ -839,6 +856,24 @@ class ModifierEngine:
         cybercombat_passive_pool = standard_pool + pa_bonus
         all_in_pool = cybercombat_passive_pool + dp_val
         effective_hits = all_in_pool // 4
+
+        dp_fw_pool = dp_val + fw
+        slz_def_pool = res + focus_bonus + slz_val + sub_grade
+        fmd_major_spike_pool = dp_fw_pool + fw
+        fmd_major_res_pool = standard_pool + fw
+        ds_val = dp_val if has_dir_shield else 0
+        fmd_ds_spike_pool = fmd_major_spike_pool + ds_val
+        fmd_ds_res_pool = fmd_major_res_pool + ds_val
+        armor_b = 2 if has_armor_prog else 0
+        soak_pool = fw + armor_b
+        matrix_dr = dp_val + fw + armor_b
+        mnemonic = (
+            f"MDef: {standard_pool}d6 ({dp_fw_pool} Spike/Tarpit/Spoof; {slz_def_pool} Trace/Squelch/Loud Percep) | "
+            f"Cybercombat: +{pa_bonus} PA, +{fw} FMD [1 Maj], +{dp_val} DirShield [1 Min] -> "
+            f"{fmd_ds_spike_pool}/{fmd_ds_res_pool}d6 ({fmd_ds_spike_pool + pa_bonus}/{fmd_ds_res_pool + pa_bonus} w/ PA) | "
+            f"Soak {soak_pool}d6 (DR {matrix_dr})"
+        )
+
         syntax_seg = f" + Syntax Error {sub_grade}" if sub_grade > 0 else ""
         syntax_title = f" (w/ Syntax Error +{sub_grade})" if sub_grade > 0 else ""
         breakdown = (
@@ -861,6 +896,15 @@ class ModifierEngine:
             "base_data_spike_hits": (dp_val + fw) // 4,
             "full_data_spike_pool": dp_val + fw + fw,
             "full_data_spike_hits": (dp_val + fw + fw) // 4,
+            "dp_fw_pool": dp_fw_pool,
+            "slz_def_pool": slz_def_pool,
+            "fmd_major_spike_pool": fmd_major_spike_pool,
+            "fmd_major_res_pool": fmd_major_res_pool,
+            "fmd_ds_spike_pool": fmd_ds_spike_pool,
+            "fmd_ds_res_pool": fmd_ds_res_pool,
+            "soak_pool": soak_pool,
+            "matrix_dr": matrix_dr,
+            "mnemonic": mnemonic,
         }
 
     @classmethod

@@ -213,3 +213,7 @@ def test_fillable_pdf_ashe_split_sheets():
         assert f"{expected_iod} | DV 6S(e) | AR 10/-/-/-/-" in vals["Melee Weapons"]
         assert expected_iod not in vals["Ranged Weapons"]
         assert "Stun Grenade (x2) | DV 10S/8S/6S | Blast | AR - | 15m" in vals["Ranged Weapons"]
+        if "etain_sheet.pdf" in pdf_path:
+            other_flat = " ".join(vals["Adept Powers or Other Abilities"].split())
+            assert "[MDef] MDef: 19d6 (18 Spike/Tarpit/Spoof" in other_flat
+            assert "36/37d6" in other_flat

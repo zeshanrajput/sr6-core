@@ -785,7 +785,12 @@ def test_ashe_split_two_pc_roll20_export():
     etain_macros = generate_roll20_helper_guide(primary_data, etain_payload)
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
+    assert "Running Silent + PA R6" not in etain_macros
+    assert "36d6" in etain_macros and "37d6" in etain_macros
     assert "Run-Silent-Run-Deep" in aisling_macros and "15d6" in aisling_macros
+    mdef_card = next(q for q in etain_payload["qualities"] if q["name"] == "Matrix Defense Umbrella")
+    assert "18 Spike/Tarpit/Spoof" in mdef_card["choice"]
+    assert "36/37d6" in mdef_card["choice"]
     assert "Soft Engineering R9 + Real LOG 4" in etain_macros and "13d6 — Soft Engineering R9" in etain_macros
     assert "13d6 Real CHA 4 | 19d6 Override" in etain_macros
     assert "Select Technomancer Stream" not in etain_macros

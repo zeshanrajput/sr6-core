@@ -573,14 +573,23 @@ def build_split_sheet_macros(
     task_p = task_sk + eff_res
     search_p = elec_p + pa_b
     fade_p = wil + log
-    dp_act = 9
-    fw_act = 9
+    from sr6core.rules.modifiers import ModifierEngine
+
+    asdf_live = ModifierEngine.get_living_persona_asdf(char_data)
+    dp_act = int(asdf_live.get("data_processing", 9))
+    fw_act = int(asdf_live.get("firewall", 9))
+    slz_act = int(asdf_live.get("sleaze", 5))
     std_mdef = fw_act + eff_res
-    pan_pa_mdef = std_mdef + pa_b
-    full_mdef = std_mdef + pa_b + dp_act
+    dp_fw_mdef = dp_act + fw_act
+    slz_mdef = eff_res + slz_act
+    pa_spike_mdef = dp_fw_mdef + pa_b
+    pa_res_mdef = std_mdef + pa_b
+    fmd_spike_mdef = dp_fw_mdef + fw_act
+    fmd_res_mdef = std_mdef + fw_act
+    fmd_ds_spike_mdef = fmd_spike_mdef + dp_act
+    fmd_ds_res_mdef = fmd_res_mdef + dp_act
     mat_soak = fw_act + 2
     run_silent_std = eff_res + 9
-    run_silent_pa = run_silent_std + pa_b
     social_matrix_p = max(1, cha - 1 + online_fame_r)
     eng_soft_p = eng_sk + log
     etain_pilot_p = 9 + eff_res + po_b
@@ -598,18 +607,27 @@ def build_split_sheet_macros(
     compile_fade_p = fade_p + (sub_grade if has_sprite_conduit else 0)
 
     pan_mdef_modes = (
-        f"Persona / Living Network PAN ({std_mdef}d6 -> {std_mdef // 4} BH),{std_mdef}|"
-        f"Living Network PAN w/ PA R6 ({pan_pa_mdef}d6 -> {pan_pa_mdef // 4} BH),{pan_pa_mdef}|"
-        f"Living Network + L6 Defender Shield ({std_mdef + 6}d6 -> {(std_mdef + 6) // 4} BH),{std_mdef + 6}|"
-        f"Full Matrix Defense — Cybercombat/Spike ONLY ({full_mdef}d6 -> {full_mdef // 4} BH),{full_mdef}|"
+        f"Standard PAN / Silent Percep / Crash / Hide — RES+9 ({std_mdef}d6 -> {std_mdef // 4} BH),{std_mdef}|"
+        f"Data Spike / Tarpit / Spoof — DP+FW ({dp_fw_mdef}d6 -> {dp_fw_mdef // 4} BH),{dp_fw_mdef}|"
+        f"Passive PA R6 vs Spike/Tarpit — Cybercombat ({pa_spike_mdef}d6 -> {pa_spike_mdef // 4} BH),{pa_spike_mdef}|"
+        f"Passive PA R6 vs Brute/Crash/ResSpike — Cybercombat ({pa_res_mdef}d6 -> {pa_res_mdef // 4} BH),{pa_res_mdef}|"
+        f"Full Matrix Defense [1 Maj] vs Spike/Tarpit — +{fw_act} FW ({fmd_spike_mdef}d6; +PA={fmd_spike_mdef + pa_b}),{fmd_spike_mdef}|"
+        f"Full Matrix Defense [1 Maj] vs Brute/Crash/ResSpike — +{fw_act} FW ({fmd_res_mdef}d6; +PA={fmd_res_mdef + pa_b}),{fmd_res_mdef}|"
+        f"FMD + DirShield [1 Maj + 1 Min] vs Spike/Tarpit ({fmd_ds_spike_mdef}d6; +PA={fmd_ds_spike_mdef + pa_b}),{fmd_ds_spike_mdef}|"
+        f"FMD + DirShield [1 Maj + 1 Min] vs Brute/Crash ({fmd_ds_res_mdef}d6; +PA={fmd_ds_res_mdef + pa_b}),{fmd_ds_res_mdef}|"
+        f"Trace / Squelch / Loud Percep — RES+SLZ {slz_act} ({slz_mdef}d6 -> {slz_mdef // 4} BH),{slz_mdef}|"
+        f"Living Network + L6 Defender Shield (+6 -> {std_mdef + 6}d6 / {dp_fw_mdef + 6}d6 Spike),{std_mdef + 6}|"
         f"Persona / PAN Matrix Soak — FW {fw_act} + Armor 2 ({mat_soak}d6),{mat_soak}|"
         f"Caliban Armorlink Soak — FW 4 + Armorlink 6 (10d6),10|"
         f"Defender Sprite Intercept Soak — FW 9 (9d6),9"
         if has_living_net
         else (
             f"Persona: Standard Defense ({std_mdef}d6 -> {std_mdef // 4} BH),{std_mdef}|"
+            f"Data Spike / Tarpit / Spoof — DP+FW ({dp_fw_mdef}d6 -> {dp_fw_mdef // 4} BH),{dp_fw_mdef}|"
+            f"FMD [1 Maj] vs Spike/Tarpit ({fmd_spike_mdef}d6; +PA={fmd_spike_mdef + pa_b}),{fmd_spike_mdef}|"
+            f"FMD + DirShield [1 Maj + 1 Min] ({fmd_ds_spike_mdef}/{fmd_ds_res_mdef}d6),{fmd_ds_res_mdef}|"
+            f"Trace / Squelch / Loud Percep — RES+SLZ {slz_act} ({slz_mdef}d6 -> {slz_mdef // 4} BH),{slz_mdef}|"
             f"Persona + L6 Defender Shield ({std_mdef + 6}d6 -> {(std_mdef + 6) // 4} BH),{std_mdef + 6}|"
-            f"Full Matrix Defense — Cybercombat/Spike ONLY ({full_mdef}d6 -> {full_mdef // 4} BH),{full_mdef}|"
             f"Persona Matrix Soak — FW {fw_act} + Armor 2 ({mat_soak}d6),{mat_soak}|"
             f"Caliban PAN vs Hack — FW 7 + PA 3 (16d6 -> 4 BH),16|"
             f"Caliban PAN + L6 Defender Shield (22d6 -> 5 BH),22|"
@@ -618,14 +636,14 @@ def build_split_sheet_macros(
         )
     )
     pan_mdef_header = (
-        f"{std_mdef}d6/{pan_pa_mdef}d6 Living Network PAN | {full_mdef}d6 Full | {mat_soak}d6 Soak"
+        f"{std_mdef}d6 ({dp_fw_mdef} Spike/Spoof, {slz_mdef} SLZ) | +{pa_b} PA, +{fw_act} FMD, +{dp_act} DS -> {fmd_ds_spike_mdef}/{fmd_ds_res_mdef}d6 | {mat_soak}d6 Soak (DR {dp_act + fw_act + 2})"
         if has_living_net
-        else f"{std_mdef}d6/{full_mdef}d6 Persona | 16d6/22d6 PAN | {mat_soak}d6/10d6 Soak"
+        else f"{std_mdef}d6/{dp_fw_mdef}d6/{slz_mdef}d6 Persona | {fmd_ds_spike_mdef}/{fmd_ds_res_mdef}d6 FMD+DS | {mat_soak}d6/10d6 Soak"
     )
     pan_mdef_desc = (
-        f"Living Network Master (DR {dp_act + fw_act}/{dp_act + fw_act + 2} w/ Armor, FW {fw_act}). Full {full_mdef}d6 vs Cybercombat/Spike only."
-        if has_living_net
-        else f"Persona DR {dp_act + fw_act} ({dp_act + fw_act + 2} w/ Armor); Caliban PAN 16d6 vs Hack."
+        f"MDef: {std_mdef}d6 ({dp_fw_mdef} Spike/Tarpit/Spoof; {slz_mdef} Trace/Squelch/Loud) | "
+        f"Cyber: +{pa_b} PA, +{fw_act} FMD [1 Maj], +{dp_act} DirShield [1 Min] -> {fmd_ds_spike_mdef}/{fmd_ds_res_mdef}d6 "
+        f"({fmd_ds_spike_mdef + pa_b}/{fmd_ds_res_mdef + pa_b} PA) | Soak {mat_soak}d6 (DR {dp_act + fw_act + 2})."
     )
 
     _ecm_primary = 2 if (
@@ -701,7 +719,13 @@ def build_split_sheet_macros(
                 f"?{{Target & Defense Mode?|{pan_mdef_modes}}}",
                 pan_mdef_desc,
             ),
-            Roll20Macro("Run-Silent-Run-Deep", f"{run_silent_std}d6 Standard | {run_silent_pa}d6 w/ PA R6", "Running Silent vs. Matrix Perception", f"?{{Running Silent Mode?|Running Silent Standard ({run_silent_std}d6 -> {run_silent_std // 4} BH),{run_silent_std}|Running Silent + PA R6 ({run_silent_pa}d6 -> {run_silent_pa // 4} BH),{run_silent_pa}}}", ""),
+            Roll20Macro(
+                "Run-Silent-Run-Deep",
+                f"{run_silent_std}d6 Silent (RSRD R9) | {slz_mdef}d6 Loud / Trace / Squelch",
+                "Running Silent vs. Matrix Perception",
+                f"?{{Matrix Stealth Mode?|Silent vs. Matrix Perception — RES {eff_res} + RSRD 9 ({run_silent_std}d6 -> {run_silent_std // 4} BH),{run_silent_std}|Loud Percep / Trace / Squelch — RES {eff_res} + SLZ {slz_act} ({slz_mdef}d6 -> {slz_mdef // 4} BH),{slz_mdef}}}",
+                "Always Running Silent behind Aisling Phantom (13d6 -> 3 BH thresh) unless negotiating; RSRD R9 runs on Software Tags (0 OS).",
+            ),
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", "+1 personal Heat if invoked on run.", opp="vs WIL + CHA"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones)", f"{eng_soft_p}", "", gm_whisper=False),
             Roll20Macro("Con-Performance", f"{cha + con_sk}d6 Real CHA {cha} | {eff_res + con_sk}d6 Override", "Con [Performance]", f"?{{Mode?|Real CHA {cha} + Autosoft {con_sk} ({cha + con_sk}d6),{cha + con_sk}|Override RES {eff_res} + Autosoft {con_sk} ({eff_res + con_sk}d6),{eff_res + con_sk}}}", "", gm_whisper=False),

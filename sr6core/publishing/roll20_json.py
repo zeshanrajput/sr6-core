@@ -1992,6 +1992,12 @@ def build_roll20_payload(
             "cf_bh": _cf_bh,
             "std_def": _fw_act + res_eff + _focus_r,
             "full_def": _fw_act + res_eff + _focus_r + _pa_bh + _dir_shield,
+            "dp_fw_def": _dp_act + _fw_act,
+            "slz_def": _slz_act + res_eff + _focus_r,
+            "fmd_spike_def": (_dp_act + _fw_act) + _fw_act,
+            "fmd_res_def": (_fw_act + res_eff + _focus_r) + _fw_act,
+            "fmd_ds_spike_def": (_dp_act + _fw_act) + _fw_act + _dir_shield,
+            "fmd_ds_res_def": (_fw_act + res_eff + _focus_r) + _fw_act + _dir_shield,
         }
 
     if is_ai and has_sprite_symbiosis and not char_data.get("_is_virtual_sprite"):
@@ -2116,19 +2122,33 @@ def build_roll20_payload(
                     "description": "\n".join(_nb_lines),
                 }
             )
-        _pan_tag = f"Living Network PAN ({_std_d + _ap['pa_bh']}d6 w/ PA)" if _has_ln else f"Persona {_std_d}d6"
+        _dp_fw_d = _ap["dp_fw_def"]
+        _slz_d = _ap["slz_def"]
+        _fmd_spike_d = _ap["fmd_spike_def"]
+        _fmd_res_d = _ap["fmd_res_def"]
+        _fmd_ds_spike_d = _ap["fmd_ds_spike_def"]
+        _fmd_ds_res_d = _ap["fmd_ds_res_def"]
+        _dr_eff = _ap["dr_armor"] if _ap["has_armor"] else _ap["dr"]
+        _pa_bh_v = _ap["pa_bh"]
+        _ds_v = _ap["dir_shield"]
         qualities_list.append(
             {
                 "name": "Matrix Defense Umbrella",
-                "choice": f"{_std_d}d6 Std ({_pan_tag}) / {_full_d}d6 Full (Cybercombat/Spike)",
+                "choice": (
+                    f"{_std_d}d6 ({_dp_fw_d} Spike/Tarpit/Spoof; {_slz_d} Trace/Squelch/Loud) | "
+                    f"Cyber: +{_pa_bh_v} PA, +{_fw_a} FMD, +{_ds_v} DS -> {_fmd_ds_spike_d}/{_fmd_ds_res_d}d6 "
+                    f"({_fmd_ds_spike_d + _pa_bh_v}/{_fmd_ds_res_d + _pa_bh_v} w/ PA) | Soak {_mat_soak}d6 (DR {_dr_eff})"
+                ),
                 "positive": True,
                 "rating": "",
-                "page": "CRB p.181 / SRMG p.32 / H&S p.58, 69",
+                "page": "CRB p.181 / SRMG p.32 / H&S p.43, 58, 69",
                 "description": (
-                    f"ASDF {'/'.join(map(str, _ap['active']))} (AR {_ap['ar']}, DR {_dr_line}) | "
-                    f"Std/PAN Defense {_std_d}d6 ({_std_d + _ap['pa_bh']}d6 w/ PA R6) | "
-                    f"Full Defense {_full_d}d6 (vs Cybercombat/Res Spike only) | "
-                    f"Matrix Soak {_mat_soak}d6."
+                    f"ASDF {'/'.join(map(str, _ap['active']))} (AR {_ap['ar']}, DR {_dr_line}). "
+                    f"Base Pools: {_std_d}d6 (WIL/INT/LOG+FW, Crash Program DP+RES, Hide RES+DP, Silent Matrix Perception RES+Run Silent R9 [0 OS on Software Tags behind Phantom 3 BH thresh]); "
+                    f"{_dp_fw_d}d6 (Data Spike/Tarpit/Spoof DP+FW); {_slz_d}d6 (Trace/Squelch/Loud Percep RES+SLZ {_slz_a}). "
+                    f"Cybercombat & Res Spike ONLY (SRMG p.32): +{_pa_bh_v} PA R6 (0 Act), +{_fw_a} Full Matrix Defense [1 Maj -> {_fmd_spike_d}/{_fmd_res_d}d6], "
+                    f"+{_ds_v} Directional Shield [1 Min/hit on Software Tags -> {_fmd_ds_spike_d}/{_fmd_ds_res_d}d6; {_fmd_ds_spike_d + _pa_bh_v}/{_fmd_ds_res_d + _pa_bh_v}d6 if GM stacks PA]. "
+                    f"Matrix Soak {_mat_soak}d6 (FW {_fw_a} + Rigger Armor 2) + P-ICE: Spines retaliation."
                 ),
             }
         )
@@ -5666,10 +5686,23 @@ def generate_roll20_helper_guide(
                 ]
             )
         else:
+            _dp_fw_p = dp_active + fw_active
+            _slz_def_p = eff_res + 5
+            _fmd_spike_p = _dp_fw_p + fw_active
+            _fmd_res_p = std_mdef_p + fw_active
+            _fmd_ds_spike_p = _fmd_spike_p + dp_active
+            _fmd_ds_res_p = _fmd_res_p + dp_active
             mdef_q = (
                 f"?{{Defense Mode?"
-                f"|Full Matrix Defense w/ PA R{pa_r} + Directional Shield DP {dp_active} ({full_mdef_p}d6 -> {full_mdef_p // 4} BH),{full_mdef_p}"
-                f"|Standard Matrix Defense ({std_mdef_p}d6 -> {std_mdef_p // 4} BH),{std_mdef_p}"
+                f"|Standard PAN / Silent Percep / Crash / Hide ({std_mdef_p}d6 -> {std_mdef_p // 4} BH),{std_mdef_p}"
+                f"|Data Spike / Tarpit / Spoof — DP+FW ({_dp_fw_p}d6 -> {_dp_fw_p // 4} BH),{_dp_fw_p}"
+                f"|Passive PA R{pa_r} vs Spike/Tarpit ({_dp_fw_p + pa_b}d6),{_dp_fw_p + pa_b}"
+                f"|Passive PA R{pa_r} vs Brute/Crash/ResSpike ({std_mdef_p + pa_b}d6),{std_mdef_p + pa_b}"
+                f"|FMD [1 Maj] vs Spike/Tarpit ({_fmd_spike_p}d6; +PA={_fmd_spike_p + pa_b}),{_fmd_spike_p}"
+                f"|FMD [1 Maj] vs Brute/Crash/ResSpike ({_fmd_res_p}d6; +PA={_fmd_res_p + pa_b}),{_fmd_res_p}"
+                f"|FMD + DirShield [1 Maj+1 Min] vs Spike/Tarpit ({_fmd_ds_spike_p}d6; +PA={_fmd_ds_spike_p + pa_b}),{_fmd_ds_spike_p}"
+                f"|FMD + DirShield [1 Maj+1 Min] vs Brute/Crash ({_fmd_ds_res_p}d6; +PA={_fmd_ds_res_p + pa_b}),{_fmd_ds_res_p}"
+                f"|Trace / Squelch / Loud Percep ({_slz_def_p}d6 -> {_slz_def_p // 4} BH),{_slz_def_p}"
                 f"|Matrix Soak: Firewall + Rigger Armor ({mat_soak_p}d6 -> {mat_soak_p // 4} BH),{mat_soak_p}"
                 f"}}"
             )
@@ -5820,25 +5853,25 @@ def generate_roll20_helper_guide(
                     ),
                     "```",
                     "",
-                    f"### `Matrix-Defense` (`{std_mdef_p}d6` Standard | `{full_mdef_p}d6` Full Defense | `{mat_soak_p}d6` Soak)",
+                    f"### `Matrix-Defense` (`{std_mdef_p}d6` Std / `{_dp_fw_p}d6` Spike / `{_slz_def_p}d6` SLZ | `{_fmd_ds_spike_p}/{_fmd_ds_res_p}d6` FMD+DS | `{mat_soak_p}d6` Soak)",
                     "```text",
                     _r20_ability(
                         base="Matrix Defense Umbrella",
                         pool_expr=mdef_q,
                         wild_die=False,
                         overclock=False,
-                        desc=f"Matrix DR {dp_active + fw_active} ({dp_active + fw_active + 2} w/ Armor). Standard ({std_mdef_p}d6 -> {std_mdef_p // 4} BH): FW {fw_active} + RES {eff_res}. Full Matrix Defense (ONLY vs. Cybercombat & Resonance Spike, SRMG p.32): +{pa_b} PA R{pa_r} + Directional Shield DP {dp_active} ({full_mdef_p}d6 -> {full_mdef_p // 4} BH). Matrix Soak: Firewall {fw_active} + Rigger Armor (+2 in hot sim, CRB p.198) = {mat_soak_p}d6 (AI/EI have no biofeedback/dumpshock soak; +P-ICE Spines retaliation!).",
+                        desc=f"MDef: {std_mdef_p}d6 ({_dp_fw_p} Spike/Tarpit/Spoof; {_slz_def_p} Trace/Squelch/Loud Percep) | Cybercombat: +{pa_b} PA, +{fw_active} FMD [1 Maj], +{dp_active} DirShield [1 Min] -> {_fmd_ds_spike_p}/{_fmd_ds_res_p}d6 ({_fmd_ds_spike_p + pa_b}/{_fmd_ds_res_p + pa_b} w/ PA) | Soak {mat_soak_p}d6 (DR {dp_active + fw_active + 2}).",
                     ),
                     "```",
                     "",
-                    f"### `Run-Silent-Run-Deep` (`{eff_res + 9}d6` Standard | `{eff_res + 9 + pa_b}d6` w/ PA R{pa_r})",
+                    f"### `Run-Silent-Run-Deep` (`{eff_res + 9}d6` Silent | `{_slz_def_p}d6` Loud / Trace / Squelch)",
                     "```text",
                     _r20_ability(
                         base="Running Silent vs. Matrix Perception",
-                        pool_expr=f"?{{Running Silent Mode?|Running Silent Standard ({eff_res + 9}d6 -> {(eff_res + 9) // 4} BH),{eff_res + 9}|Running Silent + PA R{pa_r} ({eff_res + 9 + pa_b}d6 -> {(eff_res + 9 + pa_b) // 4} BH),{eff_res + 9 + pa_b}}}",
+                        pool_expr=f"?{{Matrix Stealth Mode?|Silent vs. Matrix Perception — RES {eff_res} + RSRD 9 ({eff_res + 9}d6 -> {(eff_res + 9) // 4} BH),{eff_res + 9}|Loud Percep / Trace / Squelch — RES {eff_res} + SLZ 5 ({_slz_def_p}d6 -> {_slz_def_p // 4} BH),{_slz_def_p}}}",
                         wild_die=False,
                         overclock=False,
-                        desc=f"Running Silent vs. Matrix Perception (CRB p.182; Double Clutch p.146). Natural Hacker RES ({eff_res}) + Run Silent, Run Deep / Data Processing (9) [+{pa_b} Personal Assistant R{pa_r}].",
+                        desc=f"Always Running Silent behind Aisling Phantom (13d6 -> 3 BH thresh) unless negotiating; RSRD R9 runs on Software Tags (0 OS). No FMD/+PA on Matrix Perception (SRMG p.32).",
                     ),
                     "```",
                     "",

@@ -564,6 +564,15 @@ def _build_powers_and_spells_texts(
     if init_grade and not char_data.get("metamagic"):
         other_lines.insert(0, f"Initiation Grade: {init_grade}")
 
+    if (
+        not char_data.get("_is_virtual_sprite")
+        and int((char_data.get("attributes") or {}).get("resonance", 0)) > 0
+        and not bundle.get("sprite_powers")
+    ):
+        mnemonic = ModifierEngine.get_full_matrix_defense(char_data).get("mnemonic")
+        if mnemonic:
+            other_lines.extend(textwrap.wrap(f"[MDef] {mnemonic}", width=62))
+
     return "\n".join(cf_spell_lines), "\n".join(other_lines)
 
 
@@ -1134,7 +1143,18 @@ def build_pdf_field_map(
             for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
         )
         ln_sfx = ", Living Net PAN" if has_ln else ""
-        lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx}{ln_sfx})"
+        has_symbiosis = bool(bundle.get("sprite_powers")) or any(
+            "syntax error" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
+            for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
+        )
+        if has_symbiosis:
+            lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx}{ln_sfx})"
+        else:
+            lp_label = (
+                f"Living Persona (MDef {base_mdef}[{mdef_obj.get('dp_fw_pool', base_mdef - 1)}/{mdef_obj.get('slz_def_pool', 15)}]"
+                f"->{mdef_obj.get('fmd_ds_spike_pool', all_in_mdef)}/{mdef_obj.get('fmd_ds_res_pool', all_in_mdef)}d6, "
+                f"Soak {mdef_obj.get('soak_pool', 11)}d6, DR {mdef_obj.get('matrix_dr', 20)}{cm_sfx}{ln_sfx})"
+            )
         if matrix_devs:
             d0 = matrix_devs[0]
             d0_name = _clean_pdf_text(d0.get("name", "Commlink"))

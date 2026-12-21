@@ -397,7 +397,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 * **Matrix**: Threading (Electronics 6 + RES 6 + Focus 4) = **16d6** (4 bought hits) | Actions (Cracking 5 / Electronics 6 + RES 6 + Focus 4) = **15–16d6** *(`18d6`/`17d6` w/ `Overclock`, `5/5/9/9` active ASDF)*
 * **Physical**: Piloting (*Override*: Autosoft 9 + RES 6 + Focus 4) = **19d6** | Targeting (*Override*: Autosoft 9 + Sensor 3 + Smartgun 1) = **13d6** *(across twin `Shiawase Bi-Drone Man-at-Arms` chassis w/ mounted `Parashield DART Pistol`)*
 * **Social**: Matrix `Con`/`Influence` (*Online Fame R6* + `CHA 4` defaulting): **9d6** (`+6` bonus dice in the Matrix from Day 1; `+1` personal Heat if invoked) | Physical Unaugmented: `CHA (4)` = **4d6** *(expanded in Session 4 when Aisling bonds; Aisling's non-Resonance `Con`/`Influence` pools are `Level × 2`, scaling to `12d6` at L6, while Resonance-linked tests like `Captivate Audience` use `Level + RES` = `13d6` at L6)*
-* **Matrix Defense**: Standard (`FW 9 + RES 10`): **19d6** (`4` BH) | Full Defense (`+ PA 3 + Directional Shield DP 9`, Cybercombat & Res Spike only): **31d6** (`7` BH) | Matrix Soak (`FW 9` + Rigger `Armor` `+2` in hot sim): **11d6** (`DR 18` / `20` w/ `Armor`; AI/EI have no biofeedback/dumpshock soak)
+* **Matrix Defense**: `MDef: 19d6 (18 Spike/Tarpit/Spoof; 15 Trace/Squelch/Loud Percep) | Cybercombat: +3 PA, +9 FMD [1 Maj], +9 DirShield [1 Min] -> 36/37d6 (39/40 w/ PA) | Soak 11d6 (DR 20)` *(always Running Silent w/ `Run Silent, Run Deep R9` on Software Tags behind Aisling's `Phantom`; AI/EI have no biofeedback/dumpshock soak)*
 * **Edge Engine**: Natural `Edge 6` + Resonance Edge accumulation
 
 ---
