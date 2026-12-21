@@ -358,6 +358,8 @@ def build_split_character_dossiers(
     p_ident["name"] = primary_name
     p_ident["handle"] = primary_name
     p_ident["real_name"] = f"Takahashi {primary_name}"
+    if virtual_cfg.get("primary_roll20_bio"):
+        p_ident["roll20_bio"] = str(virtual_cfg["primary_roll20_bio"]).strip()
 
     primary["programs"] = _filter_programs(primary.get("programs") or [], exclude_progs)
     primary["commlink_apps"] = [{"name": "Personal Assistant (R6)"}]
@@ -709,6 +711,7 @@ def build_split_character_dossiers(
             "gender": str(v_ident.get("gender") or "FEMALE"),
             "age": str(v_ident.get("age") or "~ 1"),
             "system": "shadowrun6e",
+            **({"roll20_bio": str(v_ident["roll20_bio"]).strip()} if v_ident.get("roll20_bio") else {}),
             "karma": 0,
             "lifetime_karma": 0,
             "nuyen": 0,
@@ -770,7 +773,17 @@ def build_split_character_dossiers(
             },
         ],
         "matrix_devices": rcc_devices,
-        "programs": [],
+        "programs": [
+            copy.deepcopy(p)
+            for p in (parent_data.get("programs") or [])
+            if virtual_carries_rcc
+            and any(
+                k in str(p.get("name", p) if isinstance(p, dict) else p).lower()
+                for k in ("armor", "directional shield", "personal assistant")
+            )
+            and "overclock" not in str(p.get("name", p) if isinstance(p, dict) else p).lower()
+            and "autosoft" not in str(p.get("name", p) if isinstance(p, dict) else p).lower()
+        ],
         "lifestyles": [],
         "gear": v_gear,
         "sins": copy.deepcopy(parent_data.get("sins") or []),

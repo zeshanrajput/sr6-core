@@ -51,6 +51,7 @@ on('ready', function () {
         'willpower_modifier', 'logic_modifier', 'intuition_modifier', 'charisma_modifier',
         'magic_modifier', 'resonance_modifier',
         'attack_modifier', 'sleaze_modifier', 'data_processing_modifier', 'firewall_modifier',
+        'matrix_defense_rating_modifier',
         'hot_sim_initiative_mod', 'hot_sim_initiative_dice_mod', 'stun_modifier'
     ];
 
@@ -252,6 +253,9 @@ on('ready', function () {
         setPlainAttr(charId, attrIdx, 'enable_modifiers', '0');
         setPlainAttr(charId, attrIdx, 'matrix_overclock', settings.matrix_overclock !== undefined ? settings.matrix_overclock : '0');
         setPlainAttr(charId, attrIdx, 'wild_die', settings.wild_die !== undefined ? settings.wild_die : '0');
+        if (settings.modifiers_toggle !== undefined) {
+            setPlainAttr(charId, attrIdx, 'modifiers_toggle', settings.modifiers_toggle);
+        }
 
         // 4. Sync hidden top-level skill ratings (`@{electronics}`, `@{firearms}`, etc.)
         if (entry.skills) {
@@ -277,6 +281,57 @@ on('ready', function () {
             if (isActive) {
                 parseModificationString(eff.modifications, modTotals);
             }
+        });
+
+        // 5b. Sync `repeating_programs` (e.g. Armor -> matrix_defense_rating_modifier: +2)
+        var progRows = collectSectionRows(charId, 'programs');
+        _.each(entry.programs || [], function (pSpec) {
+            var targetName = normName(pSpec.name);
+            var existingRow = _.find(_.values(progRows), function (r) { return normName(r.fields.name) === targetName; });
+            var rowId = existingRow ? existingRow.id : generateRowId();
+            var prefix = 'repeating_programs_' + rowId + '_';
+            var pOn = pSpec.powered_on || 'on';
+            setPlainAttr(charId, attrIdx, prefix + 'name', pSpec.name || '');
+            setPlainAttr(charId, attrIdx, prefix + 'powered_on', pOn);
+            setPlainAttr(charId, attrIdx, prefix + 'modifications', pSpec.modifications || '');
+            setPlainAttr(charId, attrIdx, prefix + 'flag', 'display');
+            if (pSpec.notes) {
+                setPlainAttr(charId, attrIdx, prefix + 'notes', pSpec.notes);
+            }
+            if (pOn === 'on' && pSpec.modifications) {
+                parseModificationString(pSpec.modifications, modTotals);
+            }
+        });
+
+        // 5c. Sync `repeating_skills` modifiers (e.g. Online Fame +6 on Con & Influence)
+        var skillRows = collectSectionRows(charId, 'skills');
+        _.each(entry.skill_mods || [], function (sSpec) {
+            var targetName = normName(sSpec.name);
+            var existingRow = _.find(_.values(skillRows), function (r) {
+                return normName(r.fields.name || '') === targetName || normName(r.fields.display_name || '') === targetName;
+            });
+            var rowId = existingRow ? existingRow.id : generateRowId();
+            var prefix = 'repeating_skills_' + rowId + '_';
+            if (!existingRow) {
+                setPlainAttr(charId, attrIdx, prefix + 'name', sSpec.name);
+                setPlainAttr(charId, attrIdx, prefix + 'display_name', sSpec.name);
+                setPlainAttr(charId, attrIdx, prefix + 'rating', sSpec.default_rating !== undefined ? sSpec.default_rating : -1);
+                setPlainAttr(charId, attrIdx, prefix + 'display_rating', sSpec.default_rating !== undefined ? sSpec.default_rating : -1);
+                setPlainAttr(charId, attrIdx, prefix + 'attribute', sSpec.attribute || '@{charisma}');
+                setPlainAttr(charId, attrIdx, prefix + 'display_attribute', sSpec.display_attribute || 'Charisma');
+            }
+            setPlainAttr(charId, attrIdx, prefix + 'mod', sSpec.mod !== undefined ? sSpec.mod : 0);
+            if (sSpec.expert) {
+                setPlainAttr(charId, attrIdx, prefix + 'expert', sSpec.expert);
+                setPlainAttr(charId, attrIdx, prefix + 'display_expert', sSpec.expert);
+            }
+            if (sSpec.note) {
+                var curNotes = existingRow ? String(existingRow.fields.notes || '') : '';
+                if (curNotes.toLowerCase().indexOf(normName(sSpec.note).slice(0, 18)) === -1) {
+                    setPlainAttr(charId, attrIdx, prefix + 'notes', curNotes ? (curNotes + '\n' + sSpec.note) : sSpec.note);
+                }
+            }
+            setPlainAttr(charId, attrIdx, prefix + 'flag', 'display');
         });
 
         var touchedModKeys = {};
@@ -385,7 +440,7 @@ on('ready', function () {
             }
         });
 
-        // 9. Configure `repeating_forms` roll skills & collapse open Matrix settings drawers
+        // 9. Configure `repeating_forms` roll skills & upsert missing entries (e.g. Resonance Power: Override)
         var formRows = collectSectionRows(charId, 'forms');
         var formSpecs = entry.complex_forms || [];
         _.each(_.values(formRows), function (row) {
@@ -400,6 +455,24 @@ on('ready', function () {
                 setPlainAttr(charId, attrIdx, prefix + 'dicepool_modifier', fSpec.dicepool_modifier || 0);
             }
         });
+        _.each(formSpecs, function (fSpec) {
+            var fNameNorm = normName(fSpec.name);
+            var exists = _.find(_.values(formRows), function (row) { return normName(row.fields.name || '') === fNameNorm; });
+            if (!exists && (fSpec.notes || fSpec.duration)) {
+                var rowId = generateRowId();
+                var prefix = 'repeating_forms_' + rowId + '_';
+                setPlainAttr(charId, attrIdx, prefix + 'name', fSpec.name);
+                setPlainAttr(charId, attrIdx, prefix + 'duration', fSpec.duration || 'Sustained');
+                setPlainAttr(charId, attrIdx, prefix + 'fade', fSpec.fading !== undefined ? fSpec.fading : 0);
+                setPlainAttr(charId, attrIdx, prefix + 'notes', fSpec.notes || '');
+                setPlainAttr(charId, attrIdx, prefix + 'skill', fSpec.skill || '@{electronics}');
+                setPlainAttr(charId, attrIdx, prefix + 'dicepool_modifier', fSpec.dicepool_modifier || 0);
+                setPlainAttr(charId, attrIdx, prefix + 'spec', '0');
+                setPlainAttr(charId, attrIdx, prefix + 'expert', '0');
+                setPlainAttr(charId, attrIdx, prefix + 'flag', 'display');
+                setPlainAttr(charId, attrIdx, prefix + 'display_flag', 'display');
+            }
+        });
 
         _.each(['echoes', 'devices', 'programs'], function (sec) {
             var secRows = collectSectionRows(charId, sec);
@@ -407,6 +480,13 @@ on('ready', function () {
                 setPlainAttr(charId, attrIdx, 'repeating_' + sec + '_' + row.id + '_flag', 'display');
             });
         });
+
+        if (entry.bio_html) {
+            charObj.set('bio', entry.bio_html);
+        }
+        if (entry.gmnotes_html) {
+            charObj.set('gmnotes', entry.gmnotes_html);
+        }
 
         if (targetEnableModifiers === '1') {
             setTimeout(function () {
@@ -432,6 +512,45 @@ on('ready', function () {
     on('chat:message', function (msg) {
         if (msg.type !== 'api') { return; }
         var content = msg.content.trim();
+
+        if (content.indexOf('!sr6-wipe') === 0) {
+            var wipeName = content.replace(/^!sr6-wipe\s*/i, '').trim();
+            if (!wipeName) {
+                sendChat('SR6-Sync', '/w gm Usage: !sr6-wipe <Character Name>');
+                return;
+            }
+            var targetChar = findCharacter(wipeName);
+            if (!targetChar) {
+                sendChat('SR6-Sync', '/w gm Character not found: ' + wipeName);
+                return;
+            }
+            var tId = targetChar.id;
+            var removedAttrs = 0;
+            var removedAbils = 0;
+            _.each(findObjs({ _type: 'attribute', _characterid: tId }), function (a) { a.remove(); removedAttrs += 1; });
+            _.each(findObjs({ _type: 'ability', _characterid: tId }), function (ab) { ab.remove(); removedAbils += 1; });
+            sendChat('SR6-Sync', '/w gm Wiped ' + targetChar.get('name') + ': ' + removedAttrs + ' attrs, ' + removedAbils + ' abilities.');
+            return;
+        }
+
+        if (content.indexOf('!sr6-sync-bio') === 0) {
+            var bioRaw = content.replace(/^!sr6-sync-bio\s*/i, '').trim();
+            try {
+                var bioData = JSON.parse(bioRaw);
+                var bioList = _.isArray(bioData.characters) ? bioData.characters : [bioData];
+                var bioResults = _.map(bioList, function (entry) {
+                    var cObj = findCharacter(entry.character_name);
+                    if (!cObj) { return 'Character not found: ' + entry.character_name; }
+                    if (entry.bio_html) { cObj.set('bio', entry.bio_html); }
+                    if (entry.gmnotes_html) { cObj.set('gmnotes', entry.gmnotes_html); }
+                    return 'Updated Bio/GM Notes for ' + cObj.get('name');
+                });
+                sendChat('SR6-Sync', '/w gm [SR6-Sync] ' + bioResults.join(' | '));
+            } catch (err) {
+                sendChat('SR6-Sync', '/w gm [SR6-Sync] Bio JSON parse error: ' + err.message);
+            }
+            return;
+        }
 
         if (content.indexOf('!sr6-sync-json') === 0) {
             var inlineRaw = content.replace(/^!sr6-sync-json\s*/i, '').trim();

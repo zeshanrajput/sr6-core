@@ -291,7 +291,7 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Hack & Slash p.131",
     ),
     "captivate audience": (
-        "Sprite Power — Captivate Audience: Con (Performance) + Resonance vs. Intuition + Firewall; distracted targets suffer -Net Hits to Perception/Matrix Perception.",
+        "Sprite Power — Captivate Audience: Con (Performance) + Resonance vs. Intuition + Firewall (VR personas within 100m; art/music knowledge skills and sprites cannot gain/spend Edge). Targets who fail to resist pay double Edge for all Edge Boosts/Actions for net hits rounds. Cannot be used while running silently.",
         "Hack & Slash p.73",
     ),
     "narcoject": (
@@ -2364,8 +2364,16 @@ def build_roll20_payload(
             existing_sk = next((s for s in skills_list if s["id"] == sk_id), None)
             if existing_sk is not None:
                 is_exp = (sk_rat - int(existing_sk.get("rating") or 0)) >= 3
-                if sk_scope and not any(sp["name"].lower() == sk_scope.lower() for sp in existing_sk["specializations"]):
-                    existing_sk["specializations"].append({"name": sk_scope, "expertise": is_exp})
+                if sk_scope:
+                    matched_sp = next(
+                        (sp for sp in existing_sk["specializations"] if sp["name"].lower() == sk_scope.lower()),
+                        None,
+                    )
+                    if matched_sp is not None:
+                        if is_exp:
+                            matched_sp["expertise"] = True
+                    else:
+                        existing_sk["specializations"].append({"name": sk_scope, "expertise": is_exp})
                 existing_sk["influencedBy"].append(
                     f"{ask['name']} [{sk_scope}] (R{sk_rat} Network Autosoft, {ask['source']})"
                     if sk_scope
@@ -2399,6 +2407,41 @@ def build_roll20_payload(
                         "description": kask["description"],
                     }
                 )
+
+    online_fame_r = next(
+        (_parse_int(q.get("rating"), 0) for q in qualities_list if "online fame" in str(q.get("name") or "").lower()),
+        0,
+    )
+    if online_fame_r > 0:
+        of_note = f"Online Fame (R{online_fame_r}: +{online_fame_r}d6 Mod on Matrix; apply -{online_fame_r} in meatspace)"
+        inf_sk = next((s for s in skills_list if s["id"] == "influence"), None)
+        if inf_sk is None:
+            skills_list.append(
+                {
+                    "id": "influence",
+                    "name": "Influence",
+                    "rating": -1,
+                    "attribute": "@{charisma}",
+                    "specializations": [],
+                    "influencedBy": [of_note],
+                    "description": f"Untrained (-1) + Online Fame (R{online_fame_r})",
+                }
+            )
+            seen_active_skills.add("influence")
+        elif not any("online fame" in str(x).lower() for x in inf_sk.get("influencedBy", [])):
+            inf_sk["influencedBy"].append(of_note)
+        con_sk_obj = next((s for s in skills_list if s["id"] == "con"), None)
+        if con_sk_obj is not None and not any("online fame" in str(x).lower() for x in con_sk_obj.get("influencedBy", [])):
+            con_sk_obj["influencedBy"].append(of_note)
+
+    if any("natural hacker" in str(q.get("name") or "").lower() for q in qualities_list) and not char_data.get("_is_virtual_sprite"):
+        _, _base_log = _resolve_attribute_from_block(attrs_block, "mental", "logic", 4)
+        _nh_delta = max(0, (res_eff or 0) - _base_log)
+        if _nh_delta > 0:
+            nh_meat_note = f"Sheet LOG uses Override/Matrix RES; apply -{_nh_delta} in non-Override meatspace"
+            for _sk_obj in skills_list:
+                if _sk_obj.get("id") in ("engineering", "biotech") and not any("non-override" in str(x).lower() for x in _sk_obj.get("influencedBy", [])):
+                    _sk_obj["influencedBy"].append(nh_meat_note)
 
     # 5. Armor (`json.armors`) - Split out cumulative sub-pieces (Ballistic Hood, RACS)
     # so Roll20 automatically checks Primary on SkinShield (+2) and Cumulative on
@@ -2923,9 +2966,21 @@ def build_roll20_payload(
                         "page": "Double Clutch p.138",
                         "description": (
                             "Chameleon Coating 4 (2 Electronics slots; grants Improved Invisibility 4 below second speed interval) "
-                            "paired with Passive Stealth Features (1 Electronics slot)."
+                            "paired with Passive Stealth Features (1 Electronics slot; +1 threshold or -1 to opposing tests)."
                         ),
                         "accessories": [{"name": "Passive Stealth Features"}],
+                    },
+                ),
+                (
+                    "electrochromic paint",
+                    {
+                        "name": "Electrochromic Paint",
+                        "level": "",
+                        "quality": "STANDARD",
+                        "essence": 0.0,
+                        "page": "Double Clutch p.138 / CRB p.265",
+                        "description": "1 Electronics slot. Duplicates CRB p.265 Electrochromic Feature across exterior hull/Realistic Features (wireless free Minor Action to shift color, livery, patterns, or commlink visuals).",
+                        "accessories": [],
                     },
                 ),
                 (
@@ -2946,18 +3001,16 @@ def build_roll20_payload(
                     "realistic features",
                     {
                         "name": "Realistic Features",
-                        "level": max(
-                            [int(r) for r in re.findall(r"realistic features\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)]
-                            or [4 if (has_sprite_symbiosis and not char_data.get("_is_virtual_sprite")) else 1]
+                        "level": (
+                            _rf_lvl := max(
+                                [int(r) for r in re.findall(r"realistic features\s*\((?:rating|r)?\s*(\d+)\)", maa_mods_blob, re.IGNORECASE)]
+                                or [4 if (has_sprite_symbiosis and not char_data.get("_is_virtual_sprite")) else 1]
+                            )
                         ),
                         "quality": "STANDARD",
                         "essence": 0.0,
                         "page": "Double Clutch p.131-132",
-                        "description": (
-                            "Realistic anthropomorphic mimicry (4 Chassis slots, Rating 4)."
-                            if (has_sprite_symbiosis and not char_data.get("_is_virtual_sprite"))
-                            else "Realistic anthropomorphic mimicry (1 Chassis slot, Rating 1; Perception Threshold 1 to recognize as artificial)."
-                        ),
+                        "description": f"Realistic anthropomorphic mimicry ({_rf_lvl} Chassis slots, Rating {_rf_lvl}; Perception Threshold {_rf_lvl} to recognize as artificial).",
                         "accessories": [],
                     },
                 ),
@@ -3734,7 +3787,7 @@ def build_roll20_payload(
             wskill = _normalize_weapon_skill(rw.get("skill"), wcat, is_melee=False)
             wdmg = str(rw.get("damage") or rw.get("dv") or (db_row or {}).get("damage") or "3P").strip()
             war = _normalize_attack_rating(
-                rw.get("attack_rating") or rw.get("ar") or (db_row or {}).get("attack_rating"),
+                rw.get("attack_rating") or rw.get("attackRating") or rw.get("ar") or (db_row or {}).get("attack_rating"),
                 is_melee=False,
             )
             wmode = str(
@@ -4230,7 +4283,7 @@ def build_roll20_payload(
             str(q.get("name", q) if isinstance(q, dict) else q).lower()
             for q in (char_data.get("qualities") or {}).get("positive", [])
         )
-        if cf_name.lower() == "diffusion":
+        if cf_name.lower().startswith("diffusion"):
             base_cf = (
                 "Fade: 4 | Duration: Sustained\n"
                 "Make an Electronics + Resonance vs. Willpower + Firewall opposed test. Each net hit reduces the target's Matrix attribute (Firewall) by 1 (to a minimum of 1)."
@@ -4245,6 +4298,8 @@ def build_roll20_payload(
                     "Dissonant Technomancer (Control, Shadow Cast p.84 / SRMG p.37): When targeting Devices, gain +1 Wild Die, Edge boosts cost 1 less, and hits rolled on the Wild Die reduce Fading."
                 )
             cf_final_desc = "\n".join([base_cf] + extras_cf)
+            if not page_str:
+                page_str = "CRB p.190"
             if "dissonance diffusion" in pos_qual_blob and "Shadow Cast" not in page_str:
                 page_str = f"{page_str} / Shadow Cast p.85"
         elif cf_name.lower() == "resonance spike":
@@ -4302,6 +4357,23 @@ def build_roll20_payload(
                         "fading": -1,
                         "page": "Hack & Slash p.62, 66, 131",
                         "description": "1 sustaining slot (Sourceror -2 Fade, min 1). Raises both ATK & SLZ to Electronics + Resonance hits.",
+                        "influences": list(ht_base_infs),
+                    }
+                )
+        if "diffusion [firewall]" in seen_cfs and "diffusion [data processing]" in seen_cfs:
+            combo_diff_fwdp = "Hyperthreaded: Diffusion [Firewall + Data Processing]"
+            if combo_diff_fwdp.lower() not in seen_cfs:
+                seen_cfs.add(combo_diff_fwdp.lower())
+                complex_forms_list.append(
+                    {
+                        "name": combo_diff_fwdp,
+                        "duration": "Sustained",
+                        "fading": 3,
+                        "page": "CRB p.190, Hack & Slash p.131",
+                        "description": (
+                            "1 sustaining slot (FV 3 w/ Sourceror). Electronics + Resonance vs. WIL + FW; "
+                            "reduces both Firewall and Data Processing by net hits (min 1), priming VR targets for Fractal Dream (vs. INT + DP)."
+                        ),
                         "influences": list(ht_base_infs),
                     }
                 )
@@ -4363,6 +4435,55 @@ def build_roll20_payload(
                         "influences": list(ht_base_infs),
                     }
                 )
+        if "diffusion [firewall]" in seen_cfs and "diffusion [data processing]" in seen_cfs:
+            combo_diff_fwdp = "Hyperthreaded: Diffusion [Firewall + Data Processing]"
+            if combo_diff_fwdp.lower() not in seen_cfs:
+                seen_cfs.add(combo_diff_fwdp.lower())
+                complex_forms_list.append(
+                    {
+                        "name": combo_diff_fwdp,
+                        "duration": "Sustained",
+                        "fading": 3,
+                        "page": "CRB p.190, Hack & Slash p.131",
+                        "description": (
+                            "1 sustaining slot (FV 3 w/ Sourceror). Electronics + Resonance vs. WIL + FW; "
+                            "reduces both Firewall and Data Processing by net hits (min 1), priming VR targets for Fractal Dream (vs. INT + DP)."
+                        ),
+                        "influences": list(ht_base_infs),
+                    }
+                )
+
+    # Also export Resonance Power echoes (e.g., Resonance Power: Override) onto `json.complexForms`
+    if not char_data.get("_is_virtual_sprite"):
+        for _echo_obj in char_data.get("echoes") or []:
+            _e_raw = str(_echo_obj.get("name", _echo_obj) if isinstance(_echo_obj, dict) else _echo_obj).strip()
+            _m_rp = re.match(r"resonance\s+power:\s*(.+)", _e_raw, re.IGNORECASE)
+            if not _m_rp:
+                continue
+            _rp_label = f"Resonance Power: {_m_rp.group(1).strip()}"
+            if _rp_label.lower() in seen_cfs:
+                continue
+            seen_cfs.add(_rp_label.lower())
+            _rp_key = _m_rp.group(1).strip().lower()
+            _rp_canon = CANONICAL_RULE_DESCRIPTIONS.get(_rp_key)
+            _rp_desc = (
+                "Fade: Hits (3 if no test; Echo, not reduced by Sourceror — H&S p.68). "
+                + (_rp_canon[0] if _rp_canon else "Override device on autopilot: Electronics + Resonance vs. Device Rating + Firewall; substitute Resonance for Pilot.")
+            )
+            _rp_infs = [f"Electronics ({elec_rat}) + Resonance ({effective_res})"]
+            if res_focus_b:
+                _rp_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
+            _rp_infs.append(f"Total Pool: {elec_cf_pool}d6 vs Device Rating + Firewall")
+            complex_forms_list.append(
+                {
+                    "name": _rp_label,
+                    "duration": "Sustained",
+                    "fading": 0,
+                    "page": "CRB p.194 / Hack & Slash p.68",
+                    "description": _rp_desc,
+                    "influences": _rp_infs,
+                }
+            )
 
     # Also export Symbiosed Sprite Powers into `json.complexForms` for AI / Sprite Symbiosis characters
     for sp_pow in char_data.get("sprite_powers") or []:
@@ -4404,6 +4525,17 @@ def build_roll20_payload(
             _is_act = bool(sp_pow.get("active"))
             _status_tag = " [Active]" if (_is_act or _s_is_ally) else " [Swap: 1 Task]"
             _sp_low = sp_name.lower()
+            _perf_sk = _s_lvl
+            for _sk_obj in skills_list:
+                if _sk_obj.get("id") == "con":
+                    for _inf in _sk_obj.get("influencedBy") or []:
+                        _m_perf = re.search(r"con\s*\[?performance\]?\s*\(r(\d+)", str(_inf), re.IGNORECASE)
+                        if _m_perf:
+                            _perf_sk = max(_perf_sk, int(_m_perf.group(1)))
+            canon = CANONICAL_RULE_DESCRIPTIONS.get(_sp_low)
+            sp_page = _format_page(sp_pow.get("source"), sp_pow.get("page")) or (canon[1] if canon else "Hack & Slash p.73")
+            if not sp_desc and canon:
+                sp_desc = canon[0]
             if _sp_low == "override":
                 sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Device Rating + Firewall"]
                 sp_dur = "Sustained"
@@ -4411,10 +4543,10 @@ def build_roll20_payload(
                 sp_infs = [f"Electronics ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (Threshold for Matrix Perception)"]
                 sp_dur = "Sustained"
             elif _sp_low == "captivate audience":
-                sp_infs = [f"Con [Performance] ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Intuition + Firewall"]
+                sp_infs = [f"Con [Performance] ({_perf_sk}) + Resonance ({_s_res})", f"Total Pool: {_perf_sk + _s_res}d6 vs Intuition + Firewall"]
                 sp_dur = "Sustained"
             elif _sp_low == "harmonize":
-                sp_infs = [f"Con [Performance] ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 (-Hits Noise, +Hits Heal/Repair)"]
+                sp_infs = [f"Con [Performance] ({_perf_sk}) + Resonance ({_s_res})", f"Total Pool: {_perf_sk + _s_res}d6 (-Hits Noise, +Hits Heal/Repair)"]
                 sp_dur = "Sustained"
             elif _sp_low == "death mark":
                 sp_infs = [f"Cracking ({_s_lvl}) + Resonance ({_s_res})", f"Total Pool: {_s_lvl + _s_res}d6 vs Intuition + Firewall"]
@@ -4430,7 +4562,7 @@ def build_roll20_payload(
                     "name": f"Sprite Power: {sp_name}{_status_tag}",
                     "duration": sp_dur,
                     "fading": 0,
-                    "page": _format_page(sp_pow.get("source") or "CRB / Hack & Slash", sp_pow.get("page") or "194"),
+                    "page": sp_page,
                     "description": sp_desc,
                     "influences": sp_infs,
                 }
@@ -6092,8 +6224,41 @@ def export_roll20_json(
                 bundle_obj = {"characters": [p_sync, v_sync]}
                 with open(os.path.join(roll20_dir, "sr6_sync_bundle.json"), "w", encoding="utf-8") as f:
                     f.write(json.dumps(bundle_obj, indent=indent, ensure_ascii=False))
+                def _encode_roll20_chat_json(obj: Any) -> str:
+                    raw = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
+                    esc = str.maketrans(
+                        {
+                            "@": "\\u0040",
+                            "[": "\\u005b",
+                            "]": "\\u005d",
+                            "?": "\\u003f",
+                            "&": "\\u0026",
+                            "<": "\\u003c",
+                            ">": "\\u003e",
+                        }
+                    )
+                    return re.sub(r'"(?:\\.|[^"\\])*"', lambda m: m.group(0).translate(esc), raw)
+
+                def _strip_bio_notes(sync_obj: Dict[str, Any]) -> Dict[str, Any]:
+                    return {k: v for k, v in sync_obj.items() if k not in ("bio_html", "gmnotes_html")}
+
+                cmd_bundle = {"characters": [_strip_bio_notes(p_sync), _strip_bio_notes(v_sync)]}
                 with open(os.path.join(roll20_dir, "sr6_sync_cmd.txt"), "w", encoding="utf-8") as f:
-                    f.write("!sr6-sync-json " + json.dumps(bundle_obj, separators=(",", ":"), ensure_ascii=False))
+                    f.write("!sr6-sync-json " + _encode_roll20_chat_json(cmd_bundle))
+
+                bio_bundle = {
+                    "characters": [
+                        {
+                            "character_name": s["character_name"],
+                            "bio_html": s.get("bio_html", ""),
+                            "gmnotes_html": s.get("gmnotes_html", ""),
+                        }
+                        for s in (p_sync, v_sync)
+                        if s.get("bio_html") or s.get("gmnotes_html")
+                    ]
+                }
+                with open(os.path.join(roll20_dir, "sr6_sync_bio_cmd.txt"), "w", encoding="utf-8") as f:
+                    f.write("!sr6-sync-bio " + _encode_roll20_chat_json(bio_bundle))
 
                 for stale_path in [
                     os.path.join(roll20_dir, f"{cid}_roll20_macros.md"),

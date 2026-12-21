@@ -243,8 +243,8 @@ queues:
             - { name: "Technoregeneration", match: "technoregeneration", karma: 5 }
             - { name: "Puppeteer", match: "puppeteer", karma: 5 }
             - { name: "Editor", match: "editor", karma: 5 }
-            - { name: "Diffusion [Sleaze]", match: "diffusion [sleaze]", karma: 5 }
-        tactical_role: "In-field Matrix hull healing, access-free Control Device, and silent file editing."
+            - { name: "Diffusion [Data Processing]", match: "diffusion [data processing]", karma: 5 }
+        tactical_role: "In-field Matrix hull healing, access-free Control Device, silent file editing, and Hyperthreaded Diffusion [FW+DP] to prime VR targets for Fractal Dream."
       - id: K6
         priority: "K6"
         name: "Apex Natural Resonance Scaling (7 -> 8 -> 9 -> 10)"
@@ -275,22 +275,22 @@ queues:
         priority: "N0"
         name: "Completed Twin Baseline Mods & PAN Hardware"
         tier: core
-        nuyen_cost: 69650
+        nuyen_cost: 71150
         action_gate: minor
         check: { type: drone_mod, match: "smart tires" }
-        tactical_role: "2× Wheeled (10k¥), Realistic R1 (10k¥), Chameleon R4 (18k¥), Passive Stealth (1k¥), Ram Plate (2.5k¥), Small Mounts (1.5k¥), Smart Tires (1.2k¥), DARTs/IoDs/Armorlink/Securelink/Autosofts."
+        tactical_role: "2× Wheeled (10k¥), Realistic R4 (30k¥ net), Chameleon R4 (18k¥), Passive Stealth (1k¥), Electrochromic Paint (1.5k¥), Ram Plate (2.5k¥), Small Mounts (1.5k¥), Smart Tires (1.2k¥), DARTs/IoDs/Armorlink/Securelink/Autosofts."
       - id: N1
         priority: "N1"
-        name: "Enhanced Sensors (Stock R2 -> R9 Across Twin Hulls)"
+        name: "Enhanced Sensors (Stock R2 -> R8 Across Twin Hulls)"
         tier: core
         action_gate: minor
         check:
           type: drone_mod_rating
           match: "enhanced sensors"
           base_rating: 2
-          target_rating: 9
+          target_rating: 8
           cost_per_rating_total: 5000
-        tactical_role: "Drives DART Targeting (17d6 -> 20d6 passive / 23d6 Enlightened) & Clearsight/Keytar (16d6 -> 19d6 / 22d6 Enl.). Pairs w/ Santa 10k¥ DIY parts credit."
+        tactical_role: "Completes 10/10 Electronics slots (6 Sensors + 2 Chameleon R4 + 1 Passive Stealth + 1 Electrochromic Paint). Drives DART Targeting (17d6 -> 19d6 passive / +8 Enlighten Automaton cap) & Enhance Autosofts scaling."
       - id: N2_M
         priority: "N2a"
         name: "Increased Structural Integrity (R2 Milestone — Body 12)"

@@ -239,7 +239,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * `{python} contact("Jolene Price", fp=1)` *(canonical SRM contact, Connection 7, NOLA Riverboat Alliance Leader)*
 * **Downtime Actions (2 Minor Actions — Holiday Mission):**
   * *Minor Action 1 — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation).*
-  * *Minor Action 2 — DIY Twin Chassis Upgrade (`2× Realistic Features R1 → R4`, Double Clutch p. 131):* `30,000¥` gross DIY minus `10,000¥` Santa's *'Real Girl kits'* parts credit = **`20,000¥` net** (`4/10` Chassis slots per hull, Perception Threshold `4`; banks `¥4,060` toward `Enhanced Sensors R6 → R9`): `{python} inc('Nuyen', -20000)`
+  * *Minor Action 2 — DIY Twin Chassis Upgrade (`2× Realistic Features R1 → R4` & `2× Electrochromic Paint`, Double Clutch pp. 131, 138):* `30,000¥` gross DIY minus `10,000¥` Santa's *'Real Girl kits'* parts credit = **`20,000¥` net** (`4/10` Chassis slots per hull, Perception Threshold `4`): `{python} inc('Nuyen', -20000)` | **`2× Electrochromic Paint`** (`750¥` DIY/hull = `1,500¥` total, `1/10` Electronics slot per hull, Toolkit install, *CRB* p. 265 wireless free Minor Action color/pattern/commlink-visual shifts across `Realistic Features R4` sculpted fabric-textured hull panels; banks `¥2,560` toward `Enhanced Sensors R6 → R8`): `{python} inc('Nuyen', -1500)`
 * **Extended Downtime — Aisling L6 Fill-Out (*Hack & Slash* p. 78):**
   * `{python} inc('Karma', -6)` `{python} add_sprite("Music", 6, is_ally=True, name="Aisling (Music Ally Sprite)", details="ASDF 6/6/10/6 | INIT 16 + 5D6 | RES 7 | Skills: Electronics 6, Con [Performance] 6, Influence 6, Cracking 6, Engineering 6 | Powers: Captivate Audience, Harmonize, Override, Phantom, Diagnostics | Echo: Overclocking | Post-SMH 2081-01 L6 fill-out (-6K: Engineering 2K, Phantom 2K, Diagnostics 2K; Fractal Dream deferred 2K)", tasks=999)`
 * **Mission Loot & Gifted Software (`0¥`, stowed as gear — NOT worn as armor to avoid interfering with Chameleon Coating):**
@@ -265,7 +265,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
   * *Low Lifestyle Rent (2-SRM Cadence, `-2,000¥`):* `{python} lifestyle("Low", cost=2000, notes="2-SRM cadence: SRM 2081-22 & SRM 2081-08")`
 * **Downtime Actions (1 Major & 1 Minor — Mainline SRM):**
   * *Major Action — Submersion Grade 6 (`Transcendent Network`, Hack & Slash p. 69):* `{python} submerge("Transcendent Network", group_loyalty=7)` *(River People MUG Loyalty 7: `10 + 6 - 7 = 9 Karma`; shared network Edge pool `= Grade` + bonus Minor Action on Send Message per SRMG M-TOC rules; Month 2 concludes, Loyalty decays `7 → 6`).*
-  * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation; `¥2,710` banked).*
+  * *Minor Action — Working for the People:* `{python} work_for_the_people()` *(`-2,000¥`, `+1 Karma`; applies toward monthly `¥3,000` Hooder R3 community obligation; `¥1,210` banked).*
 * **Mission Rewards (`0K`):**
   * `Knowledge Skill: Corpo-Brat Babysitting` (`0K`)
 * **Post-Session Software & Gear Purchases (Zero Action Cost):**

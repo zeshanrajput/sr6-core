@@ -762,6 +762,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert "Secondary Propulsion: Wheeled" in aug_names
         assert "Realistic Features" in aug_names
         assert "Enhanced Sensors Array" in aug_names
+        assert "Electrochromic Paint" in aug_names
         assert "Ram Plate (Left Forearm Wrist-Shield)" in aug_names
         assert "Chameleon Coating & Passive Stealth" in aug_names
         sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
@@ -786,13 +787,12 @@ def test_ashe_split_two_pc_roll20_export():
     aisling_macros = generate_roll20_helper_guide(virtual_data, aisling_payload)
     assert "Run-Silent-Run-Deep" in etain_macros and "19d6" in etain_macros
     assert "Running Silent + PA R6" not in etain_macros
-    assert "36d6" in etain_macros and "37d6" in etain_macros
+    assert "36/37d6" in etain_macros
     assert "Run-Silent-Run-Deep" in aisling_macros and "15d6" in aisling_macros
+    assert "13d6" in aisling_macros and "Phantom" in aisling_macros
     mdef_card = next(q for q in etain_payload["qualities"] if q["name"] == "Matrix Defense Umbrella")
     assert "18 Spike/Tarpit/Spoof" in mdef_card["choice"]
     assert "36/37d6" in mdef_card["choice"]
-    assert "Soft Engineering R9 + Real LOG 4" in etain_macros and "13d6 — Soft Engineering R9" in etain_macros
-    assert "13d6 Real CHA 4 | 19d6 Override" in etain_macros
     assert "Select Technomancer Stream" not in etain_macros
     assert "overclock=[[2]]" not in etain_macros
     assert "overclock=[[2]]" not in aisling_macros
@@ -807,7 +807,7 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Pilot Origins (+1" not in aisling_macros
     assert "-1 Threshold" not in aisling_macros
     assert "-1 Thresh" not in aisling_macros
-    assert "Power-Captivate-Audience" in aisling_macros
+    assert "Power-Captivate-Audience" not in aisling_macros
     assert "Power-Death-Mark" not in aisling_macros
 
     # 6. Shared qualities, full weapons (DART Pistol + Unarmed + Drone Ramming), Man-At-Arms armor, alphabetical contacts
@@ -820,12 +820,8 @@ def test_ashe_split_two_pc_roll20_export():
         assert expected_snip in e_nb["description"]
     assert "ASDF" not in e_nb["description"]
     assert "PAN Defense Umbrella" not in e_nb["description"]
-    assert "Cracking-Cybercombat" in etain_macros and "ECM Warrior II" in etain_macros
-    assert "Cracking-Cybercombat" in aisling_macros and "ECM Warrior II" in aisling_macros
-    assert "Stealth (21d6)" in etain_macros
-    assert "Stealth (17d6)" in aisling_macros
-    assert "Biotech-First-Aid" in etain_macros and "22d6" in etain_macros
-    assert "Biotech-First-Aid" in aisling_macros and "18d6" in aisling_macros
+    assert "ECM Warrior II" in etain_macros
+    assert "ECM Warrior II" in aisling_macros
     assert "Pilot Origins" in e_quals
     assert "Pilot Origins" not in a_quals
     for shared_q in ("Sensor Upgrade", "Fast Friend", "Online Fame", "Candle in the Darkness", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):
@@ -865,7 +861,8 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Attack + Sleaze Attribution (Hyperthreaded)" in etain_macros
 
     effects = compute_technomancer_effects(primary_data, etain_payload)
-    assert len(effects) == 4
+    assert len(effects) == 5
+    assert any(e.mods.get("body_modifier") == 5 for e in effects)
     # Attribution OFF -> permanent 2/2/9/9
     assert simulate_roll20_asdf(etain_payload, effects, include_attribution=False) == {
         "attack": 2, "sleaze": 2, "data_processing": 9, "firewall": 9
@@ -889,11 +886,14 @@ def test_ashe_split_two_pc_roll20_export():
     e_sync = build_roll20_sync_payload(primary_data, etain_payload)
     a_sync = build_roll20_sync_payload(virtual_data, aisling_payload)
     assert e_sync["character_name"] == "Étaín"
-    assert len(e_sync["effects"]) == 4
-    assert len(e_sync["abilities"]) == 21
+    assert len(e_sync["effects"]) == 5
+    assert len(e_sync["abilities"]) == 7
+    assert e_sync["sheet_settings"]["modifiers_toggle"] == "?{Modifiers +/-|0}"
     assert e_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert e_sync["sheet_settings"]["wild_die"] == "0"
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
+    assert any(p["name"] == "Armor" and "matrix_defense_rating_modifier: +2" in p["modifications"] for p in e_sync["programs"])
+    assert {s["name"]: s["mod"] for s in e_sync["skill_mods"]} == {"Con": 6, "Influence": 6}
     assert len(e_sync["grenades"]) == 1
     assert e_sync["grenades"][0]["name"] == "Stun Grenade (x2)"
     e_rw_sync = {w["name"]: w for w in e_sync["ranged_weapons"]}
@@ -913,11 +913,15 @@ def test_ashe_split_two_pc_roll20_export():
     assert e_sync["vehicles"][0]["autosofts"]["targeting"] == 9
 
     assert a_sync["character_name"] == "Aisling"
-    assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 18
+    assert len(a_sync["effects"]) == 2
+    assert any(e["modifications"] == "body_modifier: +4" for e in a_sync["effects"])
+    assert len(a_sync["abilities"]) == 4
+    assert a_sync["sheet_settings"]["modifiers_toggle"] == "?{Modifiers +/-|0}"
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
+    assert {s["name"]: s["mod"] for s in a_sync["skill_mods"]} == {"Con": 6, "Influence": 6}
+    assert any(s["name"] == "Con" and s["expert"] == "Performance" for s in a_sync["skill_mods"])
     assert len(a_sync["grenades"]) == 1
     a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 15
@@ -928,17 +932,30 @@ def test_ashe_split_two_pc_roll20_export():
 
     e_ab_map = {a["name"]: a["action"] for a in e_sync["abilities"]}
     a_ab_map = {a["name"]: a["action"] for a in a_sync["abilities"]}
+    assert set(e_ab_map.keys()) == {
+        "Matrix-Defense",
+        "Run-Silent-Run-Deep",
+        "Matrix-Search",
+        "Erase-Matrix-Signature",
+        "Compile-Sprite",
+        "Fade-Resistance",
+        "Throw-Stun-Grenade",
+    }
+    assert set(a_ab_map.keys()) == {
+        "Matrix-Defense",
+        "Run-Silent-Run-Deep",
+        "Matrix-Search",
+        "Throw-Stun-Grenade",
+    }
     for ab_map in (e_ab_map, a_ab_map):
-        assert "Drone-Action" in ab_map
+        assert "&{template:default}" in ab_map["Matrix-Defense"]
         assert "Throw-Stun-Grenade" in ab_map
         assert "&{template:default}" in ab_map["Throw-Stun-Grenade"]
         assert "[[2d6-2]]" in ab_map["Throw-Stun-Grenade"]
         assert "[[2d6]]" in ab_map["Throw-Stun-Grenade"]
         assert "7=12:00" in ab_map["Throw-Stun-Grenade"]
         assert "16+" in ab_map["Throw-Stun-Grenade"]
-    for macro_name in ("Compile-Sprite", "Hyperthread-CF", "Hyperthread-Resonance-Spike"):
-        assert macro_name in e_ab_map
-        assert "&{template:default}" in e_ab_map[macro_name]
+    assert "&{template:default}" in e_ab_map["Compile-Sprite"]
 
     # Verify IoD Zapper Coating + Smart Materials in Roll20 JSON and PDF weapon routing
     e_keytar = next(w for w in etain_payload["closeCombatWeapons"] if w["name"] == "Retro Keytar")
@@ -978,12 +995,27 @@ def test_ashe_split_two_pc_roll20_export():
         "attack": 6, "sleaze": 6, "data_processing": 10, "firewall": 6
     }
 
-    # 9. Hyperthreaded Resonance Spikes & Enhance Autosofts
+    # 9. Hyperthreaded Resonance Spikes, Enhance Autosofts & Resonance Power: Override
     e_cfs = {cf["name"]: cf for cf in etain_payload["complexForms"]}
     assert "Hyperthreaded: Resonance Spikes" in e_cfs
     assert e_cfs["Hyperthreaded: Resonance Spikes"]["fading"] == 3
     assert e_cfs["Hyperthreaded: Resonance Spikes"]["duration"] == "Immediate"
     assert "Enlighten Automaton" in e_cfs
     assert e_cfs["Enlighten Automaton"]["duration"] == "Sustained"
+    assert "Resonance Power: Override" in e_cfs
+    assert e_cfs["Resonance Power: Override"]["fading"] == 0
+    assert "Fade: Hits" in e_cfs["Resonance Power: Override"]["description"]
+
+    # 10. Spoiler-safe Public Bios & Audit GM Notes (with Passive Stealth Features)
+    assert "<strong>Étaín Takahashi" in e_sync["bio_html"]
+    assert "Man-at-Arms" not in e_sync["bio_html"]
+    assert "<strong>Aisling Takahashi" in a_sync["bio_html"]
+    assert "Ally Sprite" not in a_sync["bio_html"]
+    assert "+1 threshold or -1 to opposing tests" in e_sync["gmnotes_html"]
+    assert "+1 threshold or -1 to opposing tests" in a_sync["gmnotes_html"]
+    assert "Perception Threshold <code>4</code>" in e_sync["gmnotes_html"]
+    assert "Level 6 Music Ally Sprite" in a_sync["gmnotes_html"]
+    assert "21d6" in e_sync["gmnotes_html"]
+    assert "17d6" in a_sync["gmnotes_html"]
 
 
