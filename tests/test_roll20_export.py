@@ -808,7 +808,15 @@ def test_ashe_split_two_pc_roll20_export():
     # 6. Shared qualities, full weapons (DART Pistol + Unarmed + Drone Ramming), Man-At-Arms armor, alphabetical contacts
     e_quals = {q["name"] for q in etain_payload["qualities"]}
     a_quals = {q["name"] for q in aisling_payload["qualities"]}
+    assert "Network Benefits" in e_quals
     assert "Network Benefits" not in a_quals
+    e_nb = next(q for q in etain_payload["qualities"] if q["name"] == "Network Benefits")
+    for expected_snip in ("6 Edge storage", "-4 Noise Reduction", "Sensor Upgrade", "Coordination", "Tac-Apps: Sneak-Sneak, Mobile Medic, ECM Warrior II"):
+        assert expected_snip in e_nb["description"]
+    assert "ASDF" not in e_nb["description"]
+    assert "PAN Defense Umbrella" not in e_nb["description"]
+    assert "Cracking-Cybercombat" in etain_macros and "ECM Warrior II" in etain_macros
+    assert "Cracking-Cybercombat" in aisling_macros and "ECM Warrior II" in aisling_macros
     assert "Pilot Origins" in e_quals
     assert "Pilot Origins" not in a_quals
     for shared_q in ("Sensor Upgrade", "Fast Friend", "Online Fame", "Candle in the Darkness", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):
@@ -873,7 +881,7 @@ def test_ashe_split_two_pc_roll20_export():
     a_sync = build_roll20_sync_payload(virtual_data, aisling_payload)
     assert e_sync["character_name"] == "Étaín"
     assert len(e_sync["effects"]) == 4
-    assert len(e_sync["abilities"]) == 19
+    assert len(e_sync["abilities"]) == 20
     assert e_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert e_sync["sheet_settings"]["wild_die"] == "0"
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
@@ -897,7 +905,7 @@ def test_ashe_split_two_pc_roll20_export():
 
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 16
+    assert len(a_sync["abilities"]) == 17
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1

@@ -445,6 +445,11 @@ def build_split_sheet_macros(
         sprite_crack = skills.get("cracking", 0)
         crack_pool = (sprite_crack + lvl) if sprite_crack > 0 else max(1, lvl - 1)
         crack_desc = f"Cracking {sprite_crack} + LOG/INT {lvl}" if sprite_crack > 0 else f"Defaulting (LOG/INT {lvl} - 1)"
+        _ecm_b = 2 if (
+            any("ecm warrior ii" in str(q.get("description", "")).lower() for q in (payload.get("qualities") or []))
+            or any("ecm warrior" in str(x).lower() for sk in (payload.get("skills") or []) for x in (sk.get("influencedBy") or []))
+            or bool(char_data.get("_sprite_is_ally"))
+        ) else 0
         # Compare natural Sprite Persona firewall/defense vs Caliban (D2/F4, Securelink 3 -> FW 7 vs Hack)
         caliban_hack_def = 16  # DR 6 + FW 7 (4+Securelink 3) + PA 3
         sprite_pa_def = mat_def + pa_b  # FW + WIL + PA 3
@@ -460,6 +465,10 @@ def build_split_sheet_macros(
                 Roll20Macro("Cracking-Actions", f"{crack_pool}d6", "Cracking: ?{Action?|Backdoor Entry|Brute Force|Probe|Spoof Command|Snoop|Crack File|Hide}", f"{crack_pool}", crack_desc),
             ]
         )
+        if _ecm_b > 0:
+            macros.append(
+                Roll20Macro("Cracking-Cybercombat", f"{crack_pool + _ecm_b}d6 (+{_ecm_b} ECM Warrior II)", "Cybercombat: ?{Action?|Data Spike|Tar Pit|Tattle|Crash Program}", f"{crack_pool + _ecm_b}", f"{crack_desc} + ECM Warrior II (+{_ecm_b}d6 Cybercombat)", opp="vs WIL + FW")
+            )
         if "captivate audience" in power_names:
             macros.append(Roll20Macro("Power-Captivate-Audience", f"{con_sk + res}d6 — {pwr_tag}", "Sprite Power: Captivate Audience", f"{con_sk + res}", "vs INT + FW"))
         if "harmonize" in power_names:
@@ -606,6 +615,13 @@ def build_split_sheet_macros(
         else f"Persona DR {dp_act + fw_act} ({dp_act + fw_act + 2} w/ Armor); Caliban PAN 16d6 vs Hack."
     )
 
+    _ecm_primary = 2 if (
+        any("ecm warrior ii" in str(q.get("description", "")).lower() for q in (payload.get("qualities") or []))
+        or any("ecm warrior" in str(x).lower() for sk in (payload.get("skills") or []) for x in (sk.get("influencedBy") or []))
+    ) else 0
+    _spike_p = crack_p + _ecm_primary
+    _spike_tag = f" (+{_ecm_primary} ECM Warrior II)" if _ecm_primary > 0 else ""
+
     macros.extend(
         [
             Roll20Macro("Erase-Matrix-Signature", f"{elec_p}d6", "Erase Matrix Signature", f"{elec_p}", "Major; 1 hit standard, > Rating vs CF/Sprite."),
@@ -615,6 +631,11 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Search", f"{search_p}d6 w/ Personal Assistant R6", "Matrix Search (w/ Personal Assistant R6)", f"{search_p}", "Extended 10 min (+3 PA R6)."),
             Roll20Macro("Cracking-ElecWar", f"{crack_p}d6", "Cracking-ElecWar: ?{EW Action?|Snoop|Jam Signals|Hide|Check Overwatch Score}", f"{crack_p}", "", opp="vs WIL+FW (Snoop) or INT+DP (Hide)"),
             Roll20Macro("Cracking-Hacking", f"{crack_p}d6", "Cracking-Hacking: ?{Hacking Action?|Backdoor Entry|Known Exploit Backdoor Entry|Probe|Brute Force|Crack File|Spoof Command}", f"{crack_p}", "", opp="vs WIL+FW (Hack) or DP+FW (Spoof)"),
+            *(
+                [Roll20Macro("Cracking-Cybercombat", f"{_spike_p}d6 (+{_ecm_primary} ECM Warrior II)", "Cybercombat: ?{Action?|Data Spike|Tar Pit|Tattle|Crash Program}", f"{_spike_p}", f"ECM Warrior II (+{_ecm_primary}d6 Cybercombat).", opp="vs WIL + FW")]
+                if _ecm_primary > 0
+                else []
+            ),
             Roll20Macro(
                 "Compile-Sprite",
                 f"{task_p}d6 Compile + Resist + {compile_fade_p}d6 Fade",
@@ -646,15 +667,15 @@ def build_split_sheet_macros(
             ),
             Roll20Macro(
                 "Hyperthread-Resonance-Spike",
-                f"2x {crack_p}d6 Spike + {fade_p}d6 Fade",
+                f"2x {_spike_p}d6 Spike{_spike_tag} + {fade_p}d6 Fade",
                 "Hyperthread Resonance Spike (x2)",
-                f"{crack_p}",
+                f"{_spike_p}",
                 "",
                 raw_action=(
                     f"@{{gm_toggle}} &{{template:default}}"
                     f"{{{{name=@{{character_name}} — Hyperthread Resonance Spike (x2)}}}}"
-                    f"{{{{1. Spike #1 ({crack_p}d6 vs WIL+FW)=[[({crack_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
-                    f"{{{{2. Spike #2 ({crack_p}d6 vs WIL+FW)=[[({crack_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{1. Spike #1 ({_spike_p}d6{_spike_tag} vs WIL+FW)=[[({_spike_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
+                    f"{{{{2. Spike #2 ({_spike_p}d6{_spike_tag} vs WIL+FW)=[[({_spike_p}+@{{wounds_toggle}}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
                     f"{{{{3. Fade Soak ({fade_p}d6)=[[({fade_p}+@{{modifiers_toggle}}+@{{edge_toggle}})d6>5@{{explode_toggle}}cs>5cf<[[(1+@{{bad_luck}})]]]]}}}}"
                     f"{{{{Effect=1 unresisted Matrix DV/net hit | Fade DV 2/spike}}}}"
                 ),

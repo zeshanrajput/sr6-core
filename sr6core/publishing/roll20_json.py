@@ -2051,6 +2051,71 @@ def build_roll20_payload(
             "living network" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
             for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
         )
+        _has_tn = any(
+            "transcendent network" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
+            for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
+        )
+        if _has_tn and not char_data.get("_is_virtual_sprite"):
+            _sub_g = submersion or 1
+            _tac_catalog = [
+                ("sneak-sneak", "Sneak-Sneak", "+2 dice on all Stealth (Sneaking) tests"),
+                ("mobile medic", "Mobile Medic", "+½ Device Rating to First Aid dice pool, or +1 to a medkit's Rating"),
+                ("ecm warrior ii", "ECM Warrior II", "+2 teamwork dice specifically for Cybercombat (SRMG v2.4 p.91)"),
+                ("target artist", "Target Artist", "Shared LOS; reduce cover bonus by 1; ignore blind fire penalty"),
+                ("artillery barrage", "Artillery Barrage", "+1 dice pool to launcher/indirect fire tests"),
+                ("co-pilot", "Co-Pilot", "Allow a connected teammate to control a linked vehicle/drone"),
+                ("door gunner", "Door Gunner", "Allow a connected teammate to fire a linked vehicle weapon mount"),
+                ("junk wall", "Junk Wall", "Temporary cover coordination bonus on network"),
+                ("team leader", "Team Leader", "Tactical coordination bonuses across connected teammates"),
+            ]
+            _blob_parts: List[str] = []
+            for _bk in ("gear", "software", "programs", "items", "matrix_items", "autosofts"):
+                _bv = char_data.get(_bk)
+                if isinstance(_bv, list):
+                    for _bi in _bv:
+                        _blob_parts.append(
+                            str(_bi.get("name", "") if isinstance(_bi, dict) else _bi).lower()
+                        )
+                elif isinstance(_bv, dict):
+                    _blob_parts.extend(str(_k).lower() for _k in _bv.keys())
+            if char_repo_path:
+                _purch_path = Path(char_repo_path) / "core" / "character_purchases.qmd"
+                if _purch_path.exists():
+                    _blob_parts.append(_purch_path.read_text(encoding="utf-8").lower())
+            _owned_blob = " ".join(_blob_parts)
+            _owned_tacs = [
+                (label, desc) for needle, label, desc in _tac_catalog if needle in _owned_blob
+            ]
+            _has_su = any(
+                "sensor upgrade" in str(q.get("name", q) if isinstance(q, dict) else q).lower()
+                for q in (char_data.get("qualities") or {}).get("positive", [])
+            )
+            _nr_parts: List[str] = []
+            _nr_total = 0
+            if "signal scrubber" in _owned_blob:
+                _nr_total += 2
+                _nr_parts.append("-2 Signal Scrubber")
+            if "ecm warrior ii" in _owned_blob:
+                _nr_total += 2
+                _nr_parts.append(f"-2 ECM Warrior II within {(res_eff or 1) * 5}m")
+            _nb_lines = [f"• {_sub_g} Edge storage"]
+            if _nr_total > 0:
+                _nb_lines.append(f"• -{_nr_total} Noise Reduction ({', '.join(_nr_parts)})")
+            if _has_su:
+                _nb_lines.append("• Sensor Upgrade (+1 Sensor Rating to connected drones/vehicles)")
+            _nb_lines.append("• Coordination: Send Message (Minor Action) grants +1 bonus Minor Action (1/round)")
+            if _owned_tacs:
+                _nb_lines.append(f"• Tac-Apps: {', '.join(label for label, _ in _owned_tacs)}")
+            qualities_list.append(
+                {
+                    "name": "Network Benefits",
+                    "choice": f"Transcendent Network (Grade {_sub_g})",
+                    "positive": True,
+                    "rating": "",
+                    "page": "Hack & Slash p.69 / SRMG v2.4 p.69 / Firing Squad p.91",
+                    "description": "\n".join(_nb_lines),
+                }
+            )
         _pan_tag = f"Living Network PAN ({_std_d + _ap['pa_bh']}d6 w/ PA)" if _has_ln else f"Persona {_std_d}d6"
         qualities_list.append(
             {
