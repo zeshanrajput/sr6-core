@@ -469,6 +469,19 @@ def build_split_sheet_macros(
             macros.append(
                 Roll20Macro("Cracking-Cybercombat", f"{crack_pool + _ecm_b}d6 (+{_ecm_b} ECM Warrior II)", "Cybercombat: ?{Action?|Data Spike|Tar Pit|Tattle|Crash Program}", f"{crack_pool + _ecm_b}", f"{crack_desc} + ECM Warrior II (+{_ecm_b}d6 Cybercombat)", opp="vs WIL + FW")
             )
+        _bio_sk = eff_skills.get("biotech", 0)
+        if _bio_sk > 0:
+            _mm_b = (max(1, res - 1) // 2) if bool(char_data.get("_sprite_is_ally")) else 0
+            macros.append(
+                Roll20Macro(
+                    "Biotech-First-Aid",
+                    f"{_bio_sk + lvl}d6 | {_bio_sk + lvl + _mm_b}d6 First Aid (Mobile Medic +{_mm_b})",
+                    "Biotech / First Aid",
+                    f"?{{Mode?|Biotech ({_bio_sk + lvl}d6),{_bio_sk + lvl}|First Aid + Mobile Medic +{_mm_b} ({_bio_sk + lvl + _mm_b}d6),{_bio_sk + lvl + _mm_b}}}",
+                    "",
+                    gm_whisper=False,
+                )
+            )
         if "captivate audience" in power_names:
             macros.append(Roll20Macro("Power-Captivate-Audience", f"{con_sk + res}d6 — {pwr_tag}", "Sprite Power: Captivate Audience", f"{con_sk + res}", "vs INT + FW"))
         if "harmonize" in power_names:
@@ -692,6 +705,26 @@ def build_split_sheet_macros(
             Roll20Macro("Matrix-Social", f"{social_matrix_p}d6 — Online Fame R{online_fame_r}", "Matrix Social: ?{Skill?|Influence (Embers / Matrix Rep)|Con (Social Engineering in Matrix)}", f"{social_matrix_p}", "+1 personal Heat if invoked on run.", opp="vs WIL + CHA"),
             Roll20Macro("Engineering-Drones", f"{eng_soft_p}d6 — Soft Engineering R{eng_sk} + Real LOG {log}", "Engineering: Industrial Mechanic (Drones)", f"{eng_soft_p}", "", gm_whisper=False),
             Roll20Macro("Con-Performance", f"{cha + con_sk}d6 Real CHA {cha} | {eff_res + con_sk}d6 Override", "Con [Performance]", f"?{{Mode?|Real CHA {cha} + Autosoft {con_sk} ({cha + con_sk}d6),{cha + con_sk}|Override RES {eff_res} + Autosoft {con_sk} ({eff_res + con_sk}d6),{eff_res + con_sk}}}", "", gm_whisper=False),
+            *(
+                [
+                    Roll20Macro(
+                        "Biotech-First-Aid",
+                        f"{log + eff_skills['biotech']}d6/{log + eff_skills['biotech'] + (res // 2)}d6 Real | {eff_res + eff_skills['biotech']}d6/{eff_res + eff_skills['biotech'] + (res // 2)}d6 Override",
+                        "Biotech / First Aid",
+                        (
+                            f"?{{Mode?|"
+                            f"Real LOG {log} + Biotech {eff_skills['biotech']} ({log + eff_skills['biotech']}d6),{log + eff_skills['biotech']}|"
+                            f"Real First Aid + Mobile Medic +{res // 2} ({log + eff_skills['biotech'] + (res // 2)}d6),{log + eff_skills['biotech'] + (res // 2)}|"
+                            f"Override RES {eff_res} + Biotech {eff_skills['biotech']} ({eff_res + eff_skills['biotech']}d6),{eff_res + eff_skills['biotech']}|"
+                            f"Override First Aid + Mobile Medic +{res // 2} ({eff_res + eff_skills['biotech'] + (res // 2)}d6),{eff_res + eff_skills['biotech'] + (res // 2)}}}"
+                        ),
+                        "",
+                        gm_whisper=False,
+                    )
+                ]
+                if eff_skills.get("biotech", 0) > 0 and any("mobile medic" in str(q.get("description", "")).lower() for q in (payload.get("qualities") or []))
+                else []
+            ),
             Roll20Macro(
                 "Drone-Action",
                 f"DART {dart_p}d6 [{dart_enl_p}d6 Enl] | IoD/Clear {etain_sen_p}d6 | Pilot/Eva/Stealth {etain_pilot_p}d6",

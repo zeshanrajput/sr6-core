@@ -819,6 +819,8 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Cracking-Cybercombat" in aisling_macros and "ECM Warrior II" in aisling_macros
     assert "Stealth (21d6)" in etain_macros
     assert "Stealth (17d6)" in aisling_macros
+    assert "Biotech-First-Aid" in etain_macros and "22d6" in etain_macros
+    assert "Biotech-First-Aid" in aisling_macros and "18d6" in aisling_macros
     assert "Pilot Origins" in e_quals
     assert "Pilot Origins" not in a_quals
     for shared_q in ("Sensor Upgrade", "Fast Friend", "Online Fame", "Candle in the Darkness", "Hooder", "Sprite Bane", "Gear Acquisition Syndrome"):
@@ -883,7 +885,7 @@ def test_ashe_split_two_pc_roll20_export():
     a_sync = build_roll20_sync_payload(virtual_data, aisling_payload)
     assert e_sync["character_name"] == "Étaín"
     assert len(e_sync["effects"]) == 4
-    assert len(e_sync["abilities"]) == 20
+    assert len(e_sync["abilities"]) == 21
     assert e_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert e_sync["sheet_settings"]["wild_die"] == "0"
     assert e_sync["sheet_settings"]["vehicle_pilot_mod"] == 4
@@ -907,7 +909,7 @@ def test_ashe_split_two_pc_roll20_export():
 
     assert a_sync["character_name"] == "Aisling"
     assert len(a_sync["effects"]) == 1
-    assert len(a_sync["abilities"]) == 17
+    assert len(a_sync["abilities"]) == 18
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
     assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1

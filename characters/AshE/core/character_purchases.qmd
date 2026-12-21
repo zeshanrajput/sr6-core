@@ -208,9 +208,14 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ---
 
+### Post-SRM 2081-08 Autosofts
+
+* **Biotech (R9) Autosoft** *(CRB, p. 269; Double Clutch, p. 113 — `500¥ × 9 = 4,500¥` via Reiko; `19d6` Override First Aid/Medkit pool)*
+
+---
+
 ### Post-SRM 2081-08 Mission Reward, Tac-Apps & Medical Kit
 
 * **Knowledge Skill: Corpo-Brat Babysitting** *(SRM 2081-08 GM Credit — `0K`)*
 * **3× Tac-Apps (Sneak-Sneak, Mobile Medic, ECM Warrior II)** *(Firing Squad, p. 91; SRMG v2.4, pp. 69, 91 — `200¥` each, `600¥` total; emulated via Transcendent Network)*
-* **Biotech (R9) Autosoft** *(CRB, p. 269; Double Clutch, p. 113 — `500¥ × 9 = 4,500¥` via Reiko; `19d6` Override First Aid/Medkit pool)*
 * **Medkit (Rating 1)** *(CRB, p. 276 — `250¥`; `+1` Rating or `+½ DR` First Aid via Mobile Medic Tac-App)*

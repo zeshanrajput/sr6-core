@@ -834,6 +834,11 @@ gear:
   qty: 1
   category: Autosoft
   rating: 9
+- name: Biotech (R9) Autosoft (CRB, p. 269; Double Clutch, p. 113 — 500¥ × 9 = 4,500¥
+    via Reiko; 19d6 Override First Aid/Medkit pool)
+  qty: 1
+  category: Autosoft
+  rating: 9
 cyberware: []
 activesofts: []
 sprite_powers: []
