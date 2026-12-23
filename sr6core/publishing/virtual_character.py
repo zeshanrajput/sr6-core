@@ -441,7 +441,35 @@ def build_split_character_dossiers(
             if m_sen:
                 p_hw_sen = max(p_hw_sen, int(m_sen.group(1)))
     p_eff_sen = p_hw_sen + 1
-    p_enl_sen = min((p_hw_sen * 2) + 1, p_hw_sen + 4)
+    _p_stream_low = str((primary.get("identity") or {}).get("stream") or "").lower()
+    _p_cf_lows = {
+        str(cf.get("name", cf) if isinstance(cf, dict) else cf).lower()
+        for cf in (primary.get("complex_forms") or [])
+    }
+    _has_sourceror = "sourceror" in _p_stream_low or any(
+        "sourceror" in str(q.get("name", q) if isinstance(q, dict) else q).lower()
+        for q in ((primary.get("qualities") or {}).get("positive") or [])
+    )
+    _has_enl_cf = any("enlighten automaton" in c for c in _p_cf_lows)
+    _has_ht_cf = any("hyperthreading" in c for c in _p_cf_lows)
+    _has_always_on_enl = _has_sourceror and _has_enl_cf
+    p_elec = next(
+        (
+            int(s.get("rating") or 0)
+            for s in (primary.get("skills") or [])
+            if isinstance(s, dict) and str(s.get("name") or s.get("id") or "").lower() == "electronics"
+        ),
+        0,
+    )
+    p_enl_hits = (p_elec + p_res + p_focus) // 4 if _has_always_on_enl else 0
+    p_enl_sen = (
+        min(p_hw_sen + 1 + min(p_enl_hits, p_hw_sen), p_hw_sen + 4)
+        if _has_always_on_enl
+        else min((p_hw_sen * 2) + 1, p_hw_sen + 4)
+    )
+    if _has_always_on_enl:
+        p_eff_sen = p_enl_sen
+        primary["_always_on_enlighten"] = True
     has_iod = any("instrument of death" in str(g.get("name", "")).lower() for g in (parent_data.get("gear") or []) if isinstance(g, dict))
     has_ram_plate = any(
         "ram plate" in str(g.get("name", "")).lower()
@@ -622,7 +650,14 @@ def build_split_character_dossiers(
                 v_hw_sen = max(v_hw_sen, int(m_sen.group(1)))
     v_su_b = 1 if any("sensor upgrade" in str(q.get("name", "")).lower() for q in v_pos_quals) else 0
     v_eff_sen = v_hw_sen + v_su_b
-    v_enl_sen = min((v_hw_sen * 2) + v_su_b, v_hw_sen + 4)
+    v_enl_sen = (
+        min(v_hw_sen + v_su_b + min(p_enl_hits, v_hw_sen), v_hw_sen + 4)
+        if (_has_always_on_enl and _has_ht_cf)
+        else min((v_hw_sen * 2) + v_su_b, v_hw_sen + 4)
+    )
+    v_always_on_enl = _has_always_on_enl and _has_ht_cf
+    if v_always_on_enl:
+        v_eff_sen = v_enl_sen
     v_ranged = _build_ranged_arsenal(
         parent_data.get("gear") or [],
         has_dart=bool(v_dart),
@@ -659,6 +694,11 @@ def build_split_character_dossiers(
     stubbed_powers = list(sprite_cfg.get("stubbed_powers") or ["Override", "Phantom", "Harmonize", "Death Mark", "Diagnostics"])
     active_power = str(sprite_cfg.get("active_power") or "Override")
 
+    active_auto_by_id = {
+        str(ask.get("id") or ""): ask
+        for ask in (routed.active_skill_autosofts or [])
+        if isinstance(ask, dict) and ask.get("id")
+    }
     v_skills = []
     for sk in tmpl["skills"]:
         entry = {
@@ -669,6 +709,11 @@ def build_split_character_dossiers(
         }
         if sk.get("specialization"):
             entry["specialization"] = sk["specialization"]
+        routed_ask = active_auto_by_id.get(entry["id"])
+        if routed_ask and routed_ask.get("scope") and (int(routed_ask.get("rating") or 0) - level) >= 3:
+            entry["expertise"] = routed_ask["scope"]
+            if str(entry.get("specialization") or "").lower() == str(routed_ask["scope"]).lower():
+                entry.pop("specialization", None)
         v_skills.append(entry)
 
     existing_skill_ids = {s["id"] for s in v_skills}
@@ -743,6 +788,7 @@ def build_split_character_dossiers(
         "contacts": copy.deepcopy(parent_data.get("contacts") or {}),
         "drones": v_drones,
         "vehicles": [],
+        **({"_always_on_enlighten": True} if v_always_on_enl else {}),
         "weapons": {
             "ranged": v_ranged,
             "close_combat": v_melee,

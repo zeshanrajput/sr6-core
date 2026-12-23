@@ -8,10 +8,10 @@ identity:
   gender: FEMALE
   age: ~ 1
   system: shadowrun6e
-  karma: 1
-  lifetime_karma: 100
-  nuyen: 1210
-  lifetime_nuyen: 146810
+  karma: 3
+  lifetime_karma: 109
+  nuyen: 210
+  lifetime_nuyen: 157810
   heat: 1
   submersion: 6
 attributes:
@@ -125,6 +125,13 @@ complex_forms:
   target: Device
   notes: Sourceror Fade 2; reduces target Firewall by net hits against hard hosts
     (CRB p. 190)
+- name: Enhance Autosofts
+  ref: enhance_autosofts
+  fading: Hits
+  duration: Sustained
+  target: Device
+  notes: Sourceror Fade Hits-2; target device capable of running autosofts, +1 bonus
+    die per 2 hits on Electronics + RES test (Hack & Slash p. 64)
 meta_echoes: &id001
 - name: 'Resonance Power: Override'
   ref: resonance_power:_override
@@ -246,8 +253,8 @@ contacts:
     canonical_name: Ni Ni Xiaolu
     is_canonical: true
     connection: 3
-    loyalty: 2
-    favors: 2
+    loyalty: 3
+    favors: 0
     type: Triad Johnson
     region: SEA
     types:
@@ -262,6 +269,9 @@ contacts:
     - Auto-Promoted to Loyalty 1 (-1 FP)
     - Auto-Promoted to Loyalty 2 (-2 FP)
     - Triad 426, C3, Chinese Human Female, Shark Adept (+2 FP)
+    - SRM 2081-17 — +1 FP for not sharing Octagon laundry and for a conversation to
+      be completed at a later date (+1 FP)
+    - Auto-Promoted to Loyalty 3 (-3 FP)
   Donovan Pyke:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
@@ -570,7 +580,7 @@ contacts:
     canonical_name: Jolene Price
     is_canonical: true
     connection: 7
-    loyalty: 1
+    loyalty: 2
     favors: 0
     type: Riverboat Alliance Leader
     region: NOLA
@@ -581,8 +591,7 @@ contacts:
     description: 'Uses: Getting jobs, dragons, mafia | Types: Corporate, Street'
     notes: 'Uses: Getting jobs, dragons, mafia | Types: Corporate, Street'
     history:
-    - 'SMH.2081.01 (Met: C7 L0, +1 FP)'
-    - Auto-Promoted to Loyalty 1 (-1 FP)
+    - 'SMH.2081.01 (Met: C7 L2)'
   Eddie Wei:
     name: Eddie Wei
     canonical_name: Eddie Wei
@@ -621,12 +630,44 @@ contacts:
       Missions Seattle) | Types: Corporate, Engineering'
     history:
     - 'SRM.2081.08 (Met: C1 L2, +1 FP)'
+  Duan Yahui:
+    name: Duan Yahui
+    canonical_name: Duan Yahui
+    is_canonical: false
+    connection: 3
+    loyalty: 2
+    favors: 1
+    type: 'Organized Crime: 88s Johnson (Male Chinese Human)'
+    region: SEA
+    types:
+    - Criminal
+    types_str: Criminal
+    description: SRM 2081-17 — 88s-affiliated Johnson, Male Chinese Human
+    notes: SRM 2081-17 — 88s-affiliated Johnson, Male Chinese Human
+    history:
+    - 'SRM 2081-17 — 88s-affiliated Johnson, Male Chinese Human (Met: C3 L2, +1 FP)'
+  Xiong Giuying:
+    name: Xiong Giuying
+    canonical_name: Xiong Giuying
+    is_canonical: false
+    connection: 4
+    loyalty: 2
+    favors: 1
+    type: 'Corporate: Wuxing Company Suit'
+    region: SEA
+    types:
+    - Corporate
+    types_str: Corporate
+    description: SRM 2081-17 — Wuxing Company Suit
+    notes: SRM 2081-17 — Wuxing Company Suit
+    history:
+    - 'SRM 2081-17 — Wuxing Company Suit (Met: C4 L2, +1 FP)'
 reputation:
-  Seattle: 7
+  Seattle: 8
   Vory: -2
   Desert Wars Mercenary Community: 2
   Neo-Tokyo: 1
-total_reputation: 8
+total_reputation: 9
 drones:
 - name: Shiawase Bi-Drone Man-at-Arms (Étaín)
   ref: shiawase_bi_drone_man_at_arms
@@ -674,6 +715,9 @@ drones:
     total; 1/10 Electronics slot per hull, Avail 2; wireless free Minor Action color,
     pattern, and commlink-visual shifts across Realistic Features R4 synthetic skin
     and sculpted fabric-textured hull panels)
+  - Enhanced Sensors (Rating 7) (Double Clutch, p. 142 — 2,500¥ DIY/hull [6 -> 75,000¥
+    total; 5/10 Electronics slots per hull for sensors [9/10 total], hardware Sensor
+    7 [8 w/ Sensor Upgrade, 11 w/ Enlighten Automaton], 7-capacity Sensor Array)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -720,6 +764,9 @@ drones:
     total; 1/10 Electronics slot per hull, Avail 2; wireless free Minor Action color,
     pattern, and commlink-visual shifts across Realistic Features R4 synthetic skin
     and sculpted fabric-textured hull panels)
+  - Enhanced Sensors (Rating 7) (Double Clutch, p. 142 — 2,500¥ DIY/hull [6 -> 75,000¥
+    total; 5/10 Electronics slots per hull for sensors [9/10 total], hardware Sensor
+    7 [8 w/ Sensor Upgrade, 11 w/ Enlighten Automaton], 7-capacity Sensor Array)
 weapons: []
 armors: []
 matrix_devices:
@@ -803,6 +850,10 @@ gear:
 - name: Kringle Clan Armor Cap
   qty: 2
 - name: Knowsoft (Mrs. Claus' Cookie Recipes)
+  qty: 1
+- name: 'Soft Language: Mandarin (R5)'
+  qty: 1
+- name: 'Soft Language: Cantonese (R5)'
   qty: 1
 - name: Clearsight (R9)
   qty: 1

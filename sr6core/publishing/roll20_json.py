@@ -279,19 +279,19 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Sixth World Companion p.137",
     ),
     "attack attribution": (
-        "Sustained (Fade: Hits). Willing persona gains Attack equal to Electronics + Resonance hits (replaces lower Attack; enables Cracking actions).",
+        "Major (Sustained, Fade: Hits) | Elec + RES | Willing persona ATK = hits (replaces lower)",
         "Hack & Slash p.62",
     ),
     "sleaze attribution": (
-        "Sustained (Fade: Hits). Willing persona gains Sleaze equal to Electronics + Resonance hits (replaces lower Sleaze; enables illegal Electronics actions).",
+        "Major (Sustained, Fade: Hits) | Elec + RES | Willing persona SLZ = hits (replaces lower)",
         "Hack & Slash p.66",
     ),
     "hyperthreading": (
-        "Thread and sustain multiple Complex Forms simultaneously as one set (+1 Fade per extra form before stream reduction).",
+        "Major (Immediate, Fade: 3) | Elec + RES | Merge multiple CFs into 1 sustain slot (+1 Fade/extra CF)",
         "Hack & Slash p.131",
     ),
     "captivate audience": (
-        "Sprite Power — Captivate Audience: Con (Performance) + Resonance vs. Intuition + Firewall (VR personas within 100m; art/music knowledge skills and sprites cannot gain/spend Edge). Targets who fail to resist pay double Edge for all Edge Boosts/Actions for net hits rounds. Cannot be used while running silently.",
+        "Major (Sustained) | Con [Perf] + RES vs INT + FW | 2x Edge cost for net hits rnds (100m VR; not silent)",
         "Hack & Slash p.73",
     ),
     "narcoject": (
@@ -351,31 +351,31 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "CRB p.195",
     ),
     "resonance power: override": (
-        "Echo (Resonance Power — Override): Allows you to override control of a device operating on autopilot. Target a device and make an Electronics + Resonance vs. Device Rating + Firewall test. On success, gain total control of the device and substitute your Resonance for the Pilot rating of the device.",
+        "Major (Sustained, Fade: 3) | Elec + RES vs DR + FW | Take autopilot control; Pilot = RES",
         "CRB p.194 / Hack & Slash p.68",
     ),
     "override": (
-        "Sprite Power / Resonance Power — Override: Allows the sprite (or technomancer via Resonance Power) to override control of a device operating on autopilot. Target a device and make an Electronics + Level/Resonance vs. Device Rating + Firewall test. On success, gain total control of the device and substitute Level/Resonance for the Pilot rating of the device.",
+        "Major (Sustained) | Elec + Lvl/RES vs DR + FW | Take autopilot control; Pilot = Lvl/RES",
         "CRB p.194 / Hack & Slash p.68",
     ),
     "phantom": (
-        "Sprite Power — Phantom: Conceals a persona or device so it is invisible to Matrix searches. Concealed icons can only be found with a Matrix Perception test specifically looking for the hidden icon; the sprite makes an Electronics + Resonance test, with net hits becoming the threshold.",
+        "Major (Sustained) | Elec + RES | Hides persona/device; hits = Matrix Percep threshold",
         "CRB p.194",
     ),
     "harmonize": (
-        "Sprite Power — Harmonize: Generates Resonance tones/images/sensations. Make a Con (Performance) + Resonance test. Reduces Matrix noise within 100m by hits (even unnegatable noise), adds hits to healing/repair tests, and automatically heals 1 box/round for sprites and AIs.",
+        "Major (Sustained) | Con [Perf] + RES | -Hits Noise (100m, bypasses unnegatable); +Hits heal/repair; 1 box/rnd AI/Sprite",
         "Hack & Slash p.74",
     ),
     "death mark": (
-        "Sprite Power — Death Mark: Target a VR persona and make a Cracking + Resonance vs. Intuition + Firewall test. Target is link-locked, suffers biofeedback equal to Matrix damage taken from any source, and takes extra direct damage equal to net hits.",
+        "Major (Sustained) | Crack + RES vs INT + FW | Link-lock VR target; biofeedback = Matrix DV + net hits direct",
         "Hack & Slash p.74",
     ),
     "diagnostics": (
-        "Sprite Power — Diagnostics: Evaluate the inner workings of an electronic device. Make an Electronics + Level test; the assisted character gains +1 die per hit to Electronics, Engineering, or Piloting/repair tests on that device.",
+        "Major (Sustained) | Elec + Lvl | +1 die/hit on Elec, Eng, or Pilot/repair for device",
         "CRB p.194",
     ),
     "fractal dream": (
-        "Sprite Power — Fractal Dream: Target a VR persona or IC and make a Cracking + Resonance vs. Intuition + Data Processing test. Target vanishes into a hot-sim Resonance experience for net hits combat rounds (crashes IC; VR targets only per SRMG v2.4 p.66; physical disconnect causes 8 boxes biofeedback + Zapped/Dazed).",
+        "Major (Sustained) | Crack + RES vs INT + DP | Traps VR persona / crashes IC for net hits rnds (VR only, SRMG p.66)",
         "Hack & Slash p.74",
     ),
     "blight": (
@@ -383,13 +383,11 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Body Shop pp.112-113",
     ),
     "enhance autosofts": (
-        "Fade: Hits | Duration: Sustained | Target: Device\n"
-        "Target a device capable of running an autosoft and make an Electronics + Resonance test. For every two hits, add +1 bonus die whenever a test is made using an autosoft running on the device while sustained.",
+        "Major (Sustained, Fade: Hits) | Elec + RES | +1 die per 2 hits to autosofts on target device",
         "Hack & Slash p.64",
     ),
     "enhance autosoft": (
-        "Fade: Hits | Duration: Sustained | Target: Device\n"
-        "Target a device capable of running an autosoft and make an Electronics + Resonance test. For every two hits, add +1 bonus die whenever a test is made using an autosoft running on the device while sustained.",
+        "Major (Sustained, Fade: Hits) | Elec + RES | +1 die per 2 hits to autosofts on target device",
         "Hack & Slash p.64",
     ),
     "software emulator": (
@@ -405,47 +403,35 @@ CANONICAL_RULE_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
         "Hack & Slash p.69",
     ),
     "technoregeneration": (
-        "Fade: Hits | Duration: Permanent | Target: Electronic Device\n"
-        "The equivalent of a Heal spell for electronic devices. Make an Electronics (Hardware) + Resonance test; "
-        "each hit restores 1 box of Matrix damage on a device (replaces 1 die with a Wild Die until 1 hour of toolkit maintenance is performed).",
+        "Major (Permanent, Fade: Hits) | Elec + RES | Heals 1 Matrix box/hit on device (1 Wild Die until 1h maintenance)",
         "Hack & Slash p.67",
     ),
     "cleaner": (
-        "Fade: 2 | Duration: Permanent\n"
-        "Make an Electronics + Resonance test. Each hit reduces your Overwatch Score (OS) by 1.",
+        "Major (Permanent, Fade: 2) | Elec + RES | -1 Overwatch Score per hit",
         "CRB p.190",
     ),
     "diffusion": (
-        "Fade: 4 | Duration: Sustained\n"
-        "Make an Electronics + Resonance vs. Willpower + Firewall opposed test. Each net hit reduces the target's Matrix attribute (Firewall) by 1 (to a minimum of 1).\n"
-        "Dissonance Diffusion (Shadow Cast p.85): May affect multiple Matrix attributes simultaneously. At least 1 net hit must be applied to Firewall, and additional net hits may reduce whichever Matrix attributes you choose by 1 (to a minimum of 1) while sustained.",
+        "Major (Sustained, Fade: 4) | Elec + RES vs WIL + FW | -1 target Firewall per net hit (min 1)",
         "CRB p.190 / Shadow Cast p.85",
     ),
     "puppeteer": (
-        "Fade: 5 | Duration: Sustained\n"
-        "Make an Electronics + Resonance vs. Willpower + Firewall test. If successful, you may take the Control Device action on a target device even without the required access level.",
+        "Major (Sustained, Fade: 5) | Elec + RES vs WIL + FW | Control Device without required access",
         "CRB p.190",
     ),
     "cyber spike": (
-        "Fade: Hits | Duration: Sustained\n"
-        "Target a character with wireless-enabled cyberware (or via direct connection / Resonance Wires). "
-        "Make an Electronics + Resonance test vs. Body + Essence (rounded down). Each net hit inflicts 1 box of Physical damage (resisted with Body) and stresses all cyberware for 1 combat round.",
+        "Major (Sustained, Fade: Hits) | Elec + RES vs BOD + ESS | 1P/net hit + stresses wireless cyberware 1 rnd",
         "Hack & Slash p.63",
     ),
     "resonance wires": (
-        "Fade: 2 | Duration: Sustained\n"
-        "Target a visible device or character and make an Electronics + Resonance (2 + Noise) test. "
-        "Establishes a remote direct connection to the target's devices even if wireless mode is disabled.",
+        "Major (Sustained, Fade: 2) | Elec + RES (2 + Noise) | Remote direct connection ignoring wireless-off",
         "Hack & Slash p.66",
     ),
     "enlighten automaton": (
-        "Sustained (Fade: Hits). Increase non-jumped drone/vehicle Pilot and/or Sensor by hits (up to 2x rating, +4 aug cap).",
+        "Major (Sustained, Fade: Hits) | Elec + RES | +Hits Pilot/Sensor (up to 2x, +4 aug cap) on non-jumped drone",
         "Hack & Slash p.64",
     ),
     "resonance spike": (
-        "Fade: 4 | Duration: Immediate\n"
-        "Make a Cracking + Resonance vs. Willpower + Firewall test; each net hit causes 1 box of unresisted Matrix damage.\n"
-        "Dissonance Spike (Shadow Cast p.85): Also deals lethal biofeedback damage. If the target takes any damage (and survives), it suffers 1 point of Matrix Noise per point of unresisted damage (Matrix and physical) for 1d6 minutes. This noise cannot be reduced by any noise reduction and persists even if the target reboots. Can be hyperthreaded with Resonance Spike.",
+        "Major (Immediate, Fade: 4) | Crack + RES vs WIL + FW | 1 unresisted Matrix DV per net hit",
         "CRB p.190 / Shadow Cast p.85",
     ),
     "dissonant technomancer": (
@@ -3282,16 +3268,30 @@ def build_roll20_payload(
                         _sneak_blob += " " + _p_path.read_text(encoding="utf-8").lower()
                 if "sneak-sneak" in _sneak_blob and "stealth" in extra_autosofts:
                     extra_autosofts["stealth"] = int(extra_autosofts["stealth"]) + 2
-                acc_out = acc_out or [
-                    {"name": "Anthroform Cyberlimbs (Strength 3)"},
-                    {"name": "1x Factory Standard Weapon Mount (Right Arm)"},
-                    {"name": "3x Standard Hardpoints Total (10 Chassis / 10 Powertrain / 10 Electronics slots)"},
-                    {"name": f"Sensor Array (Hardware Rating {sensor_val} -> {aug_sen} w/ Sensor Upgrade, {enl_sen} Enlightened)"},
-                ]
+                acc_out = acc_out or (
+                    [
+                        {"name": "Anthroform Cyberlimbs (Strength 3)"},
+                        {"name": "1x Factory Standard Weapon Mount (Right Arm)"},
+                        {"name": "3x Standard Hardpoints Total (10 Chassis / 10 Powertrain / 10 Electronics slots)"},
+                        {"name": f"Sensor Array (Hardware Rating {sensor_val} -> {enl_sen} Always-On [+1 Sensor Upgrade, +{enl_sen - aug_sen} Enlighten Automaton; +4 aug cap])"},
+                    ]
+                    if char_data.get("_always_on_enlighten")
+                    else [
+                        {"name": "Anthroform Cyberlimbs (Strength 3)"},
+                        {"name": "1x Factory Standard Weapon Mount (Right Arm)"},
+                        {"name": "3x Standard Hardpoints Total (10 Chassis / 10 Powertrain / 10 Electronics slots)"},
+                        {"name": f"Sensor Array (Hardware Rating {sensor_val} -> {aug_sen} w/ Sensor Upgrade, {enl_sen} Enlightened)"},
+                    ]
+                )
                 owner_lbl = street_name if char_data.get("_is_virtual_sprite") else "Étaín"
                 desc_str = (
                     f"DR {body_val + armor_val} (non-elec Stun <= {body_val} immune) | "
-                    f"Pilot {pilot_val + rf_b} | Sensor {aug_sen} ({enl_sen} Enl)."
+                    f"Pilot {pilot_val + rf_b} | Sensor {enl_sen} (Enlighten Automaton always sustained)."
+                    if char_data.get("_always_on_enlighten")
+                    else (
+                        f"DR {body_val + armor_val} (non-elec Stun <= {body_val} immune) | "
+                        f"Pilot {pilot_val + rf_b} | Sensor {aug_sen} ({enl_sen} Enl)."
+                    )
                 )
             else:
                 hw_sen = v_prof["hardware_sensor"]
@@ -4225,6 +4225,22 @@ def build_roll20_payload(
     elec_cf_pool = elec_rat + cf_spec_b + effective_res + res_focus_b + taz_b
     crack_cf_pool = crack_rat + cybercombat_spec_b + effective_res + res_focus_b + taz_b + ecm_b
 
+    ally_ht_b = 0
+    for _sp in char_data.get("sprites") or []:
+        if isinstance(_sp, dict) and (_sp.get("is_ally") or "ally" in str(_sp.get("name", "")).lower() or "ally" in str(_sp.get("type", "")).lower()):
+            _sp_lvl = _parse_int(_sp.get("level") or _sp.get("rating"), 0)
+            if _sp_lvl > 0:
+                _sp_res = _parse_int(_sp.get("resonance"), _sp_lvl + 1)
+                ally_ht_b = max(ally_ht_b, min(_sp_res, elec_rat))
+    if not ally_ht_b and not char_data.get("_is_virtual_sprite") and char_repo_path:
+        from sr6core.publishing.virtual_character import discover_virtual_builds
+        for _vcfg in discover_virtual_builds(char_repo_path):
+            _sp_cfg = (_vcfg or {}).get("sprite") or {}
+            _sp_lvl = _parse_int(_sp_cfg.get("level") or _sp_cfg.get("rating") or (_vcfg or {}).get("level") or (_vcfg or {}).get("rating"), 0)
+            if _sp_lvl > 0:
+                _sp_res = _parse_int(_sp_cfg.get("resonance"), _sp_lvl + 1)
+                ally_ht_b = max(ally_ht_b, min(_sp_res, elec_rat))
+
     for cf in char_data.get("complex_forms") or []:
         if not isinstance(cf, dict):
             continue
@@ -4277,7 +4293,9 @@ def build_roll20_payload(
                     cf_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
                 if taz_b:
                     cf_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
-                cf_infs.append(f"Total Pool: {elec_cf_pool}d6")
+                if ally_ht_b:
+                    cf_infs.append(f"Ally Hyperthreading Cmd (+{ally_ht_b}d6, H&S p.75 / SRMG Teamwork cap; non-combat)")
+                cf_infs.append(f"Total Pool: {elec_cf_pool + ally_ht_b}d6")
 
         pos_qual_blob = " ".join(
             str(q.get("name", q) if isinstance(q, dict) else q).lower()
@@ -4344,7 +4362,9 @@ def build_roll20_payload(
             ht_base_infs.append(f"Resonance Focus R{res_focus_b} (+{res_focus_b}d6)")
         if taz_b:
             ht_base_infs.append(f"Taz Sprite Symbiosis (+{taz_b}d6)")
-        ht_base_infs.append(f"Total Pool: {elec_cf_pool}d6 (Sourceror -2 Fade, min 1)")
+        if ally_ht_b:
+            ht_base_infs.append(f"Ally Hyperthreading Cmd (+{ally_ht_b}d6, H&S p.75 / SRMG Teamwork cap; non-combat)")
+        ht_base_infs.append(f"Total Pool: {elec_cf_pool + ally_ht_b}d6 (Sourceror -2 Fade, min 1)")
 
         if "attack attribution" in seen_cfs and "sleaze attribution" in seen_cfs:
             combo_atk_slz = "Hyperthreaded: Attack + Sleaze Attribution"
@@ -4356,7 +4376,7 @@ def build_roll20_payload(
                         "duration": "Sustained",
                         "fading": -1,
                         "page": "Hack & Slash p.62, 66, 131",
-                        "description": "1 sustaining slot (Sourceror -2 Fade, min 1). Raises both ATK & SLZ to Electronics + Resonance hits.",
+                        "description": "Major (Sustained, Fade: Hits - 1) | Elec + RES | 1 slot; sets ATK & SLZ = hits",
                         "influences": list(ht_base_infs),
                     }
                 )
@@ -4391,11 +4411,31 @@ def build_roll20_payload(
                         "duration": "Immediate",
                         "fading": 3,
                         "page": "CRB p.190, Hack & Slash p.131",
-                        "description": "FV 3 (Sourceror). Cracking + Resonance vs. WIL + FW; 2 unresisted Matrix DV per net hit.",
+                        "description": "Major (Immediate, Fade: 3) | Crack + RES vs WIL + FW | 2 unresisted Matrix DV per net hit",
                         "influences": spike_infs,
                     }
                 )
-        if "enhance autosofts" in seen_cfs:
+        if "enlighten automaton" in seen_cfs and "enhance autosofts" in seen_cfs:
+            combo_enl_enh = "Hyperthread: Enl. Automaton + Enh. Autosoft"
+            if combo_enl_enh.lower() not in seen_cfs:
+                seen_cfs.add(combo_enl_enh.lower())
+                _enl_hw_sen = int(drones_list[0].get("sensor") or 2) if drones_list else 2
+                _enl_cap_sen = min(_enl_hw_sen * 2, _enl_hw_sen + 4)
+                complex_forms_list.append(
+                    {
+                        "name": combo_enl_enh,
+                        "duration": "Sustained",
+                        "fading": -1,
+                        "page": "Hack & Slash p.64, 75, 131",
+                        "description": (
+                            f"Major (Sustained, Fade: Hits - 1) | Elec + RES | 1 slot; "
+                            f"roll w/ Edge at session start (8+ hits = +4 autosofts, "
+                            f"Sensor {_enl_hw_sen} -> {_enl_cap_sen} and/or Pilot +4)"
+                        ),
+                        "influences": list(ht_base_infs),
+                    }
+                )
+        elif "enhance autosofts" in seen_cfs:
             combo_enh = "Hyperthreaded: Enhance Autosofts"
             if combo_enh.lower() not in seen_cfs:
                 seen_cfs.add(combo_enh.lower())
@@ -4416,7 +4456,7 @@ def build_roll20_payload(
                         "influences": enh_infs,
                     }
                 )
-        if "enlighten automaton" in seen_cfs:
+        elif "enlighten automaton" in seen_cfs:
             combo_enl = "Hyperthreaded: Enlighten Automaton (x2)"
             if combo_enl.lower() not in seen_cfs:
                 seen_cfs.add(combo_enl.lower())
@@ -4429,8 +4469,11 @@ def build_roll20_payload(
                         "fading": -1,
                         "page": "Hack & Slash p.64, 131",
                         "description": (
-                            f"1 sustaining slot (Sourceror -2 Fade, min 1). Boosts Sensor ({_enl_hw_sen} -> {_enl_cap_sen}) "
-                            "or Pilot on both twin Man-at-Arms."
+                            f"Major (Sustained, 4 BH) | Elec + RES | Sensor {_enl_hw_sen} -> {_enl_cap_sen} (+4 cap, pre-applied) + sapient awareness"
+                            if char_data.get("_always_on_enlighten")
+                            else (
+                                f"Major (Sustained, Fade: Hits - 1) | Elec + RES | 1 slot; boosts Sensor ({_enl_hw_sen} -> {_enl_cap_sen}) or Pilot on both drones"
+                            )
                         ),
                         "influences": list(ht_base_infs),
                     }
@@ -4467,8 +4510,12 @@ def build_roll20_payload(
             _rp_key = _m_rp.group(1).strip().lower()
             _rp_canon = CANONICAL_RULE_DESCRIPTIONS.get(_rp_key)
             _rp_desc = (
-                "Fade: Hits (3 if no test; Echo, not reduced by Sourceror — H&S p.68). "
-                + (_rp_canon[0] if _rp_canon else "Override device on autopilot: Electronics + Resonance vs. Device Rating + Firewall; substitute Resonance for Pilot.")
+                "Major (Sustained, Fade: 3; Echo, no Sourceror -2) | Elec + RES vs DR + FW | Take autopilot control; Pilot = RES"
+                if _rp_key == "override"
+                else (
+                    "Fade: 3 (Echo, no Sourceror -2) | "
+                    + (_rp_canon[0] if _rp_canon else "Elec + RES vs DR + FW | Take autopilot control; Pilot = RES")
+                )
             )
             _rp_infs = [f"Electronics ({elec_rat}) + Resonance ({effective_res})"]
             if res_focus_b:
@@ -4478,7 +4525,7 @@ def build_roll20_payload(
                 {
                     "name": _rp_label,
                     "duration": "Sustained",
-                    "fading": 0,
+                    "fading": 3,
                     "page": "CRB p.194 / Hack & Slash p.68",
                     "description": _rp_desc,
                     "influences": _rp_infs,
@@ -6215,15 +6262,19 @@ def export_roll20_json(
 
                 from sr6core.publishing.roll20_macros import build_roll20_sync_payload
 
+                def _escape_angle_brackets_in_json(json_text: str) -> str:
+                    esc_ab = str.maketrans({"<": "\\u003c", ">": "\\u003e"})
+                    return re.sub(r'"(?:\\.|[^"\\])*"', lambda m: m.group(0).translate(esc_ab), json_text)
+
                 p_sync = build_roll20_sync_payload(primary_data, primary_payload)
                 v_sync = build_roll20_sync_payload(virtual_data, virtual_payload)
                 with open(os.path.join(roll20_dir, f"{p_id}_roll20_sync.json"), "w", encoding="utf-8") as f:
-                    f.write(json.dumps(p_sync, indent=indent, ensure_ascii=False))
+                    f.write(_escape_angle_brackets_in_json(json.dumps(p_sync, indent=indent, ensure_ascii=False)))
                 with open(os.path.join(roll20_dir, f"{v_id}_roll20_sync.json"), "w", encoding="utf-8") as f:
-                    f.write(json.dumps(v_sync, indent=indent, ensure_ascii=False))
+                    f.write(_escape_angle_brackets_in_json(json.dumps(v_sync, indent=indent, ensure_ascii=False)))
                 bundle_obj = {"characters": [p_sync, v_sync]}
                 with open(os.path.join(roll20_dir, "sr6_sync_bundle.json"), "w", encoding="utf-8") as f:
-                    f.write(json.dumps(bundle_obj, indent=indent, ensure_ascii=False))
+                    f.write(_escape_angle_brackets_in_json(json.dumps(bundle_obj, indent=indent, ensure_ascii=False)))
                 def _encode_roll20_chat_json(obj: Any) -> str:
                     raw = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
                     esc = str.maketrans(
@@ -6246,19 +6297,20 @@ def export_roll20_json(
                 with open(os.path.join(roll20_dir, "sr6_sync_cmd.txt"), "w", encoding="utf-8") as f:
                     f.write("!sr6-sync-json " + _encode_roll20_chat_json(cmd_bundle))
 
-                bio_bundle = {
-                    "characters": [
-                        {
-                            "character_name": s["character_name"],
-                            "bio_html": s.get("bio_html", ""),
-                            "gmnotes_html": s.get("gmnotes_html", ""),
-                        }
-                        for s in (p_sync, v_sync)
-                        if s.get("bio_html") or s.get("gmnotes_html")
-                    ]
-                }
+                bio_lines: List[str] = []
+                for s in (p_sync, v_sync):
+                    if s.get("bio_html"):
+                        bio_lines.append(
+                            "!sr6-sync-bio "
+                            + _encode_roll20_chat_json({"character_name": s["character_name"], "bio_html": s["bio_html"]})
+                        )
+                    if s.get("gmnotes_html"):
+                        bio_lines.append(
+                            "!sr6-sync-bio "
+                            + _encode_roll20_chat_json({"character_name": s["character_name"], "gmnotes_html": s["gmnotes_html"]})
+                        )
                 with open(os.path.join(roll20_dir, "sr6_sync_bio_cmd.txt"), "w", encoding="utf-8") as f:
-                    f.write("!sr6-sync-bio " + _encode_roll20_chat_json(bio_bundle))
+                    f.write("\n".join(bio_lines))
 
                 for stale_path in [
                     os.path.join(roll20_dir, f"{cid}_roll20_macros.md"),

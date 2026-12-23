@@ -53,6 +53,10 @@ BOOK_ACRONYMS: Dict[str, str] = {
     "nofuture": "CAT27453_No Future 6E.md",
     "streetpedia": "CAT27454_NeoA Streetpedia.md",
     "krime": "E-CAT27002S_Krime Katalog.md",
+    "dirt": "CAT28456_Dirtier.md",
+    "dirtier": "CAT28456_Dirtier.md",
+    "lacw": "Shadowrun_Los_Alamos_Cicada_Whisper.md",
+    "cicadawhisper": "Shadowrun_Los_Alamos_Cicada_Whisper.md",
 }
 
 

@@ -194,7 +194,7 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 
 ### Post-SMH 2081-01 Bonded Ally Sprite Fill-Out
 
-* **Aisling (Level 6 Music Ally Sprite — Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `6 Karma`: `Engineering 6` [`2K`], `Phantom` [`2K`], `Diagnostics` [`2K`]; `Fractal Dream` [`2K`] temporarily deferred to fund Submersion 6)*
+* **Aisling (Level 6 Music Ally Sprite — Complete Fill-Out)** *(Hack & Slash, pp. 73, 77–78 — `8 Karma`: `Engineering 6` [`2K`], `Phantom` [`2K`], `Diagnostics` [`2K`], `Fractal Dream` [`2K`]; `42K` total bonded Ally Sprite)*
 
 ---
 
@@ -220,3 +220,22 @@ This ledger itemizes character creation hardware, twin anthroform drone chassis,
 * **Knowledge Skill: Corpo-Brat Babysitting** *(SRM 2081-08 GM Credit — `0K`)*
 * **3× Tac-Apps (Sneak-Sneak, Mobile Medic, ECM Warrior II)** *(Firing Squad, p. 91; SRMG v2.4, pp. 69, 91 — `200¥` each, `600¥` total; emulated via Transcendent Network)*
 * **Medkit (Rating 1)** *(CRB, p. 276 — `250¥`; `+1` Rating or `+½ DR` First Aid via Mobile Medic Tac-App)*
+
+---
+
+### Post-SRM 2081-17 Complex Form
+
+* **Enhance Autosofts (Complex Form)** *(Hack & Slash, p. 64 — `5 Karma`, Minor Action 2; Fade `Hits` [`Hits - 2` w/ Sourceror], `+1` bonus die per 2 hits on `Electronics + RES` test when using autosofts on target device)*
+
+---
+
+### Post-SRM 2081-17 Linguasofts
+
+* **Soft Language: Mandarin (R5)** *(Double Clutch, p. 145; CRB, p. 269 — `2,500¥`; `500¥ × Rating 5`)*
+* **Soft Language: Cantonese (R5)** *(Double Clutch, p. 145; CRB, p. 269 — `2,500¥`; `500¥ × Rating 5`)*
+
+---
+
+### Post-SRM 2081-17 Twin Chassis Modifications (DIY 50%)
+
+* **2× Enhanced Sensors (Rating 7)** *(Double Clutch, p. 142 — `2,500¥` DIY/hull [`6 -> 7` incremental], `5,000¥` total; `5/10` Electronics slots per hull for sensors [`9/10` total], hardware Sensor `7` [`8` w/ Sensor Upgrade, `11` w/ Enlighten Automaton], `7`-capacity Sensor Array)*

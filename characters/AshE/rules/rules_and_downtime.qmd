@@ -135,6 +135,7 @@ Each twin still carries a **Fairlight Caliban (Rating 6)** (`D/F 2/4`, `Secureli
   * The core rulebook does state that sprites have "limited to no sentience", and that the tasks they can do cannot involve heavy decision-making (CRB 191).
   * However, the Improved Pilot entry in Double Clutch (141) states "some even approach the level of a Basic AI."
   * Using a Music Sprite as an ally with the Override power means Aisling would be the equivalent of a rating 7 pilot at level 6, which I think is fair game for a second consciousness.
+  * Étaín also permanently sustains **`Hyperthreaded: Enlighten Automaton (x2)`** in a free Sourceror slot (`4` bought hits). Per *Hack & Slash* (p. 64), enlightened devices *"seem much more alert, active, and aware"* and *"automatically pass any test required to understand complex orders or respond to chaotic situations"*—giving full RAW backing for Aisling's heightened sapience.
 
 ---
 
@@ -144,7 +145,7 @@ Each twin still carries a **Fairlight Caliban (Rating 6)** (`D/F 2/4`, `Secureli
 
 * **Inhabited Override (*Hack & Slash*, p. 68 / *CRB*, p. 194):** Étaín substitutes **Resonance `6`** (**`10`** with R4 Focus) for the Man-at-Arms `Pilot 2` rating (`Override` is not jumping in, so *Enlighten Automaton* remains fully legal on both hulls).
 * **Pilot Origins (Inherent — Control Rig R1 Equivalent, *Hack & Slash*, pp. 114, 119):** Grants **`+1d6`** on vehicle/drone tests and **reduces vehicle test thresholds by `1`** only when **jumped in**; it does **not** apply while using *Override*.
-* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120) & Enhanced Sensors (Rating 6, *Double Clutch*, p. 142):** Hardware Sensor `6` + `Sensor Upgrade` (`+1`) = **`7`** passive, or **`10`** with `3` hits on *Enlighten Automaton*.
+* **Sensor Upgrade (Inherent, *Hack & Slash*, p. 120) & Enhanced Sensors (Rating 6, *Double Clutch*, p. 142):** Hardware Sensor `6` + `Sensor Upgrade` (`+1`) + always-on Sourceror-sustained *Enlighten Automaton* (`4` bought hits, capped at **`+4` augmented max**, *CRB* p. 38 / *SRMG v2.4* pp. 26–27, 66) = **`Sensor 10`** (with the 4th hit buffering `1` point of penalty).
 * **Physical Protection (*CRB*, p. 197; *Double Clutch*, p. 117):** Both stock hulls carry **`Body 10 / Armor 8` (`Physical DR 18`)**, single `13`-box Condition Monitor, and complete immunity to non-electrical Stun damage `≤ 10`.
 
 ### Standardized Drone Action Pools (2-Sheet Roll20 Architecture)
@@ -153,12 +154,12 @@ Roll20 runs **two full PC sheets** at the table: **Sheet 1 (`Étaín`)** (`etain
 
 | Action | Sheet 1: Étaín (`Override` Pilot 10) | Sheet 2: Aisling (Ally Pilot 6) | Notes |
 | :--- | :---: | :---: | :--- |
-| **Piloting / Drone Ramming** | **`19d6`** (**AR 27** / `30` Enl.) | **`15d6`** (**AR 23** / `26` Enl.) | `Maneuvering 9 + Pilot`; Ram AR = `Pilot + Sensor (7/10) + Ram Plate 10`, **`5P*`** base (`+1/Speed Int`, half blowback) |
+| **Piloting / Drone Ramming** | **`19d6`** (**AR 30**) | **`15d6`** (**AR 26**) | `Maneuvering 9 + Pilot`; Ram AR = `Pilot + Sensor 10 + Ram Plate 10`, **`5P*`** base (`+1/Speed Int`, half blowback) |
 | **Evasion** | **`19d6`** (`23d6` Full Def) | **`15d6`** (`19d6` Full Def) | `Evasion 9 + Pilot` |
-| **Stealth** | **`19d6`** | **`15d6`** | `Stealth 9 + Pilot` |
-| **Perception (`Clearsight`)** | **`16d6`** / **`19d6`** *(Enl.)* | **`16d6`** / **`19d6`** *(Enl.)* | `Clearsight 9 + Sensor 7 (or 10 Enlightened)` |
-| **DART Pistols (`Targeting`)** | **`17d6`** / **`20d6`** *(Enl.)* | **`17d6`** / **`20d6`** *(Enl.)* | `Targeting [Parashield DART Pistol] 9 + Sensor 7 (or 10 Enl.) + Smartgun 1` |
-| **Close Combat (`IoD` / `Unarmed`)** | **`16d6`** / **`19d6`** *(Enl.)* | **`16d6`** / **`19d6`** *(Enl.)* | `Close Combat 9 + Sensor 7 (or 10 Enl.)` (`Retro Keytar` / `Electric Stratocaster` `5S(e)` / `6S(e)` Zapper, AR `8` / `10` Smart Materials + `+1` Edge wireless) |
+| **Stealth** | **`21d6`** | **`17d6`** | `Stealth 9 + Pilot` (`+2` Sneak-Sneak; `+1` thresh / `-1` opposing Passive Stealth) |
+| **Perception (`Clearsight`)** | **`19d6`** | **`19d6`** | `Clearsight 9 + Sensor 10` (always-on *Enlighten Automaton*) |
+| **DART Pistols (`Targeting`)** | **`20d6`** | **`20d6`** | `Targeting [Parashield DART Pistol] 9 + Sensor 10 + Smartgun 1` |
+| **Close Combat (`IoD` / `Unarmed`)** | **`19d6`** | **`19d6`** | `Close Combat 9 + Sensor 10` (`Retro Keytar` / `Electric Stratocaster` `6S(e)` Zapper, AR `10` Smart Materials + `+1` Edge wireless) |
 | **Physical Soak / DR** | **`10d6`** (`DR 18`) | **`10d6`** (`DR 18`) | `Body 10 + Armor 8`; Stun `≤ 10` immune |
 
 ### Chassis Profile: Factory Stock (`Double Clutch`, p. 117)

@@ -76,7 +76,7 @@ split_rules:
 
 ::: {.callout-note icon=false}
 ## ⚡ Virtual PC Sheet Derivation // Level 6 Music Ally Sprite + AI Sheet Adaptation
-This document provides an auditable "character generation" derivation for **Aisling** as a standalone Roll20 PC sheet (`aisling_roll20.json` + `aisling_roll20_macros.md`), paired with **Étaín** (`etain_roll20.json` + `etain_roll20_macros.md`). Following **Submersion Grade 4 (*Sprite Conduit*)**, **CMP 2083-13** (`18 Karma` total = `Base 9K × 2`), **SRM 2081-22** (`+4K` upgrade), and **CMP 2083-14** (`+8K` upgrade), Aisling is permanently bonded as a **Level 6 Music Ally Sprite** (*Hack & Slash*, pp. 73, 77–78; *SRMG v2.4*, pp. 64–65) with standard **AI Sheet Adaptations** (*Hack & Slash*, pp. 114–120).
+This document provides an auditable "character generation" derivation for **Aisling** as a standalone Roll20 PC sheet (`aisling_roll20.json` + `aisling_roll20_macros.md`), paired with **Étaín** (`etain_roll20.json` + `etain_roll20_macros.md`). Following **Submersion Grade 4 (*Sprite Conduit*)**, Aisling is permanently bonded as a **Level 6 Music Ally Sprite** (*Hack & Slash*, pp. 73, 77–78; *SRMG v2.4*, pp. 64–65) with standard **AI Sheet Adaptations** (*Hack & Slash*, pp. 114–120). **Karma Audit (`42K` total):** Level `6 × 4 = 24K` | Powers `4` (`Override`, `Fractal Dream`, `Phantom`, `Diagnostics`) `× 2 = 8K` | Skills (`2K`): `Cracking`, `Engineering` `= 4K` | Skills (`4K`): `Influence` `= 4K` | Echoes: `Overclocking` `= 2K`.
 :::
 
 ```{python}
@@ -117,7 +117,7 @@ def inc(name, amount=1):
 
 ## Step 1: Base Music Ally Sprite (Level 6, *Hack & Slash* pp. 73, 77–78)
 
-A **Level 6 Music Ally Sprite** (*Hack & Slash*, p. 73) defines Resonance, Matrix attributes, and Matrix Initiative (`30 Karma` total = `Base 18K + 4K L3→L4 + 8K L4→L6`):
+A **Level 6 Music Ally Sprite** (*Hack & Slash*, p. 73) defines Resonance, Matrix attributes, and Matrix Initiative (**Karma Audit:** `42K` total — Level `6 × 4 = 24K` + `4` Powers `× 2 = 8K` + `Cracking`/`Engineering` `= 4K` + `Influence` `= 4K` + `Overclocking` `= 2K`):
 
 * **Level:** `{python} assign('Level', 6)`
 * **Resonance (`L + 1`):** `{python} assign('Resonance', Level + 1)`
@@ -157,7 +157,7 @@ Applying the standard **AI Sheet Adaptation** (*Hack & Slash*, pp. 114–120), A
 Music Sprites possess two native skills at **Rating = Level (`6`)** (*Hack & Slash*, p. 73), supplemented by the network's `Rating 9` autosofts:
 
 * **Electronics:** `{python} assign('Electronics', Level)` (`12d6` with Logic/Intuition `6`; `15d6` Matrix Search w/ PA R6)
-* **Con [Performance]:** `{python} assign('Con', Level)` (`13d6` native; `15d6` with `Con [Performance] (R9)` + `Charisma 6`, or `16d6` with `Resonance 7`)
+* **Con [Performance]:** `{python} assign('Con', Level)` (`13d6` native; `15d6` with `Con [Performance]` Expertise `+3` $\rightarrow$ effective `R9` via network autosoft + `Charisma 6`, or `16d6` with `Resonance 7`)
 * **Added Skills (Post-CMP 2081-05 & SMH 2081-01, `8K` total):** **`Influence 6`** (`4K`), **`Cracking 6`** (`2K`), and **`Engineering 6`** (`2K`).
 
 ---
@@ -180,7 +180,7 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 
 * **Network Autosoft Routing:** As an `Override` pilot on the network, Aisling has access to all network autosofts:
   * *Vehicle Tab (`Shiawase Bi-Drone Man-at-Arms (Aisling Twin)`):* `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering (R9)`, `Stealth (R9)`.
-  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 7 + Smartgun 1 = 17d6`, `20d6` Enlightened), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `5S(e)`, AR `10/-/-/-/-` [`6 - 1 IoD + 3 STR + 2 Personalized Grip`], `-4` Concealability), `Unarmed` (`2S`, AR `5/-/-/-/-`), `Drone Ramming (Man-at-Arms)` (`5P +1/Speed Int`, AR `19`, `15d6`).
+  * *Weapons Tab (`2× Parashield DART Pistols` + `Fichetti Security 600` + `Electric Stratocaster` + `Unarmed` + `Drone Ramming`):* `Targeting [Parashield DART Pistol] (R9)` (`9 + Sensor 10 + Smartgun 1 = 20d6`, always-on *Enlighten Automaton*), `Electric Stratocaster` (`Instrument of Death — Stun Baton`, `6S(e)` Zapper, AR `10/-/-/-/-` [`8 + 2 Smart Materials`], `-4` Concealability, `19d6`), `Unarmed` (`2S`, AR `5/-/-/-/-`, `19d6`), `Drone Ramming (Man-at-Arms)` (`5P* +1/Speed Int`, AR `26`, `15d6`).
   * *Skills Tab:* `Engineering [Industrial Mechanic] (R9)` (`6 + 9 = 15d6`), `Con [Performance] (R9)` (`6 + 9 = 15d6`), `Close Combat (R9)`.
   * *Knowledge & Language Skills:* `English (Linguasoft, R5)`, `Japanese (Linguasoft, R5)`, `Mapsoft (Seattle & New Orleans)`, `Shopsoft (Drones, Weapons, Cyberware)`, `Knowsoft (Gross Metahuman Fluids)`, `Knowsoft (Traditional Japanese Entertaining)`, `Knowsoft (Mrs. Claus' Cookie Recipes)`.
   * *Macro Only:* `Run Silent, Run Deep (R9)` $\rightarrow$ **`15d6`** (`Sleaze 6 + Run Silent, Run Deep 9`).
@@ -202,6 +202,6 @@ As a permanently bonded **Ally Sprite**, all of Aisling's powers are active simu
 | **Run Silent, Run Deep** | `Sleaze (6) + E-Soft (9)` | **`15d6`** (`3` BH) |
 | **Electronics** | `Skill (6) + Logic/Intuition (6)` | **`12d6`** (`15d6` Matrix Search w/ PA R6) |
 | **Man-at-Arms Piloting / Evasion / Stealth** | `Autosoft (9) + Override Pilot (6)` | **`15d6`** |
-| **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (7) [+1 Smartgun]` | **`16d6` / `17d6`** (`19d6`/`20d6` Enlightened) |
+| **Man-at-Arms Clearsight / Targeting** | `Autosoft (9) + Sensor (10) [+1 Smartgun]` | **`19d6` / `20d6`** |
 | **Con [Performance] / Engineering [Ind. Mech.]** | `Attribute (6) + Autosoft (9)` | **`15d6`** |
 | **Man-at-Arms Physical Soak** | `Body (10) + Armor (8)` | **`10d6`** (`DR 18`, Stun $\le 10$ immune) |

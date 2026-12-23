@@ -76,6 +76,8 @@ FILE_MAP = {
     'E-CAT28819S_Running_a_la_Carte.md': {'abbrev': 'RAC', 'level': 2, 'name': 'Running à la Carte'},
     'Shadowrun_CGL_Sixth_Edition_Explosive_Decompression_OEF,_2026_02.md': {'abbrev': 'ED', 'level': 2, 'name': 'Explosive Decompression'},
     'Shadowrun_CGL_Sixth_Edition_Los_Alamos_The_Secret_City_OEF,_2026.md': {'abbrev': 'LASC', 'level': 2, 'name': 'Los Alamos: The Secret City'},
+    'Shadowrun_Los_Alamos_Cicada_Whisper.md': {'abbrev': 'LACW', 'level': 2, 'name': 'Los Alamos: Cicada Whisper'},
+    'CAT28456_Dirtier.md': {'abbrev': 'DIRT', 'level': 2, 'name': 'Dirtier'},
     'Shadowrrun - Deus ex Arcana [Core Advanced Magical Rulebook].md': {'abbrev': 'DEA', 'level': 2, 'name': 'Deus ex Arcana'},
     'SR6_First_Taste_-_Top_Chef_New_Orleans.docx.md': {'abbrev': 'TCNO', 'level': 2, 'name': 'First Taste: Top Chef New Orleans'}
 }

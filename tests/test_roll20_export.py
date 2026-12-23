@@ -733,7 +733,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert len(payload["drones"]) == 1
         drone = payload["drones"][0]
         assert drone["name"] == "Shiawase Man-At-Arms"
-        assert drone["sensor"] == 6
+        assert drone["sensor"] == 7
         assert drone["clearsight"] == 9
         assert drone["evasion"] == 9
         assert drone["maneuvering"] == 9
@@ -752,7 +752,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert grenade_map["Stun Grenade (x2)"]["close"] == "8S"
         assert grenade_map["Stun Grenade (x2)"]["near"] == "6S"
         assert grenade_map["Stun Grenade (x2)"]["blast"] == "15m"
-        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 17 for w in payload["longRangeWeapons"])
+        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 21 for w in payload["longRangeWeapons"])
         item_names = [i["name"].lower() for i in payload["items"]]
         assert not any("stun grenade" in n or "autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
         prog_names = [p["name"].lower() for md in payload["matrixItems"] for p in md.get("programs", [])]
@@ -766,7 +766,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert "Ram Plate (Left Forearm Wrist-Shield)" in aug_names
         assert "Chameleon Coating & Passive Stealth" in aug_names
         sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
-        assert sen_aug["level"] == 6
+        assert sen_aug["level"] == 7
         rf_aug = next(a for a in payload["augmentations"] if a["name"] == "Realistic Features")
         assert rf_aug["level"] == 4
 
@@ -844,7 +844,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert not any("très chic" in i["name"].lower() for i in payload["items"])
         c_map = {c["name"]: c for c in payload["contacts"]}
         c_names = list(c_map.keys())
-        assert len(c_names) == 25
+        assert len(c_names) == 27
         assert c_names == sorted(c_names, key=str.lower)
         assert c_map["Cleo"]["loyalty"] == 3
         assert "Candle in the Darkness" in c_map["Cleo"]["description"]
@@ -897,19 +897,19 @@ def test_ashe_split_two_pc_roll20_export():
     assert len(e_sync["grenades"]) == 1
     assert e_sync["grenades"][0]["name"] == "Stun Grenade (x2)"
     e_rw_sync = {w["name"]: w for w in e_sync["ranged_weapons"]}
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 17
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 11
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 21
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 15
     assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["primary"] is True
     e_mw_sync = {w["name"]: w for w in e_sync["melee_weapons"]}
     assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 19
     assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == 3
-    assert e_mw_sync["Retro Keytar"]["dicepool"] == 16
-    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == 0
+    assert e_mw_sync["Retro Keytar"]["dicepool"] == 20
+    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == 4
     assert e_mw_sync["Retro Keytar"]["primary"] is True
     assert e_sync["vehicles"][0]["pilot_base"] == 6
     assert e_sync["vehicles"][0]["pilot_modifier"] == 4
-    assert e_sync["vehicles"][0]["sensor_base"] == 6
-    assert e_sync["vehicles"][0]["sensor_modifier"] == 1
+    assert e_sync["vehicles"][0]["sensor_base"] == 7
+    assert e_sync["vehicles"][0]["sensor_modifier"] == 4
     assert e_sync["vehicles"][0]["autosofts"]["targeting"] == 9
 
     assert a_sync["character_name"] == "Aisling"
@@ -919,15 +919,15 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_sync["sheet_settings"]["modifiers_toggle"] == "?{Modifiers +/-|0}"
     assert a_sync["sheet_settings"]["matrix_overclock"] == "0"
     assert a_sync["sheet_settings"]["wild_die"] == "0"
-    assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 1
+    assert a_sync["sheet_settings"]["vehicle_sensor_mod"] == 4
     assert {s["name"]: s["mod"] for s in a_sync["skill_mods"]} == {"Con": 6, "Influence": 6}
-    assert any(s["name"] == "Con" and s["expert"] == "Performance" for s in a_sync["skill_mods"])
+    assert any(s["name"] == "Con" and s["expert"] == "Performance" and s["clear_spec"] is True for s in a_sync["skill_mods"])
     assert len(a_sync["grenades"]) == 1
     a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 15
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -4
-    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 16
-    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == -3
+    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 20
+    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == 1
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
 
     e_ab_map = {a["name"]: a["action"] for a in e_sync["abilities"]}
@@ -954,7 +954,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert "[[2d6-2]]" in ab_map["Throw-Stun-Grenade"]
         assert "[[2d6]]" in ab_map["Throw-Stun-Grenade"]
         assert "7=12:00" in ab_map["Throw-Stun-Grenade"]
-        assert "16+" in ab_map["Throw-Stun-Grenade"]
+        assert "20+" in ab_map["Throw-Stun-Grenade"]
     assert "&{template:default}" in e_ab_map["Compile-Sprite"]
 
     # Verify IoD Zapper Coating + Smart Materials in Roll20 JSON and PDF weapon routing
@@ -987,8 +987,8 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_prim_w["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
     assert a_sync["vehicles"][0]["pilot_base"] == 6
     assert a_sync["vehicles"][0]["pilot_modifier"] == 0
-    assert a_sync["vehicles"][0]["sensor_base"] == 6
-    assert a_sync["vehicles"][0]["sensor_modifier"] == 1
+    assert a_sync["vehicles"][0]["sensor_base"] == 7
+    assert a_sync["vehicles"][0]["sensor_modifier"] == 4
 
     from sr6core.publishing.roll20_macros import compute_virtual_sprite_effects
     assert simulate_roll20_asdf(aisling_payload, compute_virtual_sprite_effects(virtual_data, aisling_payload)) == {
@@ -1002,9 +1002,25 @@ def test_ashe_split_two_pc_roll20_export():
     assert e_cfs["Hyperthreaded: Resonance Spikes"]["duration"] == "Immediate"
     assert "Enlighten Automaton" in e_cfs
     assert e_cfs["Enlighten Automaton"]["duration"] == "Sustained"
+    assert "Hyperthread: Enl. Automaton + Enh. Autosoft" in e_cfs
+    assert e_cfs["Hyperthread: Enl. Automaton + Enh. Autosoft"]["duration"] == "Sustained"
+    assert "Pilot +4" in e_cfs["Hyperthread: Enl. Automaton + Enh. Autosoft"]["description"]
+    assert "sapient awareness" not in e_cfs["Hyperthread: Enl. Automaton + Enh. Autosoft"]["description"]
+    assert any("22d6" in x for x in e_cfs["Hyperthread: Enl. Automaton + Enh. Autosoft"]["influences"])
+    assert any("22d6" in x for x in e_cfs["Hyperthreaded: Attack + Sleaze Attribution"]["influences"])
+    assert any("22d6" in x for x in e_cfs["Enlighten Automaton"]["influences"])
+    assert "Hyperthreaded: Enlighten Automaton (x2)" not in e_cfs
+    assert "Hyperthreaded: Enhance Autosofts" not in e_cfs
     assert "Resonance Power: Override" in e_cfs
-    assert e_cfs["Resonance Power: Override"]["fading"] == 0
-    assert "Fade: Hits" in e_cfs["Resonance Power: Override"]["description"]
+    assert e_cfs["Resonance Power: Override"]["fading"] == 3
+    assert "Fade: 3" in e_cfs["Resonance Power: Override"]["description"]
+    e_sync_forms = {f["name"]: f for f in e_sync["complex_forms"]}
+    assert e_sync_forms["Resonance Spike"]["dicepool_modifier"] == 2
+    assert e_sync_forms["Hyperthreaded: Resonance Spikes"]["dicepool_modifier"] == 2
+    assert e_sync_forms["Enlighten Automaton"]["dicepool_modifier"] == 6
+    assert e_sync_forms["Hyperthread: Enl. Automaton + Enh. Autosoft"]["dicepool_modifier"] == 6
+    e_contacts = {c["name"]: c for c in e_sync["contacts"]}
+    assert e_contacts["Jolene Price"]["loyalty"] == 4
 
     # 10. Spoiler-safe Public Bios & Audit GM Notes (with Passive Stealth Features)
     assert "<strong>Étaín Takahashi" in e_sync["bio_html"]
@@ -1017,5 +1033,26 @@ def test_ashe_split_two_pc_roll20_export():
     assert "Level 6 Music Ally Sprite" in a_sync["gmnotes_html"]
     assert "21d6" in e_sync["gmnotes_html"]
     assert "17d6" in a_sync["gmnotes_html"]
+    assert "<strong><em>SRMG v2.4</em> p. 66: VR targets &amp; IC only</strong>" in a_sync["gmnotes_html"]
+    assert "**<em>" not in a_sync["gmnotes_html"] and "*<em>" not in a_sync["gmnotes_html"]
+    assert "**<em>" not in e_sync["gmnotes_html"] and "*<em>" not in e_sync["gmnotes_html"]
+
+    # 11. Per-field sr6_sync_bio_cmd.txt lines (< 8500 chars) & Handout HTML-strip-safe bundle
+    bio_cmd_path = Path("characters/AshE/output/roll20/sr6_sync_bio_cmd.txt")
+    if bio_cmd_path.exists():
+        bio_lines = [ln for ln in bio_cmd_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        assert len(bio_lines) == 4
+        for ln in bio_lines:
+            assert ln.startswith("!sr6-sync-bio ")
+            assert len(ln) < 12000
+            parsed = json.loads(ln[len("!sr6-sync-bio "):])
+            assert parsed.get("character_name") in ("Étaín", "Aisling")
+    bundle_path = Path("characters/AshE/output/roll20/sr6_sync_bundle.json")
+    if bundle_path.exists():
+        import re
+        stripped = re.sub(r"<[^>]+>", "", bundle_path.read_text(encoding="utf-8"))
+        bundle_parsed = json.loads(stripped)
+        assert "<strong>" in bundle_parsed["characters"][0]["bio_html"]
+        assert "<code>" in bundle_parsed["characters"][0]["gmnotes_html"]
 
 

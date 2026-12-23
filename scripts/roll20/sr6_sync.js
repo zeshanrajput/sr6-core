@@ -324,6 +324,10 @@ on('ready', function () {
             if (sSpec.expert) {
                 setPlainAttr(charId, attrIdx, prefix + 'expert', sSpec.expert);
                 setPlainAttr(charId, attrIdx, prefix + 'display_expert', sSpec.expert);
+                if (sSpec.clear_spec || (existingRow && normName(existingRow.fields.spec || '') === normName(sSpec.expert))) {
+                    setPlainAttr(charId, attrIdx, prefix + 'spec', '');
+                    setPlainAttr(charId, attrIdx, prefix + 'display_spec', '');
+                }
             }
             if (sSpec.note) {
                 var curNotes = existingRow ? String(existingRow.fields.notes || '') : '';
@@ -332,6 +336,30 @@ on('ready', function () {
                 }
             }
             setPlainAttr(charId, attrIdx, prefix + 'flag', 'display');
+        });
+
+        // 5d. Sync `repeating_contacts` (loyalty, influence, favors)
+        var contactRows = collectSectionRows(charId, 'contacts');
+        _.each(entry.contacts || [], function (cSpec) {
+            var cTarget = normName(cSpec.name);
+            var cRow = _.find(_.values(contactRows), function (r) {
+                return normName(r.fields.name || '') === cTarget;
+            });
+            var cRowId = cRow ? cRow.id : generateRowId();
+            var cPrefix = 'repeating_contacts_' + cRowId + '_';
+            if (!cRow) {
+                setPlainAttr(charId, attrIdx, cPrefix + 'name', cSpec.name);
+            }
+            if (cSpec.loyalty !== undefined) {
+                setPlainAttr(charId, attrIdx, cPrefix + 'loyalty', cSpec.loyalty);
+            }
+            if (cSpec.influence !== undefined) {
+                setPlainAttr(charId, attrIdx, cPrefix + 'influence', cSpec.influence);
+            }
+            if (cSpec.favors !== undefined) {
+                setPlainAttr(charId, attrIdx, cPrefix + 'favors', cSpec.favors);
+            }
+            setPlainAttr(charId, attrIdx, cPrefix + 'flag', 'display');
         });
 
         var touchedModKeys = {};
@@ -453,6 +481,15 @@ on('ready', function () {
             if (fSpec) {
                 setPlainAttr(charId, attrIdx, prefix + 'skill', fSpec.skill || '@{electronics}');
                 setPlainAttr(charId, attrIdx, prefix + 'dicepool_modifier', fSpec.dicepool_modifier || 0);
+                if (fSpec.fading !== undefined) {
+                    setPlainAttr(charId, attrIdx, prefix + 'fade', fSpec.fading);
+                }
+                if (fSpec.duration) {
+                    setPlainAttr(charId, attrIdx, prefix + 'duration', fSpec.duration);
+                }
+                if (fSpec.notes) {
+                    setPlainAttr(charId, attrIdx, prefix + 'notes', fSpec.notes);
+                }
             }
         });
         _.each(formSpecs, function (fSpec) {
@@ -534,21 +571,27 @@ on('ready', function () {
         }
 
         if (content.indexOf('!sr6-sync-bio') === 0) {
-            var bioRaw = content.replace(/^!sr6-sync-bio\s*/i, '').trim();
-            try {
-                var bioData = JSON.parse(bioRaw);
-                var bioList = _.isArray(bioData.characters) ? bioData.characters : [bioData];
-                var bioResults = _.map(bioList, function (entry) {
-                    var cObj = findCharacter(entry.character_name);
-                    if (!cObj) { return 'Character not found: ' + entry.character_name; }
-                    if (entry.bio_html) { cObj.set('bio', entry.bio_html); }
-                    if (entry.gmnotes_html) { cObj.set('gmnotes', entry.gmnotes_html); }
-                    return 'Updated Bio/GM Notes for ' + cObj.get('name');
-                });
-                sendChat('SR6-Sync', '/w gm [SR6-Sync] ' + bioResults.join(' | '));
-            } catch (err) {
-                sendChat('SR6-Sync', '/w gm [SR6-Sync] Bio JSON parse error: ' + err.message);
+            var bioArg = content.replace(/^!sr6-sync-bio\s*/i, '').trim();
+            if (bioArg && bioArg.charAt(0) === '{') {
+                processSyncBioJson(bioArg);
+                return;
             }
+            var bioHandoutName = bioArg || 'SR6-Sync';
+            var bioHandouts = findObjs({ _type: 'handout', name: bioHandoutName });
+            if (!bioHandouts.length) {
+                sendChat('SR6-Sync', '/w gm Handout "' + bioHandoutName + '" not found. Paste sr6_sync_bio_cmd.txt lines in chat or create the handout.');
+                return;
+            }
+            bioHandouts[0].get('notes', function (notes) {
+                var raw = decodeHtmlEntities(notes);
+                if (!raw) {
+                    bioHandouts[0].get('gmnotes', function (gmnotes) {
+                        processSyncBioJson(decodeHtmlEntities(gmnotes));
+                    });
+                } else {
+                    processSyncBioJson(raw);
+                }
+            });
             return;
         }
 
@@ -616,6 +659,39 @@ on('ready', function () {
             sendChat('SR6-Sync', '/w gm ' + charObj.get('name') + ': Attribution (' + hits + ' hits -> +' + delta + '/+' + delta + ') -> ' + (2 + delta) + '/' + (2 + delta) + '/9/9');
         }
     });
+
+    function processSyncBioJson(raw) {
+        try {
+            var bioData = JSON.parse(raw);
+            var bioList = _.isArray(bioData.characters) ? bioData.characters : [bioData];
+            var bioResults = _.map(bioList, function (entry) {
+                var cObj = findCharacter(entry.character_name);
+                if (!cObj) { return 'Character not found: ' + entry.character_name; }
+                var skipped = [];
+                if (entry.bio_html) {
+                    if (entry.bio_html.indexOf('<') === -1) {
+                        skipped.push('bio_html');
+                    } else {
+                        cObj.set('bio', entry.bio_html);
+                    }
+                }
+                if (entry.gmnotes_html) {
+                    if (entry.gmnotes_html.indexOf('<') === -1) {
+                        skipped.push('gmnotes_html');
+                    } else {
+                        cObj.set('gmnotes', entry.gmnotes_html);
+                    }
+                }
+                if (skipped.length) {
+                    return 'Skipped ' + cObj.get('name') + ' (' + skipped.join('/') + ' had HTML tags stripped by chat; use Unicode-escaped sr6_sync_bio_cmd.txt)';
+                }
+                return 'Updated Bio/GM Notes for ' + cObj.get('name');
+            });
+            sendChat('SR6-Sync', '/w gm [SR6-Sync] ' + bioResults.join(' | '));
+        } catch (err) {
+            sendChat('SR6-Sync', '/w gm [SR6-Sync] Bio JSON parse error: ' + err.message + ' (len=' + String(raw || '').length + ')');
+        }
+    }
 
     function processSyncJson(raw) {
         try {

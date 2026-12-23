@@ -445,6 +445,9 @@ def build_split_sheet_macros(
                 hw_sen = max(hw_sen, int(m_sen.group(1)))
     eff_sen = hw_sen + su_b
     enl_sen = min((hw_sen * 2) + su_b, hw_sen + 4)
+    has_always_on_enl = bool(char_data.get("_always_on_enlighten"))
+    if has_always_on_enl:
+        eff_sen = enl_sen
     has_ram_plate = any(
         "ram plate" in str(g.get("name", "")).lower()
         for g in list(char_data.get("gear") or []) + list(payload.get("augmentations") or [])
@@ -514,9 +517,9 @@ def build_split_sheet_macros(
                         f"Silent vs. Matrix Perception — WIL {wil} + RSRD 9 ({run_silent}d6 -> {run_silent // 4} BH),{run_silent}|"
                         f"Loud Percep / Trace / Squelch — WIL {wil} + SLZ {slz} ({slz_def}d6 -> {slz_def // 4} BH),{slz_def}}}"
                     ),
-                    "Roll Phantom once per session to set the Matrix Perception threshold; sustain continuously unless negotiating.",
+                    f"Major/Passive | {phantom_p}d6 Phantom / {run_silent}d6 Silent / {slz_def}d6 Loud | Sets Matrix Percep thresh (1/session); 0 OS",
                 ),
-                Roll20Macro("Matrix-Search", f"{elec_sk + lvl + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + lvl + pa_b}", "Extended 10 min (+3 PA R6)."),
+                Roll20Macro("Matrix-Search", f"{elec_sk + lvl + pa_b}d6 w/ PA R6", "Matrix Search (w/ Personal Assistant R6)", f"{elec_sk + lvl + pa_b}", f"Extended (10 min) | {elec_sk + lvl + pa_b}d6 (Elec {elec_sk} + INT {lvl} + PA {pa_b}) | Obscurity Threshold"),
                 Roll20Macro(
                     "Throw-Stun-Grenade",
                     f"{9 + eff_sen + po_b}d6 + Near Scatter + Clock Dir",
@@ -648,10 +651,10 @@ def build_split_sheet_macros(
                 f"{run_silent_std}d6 Silent (RSRD R9) | {slz_mdef}d6 Loud / Trace / Squelch",
                 "Running Silent vs. Matrix Perception",
                 f"?{{Matrix Stealth Mode?|Silent vs. Matrix Perception — RES {eff_res} + RSRD 9 ({run_silent_std}d6 -> {run_silent_std // 4} BH),{run_silent_std}|Loud Percep / Trace / Squelch — RES {eff_res} + SLZ {slz_act} ({slz_mdef}d6 -> {slz_mdef // 4} BH),{slz_mdef}}}",
-                "Always Running Silent behind Aisling Phantom (13d6 -> 3 BH thresh) unless negotiating; RSRD R9 runs on Software Tags (0 OS).",
+                f"Passive | {run_silent_std}d6 Silent (RES {eff_res} + RSRD 9) / {slz_mdef}d6 Loud | Behind Phantom (3 BH); 0 OS (Software Tags)",
             ),
-            Roll20Macro("Matrix-Search", f"{search_p}d6 w/ Personal Assistant R6", "Matrix Search (w/ Personal Assistant R6)", f"{search_p}", "Extended 10 min (+3 PA R6)."),
-            Roll20Macro("Erase-Matrix-Signature", f"{elec_p}d6", "Erase Matrix Signature", f"{elec_p}", "Major; 1 hit standard, > Rating vs CF/Sprite."),
+            Roll20Macro("Matrix-Search", f"{search_p}d6 w/ Personal Assistant R6", "Matrix Search (w/ Personal Assistant R6)", f"{search_p}", f"Extended (10 min) | {search_p}d6 (Elec {elec_sk} + RES {eff_res} + PA {pa_b}) | Obscurity Threshold"),
+            Roll20Macro("Erase-Matrix-Signature", f"{elec_p}d6", "Erase Matrix Signature", f"{elec_p}", f"Major | {elec_p}d6 (Elec {elec_sk} + RES {eff_res}) | 1 hit std; > Rating vs CF/Sprite"),
             Roll20Macro(
                 "Compile-Sprite",
                 f"{task_p}d6 Compile + Resist + {compile_fade_p}d6 Fade",
@@ -667,7 +670,7 @@ def build_split_sheet_macros(
                     f"{{{{Tasks / Fade=Tasks = Compile - Resist | Fade DV = Resist Hits (Phys if net > {res})}}}}"
                 ),
             ),
-            Roll20Macro("Fade-Resistance", f"{fade_p}d6 = WIL {wil} + LOG {log}", f"Resist Fade (WIL + LOG = {fade_p}d6)", f"{fade_p}", "Sourceror -2 Fade (min 1); ignores wounds.", include_wounds=False),
+            Roll20Macro("Fade-Resistance", f"{fade_p}d6 = WIL {wil} + LOG {log}", f"Resist Fade (WIL + LOG = {fade_p}d6)", f"{fade_p}", f"Anytime | {fade_p}d6 (WIL {wil} + LOG {log}) | Sourceror -2 Fade (min 1); ignores wounds", include_wounds=False),
             Roll20Macro(
                 "Throw-Stun-Grenade",
                 f"{etain_sen_p}d6 + Near Scatter + Clock Dir",
@@ -940,12 +943,19 @@ def build_roll20_sync_payload(
     sync_melee = _build_weapon_sync_list(payload.get("closeCombatWeapons") or [], is_ranged=False)
 
     # 4. Vehicles & Drones (`repeating_vehicle` modifiers + powered-on Autosofts)
+    has_always_on_enl = bool(char_data.get("_always_on_enlighten"))
+    hw_sen_v = 2
+    for _dv in list(payload.get("drones") or []) + list(payload.get("vehicles") or []):
+        if isinstance(_dv, dict) and "man-at-arms" in str(_dv.get("name") or "").lower():
+            hw_sen_v = max(hw_sen_v, int(_dv.get("sensor") or 2))
+    enl_sen_v = min((hw_sen_v * 2) + su_b, hw_sen_v + 4)
+    veh_sensor_mod = (enl_sen_v - hw_sen_v) if has_always_on_enl else (su_b + des_b)
     sync_vehicles: List[Dict[str, Any]] = []
     for v in list(payload.get("vehicles") or []) + list(payload.get("drones") or []):
         vname = str(v.get("name") or "Vehicle")
         is_maa = "man-at-arms" in vname.lower()
         p_mod = (0 if is_sprite else res_focus_r) if is_maa else 0
-        s_mod = (su_b + des_b) if is_maa else 0
+        s_mod = veh_sensor_mod if is_maa else 0
         autosofts_out: Dict[str, int] = {}
         for ak in ("clearsight", "electronicWarfare", "evasion", "maneuvering", "stealth", "targeting"):
             aval = int(v.get(ak) or 0)
@@ -972,19 +982,41 @@ def build_roll20_sync_payload(
                 _m_perf = re.search(r"con\s*\[?performance\]?\s*\(r(\d+)", str(_inf), re.IGNORECASE)
                 if _m_perf:
                     con_perf_r = max(con_perf_r, int(_m_perf.group(1)))
+    has_ecm_ii = "ecm warrior ii" in " ".join(
+        str(x)
+        for x in (
+            list(char_data.get("gear") or [])
+            + list(payload.get("items") or [])
+            + list(payload.get("qualities") or [])
+            + list((char_data.get("qualities") or {}).get("positive") or [])
+            + [str(payload.get("notes") or "")]
+        )
+    ).lower()
     sync_forms: List[Dict[str, Any]] = []
     for cf in payload.get("complexForms") or []:
         cf_name = str(cf.get("name") or "")
         cf_low = cf_name.lower()
-        if "resonance spike" in cf_low or "death mark" in cf_low or "fractal dream" in cf_low:
+        if "resonance spike" in cf_low:
+            cf_skill = "@{cracking}"
+            cf_mod = 2 if has_ecm_ii else 0
+        elif "death mark" in cf_low or "fractal dream" in cf_low:
             cf_skill = "@{cracking}"
             cf_mod = 0
         elif is_sprite and ("captivate audience" in cf_low or "harmonize" in cf_low):
             cf_skill = "@{electronics}"
             cf_mod = (con_perf_r if con_perf_r > 0 else -1) - (elec_raw if elec_raw > 0 else -1)
+        elif "cyber spike" in cf_low or "resonance power:" in cf_low:
+            cf_skill = "@{electronics}"
+            cf_mod = 0
         else:
             cf_skill = "@{electronics}"
             cf_mod = 0
+            if not is_sprite:
+                for _inf in (cf.get("influences") or []):
+                    _m_ht = re.search(r"Ally Hyperthreading Cmd \(\+(\d+)d6", str(_inf))
+                    if _m_ht:
+                        cf_mod = min(int(_m_ht.group(1)), elec_raw if elec_raw > 0 else int(_m_ht.group(1)))
+                        break
         sync_forms.append(
             {
                 "name": cf_name,
@@ -1015,6 +1047,7 @@ def build_roll20_sync_payload(
                 "attribute": "@{charisma}",
                 "display_attribute": "Charisma",
                 "expert": con_exp or "",
+                "clear_spec": bool(con_exp),
                 "note": of_note,
             }
         )
@@ -1057,11 +1090,25 @@ def build_roll20_sync_payload(
             "matrix_overclock": "0",
             "wild_die": "0",
             "vehicle_pilot_mod": 0 if is_sprite else res_focus_r,
-            "vehicle_sensor_mod": su_b,
+            "vehicle_sensor_mod": veh_sensor_mod,
         },
         "skills": sheet_skills,
         "skill_mods": sync_skill_mods,
         "programs": sync_programs,
+        "contacts": [
+            {
+                "name": re.sub(r"\s*\(\d+\s*FP\)\s*$", "", str(c.get("name") or "")).strip(),
+                "loyalty": int(c.get("loyalty") or 0),
+                "influence": int(c.get("influence") or c.get("connection") or 0),
+                "favors": (
+                    re.search(r"\((\d+)\s*FP\)", str(c.get("name") or "")).group(1)
+                    if re.search(r"\((\d+)\s*FP\)", str(c.get("name") or ""))
+                    else str(c.get("favors") or "0")
+                ),
+            }
+            for c in (payload.get("contacts") or [])
+            if isinstance(c, dict) and c.get("name")
+        ],
         "effects": [
             {
                 "name": eff.name,
@@ -1096,44 +1143,74 @@ def build_roll20_sync_payload(
 
 def _inline_md_to_html(text: str) -> str:
     s = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    code_spans: List[str] = []
+
+    def _stash_code(m: re.Match[str]) -> str:
+        code_spans.append(f"<code>{m.group(1)}</code>")
+        return f"\x00CODE{len(code_spans) - 1}\x00"
+
+    s = re.sub(r"`([^`]+)`", _stash_code, s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+    for idx, html in enumerate(code_spans):
+        s = s.replace(f"\x00CODE{idx}\x00", html)
     return s
 
 
 def _md_to_roll20_html(md_text: str) -> str:
-    """Convert compact Markdown (headings, paragraphs, flat lists) to Roll20-safe HTML."""
+    """Convert compact Markdown (headings, paragraphs, 1–2 level lists) to Roll20-safe HTML."""
     raw = str(md_text or "").strip()
     if not raw:
         return ""
     blocks: List[str] = []
-    in_ul = False
+    list_depth = 0  # 0, 1, or 2
+    li_open_at_1 = False
+
+    def _close_lists(target_depth: int = 0) -> None:
+        nonlocal list_depth, li_open_at_1
+        while list_depth > target_depth:
+            if list_depth == 2:
+                blocks.append("</ul>")
+                list_depth = 1
+            elif list_depth == 1:
+                if li_open_at_1:
+                    blocks.append("</li>")
+                    li_open_at_1 = False
+                blocks.append("</ul>")
+                list_depth = 0
+
     for line in raw.splitlines():
-        st = line.strip()
-        if not st:
-            if in_ul:
-                blocks.append("</ul>")
-                in_ul = False
+        if not line.strip():
+            _close_lists(0)
             continue
+        leading_spaces = len(line) - len(line.lstrip(" "))
+        st = line.strip()
         if st.startswith("### "):
-            if in_ul:
-                blocks.append("</ul>")
-                in_ul = False
-            blocks.append(f"<h4>{_inline_md_to_html(st[4:])}</h4>")
+            _close_lists(0)
+            prefix_br = "<br>" if blocks else ""
+            blocks.append(f"{prefix_br}<h4>{_inline_md_to_html(st[4:])}</h4>")
         elif st.startswith("* ") or st.startswith("- "):
-            if not in_ul:
-                blocks.append("<ul>")
-                in_ul = True
-            blocks.append(f"<li>{_inline_md_to_html(st[2:])}</li>")
+            item_html = _inline_md_to_html(st[2:])
+            if leading_spaces >= 2 and list_depth >= 1:
+                if list_depth == 1:
+                    blocks.append("<ul>")
+                    list_depth = 2
+                blocks.append(f"<li>{item_html}</li>")
+            else:
+                if list_depth == 2:
+                    _close_lists(1)
+                if list_depth == 0:
+                    blocks.append("<ul>")
+                    list_depth = 1
+                elif li_open_at_1:
+                    blocks.append("</li>")
+                blocks.append(f"<li>{item_html}")
+                li_open_at_1 = True
         else:
-            if in_ul:
-                blocks.append("</ul>")
-                in_ul = False
+            _close_lists(0)
             blocks.append(f"<p>{_inline_md_to_html(st)}</p>")
-    if in_ul:
-        blocks.append("</ul>")
-    return "".join(blocks)
+    _close_lists(0)
+    return "\n".join(blocks)
 
 
 def build_roll20_bio_html(
@@ -1173,6 +1250,9 @@ def build_roll20_gmnotes_html(
     hw_sen = int(drone.get("sensor") or 6)
     eff_sen = hw_sen + su_b
     enl_sen = min((hw_sen * 2) + su_b, hw_sen + 4)
+    has_always_on_enl = bool(char_data.get("_always_on_enlighten"))
+    if has_always_on_enl:
+        eff_sen = enl_sen
     rf_aug = next((a for a in (payload.get("augmentations") or []) if "realistic features" in str(a.get("name") or "").lower()), None)
     rf_lvl = int((rf_aug or {}).get("level") or 4)
     has_passive_stealth = any("passive stealth" in str(a.get("name") or "").lower() for a in (payload.get("augmentations") or []))
@@ -1186,19 +1266,37 @@ def build_roll20_gmnotes_html(
         lvl = int(char_data.get("_sprite_level") or wil)
         pilot_r = lvl
         lines = [
-            f"### AUDIT SUMMARY: LEVEL {lvl} MUSIC ALLY SPRITE (2-SHEET ARCHITECTURE)",
-            f"* **True Nature:** Permanently bonded **Level {lvl} Music Ally Sprite** (*Hack & Slash* pp. 73, 77–78; *SRMG v2.4* pp. 64–65) bound to her twin sister **Étaín** (AI-Pilot Sourceror Technomancer, *Sprite Conduit* Echo), piloting the twin **`Shiawase Bi-Drone Man-at-Arms`** anthrodrone (*Double Clutch* p. 117) via permanent **`Override`** (*CRB* p. 194 — substitutes `Level {lvl}` for `Pilot`).",
-            f"* **AI Sheet Adaptation:** `WIL/LOG/INT/CHA {lvl}` | **`RES {res}`** (`L + 1`) | **`Edge 0`** (uses Étaín's Edge / `Transcendent Network`). Sprite Persona ASDF **`{lvl} / {lvl} / {lvl + 4} / {lvl}`** (`AR {lvl * 2}`, `DR {lvl * 2 + 6}` w/ `Armor`).",
-            f"* **Karma Audit:** Level {lvl} Ally Sprite (`30K` = L3 `18K` + L4 `4K` + L6 `8K`); added native skills (`8K`): `Influence {lvl}` (`4K`), `Cracking {lvl}` (`2K`), `Engineering {lvl}` (`2K`). All 6 powers + `Overclocking` Echo (`16 + 5D6` Hot-Sim VR Init) are permanently active (0 task cost).",
+            f"### IDENTITY & AI SHEET ADAPTATION",
+            f"* **True Nature:** Permanently bonded **Level {lvl} Music Ally Sprite** (*Hack & Slash* pp. 73, 77–78; *SRMG v2.4* pp. 64–65) bound to her twin sister **Étaín** (AI-Pilot Sourceror Technomancer, *Sprite Conduit* Echo).",
+            f"* **Inhabited Chassis:** **`Shiawase Bi-Drone Man-at-Arms`** (*Double Clutch* p. 117) via permanent **`Override`** (*CRB* p. 194 — substitutes `Level {lvl}` for `Pilot`) + sapient awareness from always-on **`Enlighten Automaton`** (*H&S* p. 64).",
+            f"* **Mental & Special:** `WIL/LOG/INT/CHA {lvl}` | **`RES {res}`** (`L + 1`) | **`Edge 0`** (uses Étaín's Edge / `Transcendent Network`).",
+            f"* **Sprite Persona ASDF:** **`{lvl} / {lvl} / {lvl + 4} / {lvl}`** (`AR {lvl * 2}`, `DR {lvl * 2 + 6}` w/ `Armor`, Hot-Sim VR Init **`16 + 5D6`** w/ `Overclocking`).",
+            "### KARMA AUDIT (42 KARMA TOTAL)",
+            f"* **Level ({lvl}):** `{lvl} x 4 = {lvl * 4}K` *(includes base `Electronics`, `Con [Performance]`, `Captivate Audience`, `Harmonize`)*",
+            "* **Powers (4):** `4 x 2 = 8K` (`Override`, `Fractal Dream`, `Phantom`, `Diagnostics`)",
+            f"* **Skills (2K):** `Cracking {lvl}`, `Engineering {lvl}` `= 4K`",
+            f"* **Skills (4K):** `Influence {lvl}` `= 4K`",
+            "* **Echoes:** `Overclocking` `= 2K` *(all 6 powers + Echo permanently active, 0 task cost)*",
             "### CONDITION MONITORS & DISGUISE",
-            f"* **Physical Monitor (`{d_cm}` boxes, `Body {d_body}` Effect + `Armor {d_armor}` = `DR {d_dr}`, `Soak {d_body}d6`):** Tracks inhabited **`Shiawase Man-at-Arms`** chassis. **Immune to non-electrical Stun <= {d_body}** (*CRB* p. 197).",
+            f"* **Physical Monitor (`{d_cm}` boxes):** `Body {d_body}` Effect + `Armor {d_armor}` = **`DR {d_dr}`**, **`Soak {d_body}d6`**. **Immune to non-electrical Stun <= {d_body}** (*CRB* p. 197).",
             f"* **Stun Monitor (`{8 + math.ceil(lvl / 2)}` boxes):** Tracks native **Sprite Matrix Condition Monitor**.",
-            f"* **Drone Disguise:** **`Realistic Features (Rating {rf_lvl})`** (*DC* p. 131–132) = **Perception Threshold `{rf_lvl}`** to recognize as artificial + **`Chameleon Coating (R4)`**{ec_note}.",
-            "### KEY AUDITED POOLS & SRM RULES",
+            f"* **Realistic Features (Rating {rf_lvl}):** **Perception Threshold `{rf_lvl}`** to recognize as artificial (*DC* pp. 131–132).",
+            "* **Chameleon Coating (R4) & Passive Stealth Features:** `+1` threshold or `-1` to opposing tests.",
+            "* **Electrochromic Paint:** Wireless free Minor Action livery/outfit shift (*DC* p. 138 / *CRB* p. 265)." if has_electrochromic else "* **Drone Disguise:** Standard chassis finish.",
+            "### SPRITE POWERS & MATRIX STEALTH (0 OS)",
             f"* **Always Running Silent (`0 OS`):** Sustains **`Phantom`** (`{lvl + res}d6` -> `{(lvl + res) // 4} BH` threshold, 1/session; *CRB* p. 194) + **`Run Silent, Run Deep R9`** (`{lvl + 9}d6` silent defense; *DC* p. 146) on networked **`Software Tags`** (*H&S* p. 43 = **0 OS**).",
-            f"* **Sprite Powers (`Skill + RES {res}`):** **`Captivate Audience`** (`16d6` vs `INT+FW`, *H&S* p. 73, 2x Edge cost, not while silent); **`Harmonize`** (`16d6`, *H&S* p. 74, `-Hits` Noise / `+Hits` heal & repair / `1 box/rnd` AIs & Sprites); **`Fractal Dream`** (`{lvl + res}d6` vs `INT+DP`, *H&S* p. 74 / ***SRMG v2.4* p. 66: VR targets & IC only**); **`Override` / `Phantom` / `Diagnostics`** (`{lvl + res}d6`, *CRB* p. 194).",
-            f"* **Drone Combat (`Pilot {pilot_r}`, `Sensor {eff_sen}` / `{enl_sen}` Enl.):** `DART Pistols` **`{9 + eff_sen + 1}d6`** (`{9 + enl_sen + 1}d6` Enl., AR `13/14/12/-/-`); `Electric Stratocaster` **`{9 + eff_sen}d6`** (`6S(e)`, AR `10`); `Clearsight` **`{9 + eff_sen}d6`**; `Piloting / Evasion / Ramming` **`{9 + pilot_r}d6`** (Ram `5P*`, AR `{pilot_r + eff_sen + 10}`/`{pilot_r + enl_sen + 10}`); **`Stealth`:** **`{d_stealth + pilot_r}d6`**{ps_note}.",
-            f"* **Social & Teamwork:** **`Online Fame R{online_fame_r}`** (`+{online_fame_r}` Mod pre-applied on `Con`/`Influence` for Matrix; apply `-{online_fame_r}` in meatspace; `+1` Heat if invoked). Bought-hit Teamwork for Étaín: **`+3d6`**.",
+            "* **Captivate Audience (`16d6` vs. `INT+FW`):** *H&S* p. 73 — `2x` Edge cost, not while silent.",
+            "* **Harmonize (`16d6`):** *H&S* p. 74 — `-Hits` Noise within 100m, `+Hits` heal/repair, `1 box/rnd` Sprites & AIs.",
+            f"* **Fractal Dream (`{lvl + res}d6` vs. `INT+DP`):** *H&S* p. 74 / ***SRMG v2.4* p. 66: VR targets & IC only**.",
+            f"* **Override / Phantom / Diagnostics (`{lvl + res}d6`):** *CRB* p. 194.",
+            f"### DRONE COMBAT & SOCIAL POOLS (PILOT {pilot_r}, SENSOR {eff_sen} ALWAYS-ON)",
+            f"* **Parashield DART Pistols (Narcoject / Blight):** **`{9 + eff_sen + 1}d6`** (`AR 13/14/12/-/-`).",
+            f"* **Electric Stratocaster (`IoD` Stun Baton):** **`{9 + eff_sen}d6`** (`6S(e)` Zapper, `AR 10` Smart Materials, `+1` Edge wireless).",
+            f"* **Clearsight Perception / Throw Stun Grenade:** **`{9 + eff_sen}d6`**.",
+            f"* **Piloting / Evasion / Drone Ramming:** **`{9 + pilot_r}d6`** (Ram `5P*`, `AR {pilot_r + eff_sen + 10}`).",
+            f"* **Stealth:** **`{d_stealth + pilot_r}d6`**{ps_note}.",
+            f"* **Online Fame R{online_fame_r}:** `+{online_fame_r}` Mod pre-applied on `Con` (`Performance` Expertise -> `R9`) & `Influence` for Matrix; apply `-{online_fame_r}` in meatspace; `+1` Heat if invoked.",
+            "* **Teamwork for Étaín:** **`+3d6`** bought-hit bonus (non-combat).",
         ]
         return _md_to_roll20_html("\n".join(lines))
 
@@ -1215,19 +1313,43 @@ def build_roll20_gmnotes_html(
     dp_fw_mdef = dp_a + fw_a
     slz_mdef = eff_res + slz_a
     lines = [
-        f"### AUDIT SUMMARY: AI-PILOT SOURCEROR TECHNOMANCER (GRADE {sub_grade})",
-        f"* **True Nature:** **AI-Pilot Sourceror Technomancer** (*H&S* pp. 114–120, 131; **Spark `6.00`**, **Submersion Grade `{sub_grade}`**) inhabiting **`Shiawase Bi-Drone Man-at-Arms`** via **`Resonance Power: Override`** (*H&S* p. 68 / *CRB* p. 194 — `Pilot = RES {eff_res}`; `Pilot Origins` excluded because not jumped in; `Enlighten Automaton` legal).",
-        f"* **Living Persona ASDF:** **`{atk_a} / {slz_a} / {dp_a} / {fw_a}`** (`AR {atk_a + slz_a}`, `DR {dp_a + fw_a + 2}` w/ `Armor`). Natural Hacker + Focus R{res_focus_r} set sheet `WIL/LOG/INT = {eff_res}` so the **`Rolls` tab** natively rolls **`16d6` Electronics** and **`15d6` Cracking** *(use `Fade-Resistance` macro for true `{wil + log}d6` Fade)*.",
+        f"### IDENTITY & LIVING PERSONA (GRADE {sub_grade})",
+        f"* **True Nature:** **AI-Pilot Sourceror Technomancer** (*H&S* pp. 114–120, 131; **Spark `6.00`**, **Submersion Grade `{sub_grade}`**, `RES {res}` [`{eff_res}` w/ R{res_focus_r} Focus]).",
+        f"* **Inhabited Chassis:** **`Shiawase Bi-Drone Man-at-Arms`** via **`Resonance Power: Override`** (*H&S* p. 68 / *CRB* p. 194 — `Pilot = RES {eff_res}`, `FV 3`; `Pilot Origins` excluded because not jumped in).",
+        f"* **Living Persona ASDF:** **`{atk_a} / {slz_a} / {dp_a} / {fw_a}`** (`AR {atk_a + slz_a}`, `DR {dp_a + fw_a + 2}` w/ `Armor`, Hot-Sim VR Init **`14 + 5D6`**).",
+        f"* **Natural Hacker (`Rolls` tab):** Sets sheet `WIL/LOG/INT = {eff_res}` so the `Rolls` tab rolls **`16d6` Electronics** and **`15d6` Cracking** *(use `Fade-Resistance` macro for true `{wil + log}d6` Fade)*.",
+        "### SOURCEROR SLOTS & TRANSCENDENT NETWORK",
+        f"* **Sourceror (`{sub_grade // 2}` free sustained slots, `-2` CF Fade min `1`):**",
+        "  * **Slot 1:** *Hyperthreaded Attack + Sleaze Attribution*.",
+        (
+            f"  * **Slot 2:** *Hyperthread: Enl. Automaton + Enh. Autosoft* (`Sensor {hw_sen} -> {enl_sen}` and/or `Pilot +4`, up to `+4` autosofts; `22d6` w/ Aisling Hyperthreading cmd [`+6` Teamwork cap] + Edge at session start for 8+ hits)."
+            if any("enhance autosofts" in str(c.get("name", c) if isinstance(c, dict) else c).lower() for c in (char_data.get("complex_forms") or []))
+            else f"  * **Slot 2:** *Hyperthreaded Enlighten Automaton (x2)* (`Sensor {hw_sen} -> {enl_sen}`, always-on at `+4` aug cap)."
+        ),
+        "  * **Slot 3:** Open *(e.g. `Diffusion [Firewall]` `FV 2`)*.",
+        f"* **Transcendent Network (`Living Network` PAN Master):**",
+        f"  * **`{sub_grade}`-Edge** shared pool + `Send Message` bonus Minor.",
+        "  * **`-4` Noise Reduction** (`-2` Signal Scrubber, `-2` `ECM Warrior II` within 30m).",
+        "  * **M-TOC Tac-Apps:** `Sneak-Sneak +2`, `Mobile Medic +3`, `ECM Warrior II +2` -> **`Resonance Spike 17d6`**.",
+        "### MATRIX DEFENSE & STEALTH (0 OS)",
+        f"* **Always Running Silent (`0 OS`):** Behind Aisling's `Phantom` (`3 BH`) + `RSRD R9` (`{std_mdef}d6`) on networked `Software Tags` (*H&S* p. 43 = **0 OS**).",
+        f"* **Default (`RES + FW` / `DP` / `RSRD`):** **`{std_mdef}d6`** (`{std_mdef // 4} BH`).",
+        f"* **Data Spike / Tarpit / Spoof (`DP + FW`):** **`{dp_fw_mdef}d6`** (`{dp_fw_mdef // 4} BH`).",
+        f"* **Loud Percep / Trace / Squelch (`RES + SLZ`):** **`{slz_mdef}d6`** (`{slz_mdef // 4} BH`).",
+        f"* **Cybercombat & Res Spike Add-Ons:** `+3` PA R6 (`{dp_fw_mdef + 3}/{std_mdef + 3}d6`) | `+{fw_a}` Full Matrix Def [`1 Maj` -> `{dp_fw_mdef + fw_a}/{std_mdef + fw_a}d6`] | `+{dp_a}` DirShield [`1 Min/hit` -> **`{dp_fw_mdef + fw_a + dp_a}/{std_mdef + fw_a + dp_a}d6`**, `{dp_fw_mdef + fw_a + dp_a + 3}/{std_mdef + fw_a + dp_a + 3}` w/ PA].",
+        f"* **Matrix Soak & DR:** **`{fw_a + 2}d6`** Soak (`FW {fw_a} + 2 Armor`), **`DR {dp_a + fw_a + 2}`**, `P-ICE: Spines`.",
         "### CONDITION MONITORS & DISGUISE",
-        f"* **Physical Monitor (`{d_cm}` boxes, `Body {d_body}` Effect + `Armor {d_armor}` = `DR {d_dr}`, `Soak {d_body}d6`):** Tracks inhabited **`Shiawase Man-at-Arms`** chassis. **Immune to non-electrical Stun <= {d_body}** (*CRB* p. 197).",
+        f"* **Physical Monitor (`{d_cm}` boxes):** `Body {d_body}` Effect + `Armor {d_armor}` = **`DR {d_dr}`**, **`Soak {d_body}d6`**. **Immune to non-electrical Stun <= {d_body}** (*CRB* p. 197).",
         f"* **Stun Monitor (`{8 + math.ceil(wil / 2)}` boxes):** Tracks native **AI Matrix Condition Monitor** (takes Fading & Matrix damage).",
-        f"* **Drone Disguise:** **`Realistic Features (Rating {rf_lvl})`** (*DC* p. 131–132) = **Perception Threshold `{rf_lvl}`** to recognize as artificial + **`Chameleon Coating (R4)`**{ec_note}.",
-        "### NETWORK, DEFENSE & COMBAT POOLS",
-        f"* **Sourceror (`{sub_grade // 2}` free sustained slots, `-2` Fade min `1`):** Slot 1 *Hyperthreaded Attack + Sleaze Attribution*; Slot 2 *Hyperthreaded Enlighten Automaton (x2)* (`Sensor {eff_sen} -> {enl_sen}`); Slot 3 open (`Diffusion [FW]`).",
-        f"* **Transcendent Network:** `{sub_grade}`-Edge pool, `-4` Noise Reduction (`-2` Signal Scrubber, `-2` ECM Warrior II within 30m), `Send Message` bonus Minor, Tac-Apps (`Sneak-Sneak +2`, `Mobile Medic +3`, `ECM Warrior II +2`).",
-        f"* **Matrix Defense:** **`{std_mdef}d6`** Default (`{dp_fw_mdef}d6` Spike/Tarpit/Spoof; `{slz_mdef}d6` Trace/Squelch/Loud Percep) | Cybercombat: `+3` PA, `+{fw_a}` FMD [`1 Maj`], `+{dp_a}` DirShield [`1 Min`] -> **`{dp_fw_mdef + fw_a + dp_a}/{std_mdef + fw_a + dp_a}d6`** (`+{3}` w/ PA) | Soak **`{fw_a + 2}d6`**, `DR {dp_a + fw_a + 2}`, `P-ICE: Spines`.",
-        f"* **Always Running Silent (`0 OS`):** Behind Aisling's `Phantom` (`3 BH` thresh) + `RSRD R9` (`{std_mdef}d6`) on networked `Software Tags` (*H&S* p. 43 = **0 OS**).",
-        f"* **Drone Combat (`Override Pilot {eff_res}`, `Sensor {eff_sen}` / `{enl_sen}` Enl.):** `DART Pistols` **`{9 + eff_sen + 1}d6`** (`{9 + enl_sen + 1}d6` Enl., AR `13/14/12/-/-`); `Retro Keytar` **`{9 + eff_sen}d6`** (`6S(e)`, AR `10`); `Clearsight` **`{9 + eff_sen}d6`**; `Piloting / Evasion / Ramming` **`{9 + eff_res}d6`** (Ram `5P*`, AR `{eff_res + eff_sen + 10}`/`{eff_res + enl_sen + 10}`); **`Stealth`:** **`{d_stealth + eff_res}d6`**{ps_note}.",
-        f"* **Qualities & Obligations:** `Online Fame R{online_fame_r}` (`+{online_fame_r}` Matrix `Con`/`Influence`, `+1` Heat if invoked); `Hooder R3` (`¥3,000/mo` via `2x Working for the People`); `GAS R3 (Drones)`; `Sprite Bane (Primal)`; *Honorbound (Pirate's Code)*.",
+        f"* **Realistic Features (Rating {rf_lvl}):** **Perception Threshold `{rf_lvl}`** to recognize as artificial (*DC* pp. 131–132).",
+        "* **Chameleon Coating (R4) & Passive Stealth Features:** `+1` threshold or `-1` to opposing tests.",
+        "* **Electrochromic Paint:** Wireless free Minor Action livery/outfit shift (*DC* p. 138 / *CRB* p. 265)." if has_electrochromic else "* **Drone Disguise:** Standard chassis finish.",
+        f"### DRONE COMBAT & QUALITIES (PILOT {eff_res}, SENSOR {eff_sen} ALWAYS-ON)",
+        f"* **Parashield DART Pistols (Narcoject / Blight):** **`{9 + eff_sen + 1}d6`** (`AR 13/14/12/-/-`).",
+        f"* **Retro Keytar (`IoD` Stun Baton):** **`{9 + eff_sen}d6`** (`6S(e)` Zapper, `AR 10` Smart Materials, `+1` Edge wireless).",
+        f"* **Clearsight Perception / Throw Stun Grenade:** **`{9 + eff_sen}d6`**.",
+        f"* **Piloting / Evasion / Drone Ramming:** **`{9 + eff_res}d6`** (Ram `5P*`, `AR {eff_res + eff_sen + 10}`).",
+        f"* **Stealth:** **`{d_stealth + eff_res}d6`**{ps_note}.",
+        f"* **Qualities & Obligations:** `Online Fame R{online_fame_r}` (`+{online_fame_r}` Matrix `Con`/`Influence`, `+1` Heat if invoked), `Hooder R3` (`¥3,000/mo` via `2x Working for the People`), `GAS R3 (Drones)`, `Fast Friend`, `Candle in the Darkness (+2 Loyalty)`, `Sprite Bane (Primal)`, *Honorbound (Pirate's Code)*.",
     ]
     return _md_to_roll20_html("\n".join(lines))

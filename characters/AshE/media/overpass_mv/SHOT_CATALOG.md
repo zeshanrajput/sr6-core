@@ -1,68 +1,62 @@
-# Overpass EP Stinger — Shot Catalog & Production Plan
+# Overpass EP Stinger — Take-by-Take Shot Catalog
 
-## 1. Audio Anchor & Target Spec
+## 1. Audio Anchor & Sync Spec
 
 - **Master Track:** `characters/AshE/media/overpass.m4a` (`153.771s`)
 - **Stinger Audio Bed:** `characters/AshE/media/overpass_mv/master_audio.m4a` (`48.533s`)
-- **FFT Sync Offset:** `master_audio.m4a` starts at **`34.957s`** in `overpass.m4a` (covering Pre-Chorus `"Three, two— Go!"`, Chorus, and Instrumental Break).
-- **Target Cut:** `~52–54s` (`48.53s` stinger window + `~4s` animated title outro/fade) at `24fps` (`1280×720`, `-video_track_timescale 24000`, `-crf 24`).
-- **Unified Visual Bible:** Photorealistic live-action 35mm cinema on a rain-slicked neon Seattle highway overpass at night, locked to **Très Chic (R2)** motorsport-couture techwear and motorized glowing inline skate rigs (zero 3D/CGI animation, zero indoor/convenience-store cutaways, zero watermarks).
+- **FFT Sync Offset:** `source_45s.mp4`, `v2_etain_flowmusic.mp4`, and `master_audio.m4a` all lock at **`34.957s`** in `overpass.m4a` (covering Pre-Chorus `"Three, two— Go!"`, Chorus, and Instrumental Break).
 
 ---
 
-## 2. Existing Asset Inventory
+## 2. Candidate Footage Inventory (Take-by-Take Review)
 
-| ID | File | Duration | Verdict | Notes |
-| :--- | :--- | :---: | :--- | :--- |
-| **`B01`** | `rep_A.mp4` | `4.00s` | **KEEP** | Photorealistic wide side-by-side skating in canonical Très Chic R2 outfits. Stretch to `~5.5s` via RIFE (`rife-v4.6`). |
-| **`B02`** | `rep_B.mp4` | `4.00s` | **KEEP** | Photorealistic low-angle close-up of glowing pastel-indigo & solar-gold motorized skates splashing through neon puddles. Stretch to `~6.0s` via RIFE (`rife-v4.6`). |
-| — | `source_45s.mp4`, `keep_01..04.mp4` | `48.46s` / `5–7s` | **RETIRE** | Stylized 3D/CGI Aisling, convenience store cutaway, baked-in FlowMusic bottom-left watermark. |
-| — | `rep_C.mp4`, `ashe_highway_skates.mp4` | `4.00s` / `12.0s` | **RETIRE** | Photorealistic, but wrong wardrobe (cream knit sweater + slate vest instead of Très Chic R2). |
-| — | `rep_D_finale.mp4` | `7.92s` | **RETIRE** | Wrong character models. |
-| — | `endcard.png` | Static | **RETIRE** | Replace with animated `B05` motion backdrop + clean `"INDIGO & GOLD"` title fade. |
+### A. Matrix World — Stylized Singing (`source_45s.mp4`, `48.46s`, `1280×720`, `24fps`)
+*Note: Has FlowMusic bottom-left watermark (removable via slight `1.06×` crop/scale).*
 
----
+| ID | Clip Time | Song Time | Shot Description | Visual Quality & Notes | Verdict |
+| :--- | :---: | :---: | :--- | :--- | :---: |
+| **`V0-01`** | `0.00–7.71s` | `34.96–42.67s` | Aisling singing into camera at overpass railing | High-detail stylized Matrix look, clean lip-sync, strong opener (`7.7s` hold). | **KEEP** |
+| **`V0-02`** | `7.71–13.42s` | `42.67–48.38s` | Twin wide skating on Matrix overpass | Cartoony/plastic 3D models. | **RETIRE** |
+| **`V0-03`** | `13.42–19.13s` | `48.38–54.09s` | Skate wheels & convenience store exterior | Empty store, wrong skater model, skate artifacts. | **RETIRE** |
+| **`V0-04`** | `19.13–24.83s` | `54.09–59.79s` | Aisling holding coffee cup at store door | Strong singing at `19.25–21.75s` (`2.50s`); dead pseudo-dancing at `21.75–24.25s`. | **KEEP (TRIMMED)** |
+| **`V0-05`** | `24.83–32.54s` | `59.79–67.50s` | Twin wide skating toward camera | Cartoony/plastic 3D models. | **RETIRE** |
+| **`V0-06`** | `32.54–38.25s` | `67.50–73.21s` | Twin wide skating from behind (pan-out) | Post-pan-out wide aerial (`~34.50–38.20s`, `3.70s`) has great ambiance. | **KEEP (POST-PAN)** |
+| **`V0-07`** | `38.25–46.00s` | `73.21–80.96s` | Aisling singing final chorus at railing | Strong melody at `38.30–42.90s` (`4.60s`); cut before harmony switch at `43.0s`. | **KEEP (TRIMMED)** |
+| — | `46.00–48.46s` | `80.96–83.42s` | FlowMusic end bumper | Branded outro card. | **RETIRE** |
 
-## 3. New Takes Needed (Prompt Kit)
+### B. Étaín Photorealistic Singing (`v2_etain_flowmusic.mp4`, `62.50s`, `1920×1080`, `24fps`)
+*Discarded as a whole take (rapid 1.0–1.9s cuts throughout).* — **RETIRE**
 
-### A. `flowmusic.app` — Native Lip-Synced Singing
+### C. Physical World — Photorealistic Très Chic R2 B-Roll (`1280×720`, `24fps`)
 
-Upload/select the single-performer ingredient and paste the locked prompt for `0:35–1:24` of *Overpass*:
+| ID | Source File | Clip Time | Duration | Shot Description | Verdict |
+| :--- | :--- | :---: | :---: | :--- | :---: |
+| **`B01`** | `rep_A.mp4` | `0.00–4.00s` | `4.00s` | Wide side-by-side skating in Très Chic R2 on wet neon overpass (RIFE-smoothed). | **KEEP** |
+| **`B02`** | `rep_B.mp4` | `0.00–4.00s` | `4.00s` | Low-angle close-up of glowing indigo & gold skate wheels in neon puddles (locked to energy-drop pocket). | **KEEP** |
+| **`B03-01`** | `repainted_highway_12s.mp4` | `0.00–1.38s` | `1.38s` | Wide side-by-side skating in Très Chic R2 (cuts at `1.42s`). | **OPTIONAL** |
+| **`B03-02`** | `repainted_highway_12s.mp4` | `1.42–5.50s` | `4.08s` | Close-up twin carving & triumphant grin in Très Chic R2 (RIFE-smoothed). | **KEEP** |
+| **`B03-03`** | `repainted_highway_12s.mp4` | `5.50–12.00s` | `6.50s` | Twin reaction + Shadowrun VTOL gunship descending behind them with searchlights & `2081` skyline. | **KEEP** |
 
-1. **`V1` — Aisling Lead Singing (`45–60s` covering `0:35–1:24`)**
-   - **Ingredient:** `characters/AshE/images/ref_aisling_skater.webp`
-   - **Prompt:**
-     > Photorealistic live-action 35mm cinema at night on a rain-slicked neon Seattle highway overpass. Aisling (mixed Irish-Japanese young woman, bright copper-ginger hair in two bouncy pigtails with dark ribbons, cinnamon freckles, pale amber-gold eyes, tapered elven ears) wearing her pearl-white and matte-charcoal Très Chic motorsport-couture moto-jacket with glowing pastel-indigo LED piping and neck/hand dermal circuit traces. She is singing passionately into camera while skating/gliding along the wet neon-lit overpass, rain mist and bokeh city lights behind her. Locked to this single rainy night-overpass exterior: no 3D/CGI animation, no daytime, no indoor or convenience-store cutaways.
+### D. Stills & Retired Legacy Assets
 
-2. **`V2` — Étaín Duet Singing (`45–60s` covering `0:35–1:24`)**
-   - **Ingredient:** `characters/AshE/images/ref_etain_skater.webp`
-   - **Prompt:**
-     > Photorealistic live-action 35mm cinema at night on a rain-slicked neon Seattle highway overpass. Étaín (mixed Irish-Japanese young woman, deep auburn-copper hair in a neat half-up crown braid, cinnamon freckles, pale amber-gold eyes, tapered elven ears) wearing her tailored asymmetrical matte-charcoal and ivory Très Chic sleeveless racer vest-coat over a dark mock-neck with crisp glowing solar-gold LED piping and temple/neck/hand dermal circuit traces. She is singing her duet lines with composed intensity while skating/gliding along the wet neon-lit overpass, rain mist and bokeh city lights behind her. Locked to this single rainy night-overpass exterior: no 3D/CGI animation, no daytime, no indoor or convenience-store cutaways.
-
-### B. Google Flow (`flow.google.com`) — Photorealistic B-Roll & Finale
-
-Upload `ref_aisling_skater.webp`, `ref_etain_skater.webp`, and `ashe_neon_overpass_skates.webp` to project **Uploads / Images** (`<= 3` ingredients per shot; never `/character`):
-
-3. **`B03` — Twin Glance & Carve (replaces `rep_C.mp4`)**
-   - **Ingredients:** `ref_aisling_skater.webp`, `ref_etain_skater.webp`, `ashe_neon_overpass_skates.webp`
-   - **Prompt:**
-     > Photorealistic live-action 35mm tracking two-shot at night on a rain-slicked neon Seattle highway overpass. Aisling (copper pigtails, pearl-white/charcoal jacket with glowing pastel-indigo LED piping) and Étaín (auburn crown braid, asymmetrical charcoal/ivory racer vest-coat with glowing solar-gold LED piping) carve side-by-side at high speed on motorized glowing inline skates, exchanging a triumphant grin as wet-asphalt reflections and neon signs streak past.
-
-4. **`B04` — Wardrobe-Locked VTOL Gunship Flyover**
-   - **Ingredients:** `ref_aisling_skater.webp`, `ref_etain_skater.webp`, `ashe_neon_overpass_skates.webp`
-   - **Prompt:**
-     > Photorealistic live-action 35mm wide low-angle cinematic tracking shot at night on a rain-slicked neon Seattle highway overpass. Aisling and Étaín in their Très Chic motorsport-couture suits (pastel-indigo and solar-gold LED piping, glowing motorized inline skates) accelerate down the wet overpass as a massive twin-rotor Shadowrun VTOL gunship descends through the rain behind them with blazing searchlights and downdraft water spray.
-
-5. **`B05` — Animated Finale / Title Backdrop (replaces static `endcard.png`)**
-   - **Ingredient:** `ashe_neon_overpass_skates.webp` (Image-to-Video)
-   - **Prompt:**
-     > Smooth cinematic slow-motion push-in and rain-spray motion pass. Both twins carve forward side-by-side on the rain-slicked neon Seattle overpass with glowing pastel-indigo and solar-gold wheel trails kicking up mist, preserving clean dark wet-asphalt negative space at the bottom of the frame for a title overlay.
+| Asset | Notes | Verdict |
+| :--- | :--- | :---: |
+| `endcard.png` | `INDIGO & GOLD` promo stinger endcard (smooth crossfade + subtle slow zoom-in). | **KEEP** |
+| `rep_C.mp4` | Wrong wardrobe (cream knit sweater + slate vest). | **RESERVE** |
+| `rep_D_finale.mp4`, `ashe_highway_skates.mp4` | Wrong character models / wrong wardrobe. | **RETIRE** |
 
 ---
 
-## 4. Post-Generation Assembly Checklist
+## 3. Sequence & Pacing Summary Table (`48.50s` Sync-Locked Stinger)
 
-Once the new `.mp4` files are placed in `characters/AshE/media/overpass_mv/`:
-1. Run FFT audio cross-correlation (`8 kHz` mono PCM + `numpy.fft.rfft`) on `V1` and `V2` against `overpass.m4a`, detect scene boundaries (`gt(scene,0.22)`), generate contact sheets, and log clean segments with `0.15–0.30s` boundary insets here.
-2. Build `characters/AshE/media/overpass_mv/build_overpass_mv.py` following `build_unplugged_mv.py` (`FPS = 24`, `-video_track_timescale 24000`, `trim=start:end,setpts=PTS-STARTPTS`, `rife-ncnn-vulkan.exe` `rife-v4.6` on stretched B-roll and `30fps` FlowMusic takes, watermark-free framing, `validate_timeline()` assertions, animated `"INDIGO & GOLD"` title fade over `B05`, cached `work/` segments).
-3. Encode final `overpass_mv.mp4` at `-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart`, inspect contact sheet, upload `ashe_overpass_mv.mp4` to GitHub Release `character-media-v1`, and update `characters/AshE/chapters/mefeed.qmd` if duration changes.
+| # | Beat | Stinger Time | Clip ID | Source Trim | Speed | Visual |
+| :---: | :--- | :---: | :--- | :---: | :---: | :--- |
+| 1 | Pre-Chorus | `0:00.00 – 0:07.50` | **`V0-01`** | `0:00.00 – 0:07.50` | `1.00x` *(SYNC)* | Matrix: Aisling singing opener at overpass railing (native `1280×720`) |
+| 2 | Drop / Wide | `0:07.50 – 0:11.50` | **`B01`** | `0:00.00 – 0:04.00` | `1.00x` | Physical: Wide side-by-side skating in Très Chic R2 |
+| 3 | Energy Dip | `0:11.50 – 0:15.75` | **`B02`** | `0:00.00 – 0:04.00` | `0.94x` *(RIFE)* | Physical: Low-angle glowing indigo & gold skate wheels in neon puddles |
+| 4 | Twin Carve | `0:15.75 – 0:19.25` | **`B03-02`** | `0:01.42 – 0:04.92` | `1.00x` | Physical: Close-up twin carving & triumphant grin in Très Chic R2 |
+| 5 | Verse Vignette | `0:19.25 – 0:24.15` | **`V0-04`** | `0:19.25 – 0:24.15` | `1.00x` *(SYNC)* | Matrix: Aisling coffee-cup singing + dancing, cut right before 2nd line |
+| 6 | VTOL Flyover | `0:24.15 – 0:33.95` | **`B03-03`** | `0:04.50 – 0:12.00` | `0.76x` *(RIFE)* | Physical: Full Shadowrun VTOL gunship flyover w/ searchlights & `2081` skyline |
+| 7 | Aerial Pullback | `0:33.95 – 0:38.30` | **`V0-06`** | `0:34.80 – 0:38.20` | `0.78x` *(RIFE)* | Matrix: Post-pan-out wide aerial pull-back over curved neon overpass |
+| 8 | Final Chorus | `0:38.30 – 0:42.90` | **`V0-07`** | `0:38.30 – 0:42.90` | `1.00x` *(SYNC)* | Matrix: Aisling singing final melody at railing (cut before harmony switch) |
+| 9 | Promo Outro | `0:42.90 – 0:50.88` | **`endcard.png`** | Static | Steady | `INDIGO & GOLD` promo stinger endcard w/ `2.5s` `overpass.m4a` fade-out |

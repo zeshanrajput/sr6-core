@@ -418,17 +418,34 @@ def _compute_performance_deltas(char_data: Dict[str, Any], lookups: Dict[str, An
 
         dart_cur = 9 + eff_sen + 1
         dart_enl_cur = 9 + enl_sen + 1
+        _stream_low = str((char_data.get("identity") or {}).get("stream") or "").lower()
+        _cf_lows = {
+            str(cf.get("name", cf) if isinstance(cf, dict) else cf).lower()
+            for cf in (char_data.get("complex_forms") or [])
+        }
+        always_on_enl = ("sourceror" in _stream_low) and any("enlighten automaton" in c for c in _cf_lows)
         # Milestone: Sensors R9 (eff 10, enl 13), RES 7 (eff 11), Hacking/CF/Software Specs (+2), ISI R2 (Body 12), Grade 6 Transcendent Network, Full L6 Sprite
         # Capstone: RES 10 (eff 14), Elec 7 + Exp (+3), Oracle R4 (+4 Search), Syntax Error (+9 MDef), ISI R5 (Body 15), Vector Thrust, L10 Sprite
         return [
-            {
-                "metric": "Override DART Targeting (Passive / Enlightened)",
-                "category": "Combat",
-                "current": f"{dart_cur}d6 / {dart_enl_cur}d6 (Sen {eff_sen}/{enl_sen})",
-                "milestone": "20d6 / 23d6 (Sensors R9)",
-                "capstone": "22d6 / 25d6 (+Enhance Autosofts)",
-                "delta_note": f"+{20 - dart_cur}d6 milestone / +{25 - dart_enl_cur}d6 peak",
-            },
+            (
+                {
+                    "metric": "Override DART Targeting (Always-On Enlightened)",
+                    "category": "Combat",
+                    "current": f"{dart_enl_cur}d6 (Sen {enl_sen})",
+                    "milestone": "22d6 (Sensors R8 -> Sen 12)",
+                    "capstone": "24d6 (+Enhance Autosofts)",
+                    "delta_note": f"+{22 - dart_enl_cur}d6 milestone / +{24 - dart_enl_cur}d6 peak",
+                }
+                if always_on_enl
+                else {
+                    "metric": "Override DART Targeting (Passive / Enlightened)",
+                    "category": "Combat",
+                    "current": f"{dart_cur}d6 / {dart_enl_cur}d6 (Sen {eff_sen}/{enl_sen})",
+                    "milestone": "20d6 / 23d6 (Sensors R9)",
+                    "capstone": "22d6 / 25d6 (+Enhance Autosofts)",
+                    "delta_note": f"+{20 - dart_cur}d6 milestone / +{25 - dart_enl_cur}d6 peak",
+                }
+            ),
             {
                 "metric": "Override Piloting / Evasion / Stealth",
                 "category": "Rigging",
