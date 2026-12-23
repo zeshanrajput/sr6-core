@@ -70,11 +70,14 @@ Before completing edits or reviewing narrative/character updates, run correspond
 * **Narrative Context Synchronizer**: `uv run sr6 story sync <char_id>`
 * **Combat Ledger Action Parser**: `uv run sr6 ledger parse "chapters/<file>.qmd"`
 * **Continuity Engine**: `uv run sr6 continuity <repo_path>`
-* **Character Creation Auditor**: `uv run sr6 characters audit [char_id]`
-* **Combat Opposed Simulation**: `uv run sr6 combat attack --pool <X> --ar <Y> --target-dr <Z>`
-* **Dice Pool Roller**: `uv run sr6 roll <dice_pool> [--edge]`
+* **Character Creation & Catalog Auditor**: `uv run sr6 char audit [char_id]` / `uv run sr6 validate-dossier [char_id]`
+* **Session Logger (Duplicate Guard + 2-SRM Rent)**: `uv run sr6 session log <char_id> --mission "<code>" --karma <K> --nuyen <Y> [--favors "Name:+N"] [--dry-run]`
+* **Mechanical Plan Promoter**: `uv run sr6 char promote <char_id> "<query>" [--price <Y>] [--dry-run]`
+* **Stage 7 Chapter Finalizer**: `uv run sr6 story finalize "<chapter.qmd>" [--char <id>] [--voice af_heart] [--dry-run]`
+* **MeFeed Post Publisher**: `uv run sr6 story mefeed-add --char <id> --title "..." [--audio "../media/..."] [--video "../media/..."] [--dry-run]`
+* **Deterministic Multimedia Pipeline**: `uv run sr6 media {song-prep,master-song,triage,build-mv,visual}`
 * **TTS Narration Generation**: `uv run --extra narration sr6 narrate "chapters/<file>.qmd" --voice af_heart`
-* **Ecosystem Sync & Build**: `uv run sr6 sync-all`
+* **Unified Ecosystem Build & Astro Data**: `uv run sr6 build` (alias `sync-all`) / `uv run sr6 site-data [--rewrite-release-audio]`
 * **Multi-Format Exporters**: `uv run sr6 export <char_id> --format=pdf|roll20|xml|mobile_json`
 * **Plugin Management**: `uv run sr6 plugin status` / `uv run sr6 plugin install`
 
