@@ -612,7 +612,7 @@ def mission(
 ) -> str:
     """
     Consolidated mission runner.
-    Resolves official metadata from reference/missions.yaml, increments Karma/Nuyen balances,
+    Resolves official metadata from CANONICAL_MISSIONS, increments Karma/Nuyen balances,
     applies regional reputation and post-run Heat/bribes, and registers session log entry.
     When date is provided, formats as an automatic H3 section banner.
     """

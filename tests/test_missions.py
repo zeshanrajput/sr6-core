@@ -2,6 +2,8 @@
 Tests for SRM Mission Registry, Table Matchmaker, Rent Cadence Linter, and Career Runway.
 """
 
+import os
+import sqlite3
 import pytest
 from sr6core.character.mission_registry import (
     CANONICAL_MISSIONS,
@@ -124,6 +126,25 @@ def test_character_missions_audit():
     assert audit_velvet["rent_payments"] == 3
 
 
+def _has_missions_ebook_db() -> bool:
+    db_path = os.environ.get("SR6_RULES_DB_PATH") or os.path.expanduser("~/.sr6/rules_index.db")
+    if not os.path.exists(db_path):
+        return False
+    conn = None
+    try:
+        conn = sqlite3.connect(db_path)
+        cnt = conn.execute(
+            "SELECT COUNT(*) FROM ref_missions WHERE full_text IS NOT NULL AND length(full_text) > 100"
+        ).fetchone()[0]
+        return cnt > 0
+    except sqlite3.Error:
+        return False
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+@pytest.mark.skipif(not _has_missions_ebook_db(), reason="Requires local SRM mission ebooks ingested into rules_index.db")
 def test_search_missions_db():
     results = search_missions("Brynne Taggart")
     assert len(results) > 0

@@ -164,6 +164,7 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
 
     # Verify split PDF export produces both etain_sheet.pdf and aisling_sheet.pdf
     from pathlib import Path
+    char_manager.export_character("AshE", fmt="pdf")
     assert Path("characters/AshE/output/pdf/etain_sheet.pdf").stat().st_size > 100_000
     assert Path("characters/AshE/output/pdf/aisling_sheet.pdf").stat().st_size > 100_000
     assert "20x Narcoject" in a_vals["Gear"]
@@ -174,9 +175,15 @@ def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):
     assert "Sneak" not in a_vals["Notes"]
 
 
-def test_fillable_pdf_ashe_split_sheets():
+def test_fillable_pdf_ashe_split_sheets(char_manager):
     """Verify split AshE PDFs (Étaín & Aisling) render routed autosofts, IoD melee weapons, and concise fields."""
     from pathlib import Path
+
+    if not (
+        Path("characters/AshE/output/pdf/etain_sheet.pdf").exists()
+        and Path("characters/AshE/output/pdf/aisling_sheet.pdf").exists()
+    ):
+        char_manager.export_character("AshE", fmt="pdf")
 
     for pdf_path, expected_iod in (
         ("characters/AshE/output/pdf/etain_sheet.pdf", "Retro Keytar"),

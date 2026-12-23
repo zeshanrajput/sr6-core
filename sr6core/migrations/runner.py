@@ -441,9 +441,19 @@ def _migration_003_srm_contacts_and_rulings(conn: sqlite3.Connection):
                 else:
                     season = c.get("season") or "SRM Global / Special"
                 conn.execute(
-                    """INSERT OR REPLACE INTO ref_contacts 
+                    """INSERT INTO ref_contacts
                        (id, name, connection, archetype, region, types, uses, source, city, season)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(id) DO UPDATE SET
+                           name = excluded.name,
+                           connection = excluded.connection,
+                           archetype = excluded.archetype,
+                           region = excluded.region,
+                           types = excluded.types,
+                           uses = excluded.uses,
+                           source = excluded.source,
+                           city = excluded.city,
+                           season = excluded.season""",
                     (c["id"], c["name"], c["connection"], c["archetype"], c["region"], c["types"], c["uses"], c["source"], city, season)
                 )
     except Exception as e:

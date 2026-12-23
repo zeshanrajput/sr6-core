@@ -5,6 +5,8 @@ Verifies strict compliance with the official Roll20 `Shadowrun6thEdition.html`
 """
 
 import json
+import os
+import sqlite3
 import pytest
 from sr6core.character.manager import CharacterManager
 from sr6core.publishing.roll20_json import (
@@ -250,12 +252,27 @@ def test_velvet_roll20_export():
     assert spell_names["Increase Reflexes"]["category"] == "Heal spells"
 
     # Verify adept powers & metamagics with full rulebook descriptions
+    def _has_compiled_rules_vault() -> bool:
+        db_path = os.environ.get("SR6_RULES_DB_PATH") or os.path.expanduser("~/.sr6/rules_index.db")
+        if not os.path.exists(db_path):
+            return False
+        conn = None
+        try:
+            conn = sqlite3.connect(db_path)
+            return conn.execute("SELECT COUNT(*) FROM rules").fetchone()[0] > 0
+        except sqlite3.Error:
+            return False
+        finally:
+            if conn is not None:
+                conn.close()
+
+    min_desc_len = 40 if _has_compiled_rules_vault() else 15
     assert len(payload["adeptPowers"]) == 5
     for ap in payload["adeptPowers"]:
-        assert len(ap["description"]) > 40
+        assert len(ap["description"]) > min_desc_len
     assert len(payload["metamagic"]) == 6
     for mm in payload["metamagic"]:
-        assert len(mm["description"]) > 40
+        assert len(mm["description"]) > min_desc_len
 
     # Verify Armor split: Skinshield (Primary) + Ballistic Hood (Cumulative) + RACS 2 (Cumulative)
     assert len(payload["armors"]) == 3

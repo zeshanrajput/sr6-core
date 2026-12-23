@@ -122,8 +122,14 @@ def test_roll20_chat_log_auditor():
     assert "Étaín" in res["sheets_detected"]
 
 
-def test_astro_site_compiler_and_rendered_html_hygiene():
-    gen_dir = Path("web/src/generated")
+def test_astro_site_compiler_and_rendered_html_hygiene(tmp_path):
+    gen_dir = tmp_path / "generated"
+    pub_dir = tmp_path / "public"
+    compile_astro_site_data(
+        generated_dir=str(gen_dir),
+        public_dir=str(pub_dir),
+        copy_public_assets=False,
+    )
     assert (gen_dir / "portfolios.json").is_file()
     assert (gen_dir / "pages.json").is_file()
     assert (gen_dir / "plans.json").is_file()

@@ -17,8 +17,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-import yaml
-
 # Canonical database path fallback
 DEFAULT_DB_PATH = os.environ.get(
     "SR6_RULES_DB_PATH",

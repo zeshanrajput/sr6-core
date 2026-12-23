@@ -281,3 +281,46 @@ def test_contact_types_and_search():
     assert "| Contact Name | Conn |" in table
     assert "Claudette Laurier" in table
 
+
+def test_unified_contacts_registry_and_nondestructive_sqlite_upsert(tmp_path):
+    import sqlite3
+    from sr6core.character.contacts import CANONICAL_CONTACTS
+    from sr6core.srm_contacts import (
+        OFFICIAL_SRM_CONTACTS,
+        get_official_srm_contact,
+        populate_srm_contacts_table,
+    )
+
+    assert len(OFFICIAL_SRM_CONTACTS) == 36
+    assert len(CANONICAL_CONTACTS) >= 42
+
+    for name in (
+        "Julian Müntefering",
+        "Julian Muntefering",
+        "Vincent Grisome",
+        "Becky 99",
+        "Kenji Sato",
+    ):
+        resolved = get_contact(name)
+        assert resolved is not None, f"Expected contact '{name}' to resolve"
+        assert resolved.get("canonical") is True
+
+    offline = get_official_srm_contact("Brynne Taggart", db_path=str(tmp_path / "nonexistent.db"))
+    assert offline is not None
+    assert offline["connection"] == 4
+
+    tmp_db = tmp_path / "contacts_test.db"
+    assert populate_srm_contacts_table(str(tmp_db)) == 36
+    conn = sqlite3.connect(str(tmp_db))
+    conn.execute("ALTER TABLE ref_contacts ADD COLUMN bio TEXT")
+    conn.execute("UPDATE ref_contacts SET bio = 'Enriched Cast Bio' WHERE id = 'brynne_taggart'")
+    conn.commit()
+    conn.close()
+
+    assert populate_srm_contacts_table(str(tmp_db)) == 36
+    conn = sqlite3.connect(str(tmp_db))
+    row = conn.execute("SELECT bio FROM ref_contacts WHERE id = 'brynne_taggart'").fetchone()
+    conn.close()
+    assert row is not None and row[0] == "Enriched Cast Bio"
+
+

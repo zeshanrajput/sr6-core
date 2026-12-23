@@ -504,6 +504,7 @@ def compile_astro_site_data(
     workspace_root: Optional[str] = None,
     generated_dir: Optional[str] = None,
     public_dir: Optional[str] = None,
+    copy_public_assets: bool = True,
 ) -> Dict[str, Any]:
     """
     Compile all SR6 character portfolios, narrative chapters, mechanical plans,
@@ -513,8 +514,9 @@ def compile_astro_site_data(
     gen_out = Path(generated_dir or (root / "web" / "src" / "generated"))
     pub_out = Path(public_dir or (root / "web" / "public"))
     gen_out.mkdir(parents=True, exist_ok=True)
-    pub_out.mkdir(parents=True, exist_ok=True)
-    shutil.rmtree(pub_out / "characters", ignore_errors=True)
+    if copy_public_assets:
+        pub_out.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(pub_out / "characters", ignore_errors=True)
 
     cm = CharacterManager()
     discovered = cm.discover_characters()
@@ -756,15 +758,16 @@ def compile_astro_site_data(
         all_pages.extend(session_pages)
 
         # Copy static assets (`images`, `media`, `output`) into `web/public/<url_prefix>/`
-        target_pub = pub_out / url_prefix.strip("/")
-        _copy_tree_contents(bdir / "images", target_pub / "images", exclude_dirs={"archive"})
-        _copy_public_media_assets(bdir / "media", target_pub / "media")
-        _copy_tree_contents(bdir / "output", target_pub / "output")
-        if pid == "venn":
-            _copy_tree_contents(bdir / "output", pub_out / "characters" / "lab" / "venn" / "output")
-        if pid == "lab":
-            for proto in ("ouro", "mad_dalek"):
-                _copy_tree_contents(bdir / proto / "output", pub_out / "characters" / "lab" / proto / "output")
+        if copy_public_assets:
+            target_pub = pub_out / url_prefix.strip("/")
+            _copy_tree_contents(bdir / "images", target_pub / "images", exclude_dirs={"archive"})
+            _copy_public_media_assets(bdir / "media", target_pub / "media")
+            _copy_tree_contents(bdir / "output", target_pub / "output")
+            if pid == "venn":
+                _copy_tree_contents(bdir / "output", pub_out / "characters" / "lab" / "venn" / "output")
+            if pid == "lab":
+                for proto in ("ouro", "mad_dalek"):
+                    _copy_tree_contents(bdir / proto / "output", pub_out / "characters" / "lab" / proto / "output")
 
     # Compile standalone Reference Guide (`reference/anthrodrone_chassis_guide.md`)
     ref_guide = root / "reference" / "anthrodrone_chassis_guide.md"
@@ -778,8 +781,9 @@ def compile_astro_site_data(
             "toc": ref_toc,
             "html": ref_html,
         }
-        (pub_out / "reference").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ref_guide, pub_out / "reference" / "anthrodrone_chassis_guide.md")
+        if copy_public_assets:
+            (pub_out / "reference").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ref_guide, pub_out / "reference" / "anthrodrone_chassis_guide.md")
 
     # Write JSON datasets
     (gen_out / "portfolios.json").write_text(json.dumps(portfolios_out, indent=2, ensure_ascii=False), encoding="utf-8")

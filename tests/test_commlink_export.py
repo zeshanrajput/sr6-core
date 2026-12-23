@@ -141,6 +141,17 @@ def test_export_venn_commlink_xml():
     assert len(valmods) >= 8, "Venn must track cyberware essence loss and quality acclimation"
 
 
+def _has_commlink_115_db() -> bool:
+    from sr6core.dataset_compiler import get_dataset_info
+    from sr6core.publishing.commlink_xml import DEFAULT_DB_PATH
+
+    db_path = os.environ.get("SR6_RULES_DB_PATH") or os.path.expanduser(DEFAULT_DB_PATH)
+    info = get_dataset_info(db_path=db_path)
+    counts = info.get("counts", {})
+    return bool(info.get("exists")) and counts.get("ref_qualities", 0) >= 740 and counts.get("ref_vehicles", 0) > 0
+
+
+@pytest.mark.skipif(not _has_commlink_115_db(), reason="Requires local CommLink 6 1.15 dataset in rules_index.db")
 def test_export_reiko_commlink_xml():
     """Verify de novo export for Reiko (Technoshaman AI) includes complex forms and echoes."""
     cm = CharacterManager()
@@ -474,6 +485,7 @@ def test_commlink_xml_structural_and_decision_invariants():
             assert choice_uuid in canonical_choices, f"[{char_id}] Unrecognized decision choice UUID: {choice_uuid}"
 
 
+@pytest.mark.skipif(not _has_commlink_115_db(), reason="Requires local CommLink 6 1.15 dataset in rules_index.db")
 def test_commlink_115_features():
     """Verifies CommLink 1.15 specific updates: Deus Ex Arcana datasets, new metatypes, foci, and powers."""
     from sr6core.publishing.commlink_xml import (
