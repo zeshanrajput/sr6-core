@@ -1,0 +1,106 @@
+"""CLI dispatch handlers for `uv run sr6 media ...`."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+def handle_media_command(args: argparse.Namespace) -> None:
+    sub = getattr(args, "subcommand", None)
+    if sub == "song-prep":
+        from sr6core.media.song_prep import prep_song_package
+
+        res = prep_song_package(
+            Path(args.package),
+            generate=args.generate,
+            model=args.model,
+            out_dir=Path(args.out_dir),
+        )
+        print(f"[OK] Song package validated -> {res['bundle_path']}")
+        if res.get("generated_audio"):
+            print(f"[OK] Generated audio -> {res['generated_audio']}")
+
+    elif sub == "master-song":
+        from sr6core.media.master_audio import master_song
+
+        res = master_song(
+            audio_path=Path(args.audio),
+            char_id=args.char,
+            pkg_path=Path(args.pkg) if args.pkg else None,
+            title=args.title,
+            album=args.album,
+            preset=args.preset,
+            cover_path=Path(args.cover) if args.cover else None,
+            stems=args.stems,
+            publish=args.publish,
+            slug=args.slug,
+        )
+        print(f"[OK] Mastered & tagged (2081) -> {res['output_m4a']}")
+        print(f"     Embed: {res['embed_html']}")
+        if res.get("stems_dir"):
+            print(f"     Stems: {res['stems_dir']}")
+        if res.get("published_asset"):
+            print(f"     Published: {res['published_asset']}")
+
+    elif sub == "triage":
+        from sr6core.media.triage import triage_takes
+
+        res = triage_takes(
+            master_audio=Path(args.master_audio),
+            takes_dir=Path(args.takes_dir),
+            scene_thresh=args.scene_thresh,
+            inset=args.inset,
+            use_whisper=args.whisper,
+            out_dir=Path(args.out_dir) if args.out_dir else None,
+        )
+        print(f"[OK] Triaged {len(res['reports'])} take(s)")
+        print(f"     Catalog : {res['catalog_path']}")
+        print(f"     Timeline: {res['timeline_path']}")
+
+    elif sub == "build-mv":
+        from sr6core.media.mv_builder import build_mv
+
+        res = build_mv(
+            timeline_path=Path(args.timeline),
+            promo=args.promo,
+            publish=args.publish,
+            force=args.force,
+            validate_only=args.validate_only,
+        )
+        if args.validate_only:
+            print(f"[OK] Timeline valid: {res['clips']} clips, {res['duration']:.3f}s")
+        else:
+            print(f"[OK] Built MV -> {res['output_mp4']}")
+            if res.get("promo_mp4"):
+                print(f"     Promo: {res['promo_mp4']}")
+            if res.get("published_asset"):
+                print(f"     Published: {res['published_asset']}")
+
+    elif sub == "visual":
+        from sr6core.media.models import VisualShotSpec
+        from sr6core.media.visual import generate_visual_asset, run_visual_batch
+
+        if args.batch:
+            results = run_visual_batch(args.char, Path(args.batch), concurrency=args.concurrency)
+            print(json.dumps(results, indent=2))
+        else:
+            if not args.prompt or not args.out:
+                raise ValueError("--prompt and --out are required unless --batch is provided.")
+            refs = [r.strip() for r in (args.refs or "").split(",") if r.strip()]
+            shot = VisualShotSpec(
+                prompt=args.prompt,
+                refs=refs,
+                video=args.video,
+                first_frame=args.first_frame,
+                last_frame=args.last_frame,
+                aspect=args.aspect,
+                res=args.res,
+                duration=args.duration,
+                out=args.out,
+            )
+            res = generate_visual_asset(args.char, shot)
+            print(f"[OK] Generated {res['mode']} -> {res['output']}")
+    else:
+        raise ValueError("Specify a media subcommand: song-prep, master-song, triage, build-mv, visual")

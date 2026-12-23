@@ -13,6 +13,7 @@ from typing import Dict, Any, List, Optional, Tuple, Set
 
 from sr6core.rules.db import DEFAULT_DB_PATH, RulesDB
 from sr6core.character.audit import calculate_transaction_price
+from sr6core.character.manager import CharacterManager
 
 
 class DossierValidator:

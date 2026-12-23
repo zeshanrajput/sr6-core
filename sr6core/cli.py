@@ -67,113 +67,6 @@ def _execute_lint_command(args: argparse.Namespace):
             print_prose_report(res, compact=compact)
 
 
-def run_sync_all():
-    print("\n============================================================")
-    print("      RUNNING FULL SR6 ECOSYSTEM SYNC (sync-all)")
-    print("============================================================\n")
-
-    cm = CharacterManager()
-    chars = cm.list_characters()
-
-    for c in chars:
-        cid = c["id"]
-        cname = c["name"]
-        cfile_path = c.get("path")
-        if not c.get("exists") or not cfile_path or not os.path.exists(cfile_path):
-            continue
-
-        repo_dir = os.path.dirname(cfile_path) if os.path.isfile(cfile_path) else cfile_path
-        print(f"--- Processing Portfolio: {cname} ({cid}) ---")
-
-        # 0. Recompile Master YAML from Markdown Trio (single source of truth) & Sync Purchases
-        try:
-            from sr6core.character.compiler import rebuild_character_yaml
-            from sr6core.ledger.purchases_sync import PurchasesSyncEngine
-            rebuild_character_yaml(cid)
-            PurchasesSyncEngine.sync_character_purchases(cid)
-            print(f"  [0/5] Recompiled Master YAML  : Synced from Markdown Trio & Purchases")
-        except Exception as e:
-            print(f"  [0/5] Recompiled Master YAML  : Warning ({e})")
-
-        # 1. Deep Audit
-        audit = deep_audit_character(cid)
-        warnings_list = audit.get("warnings", [])
-        a_status = "PASS" if audit.get("valid", False) else f"WARNINGS ({len(warnings_list)})"
-        print(f"  [1/5] Deep Item-by-Item Audit : {a_status}")
-        for w in warnings_list:
-            print(f"         +-- {w}")
-
-        # 2. Fillable PDF & Roll20 Exports
-        cm.clean_output_directory(repo_dir)
-
-        # Roll20 Genesis JSON & Macros Export
-        try:
-            cm.export_character(cid, fmt="roll20")
-        except Exception as e:
-            print(f"         +-- Export Roll20 error: {e}")
-
-        # Official Fillable PDF Character Sheet Export
-        pdf_dir = os.path.join(repo_dir, "output", "pdf")
-        os.makedirs(pdf_dir, exist_ok=True)
-        try:
-            cm.export_character(cid, fmt="pdf")
-        except Exception as e:
-            print(f"         +-- Export Fillable PDF error: {e}")
-
-        print(f"  [2/4] Regenerated Exports     : Saved to {os.path.join(repo_dir, 'output')} (roll20, pdf)")
-
-        # 3. Optimize Images (-> WebP), Expand Quarto Shortcodes & Inject Narration Audio Players
-        try:
-            from pathlib import Path as _Path
-            from sr6core.narrative.sync import optimize_character_images
-            img_opt = optimize_character_images(_Path(repo_dir))
-            if img_opt.get("converted_images"):
-                saved_kb = img_opt.get("bytes_saved", 0) / 1024.0
-                print(f"  [3/5] Image Hygiene (-> WebP) : Converted {len(img_opt['converted_images'])} image(s), saved {saved_kb:.1f} KB")
-        except Exception as e:
-            print(f"  [3/5] Image Hygiene (-> WebP) : Warning ({e})")
-
-        chap_dir = os.path.join(repo_dir, "chapters")
-        from sr6core.publishing.enricher import inject_chapter_audio_players
-        injected_audio = inject_chapter_audio_players(repo_dir)
-        audio_info = f" (+{injected_audio} audio players)" if injected_audio > 0 else ""
-
-        linter_count = 0
-        if os.path.exists(chap_dir):
-            for f in os.listdir(chap_dir):
-                if f.endswith(".qmd") or f.endswith(".md"):
-                    linter_count += 1
-                    fpath = os.path.join(chap_dir, f)
-                    try:
-                        with open(fpath, "r", encoding="utf-8") as file:
-                            txt = file.read()
-                        expanded = expand_quarto_shortcodes(txt)
-                        if expanded != txt:
-                            with open(fpath, "w", encoding="utf-8") as file:
-                                file.write(expanded)
-                    except Exception:
-                        pass
-        print(f"  [5/5] Shortcodes & Narration Audio : Processed {linter_count} chapters{audio_info} in {chap_dir}\n")
-
-    try:
-        from sr6core.creation.efficiency import generate_lab_scorecard_markdown
-        generate_lab_scorecard_markdown()
-        print("  [Lab Scorecard] Updated characters/lab/scorecard.md")
-    except Exception as e:
-        print(f"  [Lab Scorecard] Warning ({e})")
-
-    try:
-        from sr6core.publishing.site_compiler import compile_astro_site_data
-        site_res = compile_astro_site_data()
-        print(f"  [Astro Bundles] Compiled {site_res['portfolios']} portfolios ({site_res['pages']} pages) -> {site_res['generated_dir']}")
-    except Exception as e:
-        print(f"  [Astro Bundles] Warning ({e})")
-
-    print("============================================================")
-    print("      SR6 ECOSYSTEM SYNC COMPLETED SUCCESSFULLY!")
-    print("============================================================\n")
-
-
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         try:
@@ -184,9 +77,6 @@ def main():
     parser = argparse.ArgumentParser(description="SR6 Core Master Project & Portfolio Manager CLI")
     subparsers = parser.add_subparsers(dest="command", help="Sub-command to execute")
 
-    # menu subcommand
-    subparsers.add_parser("menu", help="Launch interactive CLI menu")
-
     # -------------------------------------------------------------
     # 1. VERB: build (Primary single-source build pipeline)
     # -------------------------------------------------------------
@@ -195,6 +85,12 @@ def main():
     build_parser.add_argument("--skip-rebuild-yaml", action="store_false", dest="rebuild_yaml", help="Skip recompiling master YAML files")
 
     subparsers.add_parser("site-data", help="Compile pre-rendered JSON bundles and static assets for the Astro web portfolio")
+    sd_p = subparsers._name_parser_map["site-data"]
+    sd_p.add_argument("--rewrite-release-audio", action="store_true", help="Rewrite <audio src='...mp3'> tags in rendered HTML to GitHub Release URLs")
+    sd_p.add_argument("--site-dir", type=str, default="_site", help="Rendered static site directory (default: _site)")
+    sd_p.add_argument("--assets-json", type=str, default=None, help="Optional path to JSON from `gh release view narrative-audio-v1 --json assets`")
+    sd_p.add_argument("--dry-run-markdown", action="store_true", help="Verify audio URL resolution against markdown sources")
+    sd_p.add_argument("--strict", action="store_true", help="Exit non-zero if any local MP3 fails to resolve")
 
     # -------------------------------------------------------------
     # 2. VERB: char (Character portfolio management)
@@ -222,6 +118,14 @@ def main():
     plan_parser = char_sub.add_parser("plan", help="Evaluate mechanical plan progress, runway, slot budgets, and performance deltas")
     plan_parser.add_argument("char_id", type=str, help="Character ID (e.g. AshE, velvet)")
     plan_parser.add_argument("--json", action="store_true", help="Output as JSON")
+
+    promote_parser = char_sub.add_parser("promote", help="Promote a pending upgrade from mechanical_plan.md to character_purchases.qmd")
+    promote_parser.add_argument("char_id", type=str, help="Character ID")
+    promote_parser.add_argument("step_query", type=str, help="Upgrade name or step ID to promote")
+    promote_parser.add_argument("--price", type=int, default=None, help="Override Karma/Nuyen cost")
+    promote_parser.add_argument("--resource", type=str, choices=["Karma", "Nuyen"], default=None, help="Override resource type")
+    promote_parser.add_argument("--notes", type=str, default=None, help="Optional purchase note")
+    promote_parser.add_argument("--dry-run", action="store_true", help="Preview without modifying files")
 
     # top-level pressure convenience command
     p_cmd = subparsers.add_parser("pressure", help="Calculate deterministic resource pressure telemetry for a character")
@@ -285,6 +189,25 @@ def main():
     s_packet.add_argument("--output", "-o", type=str, default=None, help="Write compiled packet to disk instead of printing full content to stdout")
     s_prep = story_sub.add_parser("prep-audio", help="Scan chapter prose for contextual heteronyms and unmapped proper nouns before Kokoro TTS")
     s_prep.add_argument("target", type=str, help="Path to chapter markdown/qmd file")
+
+    s_fin = story_sub.add_parser("finalize", help="Run Stage 7 end-to-end (lint -> prep-audio -> narrate -> release upload -> sync -> build)")
+    s_fin.add_argument("target", type=str, help="Path to chapter markdown/qmd file")
+    s_fin.add_argument("--char", type=str, default=None, help="Character ID (auto-inferred from path if omitted)")
+    s_fin.add_argument("--voice", type=str, default="af_heart", help="Kokoro voice model")
+    s_fin.add_argument("--pacing", type=str, choices=["tight", "balanced", "spacious"], default="balanced", help="Pacing profile")
+    s_fin.add_argument("--skip-upload", action="store_true", help="Skip GitHub Release upload")
+    s_fin.add_argument("--dry-run", action="store_true", help="Run lint and prep-audio gates only")
+
+    s_mf = story_sub.add_parser("mefeed-add", help="Insert a reverse-chronological post into chapters/mefeed.qmd")
+    s_mf.add_argument("--char", required=True, type=str, help="Character ID (e.g. AshE)")
+    s_mf.add_argument("--title", required=True, type=str, help="Post heading title")
+    s_mf.add_argument("--date", type=str, default=None, help="In-universe or OOC date label")
+    s_mf.add_argument("--mission", type=str, default=None, help="Mission tag (e.g. Post-SRM 2081-10)")
+    s_mf.add_argument("--audio", type=str, default=None, help="Relative audio src (e.g. ../media/track.m4a)")
+    s_mf.add_argument("--video", type=str, default=None, help="Relative video src (e.g. ../media/track_mv.mp4)")
+    s_mf.add_argument("--poster", type=str, default=None, help="Relative poster src (e.g. ../images/cover.webp)")
+    s_mf.add_argument("--body", type=str, default="", help="Post body text")
+    s_mf.add_argument("--dry-run", action="store_true", help="Preview inserted block without writing")
 
     story_sync_parser = subparsers.add_parser("story-sync", help="Synchronize narrative chapters across _quarto.yml, index.qmd, and story_continuity.md")
     story_sync_parser.add_argument("target", type=str, nargs="?", default=".", help="Character ID or directory path (e.g. velvet, characters/velvet, or .)")
@@ -410,6 +333,21 @@ def main():
     s_audit.add_argument("chat_log", type=str, help="Path to roll20_chat_log.md")
     s_audit.add_argument("--json", action="store_true", help="Output as JSON")
 
+    s_log = session_sub.add_parser("log", help="Append a canonical mission entry to character_log.qmd with duplicate guard and 2-SRM rent detection")
+    s_log.add_argument("char_id", type=str, help="Character ID")
+    s_log.add_argument("--mission", required=True, type=str, help="Mission code (e.g. SRM 2081-23)")
+    s_log.add_argument("--karma", required=True, type=int, help="Karma awarded")
+    s_log.add_argument("--nuyen", required=True, type=int, help="Nuyen awarded")
+    s_log.add_argument("--date", type=str, default=None, help="Session date (YYYY-MM-DD)")
+    s_log.add_argument("--gm", type=str, default=None, help="GM handle/name")
+    s_log.add_argument("--difficulty", type=str, default="Veteran", help="Difficulty tier (default: Veteran)")
+    s_log.add_argument("--rep", type=int, default=None, help="Reputation delta")
+    s_log.add_argument("--gm-credit", action="store_true", help="Mark entry as GM Credit")
+    s_log.add_argument("--favors", type=str, default=None, help="Comma-separated contact favors (e.g. 'Brynne Taggart:+2')")
+    s_log.add_argument("--notes", type=str, default=None, help="Short session summary")
+    s_log.add_argument("--allow-replay", action="store_true", help="Allow logging an already-recorded mission code")
+    s_log.add_argument("--dry-run", action="store_true", help="Preview entry without modifying character_log.qmd")
+
     # db subcommand
     db_parser = subparsers.add_parser("db", help="Manage rules database & CommLink6 dataset imports")
     db_sub = db_parser.add_subparsers(dest="subcommand", help="Database action to perform")
@@ -524,7 +462,7 @@ def main():
     l_parse.add_argument("target", type=str, help="Path to chapter .qmd file or prose text")
 
     # vault subcommand
-    vault_parser = subparsers.add_parser("vault", help="Manage Shadowrun Rules Vault, atomization, auditing, and Gemini vector search store")
+    vault_parser = subparsers.add_parser("vault", help="Manage Shadowrun Rules Vault, atomization, and auditing")
     vault_sub = vault_parser.add_subparsers(dest="subcommand", help="Vault action to perform")
     v_import = vault_sub.add_parser("import-faq", help="Import & atomize official web FAQ into converted_md and vault (Auth Level 2)")
     v_import.add_argument("--url", type=str, default="https://shadowrunsixthworld.com/shadowrun-sixth-world-faq/", help="FAQ URL to fetch")
@@ -537,11 +475,7 @@ def main():
     v_audit = vault_sub.add_parser("audit", help="Audit vault markdown chunks for integrity, dangling thoughts, and sizing anomalies")
     v_audit.add_argument("--report", type=str, default=None, help="Path to save markdown audit report")
 
-    v_sync = vault_sub.add_parser("sync-gemini", help="Synchronize local rules vault with Google Gemini File Search Store")
-    v_sync.add_argument("--skip-updates", action="store_true", help="Skip updating existing documents with different hashes")
-    v_sync.add_argument("--workers", type=int, default=10, help="Concurrent upload worker threads (default: 10)")
-
-    vault_sub.add_parser("status", help="Show summary of local rules vault, SQLite records, and Gemini File Search Store")
+    vault_sub.add_parser("status", help="Show summary of local rules vault and SQLite index")
 
     v_pdf = vault_sub.add_parser("convert-pdf", help="Convert PDF rulebooks to clean markdown files in converted_md")
     v_pdf.add_argument("--single", type=str, default=None, help="Single PDF filename in input directory")
@@ -554,116 +488,104 @@ def main():
     v_pdf.add_argument("--input-dir", type=str, default=None, help="Input directory containing PDFs")
     v_pdf.add_argument("--output-dir", type=str, default=None, help="Output directory for markdown files")
 
+    # media subcommand
+    media_parser = subparsers.add_parser("media", help="Deterministic multimedia production pipeline (song-prep, master-song, triage, build-mv, visual)")
+    media_sub = media_parser.add_subparsers(dest="subcommand", help="Media action to perform")
+
+    m_sp = media_sub.add_parser("song-prep", help="Validate lyric-craft Song Package and optionally generate via official Lyria API")
+    m_sp.add_argument("package", type=str, help="Path to coupled Song Package markdown file")
+    m_sp.add_argument("--generate", action="store_true", help="Generate audio directly via official google-genai API (Lyria)")
+    m_sp.add_argument("--model", type=str, default="lyria-4", help="Gemini music model (default: lyria-4)")
+    m_sp.add_argument("--out-dir", type=str, default="scratch", help="Output directory for bundle JSON / generated audio")
+
+    m_ms = media_sub.add_parser("master-song", help="Master audio, scrub leaky metadata to 2081 atoms, optionally split GPU stems and publish")
+    m_ms.add_argument("audio", type=str, help="Path to input audio file (.wav/.m4a/.mp3)")
+    m_ms.add_argument("--char", required=True, type=str, help="Character portfolio ID")
+    m_ms.add_argument("--pkg", type=str, default=None, help="Optional Song Package markdown file for title/genre/lyrics metadata")
+    m_ms.add_argument("--title", type=str, default=None, help="Override track title")
+    m_ms.add_argument("--album", type=str, default=None, help="Override album title")
+    m_ms.add_argument("--preset", type=str, choices=["none", "diaphragm_warm", "cyberpunk"], default="none", help="Vocal/mastering preset")
+    m_ms.add_argument("--cover", type=str, default=None, help="Optional cover image (.webp/.png/.jpg) embedded as JPEG covr atom")
+    m_ms.add_argument("--stems", action="store_true", help="Split offline GPU stems via demucs (htdemucs_ft)")
+    m_ms.add_argument("--publish", action="store_true", help="Upload <char>_<slug>.m4a to character-media-v1 GitHub Release")
+    m_ms.add_argument("--slug", type=str, default=None, help="Output filename slug (defaults to normalized audio stem)")
+
+    m_tr = media_sub.add_parser("triage", help="FFT audio sync, scene-cut/strobe triage, contact sheets, and starter timeline.yaml")
+    m_tr.add_argument("master_audio", type=str, help="Path to master audio file (.m4a/.wav/.mp3)")
+    m_tr.add_argument("takes_dir", type=str, help="Directory containing downloaded .mp4 takes")
+    m_tr.add_argument("--scene-thresh", type=float, default=0.22, help="FFmpeg scene cut threshold (default: 0.22)")
+    m_tr.add_argument("--inset", type=float, default=0.15, help="Boundary inset seconds for clean cuts (default: 0.15)")
+    m_tr.add_argument("--whisper", action="store_true", help="Align active lyric lines with local faster-whisper")
+    m_tr.add_argument("--out-dir", type=str, default=None, help="Output directory for triage/SHOT_CATALOG.md/timeline.yaml")
+
+    m_mv = media_sub.add_parser("build-mv", help="Build a music video deterministically from a declarative timeline.yaml")
+    m_mv.add_argument("timeline", type=str, help="Path to timeline.yaml")
+    m_mv.add_argument("--promo", action="store_true", help="Also encode a <10MB 720p Discord promo cut")
+    m_mv.add_argument("--publish", action="store_true", help="Upload rendered MV to character-media-v1 GitHub Release")
+    m_mv.add_argument("--force", action="store_true", help="Rebuild all segments ignoring cache")
+    m_mv.add_argument("--validate-only", action="store_true", help="Validate timeline invariants without rendering")
+
+    m_vis = media_sub.add_parser("visual", help="Generate WebP stills (Nano Banana 3) or video (Omni 1.2 Flash) with @Reference anchor resolution")
+    m_vis.add_argument("--char", required=True, type=str, help="Character portfolio ID")
+    m_vis.add_argument("--prompt", type=str, default=None, help="Visual generation prompt")
+    m_vis.add_argument("--refs", type=str, default=None, help="Comma-separated @Reference handles from visual_anchors.md")
+    m_vis.add_argument("--batch", type=str, default=None, help="Optional YAML batch file of shot specs")
+    m_vis.add_argument("--concurrency", type=int, default=4, help="Max concurrent API calls in batch mode (default: 4)")
+    m_vis.add_argument("--video", action="store_true", help="Generate video with gemini-omni-1.2-flash instead of still image")
+    m_vis.add_argument("--first-frame", type=str, default=None, help="Optional starting keyframe image path")
+    m_vis.add_argument("--last-frame", type=str, default=None, help="Optional ending keyframe image path")
+    m_vis.add_argument("--aspect", type=str, default="16:9", help="Aspect ratio (default: 16:9)")
+    m_vis.add_argument("--res", type=str, default="2K", help="Output resolution (1K/2K/4K for image, 360p/720p/1080p/4k for video)")
+    m_vis.add_argument("--duration", type=int, default=8, help="Video duration in seconds (default: 8)")
+    m_vis.add_argument("--out", type=str, default=None, help="Output file path")
+
     # serve subcommand
     args = parser.parse_args()
     cm = CharacterManager()
 
-    if args.command == "menu" or len(sys.argv) == 1:
-        from sr6core.menu import run_interactive_menu
-        run_interactive_menu()
+    if args.command == "media":
+        from sr6core.media.cli_handlers import handle_media_command
+        handle_media_command(args)
+        return
 
-    elif args.command == "build":
-        from sr6core.ledger.purchases_sync import PurchasesSyncEngine
-        from sr6core.publishing.mobile_json import export_mobile_json
-        import json
-        import subprocess
-        from rich.console import Console
-        console = Console()
+    if not args.command:
+        parser.print_help()
+        return
 
-        console.print("\n[bold cyan]============================================================[/bold cyan]")
-        console.print("[bold cyan]       SR6 CORE UNIFIED BUILD PIPELINE (Single-Source)      [/bold cyan]")
-        console.print("[bold cyan]============================================================[/bold cyan]\n")
-
-        # 1. Rebuild Master YAMLs from Markdown Trio if requested
-        if getattr(args, "rebuild_yaml", True):
-            from sr6core.character.compiler import rebuild_character_yaml
-            console.print("[bold green][1/4] Recompiling master YAML dossiers from Markdown Trio...[/bold green]")
-            for c in cm.list_characters():
-                cid = c["id"]
-                if c.get("exists"):
-                    try:
-                        ypath = rebuild_character_yaml(cid)
-                        console.print(f"  • [{cid}] Rebuilt: {ypath}")
-                    except Exception as ex:
-                        console.print(f"  • [{cid}] Rebuild error: {ex}")
-
-        # 2. Sync Purchases
-        console.print("[bold green][2/4] Syncing purchases from character_purchases.qmd -> *_master.yaml...[/bold green]")
-        sync_results = PurchasesSyncEngine.sync_all()
-        for r in sync_results:
-            if r.get("status") == "success":
-                c_cnt = r.get("changes_count", 0)
-                msg = f"  • [{r['char_id']}] Synced successfully ({c_cnt} changes applied)"
-                console.print(f"[green]{msg}[/green]")
-                for ch in r.get("changes", []):
-                    console.print(f"     +-- {ch}")
-            else:
-                console.print(f"  • [{r.get('char_id', 'Unknown')}] {r.get('message', 'Skipped')}")
-
-        # 3. Export Fillable PDFs, CommLink 6 XML, Roll20 JSON & Optimize Images
-        console.print("\n[bold green][3/3] Optimizing Images & Exporting PDF / Roll20 / CommLink6 Sheets...[/bold green]")
-        for c in cm.list_characters():
-            cid = c["id"]
-            if c.get("exists"):
-                try:
-                    cfile_path = c.get("path")
-                    repo_dir = os.path.dirname(cfile_path) if os.path.isfile(cfile_path) else cfile_path
-                    cm.clean_output_directory(repo_dir)
-                    try:
-                        from pathlib import Path as _Path
-                        from sr6core.narrative.sync import optimize_character_images
-                        img_opt = optimize_character_images(_Path(repo_dir))
-                        if img_opt.get("converted_images"):
-                            saved_kb = img_opt.get("bytes_saved", 0) / 1024.0
-                            console.print(f"  • [{cid}] Image Hygiene: converted {len(img_opt['converted_images'])} image(s) to .webp ({saved_kb:.1f} KB saved)")
-                    except Exception as img_err:
-                        console.print(f"  • [{cid}] Image Hygiene warning: {img_err}")
-
-                    pdf_path = cm.export_character(cid, fmt="pdf")
-                    console.print(f"  • [{cid}] Fillable PDF: {pdf_path}")
-
-                    # CommLink 6 XML Export
-                    xml_path = os.path.join(repo_dir, "output", f"{cid}_sheet.xml")
-                    cm.export_character(cid, fmt="commlink", output_path=xml_path)
-                    try:
-                        from sr6core.publishing.commlink_xml import export_to_commlink
-                        ok, cl_msg, _ = export_to_commlink(cid)
-                        if ok and "Successfully exported" in cl_msg:
-                            console.print(f"  • [{cid}] CommLink 6: Synced save")
-                        else:
-                            console.print(f"  • [{cid}] CommLink 6: {xml_path}")
-                    except Exception:
-                        console.print(f"  • [{cid}] CommLink 6: {xml_path}")
-                    # Roll20 Genesis JSON & Macros Export
-                    try:
-                        cm.export_character(cid, fmt="roll20")
-                        r20_path = os.path.join(repo_dir, "output", "roll20", f"{cid}_roll20.json")
-                        console.print(f"  • [{cid}] Roll20 JSON: {r20_path}")
-                    except Exception as r20_err:
-                        console.print(f"  • [{cid}] Roll20 JSON export error: {r20_err}")
-                except Exception as ex:
-                    console.print(f"  • [{cid}] Export error: {ex}")
-        try:
-            from sr6core.creation.efficiency import generate_lab_scorecard_markdown
-            generate_lab_scorecard_markdown()
-            console.print("  • [Lab Scorecard] Updated characters/lab/scorecard.md")
-        except Exception as sc_err:
-            console.print(f"  • [Lab Scorecard] Warning: {sc_err}")
-        try:
-            from sr6core.publishing.site_compiler import compile_astro_site_data
-            site_res = compile_astro_site_data()
-            console.print(f"  • [Astro Bundles] Compiled {site_res['portfolios']} portfolios ({site_res['pages']} pages)")
-        except Exception as site_err:
-            console.print(f"  • [Astro Bundles] Warning: {site_err}")
-        console.print("\n[bold green][OK] Full SR6 Build Completed Successfully![/bold green]\n")
-
-    elif args.command == "sync-all":
-        run_sync_all()
+    if args.command in ("build", "sync-all"):
+        from sr6core.publishing.builder import build_ecosystem
+        res = build_ecosystem(
+            rebuild_yaml=getattr(args, "rebuild_yaml", True),
+            include_site=True,
+        )
+        for cr in res["characters"]:
+            status = cr.get("status", "ok").upper()
+            print(f"  [{status}] {cr['char_id']}: {len(cr.get('messages', []))} step(s), {len(cr.get('warnings', []))} warning(s)")
+            for w in cr.get("warnings", []):
+                print(f"      - {w}")
+        if res.get("site"):
+            s = res["site"]
+            print(f"  [Astro Bundles] Compiled {s['portfolios']} portfolios ({s['pages']} pages) -> {s['generated_dir']}")
+        print("[OK] Unified SR6 build completed.")
+        return
 
     elif args.command == "site-data":
+        from pathlib import Path as _Path
+        if getattr(args, "rewrite_release_audio", False):
+            from sr6core.publishing.release_audio import rewrite_release_audio_urls
+            a_json = _Path(args.assets_json) if getattr(args, "assets_json", None) else None
+            r = rewrite_release_audio_urls(
+                site_dir=_Path(getattr(args, "site_dir", "_site")),
+                assets_json=a_json,
+                dry_run_markdown=getattr(args, "dry_run_markdown", False),
+                strict=getattr(args, "strict", False),
+            )
+            print(f"[OK] Rewrote {r['rewritten']} audio tags ({r['unique_urls']} unique URLs, {len(r['unresolved'])} unresolved)")
+            return
         from sr6core.publishing.site_compiler import compile_astro_site_data
         res = compile_astro_site_data()
         print(f"[OK] Compiled {res['portfolios']} portfolios ({res['pages']} pages) into {res['generated_dir']}")
+        return
 
     elif args.command == "search":
         db = RulesDB()
@@ -1073,6 +995,23 @@ def main():
             else:
                 print(format_mechanical_plan_cli(plan_res))
 
+        elif args.subcommand == "promote":
+            from sr6core.character.plan_promoter import promote_plan_item
+            res = promote_plan_item(
+                args.char_id,
+                args.step_query,
+                price=args.price,
+                resource=args.resource,
+                notes=args.notes,
+                dry_run=args.dry_run,
+            )
+            tag = "[DRY RUN]" if res["dry_run"] else "[OK]"
+            print(f"{tag} Promoted '{res['item_name']}' -> {res['purchase_snippet']}")
+            if res.get("visual_anchor_check"):
+                print("[VISUAL ANCHOR CHECK] Physical gear/augmentation detected — update reference/visual_anchors.md!")
+            if res.get("rebuilt_yaml"):
+                print(f"[OK] Rebuilt YAML: {res['rebuilt_yaml']}")
+
     elif args.command == "pressure":
         from sr6core.character.resource_pressure import calculate_resource_pressure, format_resource_pressure_card, format_resource_pressure_yaml
         import json
@@ -1229,6 +1168,40 @@ def main():
             else:
                 print_audio_prep_report(rep)
 
+        elif args.subcommand == "finalize":
+            from pathlib import Path as _Path
+            from sr6core.narrative.finalize import finalize_chapter
+            res = finalize_chapter(
+                _Path(args.target),
+                char_id=args.char,
+                voice=args.voice,
+                pacing=args.pacing,
+                skip_upload=args.skip_upload,
+                dry_run=args.dry_run,
+            )
+            tag = "[DRY RUN]" if res["dry_run"] else "[OK]"
+            print(f"{tag} Finalized {res['chapter']} (char={res['char_id']}, words={res['word_count']}, gates_passed={res['gates_passed']})")
+            if res.get("audio_file"):
+                print(f"     Audio: {res['audio_file']} (uploaded={res['uploaded']})")
+
+        elif args.subcommand == "mefeed-add":
+            from sr6core.narrative.mefeed import add_mefeed_post
+            res = add_mefeed_post(
+                char_id=args.char,
+                title=args.title,
+                date_label=args.date,
+                mission=args.mission,
+                audio_src=args.audio,
+                video_src=args.video,
+                poster_src=args.poster,
+                body=args.body,
+                dry_run=args.dry_run,
+            )
+            tag = "[DRY RUN]" if res["dry_run"] else "[OK]"
+            print(f"{tag} Inserted MeFeed post '{res['title']}' in {res['mefeed_path']}")
+            if res["dry_run"]:
+                print(res["post_block"])
+
     elif args.command == "story-sync":
         from sr6core.narrative.sync import sync_narrative_context, print_sync_report
         rep, err = sync_narrative_context(args.target)
@@ -1378,8 +1351,7 @@ def main():
                     print(f"[OK] Audio narration output target: {out_file}")
 
     elif args.command == "rag":
-        from sr6core.rag import print_search_results_rich, render_rag_result_rich
-        from sr6core.rag.ui import render_rule_chunk_markdown
+        from sr6core.rag.ui import print_search_results_rich, render_rag_result_rich, render_rule_chunk_markdown
         from sr6core.rag.engine import RAGEngine
         rag_engine = RAGEngine()
 
@@ -1448,7 +1420,7 @@ def main():
     elif args.command == "validate-dossier":
         from sr6core.validation import DossierValidator
         validator = DossierValidator()
-        target_chars = [args.char_id] if args.char_id else ["velvet", "reiko", "venn"]
+        target_chars = [args.char_id] if args.char_id else [c["id"] for c in cm.list_characters() if c.get("exists")]
         has_errors = False
         for cid in target_chars:
             res = validator.validate_character(cid)
@@ -1468,8 +1440,6 @@ def main():
         from sr6core.vault import (
             atomize_vault,
             audit_vault,
-            sync_gemini_store,
-            list_stores_summary,
             import_web_faq,
         )
         from sr6core.vault.pdf_converter import batch_convert_pdfs, convert_pdf_to_md
@@ -1504,19 +1474,6 @@ def main():
             if args.report:
                 print(f"  Report Written To   : {args.report}")
             print()
-
-        elif args.subcommand == "sync-gemini":
-            print(f"Synchronizing vault at '{DEFAULT_VAULT_DIR}' to Gemini File Search Store...")
-            res = sync_gemini_store(skip_updates=args.skip_updates, max_workers=args.workers)
-            if res.get("success"):
-                print(f"\n[OK] Synchronization Complete!")
-                print(f"  Store Name  : {res['store_name']}")
-                print(f"  Uploaded    : {res['uploaded']}")
-                print(f"  Updated     : {res['updated']}")
-                print(f"  Deleted     : {res['deleted']}")
-                print(f"  Local Vault : {res['total_local']} files")
-            else:
-                print(f"[Error] Synchronization failed: {res.get('error')}")
 
         elif args.subcommand == "convert-pdf":
             in_dir = args.input_dir or DEFAULT_PDF_DIR
@@ -1554,18 +1511,10 @@ def main():
             local_vault_count = len(glob.glob(os.path.join(DEFAULT_VAULT_DIR, "*.md"))) if os.path.exists(DEFAULT_VAULT_DIR) else 0
             local_conv_count = len(glob.glob(os.path.join(DEFAULT_CONVERTED_DIR, "*.md"))) if os.path.exists(DEFAULT_CONVERTED_DIR) else 0
 
-            print("\n=== Shadowrun Rules Vault & Gemini Vector Store Status ===")
+            print("\n=== Shadowrun Rules Vault Status ===")
             print(f" Local Vault Path     : {DEFAULT_VAULT_DIR} ({local_vault_count:,} chunks)")
             print(f" Converted MD Path    : {DEFAULT_CONVERTED_DIR} ({local_conv_count:,} sourcebooks)")
             print(f" SQLite Index DB Path : {DEFAULT_DB_PATH} ({'EXISTS' if os.path.exists(DEFAULT_DB_PATH) else 'MISSING'})")
-
-            try:
-                stores = list_stores_summary()
-                print("\n Active Gemini File Search Stores:")
-                for s in stores:
-                    print(f"  - {s['display_name']} ({s['name']}): {s['active_documents_count']} active, {s['pending_documents_count']} pending, {s['failed_documents_count']} failed")
-            except Exception as e:
-                print(f"\n Gemini API Store Status: [Unavailable / {e}]")
             print()
 
     elif args.command == "source":
@@ -1715,6 +1664,28 @@ def main():
                 print(json.dumps(res, indent=2))
             else:
                 print(format_roll_audit_markdown(res))
+
+        elif getattr(args, "subcommand", None) == "log":
+            from sr6core.character.session_logger import log_session_entry
+            res = log_session_entry(
+                char_id=args.char_id,
+                mission_code=args.mission,
+                karma=args.karma,
+                nuyen=args.nuyen,
+                date_str=args.date,
+                gm=args.gm,
+                difficulty=args.difficulty,
+                rep=args.rep,
+                gm_credit=args.gm_credit,
+                favors=args.favors,
+                notes=args.notes,
+                allow_replay=args.allow_replay,
+                dry_run=args.dry_run,
+            )
+            tag = "[DRY RUN]" if res["dry_run"] else "[OK]"
+            print(f"{tag} Logged {res['mission_code']} -> {res['log_path']} (rent_due={res['rent_due']})")
+            if res["dry_run"]:
+                print(res["block"])
 
 
 

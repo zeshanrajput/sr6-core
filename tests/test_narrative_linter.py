@@ -19,7 +19,6 @@ from sr6core.narrative.linter import (
     print_directory_report,
     print_prose_report,
 )
-from sr6core.mcp import handle_lint_prose, handle_evaluate_draft
 
 
 class TestNarrativeLinter(unittest.TestCase):
@@ -182,12 +181,14 @@ class TestNarrativeLinter(unittest.TestCase):
             "Her cyber-optic focused on the entrance of the nightclub. "
             "Three security guards monitored the guest manifest.\n"
         )
-        res = handle_lint_prose({"file_path": prose})
-        self.assertIn("SR6 Narrative Evaluation Scorecard", res)
-        self.assertIn("Readiness Status", res)
-        self.assertIn("Sentence Burstiness", res)
-        self.assertIn("Paragraph Braiding Ratio", res)
-        self.assertIn("Single-Sentence Paragraphs", res)
+        rep, err = analyze_prose(prose)
+        self.assertIsNone(err)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_prose_report(rep)
+        res = buf.getvalue()
+        self.assertIn("Burstiness", res)
+        self.assertIn("Paragraph Braiding", res)
 
     def test_cluster_saturation_alerts(self):
         prose = (
@@ -206,7 +207,6 @@ class TestNarrativeLinter(unittest.TestCase):
         self.assertGreaterEqual(void_alert["count"], 4)
 
     def test_tier_and_char_calibration_and_evaluate(self):
-        from sr6core.mcp import handle_evaluate_draft
         prose = (
             "The servo whined softly in the rain-slicked alley. "
             "Her CPU hit 98% as the encrypted payload dropped through the conduit. "
@@ -218,11 +218,11 @@ class TestNarrativeLinter(unittest.TestCase):
         self.assertEqual(report["char_id"], "reiko")
         self.assertGreater(len(report["tier_warnings"]), 0)
         self.assertGreater(len(report["voice_spec_warnings"]), 0)
-
-        mcp_eval = handle_evaluate_draft({"text_or_path": prose, "tier": 1, "char_id": "reiko"})
-        self.assertIn("Tier 1 (Keystone)", mcp_eval)
-        self.assertIn("Tier Benchmark Warnings", mcp_eval)
-        self.assertIn("Voice Spec Warnings", mcp_eval)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_prose_report(report)
+        out = buf.getvalue()
+        self.assertIn("Tier 1 (Keystone)", out)
 
     def test_markdownlint_suppression(self):
         from unittest.mock import patch, MagicMock
@@ -259,9 +259,12 @@ class TestNarrativeLinter(unittest.TestCase):
         self.assertIn("intensifier-stacking", cats)
         self.assertIn("crushing", cats["intensifier-stacking"])
 
-        mcp_out = handle_lint_prose({"file_path": prose})
-        self.assertIn("Zero-Rent Suspects", mcp_out)
-        self.assertIn("tautological-modifier", mcp_out)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            print_prose_report(report)
+        out = buf.getvalue()
+        self.assertIn("ZERO-RENT SUSPECTS", out)
+        self.assertIn("tautological-modifier", out)
 
     def test_dialogue_callbacks_adverbs_glued_and_tier0_sync(self):
         # 1. Cross-turn dialogue callbacks must not fail hard proximity echo gate

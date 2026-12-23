@@ -66,10 +66,9 @@ jobs:
           done
           rm -rf media_downloads
 
-      - name: Run Full Ecosystem Sync & Compile Astro Data Bundles
+      - name: Run Full Ecosystem Build & Compile Astro Data Bundles
         run: |
-          uv run sr6 sync-all || echo "Ecosystem sync finished with non-fatal warnings"
-          uv run sr6 site-data
+          uv run sr6 build
 
       - name: Build Static Astro Portfolio Site
         working-directory: web
@@ -82,7 +81,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view narrative-audio-v1 --json assets > /tmp/release_assets.json
-          uv run python scripts/rewrite_release_audio_urls.py --site-dir _site --assets-json /tmp/release_assets.json --strict
+          uv run sr6 site-data --rewrite-release-audio --site-dir _site --assets-json /tmp/release_assets.json --strict
           rm -f /tmp/release_assets.json
 
       - name: Upload Artifact

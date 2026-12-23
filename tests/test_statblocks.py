@@ -566,12 +566,12 @@ def test_spell_and_complex_form_validation_errors():
 
 
 def test_npc_validation_errors():
-    # Professional Rating > 10 (SRM Bestiary 2083 includes PR 7+ HTR Heavies)
+    # Professional Rating > 12 (unified NPCStatBlock allows PR 0..12 including HTR/hosts)
     with pytest.raises(ValidationError):
-        NPCStatBlock(name="Bad NPC", professional_rating=11)
-    # Defense Rating < 1
+        NPCStatBlock(name="Bad NPC", professional_rating=13)
+    # Defense Rating < 0
     with pytest.raises(ValidationError):
-        NPCStatBlock(name="Bad NPC", defense_rating=0)
+        NPCStatBlock(name="Bad NPC", defense_rating=-1)
 
 
 def test_format_statblock_markdown_all_types():

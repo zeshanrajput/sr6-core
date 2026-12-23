@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "sr6-tools": {
-      "command": "uv",
-      "args": ["run", "python", "-m", "sr6core.mcp"]
-    }
-  }
-}

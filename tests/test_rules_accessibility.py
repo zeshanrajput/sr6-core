@@ -4,7 +4,6 @@ Unit tests for the Rules Accessibility Suite:
 - PACKs Catalog & Card Generator (sr6 card pack)
 - Cyberlimb & Ware Calculator (sr6 calc)
 - Tabletop Rules Cheatsheets (sr6 cheat)
-- Native MCP Server Tools Integration
 """
 
 import pytest
@@ -12,7 +11,6 @@ from sr6core.rules.source_explorer import resolve_book_file, search_source_book,
 from sr6core.rules.catalog import parse_6wc_packs, compile_packs_to_db, get_pack, format_pack_card
 from sr6core.rules.calculator import calculate_cyberlimb, calculate_ware, format_limb_calculation, format_ware_calculation
 from sr6core.rules.cheatsheets import get_cheatsheet, list_cheatsheets, format_cheatsheets_index
-from sr6core.mcp import TOOLS_DEFINITIONS, TOOL_HANDLERS
 
 
 def test_source_explorer_book_resolution():
@@ -192,24 +190,3 @@ def test_cheatsheets():
 
     idx = format_cheatsheets_index()
     assert "**`matrix`**" in idx
-
-
-def test_mcp_server_new_tools():
-    tool_names = [t["name"] for t in TOOLS_DEFINITIONS]
-    assert "sr6_query_db" in tool_names
-    assert "sr6_get_schema" in tool_names
-    assert "sr6_source_search" in tool_names
-    assert "sr6_calculate_limb" in tool_names
-    assert "sr6_get_cheatsheet" in tool_names
-
-    for name in ["sr6_query_db", "sr6_get_schema", "sr6_source_search", "sr6_calculate_limb", "sr6_get_cheatsheet"]:
-        assert name in TOOL_HANDLERS
-
-    # Test executing handler directly
-    res = TOOL_HANDLERS["sr6_get_cheatsheet"]({"topic": "actions"})
-    assert "Action Economy" in res
-    assert "Turn-Start" in res
-
-    calc_res = TOOL_HANDLERS["sr6_calculate_limb"]({"limb": "cyberarm", "agi_enhancement": 4, "grade": "used", "adapsin": True})
-    assert "0.99" in calc_res
-    assert "Agility 6" in calc_res

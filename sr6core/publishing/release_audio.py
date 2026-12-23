@@ -1,17 +1,13 @@
-#!/usr/bin/env python3
 """
-Rewrite relative <audio src="...mp3"> tags in rendered HTML pages (or verify markdown refs)
+Rewrite relative `<audio src="...mp3">` tags in rendered HTML pages (or verify markdown refs)
 to point directly to GitHub Release assets on `narrative-audio-v1`.
-
-Keeps local markdown sources using relative `audio/<file>.mp3` paths for offline preview,
-while eliminating hundreds of megabytes of duplicate MP3 files from the GitHub Pages `_site/` bundle.
 """
 
-import argparse
+from __future__ import annotations
+
 import json
 import re
 import subprocess
-import sys
 import urllib.parse
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -28,11 +24,10 @@ AUDIO_TAG_RE = re.compile(
 
 
 def _normalize_stem(name: str) -> str:
-    """Normalizes an MP3 filename stem to lowercase ASCII alphanumerics for fuzzy release matching."""
     return re.sub(r"[^a-z0-9]+", "", Path(name).stem.lower())
 
 
-def _load_release_assets(assets_json: Optional[Path]) -> List[Dict[str, str]]:
+def load_release_assets(assets_json: Optional[Path] = None) -> List[Dict[str, str]]:
     if assets_json is not None:
         raw = json.loads(assets_json.read_text(encoding="utf-8"))
     else:
@@ -55,7 +50,7 @@ def _load_release_assets(assets_json: Optional[Path]) -> List[Dict[str, str]]:
     return result
 
 
-def _build_asset_index(
+def build_asset_index(
     assets: List[Dict[str, str]],
 ) -> Tuple[Dict[str, str], Dict[str, List[str]]]:
     exact_map: Dict[str, str] = {}
@@ -111,17 +106,37 @@ def _resolve_asset_url(
     return None
 
 
-def process_files(
-    files: List[Path],
-    exact_map: Dict[str, str],
-    norm_map: Dict[str, List[str]],
-    dry_run: bool = False,
-) -> Tuple[int, int, List[str]]:
+def rewrite_release_audio_urls(
+    site_dir: Path = Path("_site"),
+    assets_json: Optional[Path] = None,
+    dry_run_markdown: bool = False,
+    strict: bool = False,
+) -> Dict[str, object]:
+    """Rewrite local MP3 `<audio>` tags to GitHub Release URLs and return summary."""
+    assets = load_release_assets(assets_json)
+    exact_map, norm_map = build_asset_index(assets)
+
+    if dry_run_markdown:
+        targets: List[Path] = []
+        for pattern in (
+            "characters/*/narrative/**/*.md",
+            "characters/*/narrative/**/*.qmd",
+            "characters/lab/*/narrative/**/*.md",
+            "characters/lab/*/narrative/**/*.qmd",
+        ):
+            targets.extend(sorted(Path(".").glob(pattern)))
+        dry_run = True
+    else:
+        if not site_dir.exists():
+            raise FileNotFoundError(f"Site directory not found: {site_dir}")
+        targets = sorted(site_dir.rglob("*.html"))
+        dry_run = False
+
     rewritten = 0
     matched_urls = set()
     unresolved: List[str] = []
 
-    for fpath in files:
+    for fpath in targets:
         content = fpath.read_text(encoding="utf-8", errors="replace")
         char_id = _infer_char_id(fpath)
         file_changed = False
@@ -150,69 +165,12 @@ def process_files(
         if file_changed and not dry_run:
             fpath.write_text(updated, encoding="utf-8")
 
-    return rewritten, len(matched_urls), unresolved
+    if strict and unresolved:
+        raise RuntimeError(f"Unresolved MP3 audio URLs ({len(unresolved)}): {unresolved[:5]}")
 
-
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Rewrite local <audio src='...mp3'> tags to GitHub Release URLs."
-    )
-    parser.add_argument(
-        "--site-dir",
-        type=Path,
-        default=Path("_site"),
-        help="Rendered static site root containing HTML files (default: _site)",
-    )
-    parser.add_argument(
-        "--assets-json",
-        type=Path,
-        default=None,
-        help="Optional JSON file from `gh release view narrative-audio-v1 --json assets`",
-    )
-    parser.add_argument(
-        "--dry-run-markdown",
-        action="store_true",
-        help="Verify resolution against characters/**/narrative/*.{md,qmd} without modifying files",
-    )
-    parser.add_argument(
-        "--strict",
-        action="store_true",
-        help="Exit non-zero if any local MP3 audio tag fails to resolve",
-    )
-    args = parser.parse_args()
-
-    assets = _load_release_assets(args.assets_json)
-    exact_map, norm_map = _build_asset_index(assets)
-
-    if args.dry_run_markdown:
-        targets: List[Path] = []
-        for pattern in ("characters/*/narrative/**/*.md", "characters/*/narrative/**/*.qmd", "characters/lab/*/narrative/**/*.md", "characters/lab/*/narrative/**/*.qmd"):
-            targets.extend(sorted(Path(".").glob(pattern)))
-        rewritten, unique_urls, unresolved = process_files(
-            targets, exact_map, norm_map, dry_run=True
-        )
-        mode = "DRY-RUN MARKDOWN"
-    else:
-        if not args.site_dir.exists():
-            print(f"[ERROR] Site directory not found: {args.site_dir}", file=sys.stderr)
-            return 1
-        targets = sorted(args.site_dir.rglob("*.html"))
-        rewritten, unique_urls, unresolved = process_files(
-            targets, exact_map, norm_map, dry_run=False
-        )
-        mode = "REWRITE HTML"
-
-    print(
-        f"[{mode}] Rewrote/matched {rewritten} <audio> tag(s) across {len(targets)} file(s) "
-        f"-> {unique_urls} unique release asset(s); {len(unresolved)} unresolved."
-    )
-    if unresolved:
-        for item in unresolved:
-            print(f"  [UNRESOLVED] {item}", file=sys.stderr)
-        if args.strict:
-            return 1
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    return {
+        "rewritten": rewritten,
+        "unique_urls": len(matched_urls),
+        "unresolved": unresolved,
+        "dry_run": dry_run,
+    }

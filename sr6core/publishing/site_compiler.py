@@ -472,16 +472,32 @@ def _parse_book_manifest(book_dir: Path, url_prefix: str) -> Tuple[str, List[Dic
     return book_title, entries
 
 
-def _copy_tree_contents(src_dir: Path, dst_dir: Path) -> None:
+PUBLIC_MEDIA_EXTENSIONS = {".m4a", ".mp3", ".mp4", ".webm", ".ogg", ".webp", ".vtt"}
+
+
+def _copy_tree_contents(src_dir: Path, dst_dir: Path, exclude_dirs: Optional[set[str]] = None) -> None:
     if not src_dir.is_dir():
         return
     dst_dir.mkdir(parents=True, exist_ok=True)
+    skip = exclude_dirs or set()
     for item in src_dir.iterdir():
+        if item.name in skip:
+            continue
         target = dst_dir / item.name
         if item.is_dir():
             shutil.copytree(item, target, dirs_exist_ok=True)
         else:
             shutil.copy2(item, target)
+
+
+def _copy_public_media_assets(src_dir: Path, dst_dir: Path) -> None:
+    """Copy only top-level playable media deliverables to web/public (never scripts, .svp, or scratch dirs)."""
+    if not src_dir.is_dir():
+        return
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    for item in src_dir.iterdir():
+        if item.is_file() and item.suffix.lower() in PUBLIC_MEDIA_EXTENSIONS:
+            shutil.copy2(item, dst_dir / item.name)
 
 
 def compile_astro_site_data(
@@ -498,6 +514,7 @@ def compile_astro_site_data(
     pub_out = Path(public_dir or (root / "web" / "public"))
     gen_out.mkdir(parents=True, exist_ok=True)
     pub_out.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(pub_out / "characters", ignore_errors=True)
 
     cm = CharacterManager()
     discovered = cm.discover_characters()
@@ -740,8 +757,9 @@ def compile_astro_site_data(
 
         # Copy static assets (`images`, `media`, `output`) into `web/public/<url_prefix>/`
         target_pub = pub_out / url_prefix.strip("/")
-        for asset_sub in ("images", "media", "output"):
-            _copy_tree_contents(bdir / asset_sub, target_pub / asset_sub)
+        _copy_tree_contents(bdir / "images", target_pub / "images", exclude_dirs={"archive"})
+        _copy_public_media_assets(bdir / "media", target_pub / "media")
+        _copy_tree_contents(bdir / "output", target_pub / "output")
         if pid == "venn":
             _copy_tree_contents(bdir / "output", pub_out / "characters" / "lab" / "venn" / "output")
         if pid == "lab":

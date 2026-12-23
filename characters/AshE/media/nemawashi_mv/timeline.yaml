@@ -1,0 +1,39 @@
+char_id: AshE
+title: "Nemawashi (根回し)"
+master_audio: "../nemawashi.m4a"
+output_mp4: "../nemawashi_mv.mp4"
+fps: 24
+width: 1280
+height: 720
+song_duration: 183.875
+min_shot_dur: 3.5
+allow_reuse: false
+work_dir: work_v5
+clips:
+  - { t_start: 0.0, t_end: 7.9, src: "broll/B13.mp4", src_start: 0.0, src_end: 7.9, camera_group: b13_aerial_intro, fx: "fade=t=in:st=0:d=0.6", label: 01_b13_aerial_intro }
+  - { t_start: 7.9, t_end: 14.9, src: "broll/B03.mp4", src_start: 0.5, src_end: 7.5, camera_group: b03_karaoke_v1a, label: 02_b03_karaoke_v1a }
+  - { t_start: 14.9, t_end: 21.85, src: "broll/B04.mp4", src_start: 0.8, src_end: 7.75, camera_group: b04_crew_v1b, label: 03_b04_crew_v1b }
+  - { t_start: 21.85, t_end: 26.35, src: "broll/B05.mp4", src_start: 0.5, src_end: 5.0, camera_group: b05_skates_pre1a, label: 04_b05_skates_pre1a }
+  - { t_start: 26.35, t_end: 30.35, src: "broll/B22.mp4", src_start: 1.0, src_end: 5.0, camera_group: b22_rain_puddle, label: 05_b22_rain_puddle }
+  - { t_start: 30.35, t_end: 36.45, src: "broll/B06_v1.mp4", src_start: 0.5, src_end: 6.6, camera_group: b06_bike_pre1b, label: 06_b06_bike_pre1b }
+  - { t_start: 36.45, t_end: 43.45, src: "broll/B16.mp4", src_start: 0.0, src_end: 7.0, camera_group: b16_etain_ch1a_sing, label: 07_b16_etain_ch1a_sing }
+  - { t_start: 43.45, t_end: 50.95, src: "broll/B07.mp4", src_start: 0.25, src_end: 7.75, camera_group: b07_street_ch1b, label: 08_b07_street_ch1b }
+  - { t_start: 50.95, t_end: 57.9, src: "broll/B28.mp4", src_start: 0.5, src_end: 7.45, camera_group: b28_harajuku_ch1c, label: 09_b28_harajuku_ch1c }
+  - { t_start: 57.9, t_end: 62.9, src: "broll/B24.mp4", src_start: 1.0, src_end: 6.0, camera_group: b24_silk_macro_v2a, label: 10_b24_silk_macro_v2a }
+  - { t_start: 62.9, t_end: 67.4, src: "broll/B09.mp4", src_start: 3.5, src_end: 8.0, camera_group: b09_shiko_obi_v2a, label: 11_b09_shiko_obi_v2a }
+  - { t_start: 67.4, t_end: 72.4, src: "broll/B18.mp4", src_start: 2.0, src_end: 7.0, camera_group: b18_etain_ema_v2b, label: 12_b18_etain_ema_v2b }
+  - { t_start: 72.4, t_end: 79.5, src: "broll/B17.mp4", src_start: 0.4, src_end: 7.5, camera_group: b17_skates_pre2a, label: 13_b17_skates_pre2a }
+  - { t_start: 79.5, t_end: 86.7, src: "broll/B21.mp4", src_start: 0.4, src_end: 7.6, camera_group: b21_shiko_steam_pre2b, label: 14_b21_shiko_steam_pre2b }
+  - { t_start: 86.7, t_end: 90.5, src: "broll/B19.mp4", src_start: 0.0, src_end: 3.8, camera_group: b19_omikuji_clean, label: 15_b19_omikuji_clean }
+  - { t_start: 90.5, t_end: 94.1, src: "broll/B02.mp4", src_start: 2.2, src_end: 5.8, camera_group: b02_twins_laugh, label: 16_b02_twins_laugh }
+  - { t_start: 94.1, t_end: 101.5, src: "broll/B30.mp4", src_start: 0.3, src_end: 7.7, camera_group: b30_night_market, label: 17_b30_night_market }
+  - { t_start: 101.5, t_end: 108.5, src: "broll/B10.mp4", src_start: 0.5, src_end: 7.5, camera_group: b10_etain_reveal, label: 18_b10_etain_reveal }
+  - { t_start: 108.5, t_end: 113.0, src: "broll/B25.mp4", src_start: 0.5, src_end: 5.0, camera_group: b25_tea_pour_br, label: 19_b25_tea_pour_br }
+  - { t_start: 113.0, t_end: 116.5, src: "broll/B08.mp4", src_start: 0.0, src_end: 3.5, camera_group: b08_mic_no_tamb, label: 20_b08_mic_no_tamb }
+  - { t_start: 116.5, t_end: 123.5, src: "broll/B11.mp4", src_start: 0.5, src_end: 7.5, camera_group: b11_teahouse_hero, label: 21_b11_teahouse_hero }
+  - { t_start: 123.5, t_end: 133.0, src: "broll/B23.mp4", src_start: 0.0, src_end: 8.0, camera_group: b23_shamisen_glide, label: 22_b23_shamisen_glide }
+  - { t_start: 133.0, t_end: 143.0, src: "broll/B14.mp4", src_start: 0.0, src_end: 8.0, camera_group: b14_shamisen_petals, label: 23_b14_shamisen_petals }
+  - { t_start: 143.0, t_end: 152.85, src: "broll/B29.mp4", src_start: 0.0, src_end: 8.0, camera_group: b29_matsuri_sparklers, label: 24_b29_matsuri_sparklers }
+  - { t_start: 152.85, t_end: 160.0, src: "broll/B20.mp4", src_start: 0.0, src_end: 7.15, camera_group: b20_shrine_duet_sing, label: 25_b20_shrine_duet_sing }
+  - { t_start: 160.0, t_end: 172.0, src: "broll/B15.mp4", src_start: 0.0, src_end: 8.0, camera_group: b15_shrine_mist_outro, label: 26_b15_shrine_mist_outro }
+  - { t_start: 172.0, t_end: 183.875, src: "broll/B12.mp4", src_start: 0.0, src_end: 8.0, camera_group: b12_torii_walkoff, fx: "fade=t=out:st=9.4:d=2.475", label: 27_b12_torii_walkoff }

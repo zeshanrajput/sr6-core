@@ -25,9 +25,14 @@ dependencies = [
     "pillow>=10.0.0",
     "pymupdf>=1.24.0",
     "pronouncing>=0.3.0",
+    "filelock>=3.13.0",
+    "pytest-xdist>=3.5.0",
 ]
 
 [project.optional-dependencies]
+media = [
+    "demucs>=4.0.1",
+]
 transcription = [
     "faster-whisper>=1.0.0",
     "av<14",

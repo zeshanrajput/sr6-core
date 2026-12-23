@@ -1,13 +1,11 @@
 """
 SR6 Vault Subsystem.
 Manages rulebook PDF conversion, atomic markdown chunking, vault integrity auditing,
-stat block parsing into Pydantic models, and Google Gemini File Search Store vector synchronization.
+and stat block parsing into Pydantic models.
 """
 
 from sr6core.vault.atomizer import atomize_vault, FILE_MAP
 from sr6core.vault.auditor import audit_vault
-from sr6core.vault.gemini_sync import sync_gemini_store
-from sr6core.vault.store_inspector import list_stores_summary, list_store_failures
 from sr6core.vault.web_importer import import_web_faq
 from sr6core.vault.pdf_converter import (
     clean_markdown_artifacts,
@@ -37,9 +35,6 @@ __all__ = [
     "atomize_vault",
     "FILE_MAP",
     "audit_vault",
-    "sync_gemini_store",
-    "list_stores_summary",
-    "list_store_failures",
     "import_web_faq",
     "clean_markdown_artifacts",
     "clean_shadowrun_markdown",

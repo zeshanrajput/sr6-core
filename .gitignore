@@ -27,6 +27,9 @@ site_libs/
 rules_index.db
 cache_index.json
 characters/*/scratch/
+characters/*/media/**/work*/
+characters/*/media/**/triage/
+characters/*/media/**/stems/
 *.wav
 *.mp3
 *.m4a
@@ -58,7 +61,7 @@ scratch/
 *theorycraft.json
 *theorycraft.txt
 
-# Generated build outputs (recreated dynamically by `sr6 sync-all` / `sr6 site-data`)
+# Generated build outputs (recreated dynamically by `sr6 build` / `sr6 site-data`)
 characters/*/output/
 characters/lab/*/output/
 app/character_data.json
@@ -69,6 +72,7 @@ web/.astro/
 web/src/generated/
 web/public/characters/
 web/public/reference/
+/sr6_rules.db
 
 # Raster JPEG images (auto-converted to .webp via `sr6 sync-all` / `sr6 story sync`)
 *.jpg

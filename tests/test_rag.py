@@ -1,56 +1,32 @@
 """
-Unit tests for RAGChatSession lifecycle and client reuse.
+Unit tests for pure local RAGEngine retrieval and authority deduplication.
 """
 
 import unittest
-from unittest.mock import MagicMock, patch
-from sr6core.rag.llm import RAGChatSession
+from sr6core.rag.engine import RAGEngine
+from sr6core.rag.search import clean_query_terms, deduplicate_and_resolve_conflicts
 
 
-class TestRAGChatSession(unittest.TestCase):
-    @patch("sr6core.rag.llm.load_environment")
-    @patch("os.getenv")
-    @patch("google.genai.Client")
-    def test_client_reused_across_multiple_queries(self, mock_genai_client, mock_getenv, mock_load_env):
-        mock_getenv.return_value = "fake_api_key"
+class TestRAGEngineRetrieval(unittest.TestCase):
+    def test_clean_query_terms_filters_stop_words(self):
+        terms = clean_query_terms("What is the best rule for fading in Shadowrun?")
+        self.assertIn("fading", terms)
+        self.assertNotIn("the", terms)
+        self.assertNotIn("shadowrun", terms)
 
-        mock_client_instance = MagicMock()
-        mock_chat_instance = MagicMock()
+    def test_deduplicate_prefers_higher_authority(self):
+        sample = [
+            {"id": "6WS-001", "topic": "Fading", "source": "SR6 Core City Edition Seattle", "authority_level": 3, "content": "Seattle"},
+            {"id": "SR6H-001", "topic": "Fading", "source": "SR6 Core Rulebook Hong Kong", "authority_level": 3, "content": "Hong Kong"},
+        ]
+        res = deduplicate_and_resolve_conflicts(sample)
+        self.assertEqual(len(res), 1)
+        self.assertEqual(res[0]["id"], "SR6H-001")
 
-        mock_genai_client.return_value = mock_client_instance
-        mock_client_instance.chats.create.return_value = mock_chat_instance
-
-        mock_response = MagicMock()
-        mock_response.text = "Answer from Gemini"
-        mock_chat_instance.send_message.return_value = mock_response
-
-        session = RAGChatSession(effort_level=None)
-        self.assertEqual(session.model_name, "gemini-flash-latest")
-
-        # First query
-        text1, err1 = session.send_query("What is fading?", "Context 1")
-        self.assertIsNone(err1)
-        self.assertEqual(text1, "Answer from Gemini")
-
-        # Second query
-        text2, err2 = session.send_query("How to dodge?", "Context 2")
-        self.assertIsNone(err2)
-        self.assertEqual(text2, "Answer from Gemini")
-
-        # genai.Client should only be called ONCE across both queries
-        self.assertEqual(mock_genai_client.call_count, 1)
-        # chats.create should only be called ONCE with model='gemini-flash-latest'
-        self.assertEqual(mock_client_instance.chats.create.call_count, 1)
-        mock_client_instance.chats.create.assert_called_with(model="gemini-flash-latest")
-        # send_message should be called TWICE on the same chat object
-        self.assertEqual(mock_chat_instance.send_message.call_count, 2)
-
-    def test_alias_resolution(self):
-        from sr6core.rag.llm import resolve_model_name
-        self.assertEqual(resolve_model_name("flash-latest"), "gemini-flash-latest")
-        self.assertEqual(resolve_model_name("flash"), "gemini-flash-latest")
-        self.assertEqual(resolve_model_name("3.7-flash"), "gemini-flash-latest")
-        self.assertEqual(resolve_model_name("gemini-3.7-flash"), "gemini-flash-latest")
+    def test_engine_search_and_get_rule(self):
+        engine = RAGEngine()
+        hits = engine.search("fading", limit=3, enable_semantic=False)
+        self.assertIsInstance(hits, list)
 
 
 if __name__ == "__main__":
