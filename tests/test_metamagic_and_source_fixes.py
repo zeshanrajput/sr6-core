@@ -94,3 +94,44 @@ def test_rag_multi_rule_retrieval():
     assert "Why wouldn't I pay to have spells quickened on me?" in rule1["topic"]
     assert rule2 is not None
     assert "Immunity to Normal Weapons" in rule2["content"]
+
+
+def test_book_acronyms_derived_from_file_map():
+    """Every canonical FILE_MAP abbrev must exist in BOOK_ACRONYMS without drift."""
+    from sr6core.sourcebooks import FILE_MAP, BOOK_ALIASES
+    from sr6core.rules.source_explorer import BOOK_ACRONYM_CANDIDATES
+
+    for filename, meta in FILE_MAP.items():
+        code = meta["abbrev"].strip().lower().replace(" ", "").replace("_", "").replace("-", "")
+        assert code in BOOK_ACRONYMS, f"Missing acronym '{code}' for {filename}"
+        assert filename in BOOK_ACRONYM_CANDIDATES[code], f"{filename} missing from candidates for '{code}'"
+
+    for spot_code in ("dea", "lasc", "ed", "sc", "dirt", "lacw", "qnl", "sota84", "crb", "srmg", "hns"):
+        assert spot_code in BOOK_ACRONYMS
+
+    for alias, filename in BOOK_ALIASES.items():
+        assert filename in FILE_MAP, f"Alias '{alias}' points to unregistered file '{filename}'"
+
+
+def test_resolve_book_file_supports_new_and_multi_variant_codes(tmp_path, monkeypatch):
+    """Cloud-safe check that newly exposed and duplicate-abbrev codes resolve properly."""
+    monkeypatch.setattr("sr6core.rules.source_explorer.get_converted_md_dir", lambda: tmp_path)
+
+    dea_file = tmp_path / "Shadowrrun - Deus ex Arcana [Core Advanced Magical Rulebook].md"
+    dea_file.write_text("# DEA\n", encoding="utf-8")
+    qnl_ascii = tmp_path / "Shadowrun_CGL_Sixth_Edition_Quebec_The_Northern_Lily_OEF,_2026_06.md"
+    qnl_ascii.write_text("# QNL\n", encoding="utf-8")
+    sota_alt = tmp_path / "SR6E - State of the Art 2084.md"
+    sota_alt.write_text("# SOTA84\n", encoding="utf-8")
+
+    p_dea, label_dea = resolve_book_file("dea")
+    assert p_dea == dea_file and label_dea == dea_file.name
+
+    p_qnl, label_qnl = resolve_book_file("qnl")
+    assert p_qnl == qnl_ascii and label_qnl == qnl_ascii.name
+
+    p_sota, label_sota = resolve_book_file("sota84")
+    assert p_sota == sota_alt and label_sota == sota_alt.name
+
+    p_miss, err = resolve_book_file("nonexistent_book_xyz")
+    assert p_miss is None and "Could not find book" in err

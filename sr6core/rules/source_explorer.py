@@ -8,56 +8,11 @@ import re
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-BOOK_ACRONYMS: Dict[str, str] = {
-    "6wc": "CAT28005_Sixth_World_Companion.md",
-    "companion": "CAT28005_Sixth_World_Companion.md",
-    "bs": "CAT28007_Body_Shop.md",
-    "bodyshop": "CAT28007_Body_Shop.md",
-    "crb": "CAT28000S_SR6 Core City Edition Seattle.md",
-    "core": "CAT28000S_SR6 Core City Edition Seattle.md",
-    "seattle": "CAT28000S_SR6 Core City Edition Seattle.md",
-    "berlin": "CAT28000B_SR6 Berlin Edition.md",
-    "hns": "CAT28006_Hack_and_Slash.md",
-    "hack": "CAT28006_Hack_and_Slash.md",
-    "dc": "CAT28004_Double Clutch.md",
-    "doubleclutch": "CAT28004_Double Clutch.md",
-    "fs": "CAT28002_Firing Squad.md",
-    "firingsquad": "CAT28002_Firing Squad.md",
-    "sw": "CAT28003_Street Wyrd.md",
-    "streetwyrd": "CAT28003_Street Wyrd.md",
-    "cn": "CAT28450_Collapsing Now.md",
-    "collapsingnow": "CAT28450_Collapsing Now.md",
-    "pp": "CAT28451_Power Plays.md",
-    "powerplays": "CAT28451_Power Plays.md",
-    "nv": "CAT28452_Null_Value.md",
-    "nullvalue": "CAT28452_Null_Value.md",
-    "fp": "CAT28453_Falling_Point.md",
-    "fallingpoint": "CAT28453_Falling_Point.md",
-    "wn": "CAT28404_Whisper_Nets.md",
-    "whispernets": "CAT28404_Whisper_Nets.md",
-    "so": "CAT28009_Smooth_Operations.md",
-    "smoothoperations": "CAT28009_Smooth_Operations.md",
-    "da": "CAT28011_Shadowrun_Deadly_Arts.md",
-    "deadlyarts": "CAT28011_Shadowrun_Deadly_Arts.md",
-    "wl": "CAT28008_Wild_Life.md",
-    "wildlife": "CAT28008_Wild_Life.md",
-    "ec": "CAT28100_Emerald_City.md",
-    "emeraldcity": "CAT28100_Emerald_City.md",
-    "aw": "CAT28101_Astral_Ways.md",
-    "astralways": "CAT28101_Astral_Ways.md",
-    "srm": "391504-Missions_SR6_Guide_v2_4.md",
-    "srmg": "391504-Missions_SR6_Guide_v2_4.md",
-    "missions": "391504-Missions_SR6_Guide_v2_4.md",
-    "missionsguide": "391504-Missions_SR6_Guide_v2_4.md",
-    "faq": "Shadowrun_Sixth_World_FAQ.md",
-    "nofuture": "CAT27453_No Future 6E.md",
-    "streetpedia": "CAT27454_NeoA Streetpedia.md",
-    "krime": "E-CAT27002S_Krime Katalog.md",
-    "dirt": "CAT28456_Dirtier.md",
-    "dirtier": "CAT28456_Dirtier.md",
-    "lacw": "Shadowrun_Los_Alamos_Cicada_Whisper.md",
-    "cicadawhisper": "Shadowrun_Los_Alamos_Cicada_Whisper.md",
-}
+from sr6core.sourcebooks import build_book_acronyms
+
+BOOK_ACRONYMS: Dict[str, str]
+BOOK_ACRONYM_CANDIDATES: Dict[str, List[str]]
+BOOK_ACRONYMS, BOOK_ACRONYM_CANDIDATES = build_book_acronyms()
 
 
 def get_converted_md_dir() -> Path:
@@ -77,31 +32,39 @@ def resolve_book_file(book_query: str) -> Tuple[Optional[Path], str]:
 
     clean_query = book_query.strip().lower().replace(" ", "").replace("_", "").replace("-", "")
 
-    # 1. Exact acronym / alias lookup
+    # 1. Exact acronym / alias lookup (checks all registered variants for duplicate abbrevs)
+    all_files: Optional[List[Path]] = None
     if clean_query in BOOK_ACRONYMS:
-        target_name = BOOK_ACRONYMS[clean_query]
-        candidate = conv_dir / target_name
-        if candidate.exists():
-            return candidate, candidate.name
+        target_names = BOOK_ACRONYM_CANDIDATES.get(clean_query, [BOOK_ACRONYMS[clean_query]])
+        for target_name in target_names:
+            candidate = conv_dir / target_name
+            if candidate.exists():
+                return candidate, candidate.name
 
-        # Normalized punctuation fallback for target filename
-        target_clean = Path(target_name).stem.lower().replace(" ", "").replace("_", "").replace("-", "")
-        for f in conv_dir.glob("*.md"):
-            if f.stem.lower().replace(" ", "").replace("_", "").replace("-", "") == target_clean:
+        # Normalized punctuation fallback for target filename(s)
+        all_files = list(conv_dir.glob("*.md"))
+        target_stems = {
+            Path(name).stem.lower().replace(" ", "").replace("_", "").replace("-", "")
+            for name in target_names
+        }
+        for f in all_files:
+            if f.stem.lower().replace(" ", "").replace("_", "").replace("-", "") in target_stems:
                 return f, f.name
 
     # 2. Match against filenames in converted_md
-    all_files = list(conv_dir.glob("*.md"))
+    if all_files is None:
+        all_files = list(conv_dir.glob("*.md"))
     for f in all_files:
         clean_name = f.stem.lower().replace(" ", "").replace("_", "").replace("-", "")
         if clean_query == clean_name or clean_query in clean_name:
             return f, f.name
 
     # 3. Fuzzy search on words
-    for f in all_files:
-        words = re.findall(r"\w+", clean_query)
-        if all(w in f.stem.lower() for w in words):
-            return f, f.name
+    words = re.findall(r"\w+", clean_query)
+    if words:
+        for f in all_files:
+            if all(w in f.stem.lower() for w in words):
+                return f, f.name
 
     available = ", ".join(sorted(set(list(BOOK_ACRONYMS.keys())[:15])))
     return None, f"Could not find book matching '{book_query}'. Try common codes: {available}, etc."
