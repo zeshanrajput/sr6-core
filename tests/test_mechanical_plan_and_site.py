@@ -27,15 +27,15 @@ def test_ashe_mechanical_plan_progress_and_deltas():
     assert 40.0 <= core["overall_pct"] <= 95.0
     assert core["karma_completed"] >= 73
     assert core["karma_remaining"] > 0
-    assert core["credits_applied"] == 5000
+    assert core["credits_applied"] == 10000
     assert full["karma_total"] > core["karma_total"]
     assert full["nuyen_total"] > core["nuyen_total"]
 
     # Slot budgets: 10/10/10/3 gauges
     cats = {c["id"]: c for c in plan["slot_budgets"]["categories"]}
-    assert cats["electronics"]["used"] == 8
+    assert cats["electronics"]["used"] == 7
     assert cats["electronics"]["capacity"] == 10
-    assert cats["chassis"]["used"] == 4
+    assert cats["chassis"]["used"] == 5
     assert cats["powertrain"]["used"] == 2
     assert cats["hardpoints"]["used"] == 2
     assert cats["hardpoints"]["capacity"] == 3
@@ -43,7 +43,7 @@ def test_ashe_mechanical_plan_progress_and_deltas():
     # Performance deltas & Buy Next
     assert len(plan["performance_deltas"]) >= 7
     dart_delta = next(d for d in plan["performance_deltas"] if "DART" in d["metric"])
-    assert "21d6 (Sen 11)" in dart_delta["current"]
+    assert "20d6 (Sen 10)" in dart_delta["current"]
     assert "22d6 (Sensors R8 -> Sen 12)" in dart_delta["milestone"]
     assert len(plan["buy_next"]) == 3
 
@@ -97,7 +97,8 @@ def test_roll20_chat_spam_purged_and_living_network_active():
 
     # Drone accessories deduplicated (no simultaneous R3 and R6 Enhanced Sensors, no ¥ ledger prose)
     d_accs = [a["name"] for a in etain["drones"][0]["accessories"]]
-    assert "Enhanced Sensors (R7)" in d_accs
+    assert "Enhanced Sensors (R6)" in d_accs
+    assert any("Pop-Out Concealment" in a for a in d_accs)
     assert not any("Enhanced Sensors (R3" in a or "Enhanced Sensors (Rating 3" in a or "DIY/hull" in a for a in d_accs)
     assert etain["drones"][0]["accelOn"] == 15
     assert etain["drones"][0]["speedIntOn"] == 25

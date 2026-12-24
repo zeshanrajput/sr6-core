@@ -750,7 +750,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert len(payload["drones"]) == 1
         drone = payload["drones"][0]
         assert drone["name"] == "Shiawase Man-At-Arms"
-        assert drone["sensor"] == 7
+        assert drone["sensor"] == 6
         assert drone["clearsight"] == 9
         assert drone["evasion"] == 9
         assert drone["maneuvering"] == 9
@@ -769,7 +769,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert grenade_map["Stun Grenade (x2)"]["close"] == "8S"
         assert grenade_map["Stun Grenade (x2)"]["near"] == "6S"
         assert grenade_map["Stun Grenade (x2)"]["blast"] == "15m"
-        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 21 for w in payload["longRangeWeapons"])
+        assert any("Parashield DART Pistol" in w["name"] and w["damage"] == "1P*" and w["pool"] == 20 for w in payload["longRangeWeapons"])
         item_names = [i["name"].lower() for i in payload["items"]]
         assert not any("stun grenade" in n or "autosoft" in n or "clearsight" in n or "evasion" in n or "maneuvering" in n or "run silent" in n or "mapsoft" in n or "shopsoft" in n for n in item_names)
         prog_names = [p["name"].lower() for md in payload["matrixItems"] for p in md.get("programs", [])]
@@ -783,7 +783,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert "Ram Plate (Left Forearm Wrist-Shield)" in aug_names
         assert "Chameleon Coating & Passive Stealth" in aug_names
         sen_aug = next(a for a in payload["augmentations"] if a["name"] == "Enhanced Sensors Array")
-        assert sen_aug["level"] == 7
+        assert sen_aug["level"] == 6
         rf_aug = next(a for a in payload["augmentations"] if a["name"] == "Realistic Features")
         assert rf_aug["level"] == 4
 
@@ -914,18 +914,18 @@ def test_ashe_split_two_pc_roll20_export():
     assert len(e_sync["grenades"]) == 1
     assert e_sync["grenades"][0]["name"] == "Stun Grenade (x2)"
     e_rw_sync = {w["name"]: w for w in e_sync["ranged_weapons"]}
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 21
-    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 15
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool"] == 20
+    assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["dicepool_modifier"] == 14
     assert e_rw_sync["Parashield DART Pistol (Narcoject)"]["primary"] is True
     e_mw_sync = {w["name"]: w for w in e_sync["melee_weapons"]}
     assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 19
     assert e_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == 3
-    assert e_mw_sync["Retro Keytar"]["dicepool"] == 20
-    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == 4
+    assert e_mw_sync["Retro Keytar"]["dicepool"] == 19
+    assert e_mw_sync["Retro Keytar"]["dicepool_modifier"] == 3
     assert e_mw_sync["Retro Keytar"]["primary"] is True
     assert e_sync["vehicles"][0]["pilot_base"] == 6
     assert e_sync["vehicles"][0]["pilot_modifier"] == 4
-    assert e_sync["vehicles"][0]["sensor_base"] == 7
+    assert e_sync["vehicles"][0]["sensor_base"] == 6
     assert e_sync["vehicles"][0]["sensor_modifier"] == 4
     assert e_sync["vehicles"][0]["autosofts"]["targeting"] == 9
 
@@ -943,8 +943,8 @@ def test_ashe_split_two_pc_roll20_export():
     a_mw_sync = {w["name"]: w for w in a_sync["melee_weapons"]}
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool"] == 15
     assert a_mw_sync["Drone Ramming (Man-at-Arms)"]["dicepool_modifier"] == -4
-    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 20
-    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == 1
+    assert a_mw_sync["Electric Stratocaster"]["dicepool"] == 19
+    assert a_mw_sync["Electric Stratocaster"]["dicepool_modifier"] == 0
     assert a_mw_sync["Electric Stratocaster"]["primary"] is True
 
     e_ab_map = {a["name"]: a["action"] for a in e_sync["abilities"]}
@@ -971,7 +971,7 @@ def test_ashe_split_two_pc_roll20_export():
         assert "[[2d6-2]]" in ab_map["Throw-Stun-Grenade"]
         assert "[[2d6]]" in ab_map["Throw-Stun-Grenade"]
         assert "7=12:00" in ab_map["Throw-Stun-Grenade"]
-        assert "20+" in ab_map["Throw-Stun-Grenade"]
+        assert "19+" in ab_map["Throw-Stun-Grenade"]
     assert "&{template:default}" in e_ab_map["Compile-Sprite"]
 
     # Verify IoD Zapper Coating + Smart Materials in Roll20 JSON and PDF weapon routing
@@ -1004,7 +1004,7 @@ def test_ashe_split_two_pc_roll20_export():
     assert a_prim_w["Primary Melee Stats"] == "DV 6S(e) | AR 10/-/-/-/-"
     assert a_sync["vehicles"][0]["pilot_base"] == 6
     assert a_sync["vehicles"][0]["pilot_modifier"] == 0
-    assert a_sync["vehicles"][0]["sensor_base"] == 7
+    assert a_sync["vehicles"][0]["sensor_base"] == 6
     assert a_sync["vehicles"][0]["sensor_modifier"] == 4
 
     from sr6core.publishing.roll20_macros import compute_virtual_sprite_effects

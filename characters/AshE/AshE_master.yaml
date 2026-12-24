@@ -10,7 +10,7 @@ identity:
   system: shadowrun6e
   karma: 3
   lifetime_karma: 109
-  nuyen: 210
+  nuyen: 710
   lifetime_nuyen: 157810
   heat: 1
   submersion: 6
@@ -715,9 +715,14 @@ drones:
     total; 1/10 Electronics slot per hull, Avail 2; wireless free Minor Action color,
     pattern, and commlink-visual shifts across Realistic Features R4 synthetic skin
     and sculpted fabric-textured hull panels)
-  - Enhanced Sensors (Rating 7) (Double Clutch, p. 142 — 2,500¥ DIY/hull [6 -> 75,000¥
-    total; 5/10 Electronics slots per hull for sensors [9/10 total], hardware Sensor
-    7 [8 w/ Sensor Upgrade, 11 w/ Enlighten Automaton], 7-capacity Sensor Array)
+  - Small Weapon Mount (Second Mount per Hull) (Double Clutch, pp. 124, 142 — 750¥
+    DIY/hull, 1,500¥ total; fills each twin's split Small Hardpoint 3b; houses each
+    twin's Narcoject DART pistol [100(c)], freeing the factory Right-Arm Standard
+    Weapon Mount)
+  - Pop-Out Concealment (Small) (Double Clutch, p. 144 — 750¥ DIY each, 1,500¥ DIY/hull,
+    3,000¥ total; 2 × 0.5 = 1.0 Chassis slot per hull [5/10 Chassis total]; Avail
+    2(I), Perception (4) to detect, Minor Action deploy/retract; conceals both Narcoject
+    and Blight DART pistols on each twin)
 - name: Shiawase Bi-Drone Man-at-Arms (Aisling Twin)
   ref: shiawase_bi_drone_man_at_arms
   handling: 3
@@ -764,9 +769,14 @@ drones:
     total; 1/10 Electronics slot per hull, Avail 2; wireless free Minor Action color,
     pattern, and commlink-visual shifts across Realistic Features R4 synthetic skin
     and sculpted fabric-textured hull panels)
-  - Enhanced Sensors (Rating 7) (Double Clutch, p. 142 — 2,500¥ DIY/hull [6 -> 75,000¥
-    total; 5/10 Electronics slots per hull for sensors [9/10 total], hardware Sensor
-    7 [8 w/ Sensor Upgrade, 11 w/ Enlighten Automaton], 7-capacity Sensor Array)
+  - Small Weapon Mount (Second Mount per Hull) (Double Clutch, pp. 124, 142 — 750¥
+    DIY/hull, 1,500¥ total; fills each twin's split Small Hardpoint 3b; houses each
+    twin's Narcoject DART pistol [100(c)], freeing the factory Right-Arm Standard
+    Weapon Mount)
+  - Pop-Out Concealment (Small) (Double Clutch, p. 144 — 750¥ DIY each, 1,500¥ DIY/hull,
+    3,000¥ total; 2 × 0.5 = 1.0 Chassis slot per hull [5/10 Chassis total]; Avail
+    2(I), Perception (4) to detect, Minor Action deploy/retract; conceals both Narcoject
+    and Blight DART pistols on each twin)
 weapons: []
 armors: []
 matrix_devices:

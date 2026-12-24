@@ -32,6 +32,7 @@ slot_budgets:
       capacity: 10
       installed:
         - { name: "Realistic Features", match_mod: "realistic features", slots_per_rating: 1, base_rating_offset: 0, fallback_slots: 1 }
+        - { name: "Pop-Out Concealment (Small ×2)", match_mod: "pop-out concealment", fixed_slots: 1 }
         - { name: "Increased Structural Integrity", match_mod: "structural integrity", slots_per_rating: 1, base_rating_offset: 0, fallback_slots: 0 }
       planned:
         - { item_id: "N2_M", name: "Structural Integrity (R2 Milestone)", add_slots: 2, replaces_match: "structural integrity" }
@@ -285,10 +286,10 @@ queues:
         priority: "N0"
         name: "Completed Twin Baseline Mods & PAN Hardware"
         tier: core
-        nuyen_cost: 71150
+        nuyen_cost: 75650
         action_gate: minor
         check: { type: drone_mod, match: "smart tires" }
-        tactical_role: "2× Wheeled (10k¥), Realistic R4 (30k¥ net), Chameleon R4 (18k¥), Passive Stealth (1k¥), Electrochromic Paint (1.5k¥), Ram Plate (2.5k¥), Small Mounts (1.5k¥), Smart Tires (1.2k¥), DARTs/IoDs/Armorlink/Securelink/Autosofts."
+        tactical_role: "2× Wheeled (10k¥), Realistic R4 (30k¥ net), Chameleon R4 (18k¥), Passive Stealth (1k¥), Electrochromic Paint (1.5k¥), Ram Plate (2.5k¥), 2× Small Mounts/hull (3k¥) + 4× Small Pop-Out Concealment (3k¥), Smart Tires (1.2k¥), DARTs/IoDs/Armorlink/Securelink/Autosofts."
       - id: N1
         priority: "N1"
         name: "Enhanced Sensors (Stock R2 -> R8 Across Twin Hulls)"
