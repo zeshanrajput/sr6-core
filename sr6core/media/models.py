@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 import yaml
 from pydantic import BaseModel, Field
@@ -59,9 +59,14 @@ class TimelineClip(BaseModel):
 class ScrollSpec(BaseModel):
     enabled: bool = False
     duration_s: float = 16.5
+    scroll_end_s: float = 11.0
+    audio_loop_a_end: float = 9.5
+    audio_loop_b_end: float = 10.0
     inset_image: Optional[str] = None
     title: str = "Special Thanks"
+    subtitle: str = ""
     lines: List[str] = Field(default_factory=list)
+    sections: List[Dict[str, Any]] = Field(default_factory=list)
     gm_header: str = "Extra Special Thanks — Our GMs"
     gm_names: List[str] = Field(default_factory=list)
     signoff: str = ""
@@ -75,6 +80,8 @@ class MVTimelineSpec(BaseModel):
     fps: int = 24
     width: int = 1280
     height: int = 720
+    crf: int = 24
+    audio_bitrate: str = "128k"
     song_duration: float
     min_shot_dur: float = 3.5
     allow_reuse: bool = False

@@ -5,6 +5,8 @@ output_mp4: "../taking_back_december_mv.mp4"
 fps: 24
 width: 1280
 height: 720
+crf: 26
+audio_bitrate: "128k"
 song_duration: 215.184
 min_shot_dur: 1.9
 allow_reuse: false
@@ -74,3 +76,55 @@ clips:
   # OUTRO (199.40 - 215.184)
   - { t_start: 199.40, t_end: 205.50, src: "broll/B45.mp4", src_start: 0.5, src_end: 6.6, camera_group: b45_couples_alley, label: 42_b45_couples_alley }
   - { t_start: 205.50, t_end: 215.184, src: "broll/B46.mp4", src_start: 0.6, src_end: 7.8, camera_group: b46_glade_outro, fx: "fade=t=out:st=7.0:d=2.684", label: 43_b46_glade_outro }
+scroll:
+  enabled: true
+  duration_s: 16.5
+  scroll_end_s: 11.0
+  audio_loop_a_end: 9.5
+  audio_loop_b_end: 10.0
+  inset_image: "../../images/taking_back_december_cover.webp"
+  title: "FOR EVERYONE WHO MADE IT THIS YEAR"
+  subtitle: "Thank you to our Embers, Seattle & MeFeed Family"
+  sections:
+    - header: "Friends & Contacts"
+      color: [251, 146, 60]
+      items:
+        - "Piper & SegFault"
+        - "M0dem & Rout3r"
+        - "Cleo · Reiko · 4Gurds"
+        - "Percy · Ouro · Venn"
+        - "Brynne · Julian · Taz"
+        - "Ni Ni Xiaolu · Teddy Chin"
+        - "Shiko · Ueda Masanori"
+        - "Ayane Misutoraru · River People"
+        - "ChaOS · Janie · FOX · R0cksY"
+        - "Lian · Jax · Velvet"
+        - "Mokara Jones · Dixie El-Aminar"
+        - "Ayanda \"Shieldbearer\" Mahlangu"
+        - "Ebon Abinashor · Miss Sidewinder"
+        - "Piotr Krolik · Jolene Price"
+        - "Donovan Pyke · Gov. Corrine Potter"
+        - "Kringle Kris & Krampus"
+    - header: "Co-Runners & Table"
+      color: [125, 211, 252]
+      items:
+        - "ArrogantNinja"
+        - "Bast"
+        - "Connor2847"
+        - "Fire Wraith"
+        - "Hibiki54"
+        - "Inirlan"
+        - "Jolthead"
+        - "Mithral"
+        - "OliK"
+        - "Reggie"
+        - "runnerblank"
+        - "Silicon Mage"
+        - "Snowcrash"
+        - "Wyntr"
+  gm_header: "Extra Special Thanks — Our GMs"
+  gm_names:
+    - "JaGator"
+    - "Kira_Capalu"
+    - "Medtec28"
+  signoff: "Stay bright, keep the static weird.  — Ash & E"

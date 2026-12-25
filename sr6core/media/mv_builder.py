@@ -171,6 +171,140 @@ def _render_rife_segment(
     return out_seg
 
 
+def _render_supporter_scroll(
+    spec: MVTimelineSpec,
+    base_dir: Path,
+    work_dir: Path,
+    master_audio: Path,
+    force: bool = False,
+) -> tuple[Path, Path]:
+    from PIL import Image, ImageDraw, ImageFont
+
+    scroll = spec.scroll
+    assert scroll is not None
+    dur = scroll.duration_s
+    n_frames = round(dur * spec.fps)
+    ep_vid = work_dir / "seg_99_epilogue.mp4"
+    ep_aud = work_dir / "epilogue_audio.wav"
+    if ep_vid.exists() and ep_aud.exists() and not force:
+        return ep_vid, ep_aud
+
+    ep_dir = work_dir / "epilogue_frames"
+    shutil.rmtree(ep_dir, ignore_errors=True)
+    ep_dir.mkdir(parents=True, exist_ok=True)
+
+    f_title = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 22)
+    f_sub = ImageFont.truetype(r"C:\Windows\Fonts\georgiai.ttf", 18)
+    f_hdr = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 21)
+    f_body = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", 18)
+    f_sign = ImageFont.truetype(r"C:\Windows\Fonts\georgiai.ttf", 21)
+
+    still = None
+    sx = sy = sw = sh = 0
+    if scroll.inset_image:
+        inset_path = (
+            (base_dir / scroll.inset_image)
+            if not Path(scroll.inset_image).is_absolute()
+            else Path(scroll.inset_image)
+        )
+        still = Image.open(inset_path).convert("RGB")
+        still.thumbnail((500, 500))
+        sw, sh = still.size
+        sx, sy = 48, (spec.height - sh) // 2
+
+    scroll_lines: List[tuple[str, Any, tuple[int, int, int], int]] = [
+        (scroll.title, f_title, (248, 250, 252), 34),
+    ]
+    if scroll.subtitle:
+        scroll_lines.append((scroll.subtitle, f_sub, (203, 213, 225), 52))
+
+    if scroll.sections:
+        for sec in scroll.sections:
+            header = str(sec.get("header", ""))
+            raw_color = sec.get("color", [226, 232, 240])
+            color = (int(raw_color[0]), int(raw_color[1]), int(raw_color[2]))
+            scroll_lines.append((header, f_hdr, color, 34))
+            for item in sec.get("items", []):
+                scroll_lines.append((str(item), f_body, (226, 232, 240), 26))
+            scroll_lines.append(("", f_body, (0, 0, 0), 24))
+    else:
+        for line in scroll.lines:
+            scroll_lines.append((line, f_body, (226, 232, 240), 26))
+
+    if scroll_lines and scroll_lines[-1][0] == "":
+        scroll_lines.pop()
+
+    scroll_lines.append(("", f_body, (0, 0, 0), 360))
+    scroll_lines.append((scroll.gm_header, f_hdr, (252, 211, 77), 38))
+    for gm in scroll.gm_names:
+        scroll_lines.append((gm, f_body, (254, 243, 199), 28))
+
+    gm_block_count = 1 + len(scroll.gm_names)
+    gm_y_in_block = sum(sp for _, _, _, sp in scroll_lines[:-gm_block_count])
+    start_y = 740
+    stop_y = 220 - gm_y_in_block
+    scroll_end_t = scroll.scroll_end_s
+    cx = 910 if still is not None else spec.width // 2
+
+    for f_idx in range(n_frames):
+        t = f_idx / spec.fps
+        frame = Image.new("RGB", (spec.width, spec.height), (11, 14, 20))
+        draw = ImageDraw.Draw(frame)
+        if still is not None:
+            frame.paste(still, (sx, sy))
+            draw.rectangle([sx - 2, sy - 2, sx + sw + 1, sy + sh + 1], outline=(100, 116, 139), width=2)
+
+        prog = min(1.0, t / scroll_end_t) if scroll_end_t > 0 else 1.0
+        cur_y = start_y + (stop_y - start_y) * prog
+        y = cur_y
+        for text, font, color, sp in scroll_lines:
+            if text and -40 <= y <= spec.height + 20:
+                draw.text((cx, y), text, font=font, fill=color, anchor="ma")
+            y += sp
+
+        if scroll.signoff and t >= scroll_end_t + 0.4:
+            alpha = min(1.0, (t - (scroll_end_t + 0.4)) / 1.4)
+            c_sign = tuple(int(11 + (v - 11) * alpha) for v in (216, 180, 254))
+            draw.text((cx, 395), scroll.signoff, font=f_sign, fill=c_sign, anchor="ma")
+
+        if t < 1.0:
+            fade = t / 1.0
+            frame = Image.eval(frame, lambda p: int(p * fade))
+        elif t > dur - 2.0:
+            fade = max(0.0, (dur - t) / 2.0)
+            frame = Image.eval(frame, lambda p: int(p * fade))
+
+        frame.save(ep_dir / f"{f_idx + 1:08d}.png")
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error", "-framerate", str(spec.fps),
+            "-i", str(ep_dir / "%08d.png"),
+            "-r", str(spec.fps), "-frames:v", str(n_frames), "-video_track_timescale", "24000",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-an", str(ep_vid),
+        ],
+        check=True,
+    )
+    shutil.rmtree(ep_dir, ignore_errors=True)
+
+    fade_out_st = max(0.0, dur - 3.0)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-i", str(master_audio), "-i", str(master_audio),
+            "-filter_complex",
+            f"[0:a]atrim=0:{scroll.audio_loop_a_end},asetpts=PTS-STARTPTS[a0];"
+            f"[1:a]atrim=0:{scroll.audio_loop_b_end},asetpts=PTS-STARTPTS[a1];"
+            f"[a0][a1]acrossfade=d=3.0:c1=tri:c2=tri,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_st:.2f}:d=3.0[a]",
+            "-map", "[a]", "-t", f"{dur:.2f}",
+            str(ep_aud),
+        ],
+        check=True,
+    )
+    return ep_vid, ep_aud
+
+
 def build_mv(
     timeline_path: Path,
     promo: bool = False,
@@ -212,24 +346,42 @@ def build_mv(
         seg_map[idx] = _render_rife_segment(idx, clip, spec, base_dir, work_dir, force)
 
     ordered_segs = [seg_map[i] for i in range(len(spec.clips))]
+    master_audio = (base_dir / spec.master_audio) if not Path(spec.master_audio).is_absolute() else Path(spec.master_audio)
+    out_mp4 = (base_dir / spec.output_mp4) if not Path(spec.output_mp4).is_absolute() else Path(spec.output_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    mux_audio = master_audio
+    if spec.scroll and spec.scroll.enabled:
+        ep_vid, ep_aud = _render_supporter_scroll(
+            spec, base_dir=base_dir, work_dir=work_dir, master_audio=master_audio, force=force
+        )
+        ordered_segs.append(ep_vid)
+        mux_audio = work_dir / "full_audio.m4a"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-i", str(master_audio), "-i", str(ep_aud),
+                "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1[a]",
+                "-map", "[a]", "-c:a", "aac", "-b:a", "192k",
+                str(mux_audio),
+            ],
+            check=True,
+        )
+
     concat_file = work_dir / "concat.txt"
     concat_file.write_text(
         "\n".join(f"file '{p.resolve().as_posix()}'" for p in ordered_segs) + "\n",
         encoding="utf-8",
     )
 
-    master_audio = (base_dir / spec.master_audio) if not Path(spec.master_audio).is_absolute() else Path(spec.master_audio)
-    out_mp4 = (base_dir / spec.output_mp4) if not Path(spec.output_mp4).is_absolute() else Path(spec.output_mp4)
-    out_mp4.parent.mkdir(parents=True, exist_ok=True)
-
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error",
             "-f", "concat", "-safe", "0", "-i", str(concat_file),
-            "-i", str(master_audio),
+            "-i", str(mux_audio),
             "-map", "0:v:0", "-map", "1:a:0",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+            "-c:v", "libx264", "-preset", "slow", "-crf", str(spec.crf), "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", spec.audio_bitrate, "-movflags", "+faststart",
             "-shortest", str(out_mp4),
         ],
         check=True,
