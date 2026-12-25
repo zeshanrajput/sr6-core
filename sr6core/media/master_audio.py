@@ -96,7 +96,8 @@ def master_song(
     pkg = parse_song_package(pkg_path) if (pkg_path and pkg_path.is_file()) else None
     final_title = title or (pkg.title if pkg else audio_path.stem.replace("_", " ").title())
     final_slug = slug or _slugify(final_title)
-    artist = str(cinfo.get("handle") or cinfo.get("name") or char_id)
+    raw_artist = str(cinfo.get("handle") or cinfo.get("name") or char_id)
+    artist = re.sub(r"\s*\([^)]*\)\s*$", "", raw_artist).strip() or char_id
     genre = pkg.profile if pkg else ""
     lyrics = pkg.lyrics if pkg else ""
 

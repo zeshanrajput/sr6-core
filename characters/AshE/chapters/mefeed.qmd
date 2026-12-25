@@ -56,11 +56,152 @@
 
 | # | Track | Style / Cut | Duration | Media / Stream |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **`根回し (Nemawashi)`** *(New Single)* | Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B | `3:04` | `nemawashi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810) |
-| **2** | **`義 (Yi)`** | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
-| **3** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
-| **4** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **5** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+| **1** | **`Taking Back December`** *(New Holiday Single)* | 2000s Pop-Princess Punk-Rock / Live-Band Holiday Anthem | `3:35` | `taking_back_december.m4a` |
+| **2** | **`根回し (Nemawashi)`** | Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B | `3:04` | `nemawashi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810) |
+| **3** | **`義 (Yi)`** | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
+| **4** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
+| **5** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **6** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+
+---
+
+## 🔥 New Holiday Single: `Taking Back December` *(Post-SMH 2081-01)*
+
+*(OOC Timeline: Post-SMH 2081-01 · Drek the Halls)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 22.4K Reshares · #TakingBackDecember #Embers #KindnessIsntForSale #IndigoAndGold*
+>
+> **KEEP THE LIGHTS ON IN THE RAIN.** 🔥🎸✨
+>
+> **Ash:** The whole Sixth World tries SO hard to sell us happiness behind a price tag—plastic holly, glossy ads, everything gated and metered. Real rebellion? Remembering that kindness can cost you nothing and still be worth everything. So we dragged the amps out into the sleet, turned the heat up in the kitchen at midnight, and baked enough trays to leave warm tins with LITERALLY everyone we know—friends, neighbors, fixers, rivals, anybody with a doorstep. We don't even need a bite; we just wanted to make sure everybody who made it through this year knows the porch light is still on. Turn this one WAY up, Embers! 💜<br>
+> **E:** Happiness isn't a subscription tier, and neither is warmth. Acoustic feedback permits were technically declined, so we filed a formal appeal in E major at 158 BPM. And for the record, we achieved one-hundred-percent neighborhood cookie-tin routing overnight—the recipe source remains classified, stop asking in the comments. 💛
+
+![Single cover art for Taking Back December — Aisling and Étaín plugged in under golden winter string lights in a rain-slick Seattle plaza](../images/taking_back_december_cover.webp){width="55%"}
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Official Single — <em>Taking Back December</em> (3:35 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/taking_back_december.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Taking Back December</em></summary>
+
+```text
+[Intro]
+[Bright crisp single-coil pop-punk guitar riff and sharp playful indie-punk keytar hook kicking into fast live acoustic drums and snappy snare count-in]
+
+[Verse 1 - Vocal B, cool sharp-tongued youthful alto, brisk muted punk-pop guitars and fast tight live drums]
+Plastic holly on wet gray steel,
+Selling joy that nobody feels.
+Every window puts warmth on sale,
+While the faces turn numb and pale.
+[Verse 1 - Vocal A, bright spunky cheeky youthful soprano, bouncy rhythmic pop-punk phrasing]
+So we stand in the crowded square,
+Play one chord till they stop and stare.
+They say behave and clear the hall,
+We plug right in to wake them all.
+
+[Pre-Chorus - Dual Female Vocals, driving live punk-pop drums, rising guitar riff and bass, tight stop-time lift]
+Sleet hits on the glass,
+Watch the sirens pass.
+Try to freeze us out,
+Hear the whole room shout!
+
+[Chorus - Dual Female Vocals, catchy bright pop-princess punk-rock hook, upfront bright ringing pop-punk guitars, fast upbeat live drums, spunky band shout-back echoes]
+We're taking back December! (Taking it back!)
+Strike a match against the cold!
+We're waking up the embers, (Waking them up!)
+Turn the freezing rain to gold!
+Won't let this winter steal our home,
+We're taking back December!
+
+[Instrumental Turnaround - Four-bar sharp playful indie-punk keytar synth-lead solo over fast live pop-punk drums and bright ringing guitar chords]
+
+[Verse 2 - Vocal A, bright expressive youthful soprano, brisk rhythmic pop-punk storytelling over tight bass and crisp guitar riff]
+Midnight kitchen, steaming trays,
+Baking sweets we'll never taste.
+We don't even need a bite,
+Just to make somebody's night.
+[Verse 2 - Vocal B, cool cheeky crisp alto, punchy melodic pop-punk phrasing over driving live drums]
+For the ones who made it here,
+Through a long and brutal year,
+We leave warm tins at rainy doors,
+Keep the cold from taking more.
+
+[Pre-Chorus - Dual Female Vocals, driving live punk-pop drums, rising guitar riff and bass, tight stop-time lift]
+Sleet hits on the glass,
+Watch the sirens pass.
+Try to freeze us out,
+Hear the whole room shout!
+
+[Chorus - Dual Female Vocals, catchy bright pop-princess punk-rock hook, upfront bright ringing pop-punk guitars, fast upbeat live drums, spunky band shout-back echoes]
+We're taking back December! (Taking it back!)
+Strike a match against the cold!
+We're waking up the embers, (Waking them up!)
+Turn the freezing rain to gold!
+Won't let this winter steal our home,
+We're taking back December!
+
+[Bridge - Raw stripped-back half-time breakdown, clean chiming electric guitar arpeggios, soft bass, subtle atmospheric pad]
+[Vocal A, raw vulnerable intimate youthful soprano]
+Last December, willow snow,
+Warm cups passing hand to hand.
+Evergreen, then you were gone,
+Left us trying to understand...
+[Vocal B, clear steady alto, tight live snare-kick build]
+Wherever you walk out alone,
+[Dual Female Vocals, bright urgent rising pop-punk harmony lift]
+We swear, we'll keep the lights on!
+[Sudden one-beat full-band silence stop into crisp live snare fill]
+
+[Final Chorus - Dual Female Vocals, exhilarating punchy pop-princess punk-rock finale, upfront bright ringing guitars, tight double-tracked harmonies, spunky band shout-back echoes]
+We're taking back December! (Taking it back!)
+Strike a match against the cold!
+We're waking up the embers, (Waking them up!)
+Turn the freezing rain to gold!
+Won't let this winter steal our home,
+We're taking back December! (Taking it back!)
+
+[Outro - Bright ringing pop-punk guitar chord fading into clean electric guitar arpeggio, brief soft keytar motif, and raw twin harmony]
+Keep the lights on in the rain...
+We're taking back December...
+```
+
+</details>
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    HOW did you go from making me jump around my apartment screaming <em>TAKING IT BACK</em> to wrecking me completely on that bridge?! That "keep the lights on" drop hit way too hard 😭🔥
+  </div>
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    not saying a warm tin of cookies showed up outside my door at 2 AM but whoever left them is undefeated and 10/10 on the icing. playing this track on repeat till january 🍪🎸
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified</span><br>
+    Found a tin sitting right on Table Six before I even unlocked the terminal. <strong>@Rout3r</strong> ate half the batch before I could save him from a sugar crash. Appreciate you two. ☕🍪
+  </div>
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Julian_M</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified // Bellevue</span><br>
+    Wait—even my concierge desk got a tin?! No traps, no static, just legitimately terrifyingly good gingerbread. Calling a December ceasefire immediately. 🍪🏳️
+  </div>
+  <div style="border-left: 3px solid #fb7185; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@BrynneT_Fixer</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Verified // Seattle</span><br>
+    Left a warm tin on my porch at 04:00 and didn't even trip the chime. Still don't know where you kids got the spice blend, but the whole block smells like Christmas. ❤️
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> NOBODY gets left out in December!! Not even Bellevue, <strong>@Julian_M</strong> 😉💜 Happy winter to literally everyone on our list! ❄️🍪<br>
+    <strong>E:</strong> Zero doors missed, zero chimes tripped, and the ceasefire is logged through New Year's Day. Stay warm out there. 💛
+  </div>
+</div>
+```
 
 ---
 
