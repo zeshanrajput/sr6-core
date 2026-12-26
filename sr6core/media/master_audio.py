@@ -29,6 +29,35 @@ def _slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_") or "track"
 
 
+def resolve_artist_name(cinfo: Dict[str, Any], fallback: str) -> str:
+    """Resolve a harmonized MP4 artist tag from a CharacterManager dossier dict.
+
+    `CharacterManager.get_character()` does not expose a top-level ``handle`` key;
+    handles live under ``config.handle`` (``characters.yaml``) and
+    ``data.identity.handle`` (``*_master.yaml``), while ``name`` may include
+    display subtitles such as ``"AshE (Étaín & Aisling)"``.
+    """
+    cfg = cinfo.get("config") if isinstance(cinfo.get("config"), dict) else {}
+    data = cinfo.get("data") if isinstance(cinfo.get("data"), dict) else {}
+    identity = data.get("identity") if isinstance(data.get("identity"), dict) else {}
+    for candidate in (
+        cinfo.get("handle"),
+        cfg.get("handle"),
+        identity.get("handle"),
+        cinfo.get("name"),
+        fallback,
+    ):
+        if candidate is None:
+            continue
+        text = str(candidate).strip()
+        if not text:
+            continue
+        cleaned = re.sub(r"\s*\([^)]*\)\s*$", "", text).strip()
+        if cleaned:
+            return cleaned
+    return fallback
+
+
 def scrub_and_tag_m4a(
     m4a_path: Path,
     title: str,
@@ -96,8 +125,7 @@ def master_song(
     pkg = parse_song_package(pkg_path) if (pkg_path and pkg_path.is_file()) else None
     final_title = title or (pkg.title if pkg else audio_path.stem.replace("_", " ").title())
     final_slug = slug or _slugify(final_title)
-    raw_artist = str(cinfo.get("handle") or cinfo.get("name") or char_id)
-    artist = re.sub(r"\s*\([^)]*\)\s*$", "", raw_artist).strip() or char_id
+    artist = resolve_artist_name(cinfo, char_id)
     genre = pkg.profile if pkg else ""
     lyrics = pkg.lyrics if pkg else ""
 

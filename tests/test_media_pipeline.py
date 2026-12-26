@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
+from sr6core.media import master_audio
 from sr6core.media.models import MVTimelineSpec, TimelineClip
 from sr6core.media.mv_builder import validate_timeline
 from sr6core.media.song_prep import check_exclude_isolation, parse_song_package
@@ -103,3 +104,117 @@ def test_save_as_webp(tmp_path: Path):
     out = save_as_webp(buf.getvalue(), tmp_path / "sample.png")
     assert out.suffix == ".webp"
     assert out.is_file()
+
+
+def test_resolve_artist_name_precedence_and_subtitle_stripping():
+    # Top-level handle wins when explicitly provided
+    assert (
+        master_audio.resolve_artist_name(
+            {
+                "handle": "TopHandle",
+                "config": {"handle": "ConfigHandle"},
+                "data": {"identity": {"handle": "IdentityHandle"}},
+                "name": "Display Name (Subtitle)",
+            },
+            "fallback",
+        )
+        == "TopHandle"
+    )
+
+    # Exact CharacterManager shape for AshE (no top-level handle key)
+    assert (
+        master_audio.resolve_artist_name(
+            {
+                "name": "AshE (Étaín & Aisling)",
+                "config": {"handle": "AshE", "name": "AshE (Étaín & Aisling)"},
+                "data": {"identity": {"handle": "AshE"}},
+            },
+            "AshE",
+        )
+        == "AshE"
+    )
+
+    # Exact CharacterManager shape where config lacks handle (e.g. reiko -> Yuriko Star)
+    assert (
+        master_audio.resolve_artist_name(
+            {
+                "name": "Reiko",
+                "config": {"name": "Reiko"},
+                "data": {"identity": {"handle": "Yuriko Star"}},
+            },
+            "reiko",
+        )
+        == "Yuriko Star"
+    )
+
+    # Falls back to stripped name when no handle is configured
+    assert (
+        master_audio.resolve_artist_name({"name": "AshE (Étaín & Aisling)"}, "AshE")
+        == "AshE"
+    )
+
+    # Handles empty, parenthetical-only, and malformed nested dicts cleanly
+    assert (
+        master_audio.resolve_artist_name(
+            {
+                "handle": "  ",
+                "config": "invalid",
+                "data": {"identity": None},
+                "name": " (Subtitle Only)",
+            },
+            "custom_id",
+        )
+        == "custom_id"
+    )
+
+
+def test_master_song_harmonizes_artist_and_default_album(tmp_path: Path, monkeypatch):
+    char_dir = tmp_path / "AshE"
+    char_dir.mkdir()
+    master_yaml = char_dir / "AshE_master.yaml"
+    master_yaml.write_text("", encoding="utf-8")
+    audio_in = tmp_path / "taking_back_december_raw.m4a"
+    audio_in.write_bytes(b"fake")
+
+    fake_cinfo = {
+        "id": "AshE",
+        "name": "AshE (Étaín & Aisling)",
+        "path": str(master_yaml),
+        "exists": True,
+        "config": {"handle": "AshE", "name": "AshE (Étaín & Aisling)"},
+        "data": {"identity": {"handle": "AshE"}},
+    }
+
+    class FakeCharacterManager:
+        def get_character(self, char_id: str):
+            assert char_id == "AshE"
+            return fake_cinfo
+
+    captured: dict = {}
+
+    def fake_run(cmd, check=True):
+        assert check is True
+        captured["cmd"] = cmd
+
+    def fake_scrub(m4a_path, **kwargs):
+        captured["m4a_path"] = m4a_path
+        captured.update(kwargs)
+
+    monkeypatch.setattr(master_audio, "CharacterManager", FakeCharacterManager)
+    monkeypatch.setattr(master_audio.subprocess, "run", fake_run)
+    monkeypatch.setattr(master_audio, "scrub_and_tag_m4a", fake_scrub)
+
+    res = master_audio.master_song(
+        audio_path=audio_in,
+        char_id="AshE",
+        title="Taking Back December",
+    )
+
+    expected_out = char_dir / "media" / "taking_back_december.m4a"
+    assert res["artist"] == "AshE"
+    assert Path(res["output_m4a"]) == expected_out
+    assert captured["m4a_path"] == expected_out
+    assert captured["artist"] == "AshE"
+    assert captured["album"] == "AshE Singles"
+    assert captured["date"] == "2081"
+
