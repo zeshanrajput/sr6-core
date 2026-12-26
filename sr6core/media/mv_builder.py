@@ -6,11 +6,12 @@ Deterministic 24fps integer-frame music video builder driven by `timeline.yaml`:
 - Parallel CPU FFmpeg segment encoding + optional 2-pass `vidstab`
 - Pipelined native-FPS extraction -> single-GPU mutex RIFE (`rife-v4.6`) -> CPU encode
 - Optional single-column Pillow Supporter Scroll epilogue
-- Full CRF 24 encode + optional `--promo` (`720p <10MB`) + optional `--publish`
+- Configurable CRF / audio bitrate encode (default CRF 24 / 128k AAC) + optional `--promo` (`720p <10MB`) + optional `--publish`
 """
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -18,12 +19,137 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from sr6core.media.gpu_lock import GPUResourceLock
-from sr6core.media.models import MVTimelineSpec, TimelineClip
+from sr6core.media.models import MVTimelineSpec, ScrollSpec, TimelineClip
 from sr6core.media.triage import probe_duration
+
+_AUDIO_BITRATE_RE = re.compile(r"^[1-9]\d*[kKmM]?$")
+
+SCROLL_FONT_CANDIDATES: Dict[str, tuple[str, ...]] = {
+    "serif_bold": (
+        r"C:\Windows\Fonts\georgiab.ttf",
+        "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+    ),
+    "serif_italic": (
+        r"C:\Windows\Fonts\georgiai.ttf",
+        "/System/Library/Fonts/Supplemental/Georgia Italic.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+    ),
+    "mono": (
+        r"C:\Windows\Fonts\consola.ttf",
+        "/System/Library/Fonts/Menlo.ttc",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    ),
+}
+
+
+def resolve_scroll_font(role: str, size: int) -> Any:
+    """Load a cross-platform TrueType/OpenType font for `role`, falling back to Pillow's default."""
+    from PIL import ImageFont
+
+    for candidate in SCROLL_FONT_CANDIDATES.get(role, ()):
+        try:
+            return ImageFont.truetype(candidate, size)
+        except OSError:
+            continue
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def build_scroll_lines(
+    scroll: ScrollSpec,
+    f_title: Any,
+    f_sub: Any,
+    f_hdr: Any,
+    f_body: Any,
+) -> tuple[List[tuple[str, Any, tuple[int, int, int], int]], int]:
+    """Build ordered supporter-scroll draw entries and the Y offset of the GM stop block."""
+    scroll_lines: List[tuple[str, Any, tuple[int, int, int], int]] = [
+        (scroll.title, f_title, (248, 250, 252), 34),
+    ]
+    if scroll.subtitle:
+        scroll_lines.append((scroll.subtitle, f_sub, (203, 213, 225), 52))
+
+    if scroll.sections:
+        for sec in scroll.sections:
+            header = str(sec.get("header", ""))
+            raw_color = sec.get("color", [226, 232, 240])
+            color = (int(raw_color[0]), int(raw_color[1]), int(raw_color[2]))
+            scroll_lines.append((header, f_hdr, color, 34))
+            for item in sec.get("items", []):
+                scroll_lines.append((str(item), f_body, (226, 232, 240), 26))
+            scroll_lines.append(("", f_body, (0, 0, 0), 24))
+    else:
+        for line in scroll.lines:
+            scroll_lines.append((line, f_body, (226, 232, 240), 26))
+
+    if scroll_lines and scroll_lines[-1][0] == "":
+        scroll_lines.pop()
+
+    if scroll.gm_header or scroll.gm_names:
+        scroll_lines.append(("", f_body, (0, 0, 0), 360))
+        scroll_lines.append((scroll.gm_header, f_hdr, (252, 211, 77), 38))
+        for gm in scroll.gm_names:
+            scroll_lines.append((gm, f_body, (254, 243, 199), 28))
+        gm_block_count = 1 + len(scroll.gm_names)
+        gm_y_in_block = sum(sp for _, _, _, sp in scroll_lines[:-gm_block_count])
+    else:
+        gm_y_in_block = sum(sp for _, _, _, sp in scroll_lines)
+
+    return scroll_lines, gm_y_in_block
+
+
+def _validate_scroll(scroll: ScrollSpec, base_dir: Path, check_files: bool) -> None:
+    if scroll.duration_s <= 0:
+        raise ValueError(f"scroll.duration_s must be > 0 (got {scroll.duration_s}).")
+    if scroll.scroll_end_s < 0 or scroll.scroll_end_s > scroll.duration_s:
+        raise ValueError(
+            f"scroll.scroll_end_s must be within [0, duration_s={scroll.duration_s}] "
+            f"(got {scroll.scroll_end_s})."
+        )
+    if scroll.audio_loop_a_end <= 0 or scroll.audio_loop_b_end <= 0:
+        raise ValueError("scroll.audio_loop_a_end and scroll.audio_loop_b_end must be > 0.")
+    for idx, sec in enumerate(scroll.sections):
+        if not isinstance(sec, dict):
+            raise ValueError(f"scroll.sections[{idx}] must be a mapping.")
+        if "color" in sec:
+            raw_color = sec["color"]
+            if (
+                not isinstance(raw_color, (list, tuple))
+                or len(raw_color) != 3
+                or not all(
+                    isinstance(c, int) and not isinstance(c, bool) and 0 <= c <= 255
+                    for c in raw_color
+                )
+            ):
+                raise ValueError(
+                    f"scroll.sections[{idx}].color must be 3 RGB ints in 0..255 (got {raw_color!r})."
+                )
+        if "items" in sec and not isinstance(sec["items"], (list, tuple)):
+            raise ValueError(f"scroll.sections[{idx}].items must be a list.")
+    if check_files and scroll.inset_image:
+        inset_path = (
+            (base_dir / scroll.inset_image)
+            if not Path(scroll.inset_image).is_absolute()
+            else Path(scroll.inset_image)
+        )
+        if not inset_path.is_file():
+            raise FileNotFoundError(f"Missing scroll inset_image: {inset_path}")
 
 
 def validate_timeline(spec: MVTimelineSpec, base_dir: Path, check_files: bool = True) -> None:
-    """Assert 0.000s drift, no gaps/overlaps, no clip reuse, min duration, and camera variety."""
+    """Assert 0.000s drift, no gaps/overlaps, no clip reuse, min duration, camera variety, and encode/scroll config."""
+    if not (0 <= spec.crf <= 51):
+        raise ValueError(f"crf must be between 0 and 51 (got {spec.crf}).")
+    if not _AUDIO_BITRATE_RE.match(spec.audio_bitrate):
+        raise ValueError(
+            f"Invalid audio_bitrate '{spec.audio_bitrate}' (expected e.g. '128k', '192k')."
+        )
     if not spec.clips:
         raise ValueError("Timeline has no clips.")
     if abs(spec.clips[0].t_start - 0.0) > 1e-6:
@@ -59,6 +185,9 @@ def validate_timeline(spec: MVTimelineSpec, base_dir: Path, check_files: bool = 
                 raise ValueError(
                     f"src_end={clip.src_end} exceeds source duration {src_dur:.3f}s on {clip.label or i}."
                 )
+
+    if spec.scroll and spec.scroll.enabled:
+        _validate_scroll(spec.scroll, base_dir=base_dir, check_files=check_files)
 
 
 def _render_non_rife_segment(
@@ -178,7 +307,7 @@ def _render_supporter_scroll(
     master_audio: Path,
     force: bool = False,
 ) -> tuple[Path, Path]:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw
 
     scroll = spec.scroll
     assert scroll is not None
@@ -193,11 +322,11 @@ def _render_supporter_scroll(
     shutil.rmtree(ep_dir, ignore_errors=True)
     ep_dir.mkdir(parents=True, exist_ok=True)
 
-    f_title = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 22)
-    f_sub = ImageFont.truetype(r"C:\Windows\Fonts\georgiai.ttf", 18)
-    f_hdr = ImageFont.truetype(r"C:\Windows\Fonts\georgiab.ttf", 21)
-    f_body = ImageFont.truetype(r"C:\Windows\Fonts\consola.ttf", 18)
-    f_sign = ImageFont.truetype(r"C:\Windows\Fonts\georgiai.ttf", 21)
+    f_title = resolve_scroll_font("serif_bold", 22)
+    f_sub = resolve_scroll_font("serif_italic", 18)
+    f_hdr = resolve_scroll_font("serif_bold", 21)
+    f_body = resolve_scroll_font("mono", 18)
+    f_sign = resolve_scroll_font("serif_italic", 21)
 
     still = None
     sx = sy = sw = sh = 0
@@ -212,35 +341,9 @@ def _render_supporter_scroll(
         sw, sh = still.size
         sx, sy = 48, (spec.height - sh) // 2
 
-    scroll_lines: List[tuple[str, Any, tuple[int, int, int], int]] = [
-        (scroll.title, f_title, (248, 250, 252), 34),
-    ]
-    if scroll.subtitle:
-        scroll_lines.append((scroll.subtitle, f_sub, (203, 213, 225), 52))
-
-    if scroll.sections:
-        for sec in scroll.sections:
-            header = str(sec.get("header", ""))
-            raw_color = sec.get("color", [226, 232, 240])
-            color = (int(raw_color[0]), int(raw_color[1]), int(raw_color[2]))
-            scroll_lines.append((header, f_hdr, color, 34))
-            for item in sec.get("items", []):
-                scroll_lines.append((str(item), f_body, (226, 232, 240), 26))
-            scroll_lines.append(("", f_body, (0, 0, 0), 24))
-    else:
-        for line in scroll.lines:
-            scroll_lines.append((line, f_body, (226, 232, 240), 26))
-
-    if scroll_lines and scroll_lines[-1][0] == "":
-        scroll_lines.pop()
-
-    scroll_lines.append(("", f_body, (0, 0, 0), 360))
-    scroll_lines.append((scroll.gm_header, f_hdr, (252, 211, 77), 38))
-    for gm in scroll.gm_names:
-        scroll_lines.append((gm, f_body, (254, 243, 199), 28))
-
-    gm_block_count = 1 + len(scroll.gm_names)
-    gm_y_in_block = sum(sp for _, _, _, sp in scroll_lines[:-gm_block_count])
+    scroll_lines, gm_y_in_block = build_scroll_lines(
+        scroll, f_title=f_title, f_sub=f_sub, f_hdr=f_hdr, f_body=f_body
+    )
     start_y = 740
     stop_y = 220 - gm_y_in_block
     scroll_end_t = scroll.scroll_end_s
