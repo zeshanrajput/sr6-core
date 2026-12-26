@@ -8,9 +8,9 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from sr6core.media import master_audio
-from sr6core.media.models import MVTimelineSpec, TimelineClip
-from sr6core.media.mv_builder import validate_timeline
+from sr6core.media import master_audio, mv_builder
+from sr6core.media.models import MVTimelineSpec, ScrollSpec, TimelineClip
+from sr6core.media.mv_builder import build_scroll_lines, resolve_scroll_font, validate_timeline
 from sr6core.media.song_prep import check_exclude_isolation, parse_song_package
 from sr6core.media.triage import SAMPLE_RATE, classify_shots, compute_fft_offset
 from sr6core.media.visual import save_as_webp
@@ -93,6 +93,124 @@ def test_nemawashi_timeline_yaml_validates():
     spec = MVTimelineSpec.from_yaml(tl)
     validate_timeline(spec, base_dir=tl.parent, check_files=False)
     assert len(spec.clips) == 27
+
+
+def test_taking_back_december_timeline_yaml_validates():
+    tl = Path("characters/AshE/media/taking_back_december_mv/timeline.yaml")
+    assert tl.is_file()
+    spec = MVTimelineSpec.from_yaml(tl)
+    validate_timeline(spec, base_dir=tl.parent, check_files=False)
+    assert len(spec.clips) == 43
+    assert spec.crf == 26
+    assert spec.audio_bitrate == "128k"
+    assert spec.scroll is not None and spec.scroll.enabled
+    assert len(spec.scroll.sections) == 2
+    assert spec.scroll.inset_image is not None
+    assert (tl.parent / spec.scroll.inset_image).is_file()
+
+
+def test_validate_timeline_checks_encode_and_scroll_fields(tmp_path: Path, monkeypatch):
+    def _base_spec(**overrides) -> MVTimelineSpec:
+        kwargs = dict(
+            char_id="test",
+            title="Test MV",
+            master_audio="master.m4a",
+            output_mp4="out.mp4",
+            song_duration=5.0,
+            min_shot_dur=3.5,
+            clips=[
+                TimelineClip(t_start=0.0, t_end=5.0, src="a.mp4", src_start=0.0, src_end=5.0, camera_group="g1"),
+            ],
+        )
+        kwargs.update(overrides)
+        return MVTimelineSpec(**kwargs)
+
+    for bad_crf in (-1, 52):
+        with pytest.raises(ValueError, match="crf"):
+            validate_timeline(_base_spec(crf=bad_crf), base_dir=tmp_path, check_files=False)
+
+    for bad_br in ("bad", "0k", "-128k", "128kbps"):
+        with pytest.raises(ValueError, match="audio_bitrate"):
+            validate_timeline(_base_spec(audio_bitrate=bad_br), base_dir=tmp_path, check_files=False)
+
+    with pytest.raises(ValueError, match="duration_s"):
+        validate_timeline(_base_spec(scroll=ScrollSpec(enabled=True, duration_s=0.0)), base_dir=tmp_path, check_files=False)
+
+    with pytest.raises(ValueError, match="scroll_end_s"):
+        validate_timeline(
+            _base_spec(scroll=ScrollSpec(enabled=True, duration_s=10.0, scroll_end_s=12.0)),
+            base_dir=tmp_path,
+            check_files=False,
+        )
+
+    with pytest.raises(ValueError, match="audio_loop_a_end"):
+        validate_timeline(
+            _base_spec(scroll=ScrollSpec(enabled=True, audio_loop_a_end=0.0)),
+            base_dir=tmp_path,
+            check_files=False,
+        )
+
+    for bad_color in ([256, 0, 0], [1, 2], [True, 0, 0], None):
+        with pytest.raises(ValueError, match="color"):
+            validate_timeline(
+                _base_spec(scroll=ScrollSpec(enabled=True, sections=[{"header": "Friends", "color": bad_color, "items": []}])),
+                base_dir=tmp_path,
+                check_files=False,
+            )
+
+    with pytest.raises(ValueError, match="items"):
+        validate_timeline(
+            _base_spec(scroll=ScrollSpec(enabled=True, sections=[{"header": "Friends", "items": "not-a-list"}])),
+            base_dir=tmp_path,
+            check_files=False,
+        )
+
+    # Disabled scroll blocks are ignored for backward compatibility.
+    validate_timeline(_base_spec(scroll=ScrollSpec(enabled=False, duration_s=0.0)), base_dir=tmp_path, check_files=False)
+
+    # Missing scroll inset_image fails early when check_files=True.
+    (tmp_path / "a.mp4").write_bytes(b"")
+    monkeypatch.setattr(mv_builder, "probe_duration", lambda _p: 5.0)
+    with pytest.raises(FileNotFoundError, match="inset_image"):
+        validate_timeline(
+            _base_spec(scroll=ScrollSpec(enabled=True, inset_image="missing_cover.webp")),
+            base_dir=tmp_path,
+            check_files=True,
+        )
+
+
+def test_resolve_scroll_font_and_build_scroll_lines(monkeypatch):
+    for role, size in (("serif_bold", 22), ("serif_italic", 18), ("mono", 18)):
+        font = resolve_scroll_font(role, size)
+        assert font is not None
+
+    monkeypatch.setitem(mv_builder.SCROLL_FONT_CANDIDATES, "serif_bold", ("/nonexistent/font.ttf",))
+    fallback = resolve_scroll_font("serif_bold", 20)
+    assert fallback is not None
+
+    scroll = ScrollSpec(
+        enabled=True,
+        title="THANKS",
+        subtitle="To everyone",
+        sections=[
+            {"header": "Friends", "color": [251, 146, 60], "items": ["Piper", "Cleo"]},
+        ],
+        gm_header="GMs",
+        gm_names=["JaGator"],
+    )
+    entries, gm_y = build_scroll_lines(scroll, "F_TITLE", "F_SUB", "F_HDR", "F_BODY")
+    assert entries[0] == ("THANKS", "F_TITLE", (248, 250, 252), 34)
+    assert entries[1] == ("To everyone", "F_SUB", (203, 213, 225), 52)
+    assert entries[2] == ("Friends", "F_HDR", (251, 146, 60), 34)
+    assert entries[-3] == ("", "F_BODY", (0, 0, 0), 360)
+    assert entries[-2] == ("GMs", "F_HDR", (252, 211, 77), 38)
+    assert entries[-1] == ("JaGator", "F_BODY", (254, 243, 199), 28)
+    assert gm_y == 34 + 52 + 34 + 26 + 26 + 360
+
+    no_gm = ScrollSpec(enabled=True, title="END", lines=["Line 1"], gm_header="", gm_names=[])
+    no_gm_entries, no_gm_y = build_scroll_lines(no_gm, "T", "S", "H", "B")
+    assert len(no_gm_entries) == 2
+    assert no_gm_y == 34 + 26
 
 
 def test_save_as_webp(tmp_path: Path):
