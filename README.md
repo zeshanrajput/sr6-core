@@ -291,3 +291,13 @@ sr6 plugin install --symlink
 # Initialize .agents/plugins.json inheritance in a character repository
 sr6 plugin init-repo C:\GitHub\sr6yuriko
 ```
+
+---
+
+## 📜 Use of Real World AI & Creative Reuse
+
+- **Personal PCs & NPCs:** You are welcome to reuse my personal PCs and NPCs (please check before making major narrative changes such as marrying or killing them off). Original character writing is licensed under **CC BY 4.0** (credit me and note changes). Characters written for publishers fall under those publishers' respective licenses.
+- **AI-Generated Character Art:** Only AI-generated art is used for my own characters (never commissioned or licensed artist work). You are free to depict them and reuse those art files—including for public or commercial use—as long as their overall narrative stays intact.
+- **All Other Assets (Ask First):** Music, sounds, commercial/publisher assets, and art brought by other players require asking first.
+
+See the full policy in [reference/creative_reuse_and_ai_policy.md](reference/creative_reuse_and_ai_policy.md).

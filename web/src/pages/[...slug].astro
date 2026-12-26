@@ -12,6 +12,7 @@ import contacts from '../generated/contacts.json';
 import mefeed from '../generated/mefeed.json';
 import portfolios from '../generated/portfolios.json';
 import refGuide from '../generated/reference.json';
+import reusePolicy from '../generated/reuse_policy.json';
 
 export function getStaticPaths() {
   const paths: any[] = [];
@@ -38,6 +39,25 @@ export function getStaticPaths() {
           route: (refGuide as any).route,
           toc: (refGuide as any).toc || [],
           html: (refGuide as any).html || '',
+          special_view: '',
+          prev: null,
+          next: null,
+        },
+        redirectTo: '',
+      },
+    });
+  }
+
+  if ((reusePolicy as any)?.route) {
+    paths.push({
+      params: { slug: 'reference/creative_reuse_and_ai_policy' },
+      props: {
+        page: {
+          char_id: 'AshE',
+          title: (reusePolicy as any).title,
+          route: (reusePolicy as any).route,
+          toc: (reusePolicy as any).toc || [],
+          html: (reusePolicy as any).html || '',
           special_view: '',
           prev: null,
           next: null,

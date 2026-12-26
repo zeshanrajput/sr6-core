@@ -2,57 +2,238 @@
 
 > **Canonical Lineage:** Derived from Reiko Takahashi's [sparks_visual_anchors.md](../../reiko/reference/sparks_visual_anchors.md), maintained in [reference/visual_anchors.md](../reference/visual_anchors.md), and coupled to active meatspace hardware in [core/character_purchases.qmd](../core/character_purchases.qmd).
 
+::: {.callout-note}
+### Creative Reuse & AI Art Policy
+
+You are very welcome to work with AshE and my other personal PCs/NPCs!
+
+* **Original Character Writing:** Licensed under **CC BY 4.0** for public or commercial projects (credit me and note any changes). Please check with me before making substantial narrative changes (e.g., marrying them off or killing them off). Characters written for publishers fall under those publishers' respective licenses.
+* **AI-Generated Character Art:** Only AI-generated art is used for my own characters (never commissioned or licensed artist work). You are free to depict them and reuse every art file in this gallery—including for public or commercial use—as long as their overall narrative stays intact.
+* **Excluded & Third-Party Assets:** Other players' PCs (e.g., Mercy, Phoenix) are **omitted** from this public gallery out of respect for their players' creative control. **Music, sounds, commercial/publisher assets, or art brought by other players require asking first.**
+
+[Read the full Creative Reuse & AI Policy →](../../../reference/creative_reuse_and_ai_policy.md){.btn .btn-sm .btn-outline-primary}
+:::
+
 ---
 
-## 1. Identical Twin Architecture & Age Progression
+## 1. Identical Twin Architecture, Color Palettes & Art Direction
 
 Aisling and Étaín are **monozygotic identical twins** compiled from the same wild Matrix allocation (first emerging in `ReSpawn` as twin flickering code-swans—a nod to *Tochmarc Étaíne*—before compiling metahuman forms patterned on **Reiko Takahashi** and **Brynne Taggart**).
 
-* **Anti-Fraternal Constraint (Shared Base Geometry):** Strictly identical heart-shaped mixed Irish-Japanese (Eurasian) facial structure, slender compact stature, warm porcelain-ivory skin (`#FDFBF7`), dense cinnamon freckles across nose bridge and upper cheeks, luminous pale amber-gold almond eyes (`#F4C430` / `#D4AF37`), and slender tapered elven ears.
+* **Anti-Fraternal Constraint (Shared Base Geometry):** Strictly identical heart-shaped mixed Irish-Japanese (Eurasian) facial structure, slender compact stature (`1.4m` meatspace hull / petite size-00 human frame), warm porcelain-ivory skin, dense cinnamon freckles across nose bridge and upper cheeks, luminous pale amber-gold almond eyes, and slender tapered elven ears.
 * **Time-Dilation Maturation:** Reference portraits from Reiko's anthology ([`A&E-Glade.webp`](../images/A&E-Glade.webp), [`r31k0 - chroot.webp`](../images/r31k0%20-%20chroot.webp)) depict their **~14-year-old childhood era** in `~`. Following a time-dilated stretch across the Resonance Realms after Reiko's fall, active-play AshE portrays themselves as **late teenagers / early twenties (~18–21)** while preserving the exact shared geometry below.
+
+### Master Color Palettes
+
+#### Shared Twin Base
+
+| Swatch & Role | Hex | Usage Notes |
+| :--- | :--- | :--- |
+| `<span class="sr6-swatch" style="background:#FDFBF7;"></span>`{=html} Porcelain-Ivory Skin | `#FDFBF7` | Warm neutral undertone; avoid stark pale-blue or overly tanned drift. |
+| `<span class="sr6-swatch" style="background:#B5653B;"></span>`{=html} Cinnamon Freckles (Primary) | `#B5653B` | Dense dusting across nose bridge and upper cheeks. |
+| `<span class="sr6-swatch" style="background:#9E522B;"></span>`{=html} Cinnamon Freckles (Deep) | `#9E522B` | Subtle layering on sunlit or high-contrast close-ups. |
+| `<span class="sr6-swatch" style="background:#F4C430;"></span>`{=html} Amber-Gold Eyes (Highlight) | `#F4C430` | Luminous pale almond iris catchlights. |
+| `<span class="sr6-swatch" style="background:#D4AF37;"></span>`{=html} Amber-Gold Eyes (Core) | `#D4AF37` | Warm metallic iris body shared identically by both twins. |
+
+#### Aisling — The Radiant Hearth (`Pastel-Indigo`)
+
+| Swatch & Role | Hex | Usage Notes |
+| :--- | :--- | :--- |
+| `<span class="sr6-swatch" style="background:#7B68EE;"></span>`{=html} Dermal Circuits (Primary) | `#7B68EE` | Luminous neck, clavicle, and fretting/strumming hand traces; LED fretboard inlays. |
+| `<span class="sr6-swatch" style="background:#9370DB;"></span>`{=html} Dermal Circuits (Glow) | `#9370DB` | Outer halo, drifting musical/pixel motes, skate wheel hub bloom. |
+| `<span class="sr6-swatch" style="background:#D96B27;"></span>`{=html} Bright Copper-Ginger Hair | `#D96B27` | Primary pigtail base under warm or daylight exposure. |
+| `<span class="sr6-swatch" style="background:#C4531A;"></span>`{=html} Copper Hair Shadow | `#C4531A` | Ribbon folds, roots, and depth layers. |
+| `<span class="sr6-swatch" style="background:#F5EFE6;"></span>`{=html} Warm Cream Knit | `#F5EFE6` | Everyday crossover sweater, pearl-white skate jacket, *furisode* base. |
+| `<span class="sr6-swatch" style="background:#E8B89A;"></span>`{=html} Soft Apricot Accent | `#E8B89A` | Ribbed knit contrast, *furisode* floral trims. |
+| `<span class="sr6-swatch" style="background:#232730;"></span>`{=html} Matte Charcoal | `#232730` | Ribbons, tech-leggings, pleated streetwear mini skirt, racing panels. |
+| `<span class="sr6-swatch" style="background:#DFC592;"></span>`{=html} Champagne-Gold Resonance | `#DFC592` | Cross-resonance accent echoing Étaín in Gen-5 streetwear. |
+
+#### Étaín — The Skybox Weaver (`Solar-Gold`)
+
+| Swatch & Role | Hex | Usage Notes |
+| :--- | :--- | :--- |
+| `<span class="sr6-swatch" style="background:#FFD700;"></span>`{=html} Dermal Circuits (Primary) | `#FFD700` | Crisp temple, neck, sleeve cuff, and hand traces; keytar & skate piping. |
+| `<span class="sr6-swatch" style="background:#E6A100;"></span>`{=html} Dermal Circuits (Amber Core) | `#E6A100` | Illuminated retro keytar keys and warm gold specular bloom. |
+| `<span class="sr6-swatch" style="background:#8B3A1E;"></span>`{=html} Deep Auburn-Copper Hair | `#8B3A1E` | Slightly deeper tone than Aisling's pigtails while remaining clearly identical twins. |
+| `<span class="sr6-swatch" style="background:#6E2914;"></span>`{=html} Auburn Hair Shadow | `#6E2914` | Crown braid tuck and low-light contours. |
+| `<span class="sr6-swatch" style="background:#3B4664;"></span>`{=html} Tailored Slate-Indigo | `#3B4664` | Signature lapel vest, *furisode* base, cross-resonance streetwear bomber. |
+| `<span class="sr6-swatch" style="background:#1B1E26;"></span>`{=html} Matte Obsidian / Charcoal | `#1B1E26` | Mock-neck turtleneck, racer vest-coat, cargo pants, platform boots. |
+| `<span class="sr6-swatch" style="background:#F2EFE9;"></span>`{=html} Ivory Trim | `#F2EFE9` | Crisp lapel piping, *Très Chic* racer vest highlights, collar accents. |
+
+### Side-by-Side Twin Design Anchors
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card}
 ### Aisling — The Radiant Hearth (`Pastel-Indigo`)
 
-* **Color Signature:** Pastel-indigo (`#7B68EE` / `#9370DB`) dermal pathways across neck, collarbone, and fretting/strumming hands, plus drifting musical/pixel motes.
 * **Hair & Poise:** Bright copper-ginger hair in two bouncy shoulder-length pigtails tied with dark ribbons and wispy bangs; animated, emotive warmth.
+* **Expression:** Open, radiant, expressive; quick to laugh or lean into the moment.
 * **Wardrobe:** Draped cream-and-apricot ribbed crossover knitwear (or pale willow-green in Glade casual wear).
+* **Dermal Circuits:** Branching **pastel-indigo** (`#7B68EE` / `#9370DB`) pathways rising along neck, collarbone, and fretting/strumming hands, plus drifting musical/pixel motes.
 * **Signature Prop:** Pearlescent white Stratocaster-style electric guitar with glowing pastel-indigo LED fretboard inlays.
 :::
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card}
 ### Étaín — The Skybox Weaver (`Solar-Gold`)
 
-* **Color Signature:** Solar-gold (`#FFD700` / `#E6A100`) dermal circuit pathways tracing temple, neck, sleeve cuffs, and hands, plus floating holographic vector lattices.
-* **Hair & Poise:** Deep auburn-copper hair in a neat half-up crown braid; composed, analytical poise.
+* **Hair & Poise:** Deep auburn-copper hair in a neat half-up crown braid.
+* **Expression Nuance:** Warm, quick-witted, genuinely joyous and open-smiling on stage, with Aisling, and around friends. She saves her composed, analytical poise strictly for tactical/Matrix work and *Control/Apophenian*.
 * **Wardrobe:** Tailored slate-indigo sleeveless vest over a dark charcoal mock-neck/tunic (*tasuki*-tied sleeves and indoor tabi socks in Glade formal wear).
+* **Dermal Circuits:** Crisp **solar-gold** (`#FFD700` / `#E6A100`) pathways tracing temple, neck, sleeve cuffs, and hands, plus floating holographic vector lattices.
 * **Signature Prop:** Sleek black-and-silver retro keytar synthesizer with illuminated amber-gold keys.
 :::
 
 :::
 
+### Staging & Lighting Rules
+
+* **Stage Blocking:** Place **Aisling** stage left (warm **pastel-indigo** rim light) and **Étaín** stage right (warm **solar-gold** rim light) in joint stage compositions so silhouettes and color coding read instantly.
+* **Meatspace vs. Matrix/AR:** In meatspace, both twins wear `Realistic Features (R4)` synthetic skin on face, neck, and hands with sculpted fabric-textured hull panels (`Chameleon Coating R4` shimmer + wireless `Electrochromic Paint` colorway shifts). Keep weapon mounts discreetly concealed—no bulky exposed gun barrels in casual or stage scenes.
+* **Cross-Resonance Details:** In casual streetwear and concert looks, small mirrored accents (Aisling's champagne-gold, Étaín's slate-indigo) subtly reinforce that the twins share a single compiled identity.
+
 ---
 
-## 2. Studio Reference Turnaround Sheets
+## 2. Image & Reference Standards (Collaborator Guide)
 
-Dual-panel front and three-quarter studio character sheets locking exact twin facial proportions, freckle distribution, ear taper, garment construction, and dermal circuit routing for visual consistency across portraits and video experiments.
+* **Master Turnaround Standard (`ref_*.webp`):** All studio sheets use **grounded DSLR photorealistic dual-panel (front + three-quarter) turnarounds on a neutral light-grey cyclorama** with zero background or environment clutter. This neutral baseline transfers cleanly into photorealistic, anime/2D, cel-shaded, or hybrid art styles without lighting or background drift.
+* **Recommended Collaborator Workflow:**
+  1. Lock exact twin facial proportions, freckles, ear taper, hair, and dermal circuit routing from **`ref_aisling.webp`** and **`ref_etain.webp`**.
+  2. Pair with the target wardrobe turnaround (**`*_skater`**, **`*_kimono`**, or **`*_street`**) and prop sheet (**`ref_aisling_guitar.webp`** / **`ref_etain_keytar.webp`**).
+  3. Match lighting, mood, and camera perspective using the empty **`stage_nemawashi_*.webp`** environment plates below.
 
-::: {.cyber-card}
-### Aisling — Dual-Panel Studio Sheet (`ref_aisling.webp`)
+### Format & Aspect Ratio Spec
 
-![Aisling Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_aisling.webp){fig-align="center" width="100%"}
+| Asset Class | Aspect Ratio | Format & Sizing | Purpose |
+| :--- | :---: | :--- | :--- |
+| **Studio Turnarounds (`ref_*.webp`)** | `16:9` | `.webp` (neutral grey studio) | Master character, wardrobe, and prop consistency sheets |
+| **Banners, Stills & Empty Stage Plates** | `16:9` | `.webp` | Hero banners, performance stills, candids, lighting plates |
+| **Single / EP Cover Art** | `1:1` | `.webp` | Discography covers & square social thumbnails |
+| **Roll20 VTT Tokens (`token_*.webp`)** | `1:1` | `512×512` RGBA `.webp` (transparent) | Circular tabletop tokens with metallic accent bezels |
+| **Vertical Reels & Storyboard Keyframes** | `9:16` | `.webp` / `.mp4` | Mobile video prototypes & vertical beat frames |
 
-* **Key Anchors:** Symmetrical dark-ribbon copper pigtails with wispy bangs, cream-and-apricot ribbed crossover knit sweater, and branching pastel-indigo circuit filigree rising along the neck, clavicle, and back of the hand.
+---
+
+## 3. AshE Studio Reference Turnaround Sheets
+
+### Baseline Everyday Turnarounds
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Baseline Sheet (`ref_aisling.webp`)
+![Aisling Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_aisling.webp){width="100%"}
+
+Symmetrical dark-ribbon copper pigtails with wispy bangs, cream-and-apricot ribbed crossover knit sweater, and branching pastel-indigo circuit filigree along neck, clavicle, and hand.
+
+`<a href="../images/ref_aisling.webp" download="ref_aisling.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
-::: {.cyber-card}
-### Étaín — Dual-Panel Studio Sheet (`ref_etain.webp`)
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Baseline Sheet (`ref_etain.webp`)
+![Étaín Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_etain.webp){width="100%"}
 
-![Étaín Takahashi — Studio Front & Three-Quarter Reference Sheet](../images/ref_etain.webp){fig-align="center" width="100%"}
+Half-up auburn crown braid, tailored slate-indigo lapel vest over dark charcoal mock-neck, crisp solar-gold temple/neck/sleeve/hand circuits, and a warm, relaxed baseline smile.
 
-* **Key Anchors:** Half-up auburn crown braid, tailored slate-indigo lapel vest over a dark charcoal mock-neck, and crisp solar-gold circuit traces along the temples, neck, sleeve cuffs, and hand.
+`<a href="../images/ref_etain.webp" download="ref_etain.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### *Très Chic (R2)* Motorsport Skater Couture
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Skater Turnaround (`ref_aisling_skater.webp`)
+![Aisling Takahashi — Très Chic Skater Couture Reference Sheet](../images/ref_aisling_skater.webp){width="100%"}
+
+Sculpted pearl-white and matte-charcoal motorsport bodysuit with continuous pastel-indigo LED piping, racing panels, indigo-piped gloves, and step-in motorized dual-wheel skate rigs.
+
+`<a href="../images/ref_aisling_skater.webp" download="ref_aisling_skater.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Skater Turnaround (`ref_etain_skater.webp`)
+![Étaín Takahashi — Très Chic Skater Couture Reference Sheet](../images/ref_etain_skater.webp){width="100%"}
+
+Tailored mid-thigh asymmetrical charcoal-and-ivory sleeveless split-tail racer vest-coat over a matte-charcoal and slate-indigo motorsport bodysuit with solar-gold LED piping, knee armor, and step-in dual-wheel skate rigs.
+
+`<a href="../images/ref_etain_skater.webp" download="ref_etain_skater.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### Tokyo *Furisode* Kimono Wardrobe
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Kimono Turnaround (`ref_aisling_kimono.webp`)
+![Aisling Takahashi — Floral Furisode Reference Sheet](../images/ref_aisling_kimono.webp){width="100%"}
+
+Cream, apricot, and pastel-indigo floral *furisode*, soft indigo obi, white tabi socks, and zori sandals.
+
+`<a href="../images/ref_aisling_kimono.webp" download="ref_aisling_kimono.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Kimono Turnaround (`ref_etain_kimono.webp`)
+![Étaín Takahashi — Crane Furisode Reference Sheet](../images/ref_etain_kimono.webp){width="100%"}
+
+Deep slate-indigo and solar-gold embroidered crane *furisode*, warm gold obi, white tabi socks, and zori sandals with a warm smile.
+
+`<a href="../images/ref_etain_kimono.webp" download="ref_etain_kimono.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### Gen-5 Streetwear Wardrobe
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Streetwear Turnaround (`ref_aisling_street.webp`)
+![Aisling Takahashi — Gen-5 Streetwear Reference Sheet](../images/ref_aisling_street.webp){width="100%"}
+
+Cropped cream and champagne-gold Y2K mesh-sleeve zip track-bolero, white ribbed cropped baby tee, charcoal pleated mini skirt with grommet belt and hip chain, studded leather cuff, slouch socks, and chunky cream-and-gold platform sneakers.
+
+`<a href="../images/ref_aisling_street.webp" download="ref_aisling_street.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Streetwear Turnaround (`ref_etain_street.webp`)
+![Étaín Takahashi — Gen-5 Streetwear Reference Sheet](../images/ref_etain_street.webp){width="100%"}
+
+Slate-to-pastel-indigo cropped bomber with gold zipper/piping, dark mock-neck crop, black leather choker with gold ring, fingerless tech-glove, charcoal Y2K cargos with cobra-buckle belt, indigo/gold cargo strap, gold hip chain, and chunky platform boots.
+
+`<a href="../images/ref_etain_street.webp" download="ref_etain_street.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### Signature Props (Instruments of Death)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling's Stratocaster (`ref_aisling_guitar.webp`)
+![Aisling's Pearlescent White Electric Guitar Product Sheet](../images/ref_aisling_guitar.webp){width="100%"}
+
+Pearlescent white electric guitar with luminous pastel-indigo LED fretboard inlays, flush titanium Zapper-coating edge rails, and discreet recessed twin stun-baton contact electrodes.
+
+`<a href="../images/ref_aisling_guitar.webp" download="ref_aisling_guitar.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín's Retro Keytar (`ref_etain_keytar.webp`)
+![Étaín's Retro Keytar Synthesizer Product Sheet](../images/ref_etain_keytar.webp){width="100%"}
+
+Matte-black and brushed-silver retro keytar with illuminated amber-gold keys, carbon-polymer edge armor, flush electrostatic spine rail, and discreet recessed twin stun-baton contact nodes.
+
+`<a href="../images/ref_etain_keytar.webp" download="ref_etain_keytar.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
 :::
 
 ### Flow Environmental Reference Portraits
@@ -64,6 +245,8 @@ Dual-panel front and three-quarter studio character sheets locking exact twin fa
 ![Aisling Takahashi — Flow Hearth Reference Portrait](../images/aisling_flow_portrait.webp){width="100%"}
 
 Cozy window-seat portrait locking dark-ribbon copper pigtails, cream ribbed crossover knitwear, pastel-indigo neck/hand circuit traces, and warm stoneware mug.
+
+`<a href="../images/aisling_flow_portrait.webp" download="aisling_flow_portrait.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card}
@@ -71,13 +254,15 @@ Cozy window-seat portrait locking dark-ribbon copper pigtails, cream ribbed cros
 ![Étaín Takahashi — Flow Studio Reference Portrait](../images/etain_flow_portrait.webp){width="100%"}
 
 Sunlit workshop portrait locking auburn half-up crown braid, tailored slate-indigo vest over dark turtleneck, solar-gold temple/neck/sleeve/hand circuits, and tabletop holo-displays.
+
+`<a href="../images/etain_flow_portrait.webp" download="etain_flow_portrait.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
 :::
 
 ---
 
-## 3. Live Stage & Avatar Portraits
+## 4. Live Stage, Social Portraits & Tabletop VTT Tokens
 
 Active Succession Era stage and social imagery used across the main portfolio banner, Roll20 VTT tokens, and the [`@AshE_Official` MeFeed Hub](mefeed.qmd).
 
@@ -92,21 +277,21 @@ Active Succession Era stage and social imagery used across the main portfolio ba
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
-### Aisling Avatar
+#### Aisling Avatar
 ![Aisling — Electric Guitar Concert Portrait](../images/aisling_guitar.webp){width="100%"}
 
 Avatar & MeFeed solo portrait (`Pastel-Indigo`).
 :::
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
-### Hybrid Stage Cut
+#### Hybrid Stage Cut
 ![AshE — Take On Me Hybrid Stage Banner](../images/ashe_hybrid_jam.webp){width="100%"}
 
-Joint MeFeed banner & `#NotAGunAdept` Season 2 live-action/2D-anime hybrid visual.
+Joint MeFeed banner & live-action/2D-anime hybrid visual.
 :::
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
-### Étaín Avatar
+#### Étaín Avatar
 ![Étaín — Keytar Synth Concert Portrait](../images/etain_synth.webp){width="100%"}
 
 Avatar & MeFeed solo portrait (`Solar-Gold`).
@@ -126,7 +311,7 @@ Circular `512×512` RGBA WebP tokens mapped to AshE's two-sheet Roll20 architect
 
 Primary PC & physical `Shiawase Bi-Drone Man-at-Arms` token (`Solar-Gold` bezel).
 
-`<a href="../images/token_etain.webp" download="token_etain.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
+`<a href="../images/token_etain.webp" download="token_etain.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card style="text-align: center;"}
@@ -135,19 +320,185 @@ Primary PC & physical `Shiawase Bi-Drone Man-at-Arms` token (`Solar-Gold` bezel)
 
 Virtual PC & physical `Shiawase Bi-Drone Man-at-Arms` token (`Pastel-Indigo` bezel).
 
-`<a href="../images/token_aisling.webp" download="token_aisling.webp" class="btn btn-sm btn-outline-primary">⬇ Download WebP</a>`{=html}
+`<a href="../images/token_aisling.webp" download="token_aisling.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
 :::
 
 ---
 
-## 4. Motion Study: Bourbon Street Prototype (*Girls' Night in the Quarter*)
+## 5. Discography Covers, Performance Stills & Narrative Candids
+
+### Single & EP Cover Art (`1:1`)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### `Techno Rain`
+![Techno Rain Single Cover Art](../images/techno_rain_cover.webp){width="100%"}
+
+High-contrast darkwave cover of Aisling and Étaín in midnight Seattle rain.
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### `403 Forbidden`
+![403 Forbidden Single Cover Art](../images/403_forbidden_cover.webp){width="100%"}
+
+Étaín and Aisling posing before a crackling warning-red and solar-gold hexagonal firewall lattice.
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### `義 (Yi)`
+![Yi Single Cover Art](../images/yi_cover.webp){width="100%"}
+
+Cyberpunk noir tea-table portrait in pastel-indigo and matte-obsidian/solar-gold embroidered silk cheongsam.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### `Nemawashi`
+![Nemawashi Single Cover Art](../images/nemawashi_cover.webp){width="100%"}
+
+Night portrait in a lantern-lit Tokyo shrine alley wearing coordinated floral and crane *furisode*.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### `Taking Back December`
+![Taking Back December Single Cover Art](../images/taking_back_december_cover.webp){width="100%"}
+
+Dynamic Dutch-tilted winter plaza live shot under golden string lights and drifting sleet.
+:::
+
+:::
+
+### *Nemawashi* Performance Stills (`16:9`)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Karaoke Streetwear (`nemawashi_aisling_street.webp`)
+![Aisling Nemawashi Streetwear Performance Still](../images/nemawashi_aisling_street.webp){width="100%"}
+
+Private Tokyo karaoke booth candid in Gen-5 cream and champagne-gold mesh-sleeve bolero.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Karaoke Streetwear (`nemawashi_etain_street.webp`)
+![Étaín Nemawashi Streetwear Performance Still](../images/nemawashi_etain_street.webp){width="100%"}
+
+Tokyo karaoke booth candid in charcoal and slate-indigo cropped bomber with solar-gold piping.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Aisling — Temple Kimono (`nemawashi_aisling_kimono.webp`)
+![Aisling Nemawashi Kimono Performance Still](../images/nemawashi_aisling_kimono.webp){width="100%"}
+
+Dusk Tokyo temple courtyard in cream, apricot, and pastel-indigo floral *furisode*.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Étaín — Temple Kimono (`nemawashi_etain_kimono.webp`)
+![Étaín Nemawashi Kimono Performance Still](../images/nemawashi_etain_kimono.webp){width="100%"}
+
+Dusk Tokyo temple courtyard in deep slate-indigo and solar-gold embroidered crane *furisode*.
+:::
+
+:::
+
+### Narrative & `@AshE_Official` MeFeed Candids (`16:9`)
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### `Next Week` Hotel Session (`next_week_hotel_still.webp`)
+![Next Week Hotel Room Session Still](../images/next_week_hotel_still.webp){width="100%"}
+
+Late-night 6th-floor Stouffer-Madison hotel still with Étaín, Aisling, and SegFault by candlelight.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Obso-1337 Tabloid Snap (`obso1337_tabloid_snap.webp`)
+![Obso-1337 Cafe Tabloid Snap](../images/obso1337_tabloid_snap.webp){width="100%"}
+
+Grainy paparazzi candid from Table Six at the Obso-1337 Cafe (`SRM 2081-20`).
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Bellevue Mall Paparazzi (`bellevue_mall_paparazzi.webp`)
+![Bellevue Mall Fan Signing Paparazzi Snap](../images/bellevue_mall_paparazzi.webp){width="100%"}
+
+Telephoto snap from AshE's Bellevue Mall fan signing event (`SRM 2081-08`).
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Night Market Double Date (`night_market_double_date.webp`)
+![Seattle Night Market Double Date Still](../images/night_market_double_date.webp){width="100%"}
+
+Rainy Seattle Night Market candid with M0dem, Aisling, Étaín, and Rout3r under red lanterns (`SRM 2081-22`).
+:::
+
+:::
+
+::: {.cyber-card}
+#### Vashon Island × AshE Flagship Showroom (`vashon_island_collab.webp`)
+![Vashon Island x AshE Matrix Flagship Showroom](../images/vashon_island_collab.webp){fig-align="center" width="100%"}
+
+Dark-obsidian Matrix showroom display featuring Aisling (`SUIT-01 "AERORIDER"`) and Étaín (`SUIT-02 "CHRONOS"`) *Très Chic (R2)* motorsport couture suits on illuminated pedestals.
+:::
+
+---
+
+## 6. Empty Stage & Environment Plates (`16:9`)
+
+Clean background plates with zero characters—ready to drop in as lighting, perspective, and mood anchors for original compositions or video shots.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Tokyo Highway Overpass (`stage_nemawashi_overpass.webp`)
+![Tokyo Highway Overpass Empty Stage Plate](../images/stage_nemawashi_overpass.webp){width="100%"}
+
+Rain-slick elevated Tokyo highway at night with sodium/LED reflections and skyline bokeh.
+
+`<a href="../images/stage_nemawashi_overpass.webp" download="stage_nemawashi_overpass.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Tokyo Shrine Courtyard (`stage_nemawashi_temple.webp`)
+![Tokyo Shrine Courtyard Empty Stage Plate](../images/stage_nemawashi_temple.webp){width="100%"}
+
+Quiet dusk Shinto courtyard with vermilion torii, glowing stone lanterns (*tōrō*), and amber paper lanterns.
+
+`<a href="../images/stage_nemawashi_temple.webp" download="stage_nemawashi_temple.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Tokyo Karaoke Booth (`stage_nemawashi_karaoke.webp`)
+![Tokyo Karaoke Booth Empty Stage Plate](../images/stage_nemawashi_karaoke.webp){width="100%"}
+
+Private karaoke room with dark leather wraparound sofa, glowing songbook tablet, wireless mics, and rain-streaked Shibuya window.
+
+`<a href="../images/stage_nemawashi_karaoke.webp" download="stage_nemawashi_karaoke.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Tokyo Pedestrian Side-Street (`stage_nemawashi_tokyo_street.webp`)
+![Tokyo Pedestrian Side-Street Empty Stage Plate](../images/stage_nemawashi_tokyo_street.webp){width="100%"}
+
+Blue-hour Shimokitazawa/Shibuya alley with warm shopfronts, cream/red paper lanterns, and damp tiled pavement.
+
+`<a href="../images/stage_nemawashi_tokyo_street.webp" download="stage_nemawashi_tokyo_street.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+---
+
+## 7. Motion Study: Bourbon Street Prototype (*Girls' Night in the Quarter*)
 
 Early scored video experiment and four vertical `9:16` storyboard keyframes testing motion continuity, lighting, and AR harmonic VFX for **[Chapter 03 — Girls' Night in the Quarter](../narrative/03_girls_night_in_the_quarter.md)**.
 
 ```{=html}
-<div class="cyber-card" style="border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 24px;">
+<div class="sr6-cyber-card" style="border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 24px;">
   <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center;">
     <div style="flex: 0 1 340px; text-align: center;">
       <div style="font-weight: 700; margin-bottom: 8px; color: #ffd166;">🎬 Bourbon Street Scored Reel (360p Prototype)</div>
@@ -161,7 +512,7 @@ Early scored video experiment and four vertical `9:16` storyboard keyframes test
         An early scored vertical video test capturing eleven-year-old <strong>Janie</strong> and the translucent twins stepping out onto Bourbon Street's public AR grid during Saturday-night brass busking.
       </p>
       <ul style="line-height: 1.65; padding-left: 1.2rem;">
-        <li><strong>Audio / Score:</strong> Rain-slick street brass, ambient Bourbon Street bustle, and resonant harmonic swell.</li>
+        <li><strong>Audio / Score:</strong> Rain-slick street brass, ambient Bourbon Street bustle, and resonant harmonic swell. <em>(Ask first before reusing audio/video.)</em></li>
         <li><strong>VFX Test:</strong> Pastel-indigo collar telemetry, expanding violet AR puddle ripples, and Étaín's solar-gold temple/sleeve filigree under warm neon glare.</li>
         <li><strong>Narrative Companion:</strong> <a href="../narrative/03_girls_night_in_the_quarter.html">Read Chapter 03 — Girls' Night in the Quarter</a></li>
       </ul>
@@ -200,7 +551,7 @@ Early scored video experiment and four vertical `9:16` storyboard keyframes test
 
 ---
 
-## 5. Meatspace Hardware Coupling & Lineage Archive
+## 8. Meatspace Hardware Coupling & Chronological Lineage Archive
 
 ### Meatspace Chassis & Visual Coupling
 
@@ -235,6 +586,125 @@ Post-Snohomish crucible on the sapphire moss outside `~` as the twins refuse Rei
 ![Takahashi Family Portrait inside ~](../images/r31k0%20-%20christmas%20card.webp){width="100%"}
 
 Takahashi family portrait on the tatami inside `~`, anchoring the twins' matured late-teen/early-twenties visual proportions alongside Reiko, Taz, Percy, Ouro, and Cleo.
+:::
+
+:::
+
+---
+
+## 9. Takahashi Kin & Supporting Cast Reference Sheets
+
+All studio reference sheets below follow the neutral light-grey DSLR dual-panel turnaround standard. **Fellow players' PCs (such as Mercy and Phoenix) are intentionally excluded from this public gallery.**
+
+### Takahashi Family & Kin
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Reiko Takahashi (`r31-K0`)
+![Reiko Takahashi Studio Reference Sheet](../images/ref_reiko.webp){width="100%"}
+
+Deep indigo-navy kimono-collar silk jacket, Solar Gold / Neon Indigo / Abyssal Nightshade Triple Braid, inner left wrist Dead Pixel.
+
+`<a href="../images/ref_reiko.webp" download="ref_reiko.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Cleo
+![Cleo Studio Reference Sheet](../images/ref_cleo.webp){width="100%"}
+
+Silver-white hair, silver-furred feline ears, hazel-amber eyes, crimson-and-charcoal cardigan.
+
+`<a href="../images/ref_cleo.webp" download="ref_cleo.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Ouro
+![Ouro Studio Reference Sheet](../images/ref_ouro.webp){width="100%"}
+
+Pan-Asian systems alchemist, glowing phosphor-green grid smartvisor, dark ribbed charcoal sweater.
+
+`<a href="../images/ref_ouro.webp" download="ref_ouro.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Percy
+![Percy Studio Reference Sheet](../images/ref_percy.webp){width="100%"}
+
+Cobalt-blue and solar-gold wind-swept hair, dark technician coat with cobalt-and-gold trim.
+
+`<a href="../images/ref_percy.webp" download="ref_percy.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Brynne Taggart
+![Brynne Taggart Studio Reference Sheet](../images/ref_brynne_taggart.webp){width="100%"}
+
+Long deep-copper hair with golden-blonde bang streak, smoky amber-gold eyes, light freckles, black zip-front leather vest, right-shoulder theatrical face tattoo.
+
+`<a href="../images/ref_brynne_taggart.webp" download="ref_brynne_taggart.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### Seattle & Campaign Supporting Cast
+
+> **IP & Reuse Note:** Original AI-generated studio sheets below are free to reuse as visual references. Official *Shadowrun* / SRM setting NPCs (such as **Shiko** and **Ni Ni Xiaolu**) remain the intellectual property of Catalyst Game Labs; check publisher guidelines for commercial projects.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### SegFault
+![SegFault Studio Reference Sheet](../images/ref_segfault.webp){width="100%"}
+
+19-year-old Puyallup human technomancer, unruly burnt rust-red wavy hair, dense freckles, scuffed matte-charcoal armor jacket over faded `FUCHS` tee.
+
+`<a href="../images/ref_segfault.webp" download="ref_segfault.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Piper
+![Piper Studio Reference Sheet](../images/ref_piper.webp){width="100%"}
+
+Voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey and teal ringer tee.
+
+`<a href="../images/ref_piper.webp" download="ref_piper.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### M0dem
+![M0dem Studio Reference Sheet](../images/ref_m0dem.webp){width="100%"}
+
+Capitol Hill decker, black knit beanie, left-temple datajack with cyan micro-LED, dark bomber over grey zip hoodie.
+
+`<a href="../images/ref_m0dem.webp" download="ref_m0dem.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Rout3r
+![Rout3r Studio Reference Sheet](../images/ref_rout3r.webp){width="100%"}
+
+Capitol Hill decker, heather-grey knit beanie over sandy-brown hair, right-temple datajack with amber-orange micro-LED, olive-drab field jacket over black hoodie.
+
+`<a href="../images/ref_rout3r.webp" download="ref_rout3r.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Ni Ni Xiaolu *(SRM Setting NPC)*
+![Ni Ni Xiaolu Studio Reference Sheet](../images/ref_ni_ni_xiaolu.webp){width="100%"}
+
+Octagon Triad '426' Johnson, sleek chin-length black bob, pale lavender-silver eyeshadow, crimson lipstick, white mandarin-collar silk blouse, obsidian dragon-embroidered blazer.
+
+`<a href="../images/ref_ni_ni_xiaolu.webp" download="ref_ni_ni_xiaolu.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Shiko *(Official SR6 Setting NPC)*
+![Shiko Studio Reference Sheet](../images/ref_shiko.webp){width="100%"}
+
+Evo A.I. in a pale sky-blue and white sakura *furisode* with midnight-navy obi, layered black bob with midnight-indigo under-layer highlights, and luminous star-filled indigo night-sky cybereyes.
+
+`<a href="../images/ref_shiko.webp" download="ref_shiko.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
 :::

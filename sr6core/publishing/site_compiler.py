@@ -785,6 +785,22 @@ def compile_astro_site_data(
             (pub_out / "reference").mkdir(parents=True, exist_ok=True)
             shutil.copy2(ref_guide, pub_out / "reference" / "anthrodrone_chassis_guide.md")
 
+    # Compile standalone Creative Reuse & AI Policy (`reference/creative_reuse_and_ai_policy.md`)
+    policy_doc = root / "reference" / "creative_reuse_and_ai_policy.md"
+    policy_page = None
+    if policy_doc.is_file():
+        _, pol_md = _strip_frontmatter(policy_doc.read_text(encoding="utf-8"))
+        pol_html, pol_title, pol_toc = _render_markdown_with_toc(_transform_quarto_syntax(pol_md))
+        policy_page = {
+            "title": pol_title or "Use of Real World AI and My Creative Work",
+            "route": "/reference/creative_reuse_and_ai_policy.html",
+            "toc": pol_toc,
+            "html": pol_html,
+        }
+        if copy_public_assets:
+            (pub_out / "reference").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(policy_doc, pub_out / "reference" / "creative_reuse_and_ai_policy.md")
+
     # Write JSON datasets
     (gen_out / "portfolios.json").write_text(json.dumps(portfolios_out, indent=2, ensure_ascii=False), encoding="utf-8")
     (gen_out / "pages.json").write_text(json.dumps(all_pages, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -793,6 +809,7 @@ def compile_astro_site_data(
     (gen_out / "contacts.json").write_text(json.dumps(contacts_out, indent=2, ensure_ascii=False), encoding="utf-8")
     (gen_out / "mefeed.json").write_text(json.dumps(mefeed_out, indent=2, ensure_ascii=False), encoding="utf-8")
     (gen_out / "reference.json").write_text(json.dumps(ref_page or {}, indent=2, ensure_ascii=False), encoding="utf-8")
+    (gen_out / "reuse_policy.json").write_text(json.dumps(policy_page or {}, indent=2, ensure_ascii=False), encoding="utf-8")
 
     return {
         "portfolios": len(portfolios_out),
