@@ -105,3 +105,7 @@ Aisling and Étaín are **monozygotic identical twins** compiled from the same w
   * **Chameleon Coating (R4) & Passive Stealth:** Active-camo ceramic surface shimmer that blends both hulls into ambient street/interior backgrounds when stationary or skating at low speed, paired with acoustic/thermal seam baffling.
   * **Forearm Ram Plate:** Reinforced left-forearm impact-shield bracing integrated flush beneath the sleeve cuff.
   * **Zapper Coating & Smart Materials (IoDs):** Conductive electrostatic discharge rails and adaptive carbon-polymer edge/frame inlays integrated into Étaín's `Retro Keytar` and Aisling's `Electric Stratocaster` (`6S(e)` Zapper / `AR 10` + `+1` Edge wireless).
+
+### Single & B-Side Cover Art (`images/*_cover.webp`)
+
+* `images/bare_hands_cover.webp` — **`Bare Hands` (B-Side Cover, `1:1` square, text-free):** Two bare hands cupping a single naked amber/indigo flame in deep obsidian darkness—Aisling's pale hand from above traced with faint pastel-indigo subdermal circuitry and a warm, slightly weathered, freckled human hand cradling the flame from below (thumbs overlapping beneath the flame). OPSEC-safe, zero faces or identifying marks.

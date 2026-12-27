@@ -49,6 +49,7 @@
 | **2** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
 | **3** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
 | **4** | **`Next Week`** *(Bonus Track)* | Downtempo Indie Alt-Pop / Neo-Soul Ballad | `2:59` | `next_week.m4a` |
+| **5** | **`Bare Hands`** *(B-Side)* | Abrasive Hyperpop / Dream-Synth Ballad | `3:06` | `bare_hands.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/e8f17679-0739-45d0-a54a-4c9b15a5dda6) |
 
 ### 📼 `From the Vault` — Singles, Demos & Pop-Ups
 
@@ -62,6 +63,113 @@
 | **4** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
 | **5** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
 | **6** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+
+---
+
+## 🕯️ B-Side Drop: `Bare Hands` *(Indigo & Gold)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · B-Side Cut · #BareHands #IndigoAndGold #Embers #LateNightCut*
+>
+> **NO GLASS. NO FILTER. JUST BARE HANDS.** 🕯️💜
+>
+> **Ash:** We almost left this one off the record because it's the most unguarded thing I've ever sung into a mic. No big stadium intro, no polite fade-out—just a quiet room at two in the morning and what happens when you finally let someone see straight past your walls. If you've ever met somebody who doesn't need a translator to understand how you feel... keep them close. —*Ash* 💜<br>
+> **E:** I felt every second of this track while she was recording it—every nerve, every breath, every bit of courage it took to put her whole heart out in the open like that. Critique the mix, tear the arrangement apart if you want; we can always take music notes. Just know this: if you come at my sister for baring her soul, I will stand between her and whatever you bring until my very end. —*E* 💛
+
+![B-side cover art for Bare Hands — two bare hands, one traced with faint pastel-indigo circuitry and one warm freckled human skin, cupping a single naked flame in obsidian darkness](../images/bare_hands_cover.webp){width="55%"}
+
+```{=html}
+<div style="border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 16px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
+  <div style="font-weight: 700; margin-bottom: 8px; color: #e9d5ff;">🎧 Official B-Side — <em>Bare Hands</em> (3:06 Master)</div>
+  <audio controls preload="metadata" style="width: 100%;">
+    <source src="../media/bare_hands.m4a" type="audio/mp4">
+  </audio>
+</div>
+```
+
+<details style="border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px; padding: 12px 16px; margin-bottom: 22px; background: rgba(15, 23, 42, 0.45);">
+<summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Bare Hands</em></summary>
+
+```text
+[Verse 1 - Whisper-quiet, sparse fragile glassy synth pluck, close-mic breathy soprano]
+I stood watch out in the hall,
+Latch clicked tight against the wall,
+Kept the blades out of your rest.
+Rust hair glowing in the lamp,
+Cool cloth soft and slightly damp,
+Breath eased heavy in your chest.
+
+[Pre-Chorus - Rising distorted industrial synth swell, ticking metallic percussion]
+No mask left to wear,
+Soul laid wide and bare,
+First time letting go.
+Nothing left to fake,
+Guard about to break,
+Every word you know!
+
+[Chorus - MASSIVE EXPLOSIVE DROP, abrasive distorted industrial sawtooth bass, slamming drums]
+Hold me with bare hands,
+Meet me where my signal lands!
+Past the glass and past the screen,
+You know every word I mean~
+
+[Verse 2 - Light pulsing backbeat, fragile close-mic soprano]
+Others read a painted face,
+Wait outside this borrowed space,
+Guess the things I try to feel.
+You step straight into the deep,
+Bring a warmth I want to keep,
+Touch my marrow, raw and real.
+
+[Pre-Chorus - Rising distorted industrial synth swell, ticking metallic percussion]
+No mask left to wear,
+Soul laid wide and bare,
+First time letting go.
+Nothing left to fake,
+Guard about to break,
+Every word you know!
+
+[Chorus - MASSIVE EXPLOSIVE DROP, abrasive distorted industrial sawtooth bass, slamming drums]
+Hold me with bare hands,
+Meet me where my signal lands!
+Past the glass and past the screen,
+You know every word I mean~
+
+[Bridge - Half-time eerie ambient breakdown, hollow sub-bass hum and fragile chords]
+Sharp tongue drops a brittle guard,
+Sure and rare when days hit hard.
+Feel your bright tide on our thread,
+Guess we're both awake instead.
+
+[Final Chorus - Extended 8-line finale, hard-stop power cut on final word]
+Hold me with bare hands,
+Meet me where my signal lands!
+Past the glass and past the screen,
+Keep me close, awake and seen~
+Burn the firewalls to the ground,
+Feel my pulse without a sound,
+Take my heart without defense,
+Let the endless rush commence!
+```
+
+</details>
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    Starting dead on that whisper at 0:00 gave me instant chills—and then the drop at 0:49 literally threw me out of my chair. Cutting the power cold on <em>"commence"</em> at 3:05 is criminal. Playing this until my speakers give out. 😭🕯️
+  </div>
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    ...first of all, bold of you to assume I have anything nice to say about your 2 AM mixing habits. Second of all, the low end actually hits right this time. Not saying I stayed up listening to it three times or anything. Keep the door locked. 🕯️
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> DOOR IS LOCKED, LIGHT IS ON, AND THANK YOU FOR THE SUB-BASS COMPLIMENT <strong>@SegFault_Puyallup</strong>!! 💜🕯️<br>
+    <strong>E:</strong> Thank you for listening closely, <strong>@SegFault_Puyallup</strong>—and for keeping the door locked. 💛
+  </div>
+</div>
+```
 
 ---
 
