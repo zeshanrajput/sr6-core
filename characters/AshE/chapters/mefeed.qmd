@@ -65,6 +65,16 @@
 
 ---
 
+## The Theft (Late-Night B-Side) *(Post-SRM 2081-17)*
+
+*(OOC Timeline: Post-SRM 2081-17)*
+
+<audio controls preload="metadata" src="../media/the_theft.m4a"></audio>
+
+No big promo drop for this one, Embers. Just felt piano, acoustic guitar, and one take we kept because we didn't have the nerve to smooth out the end. If you hear a piece of yourself in it, we're sorry we never asked first.
+
+---
+
 ## 🔥 New Holiday Single: `Taking Back December` *(Post-SMH 2081-01)*
 
 *(OOC Timeline: Post-SMH 2081-01 · Drek the Halls)*
@@ -1078,7 +1088,7 @@ And grace will lead me home.
 <div style="border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; padding: 18px; margin: 14px 0 18px 0; background: rgba(15, 23, 42, 0.72);">
   <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: center;">
     <div style="flex: 0 1 380px; text-align: center;">
-      <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎬 Official EP Stinger — <em>Overpass</em> (0:51 Cut)</div>
+      <div style="font-weight: 700; margin-bottom: 8px; color: #fde68a;">🎬 Official Music Video — <em>Overpass</em> (Full Cut)</div>
       <video controls playsinline preload="metadata" style="max-width: 380px; width: 100%; border-radius: 10px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);">
         <source src="../media/overpass_mv.mp4" type="video/mp4">
       </video>
@@ -1097,7 +1107,18 @@ And grace will lead me home.
 <summary style="cursor: pointer; font-weight: 700; color: #e2e8f0;">📜 Official Lyrics — <em>Overpass</em></summary>
 
 ```text
+[Verse 1]
+Rain on the glass,
+City's wide awake.
+We're moving too fast,
+For the brakes to take.
+Eyes on the line,
+Watch the streetlights blur.
+You're reading my mind,
+Yeah, I'm right with her.
+
 [Pre-Chorus]
+Don't look down, hold the rail—
 Three, two— Go!
 
 [Chorus]

@@ -16,6 +16,18 @@ profile:
     - { src: "/characters/AshE/images/etain_synth.webp", caption: "Étaín — Keytar Synth & Production (Solar-Gold)" }
 
 tracks:
+  - id: "the_theft"
+    title: "The Theft"
+    collection: "From the Vault — Singles & Pop-Ups"
+    featured: true
+    style: "Late-Night Indie Alt-Pop / Acoustic Ballad Duet"
+    duration: "3:24"
+    audio_src: "/characters/AshE/media/the_theft.m4a"
+    cover_src: "/characters/AshE/images/the_theft_cover.webp"
+    flow_url: "https://www.flowmusic.app/song/eae89c89-8199-48e3-8722-cf60be10f061"
+    timeline: "Post-SRM 2081-17 (Late-Night B-Side)"
+    dedication: "For the ones we never asked"
+
   - id: "taking_back_december"
     title: "Taking Back December"
     collection: "From the Vault — Singles & Pop-Ups"
