@@ -11,7 +11,7 @@ from sr6core.character.manager import CharacterManager
 from sr6core.character.mechanical_plan import evaluate_mechanical_plan
 from sr6core.publishing.campaign_roadmap import build_campaign_roadmap_data
 from sr6core.publishing.roll_auditor import audit_roll20_chat_log
-from sr6core.publishing.site_compiler import compile_astro_site_data
+from sr6core.publishing.site_compiler import _transform_quarto_syntax, compile_astro_site_data
 from sr6core.publishing.virtual_character import build_split_character_dossiers, discover_virtual_builds
 from sr6core.publishing.roll20_json import build_roll20_payload, generate_roll20_helper_guide
 
@@ -137,6 +137,11 @@ def test_astro_site_compiler_and_rendered_html_hygiene(tmp_path):
     assert (gen_dir / "roadmaps.json").is_file()
     assert (gen_dir / "contacts.json").is_file()
     assert (gen_dir / "mefeed.json").is_file()
+    assert (gen_dir / "reuse_policy.json").is_file()
+
+    reuse_policy = json.loads((gen_dir / "reuse_policy.json").read_text(encoding="utf-8"))
+    assert reuse_policy["route"] == "/reference/creative_reuse_and_ai_policy.html"
+    assert "CC BY 4.0" in reuse_policy["html"]
 
     mefeed = json.loads((gen_dir / "mefeed.json").read_text(encoding="utf-8"))
     assert len(mefeed["AshE"]["tracks"]) >= 8
@@ -159,6 +164,18 @@ def test_astro_site_compiler_and_rendered_html_hygiene(tmp_path):
     assert "$\\rightarrow$" in ashe_build["html"]
     assert "$\\text{Resonance} \\times 2 = 12$" in ashe_build["html"]
 
+    # Ensure zero leaked Quarto `{=html}` markers across all compiled pages
+    for page in pages:
+        assert "{=html}" not in page["html"], f"Leaked {{=html}} in {page['slug']}"
+
+    ashe_visual = next(p for p in pages if p["slug"] == "characters/AshE/chapters/visual_spec")
+    assert 'class="sr6-swatch"' in ashe_visual["html"]
+    assert 'download="ref_aisling.webp"' in ashe_visual["html"]
+    assert 'href="../../../reference/creative_reuse_and_ai_policy.html"' in ashe_visual["html"]
+    assert 'creative_reuse_and_ai_policy.md"' not in ashe_visual["html"]
+    assert "max-width:220px;" in ashe_visual["html"]
+    assert 'style="text-align: center;"' in ashe_visual["html"]
+
     assert Path("web/public/favicon.svg").is_file()
     assert Path("web/public/favicon.ico").is_file()
 
@@ -178,6 +195,7 @@ def test_astro_site_compiler_and_rendered_html_hygiene(tmp_path):
             "_site/characters/reiko/index.html",
             "_site/characters/reiko/narrative/38 chroot.html",
             "_site/reference/anthrodrone_chassis_guide.html",
+            "_site/reference/creative_reuse_and_ai_policy.html",
         ):
             assert Path(must_exist).exists(), f"Missing expected built file: {must_exist}"
 
@@ -201,5 +219,46 @@ def test_astro_site_compiler_and_rendered_html_hygiene(tmp_path):
             assert "`{python}" not in txt, f"Leaked inline python in {html_file}"
             assert "```{python}" not in txt, f"Leaked python block in {html_file}"
             assert "```{=html}" not in txt, f"Leaked raw html fence in {html_file}"
+            assert "`{=html}" not in txt, f"Leaked inline raw html marker in {html_file}"
             for bp in bad_prefixes:
                 assert bp not in txt, f"Unprefixed root-relative URL ({bp}) in {html_file}"
+
+
+def test_transform_quarto_syntax_inline_html_links_width_and_styles():
+    src = "\n".join(
+        [
+            '| `<span class="sr6-swatch" style="background:#FDFBF7;"></span>`{=html} Skin |',
+            "```markdown",
+            '`<b>keep literal</b>`{=html}',
+            "```",
+            "```{=html}",
+            '<div class="custom">ok</div>',
+            "```",
+            "[Policy](../../../reference/creative_reuse_and_ai_policy.md){.btn .btn-outline-primary}",
+            "[Guide](other.qmd#sec){.btn}",
+            "[Macros](../output/roll20/etain_roll20_macros.md){.btn download=\"etain_roll20_macros.md\"}",
+            "[Ext](https://example.com/doc.md){.btn}",
+            '![Token](../images/token_etain.webp){fig-align="center" width="220"}',
+            '![Banner](../images/hero.webp){width="100%"}',
+            '::: {.g-col-12 .g-col-md-6 .cyber-card style="text-align: center;"}',
+            "Inside",
+            ":::",
+            "::: {.cyber-card style='padding: 1.5rem;'}",
+            "Quoted",
+            ":::",
+        ]
+    )
+    out = _transform_quarto_syntax(src)
+
+    assert '<span class="sr6-swatch" style="background:#FDFBF7;"></span> Skin' in out
+    assert '`<b>keep literal</b>`{=html}' in out
+    assert '<div class="custom">ok</div>' in out
+    assert 'href="../../../reference/creative_reuse_and_ai_policy.html" class="sr6-btn sr6-btn-secondary"' in out
+    assert 'href="other.html#sec" class="sr6-btn"' in out
+    assert 'href="../output/roll20/etain_roll20_macros.md" class="sr6-btn" download="etain_roll20_macros.md"' in out
+    assert 'href="https://example.com/doc.md" class="sr6-btn"' in out
+    assert 'style="max-width:220px;width:100%;"' in out
+    assert 'style="max-width:100%;width:100%;"' in out
+    assert '<div class="sr6-block sr6-cyber-card sr6-g-col-12 sr6-g-col-md-6" style="text-align: center;">' in out
+    assert '<div class="sr6-block sr6-cyber-card" style="padding: 1.5rem;">' in out
+    assert "sr6-5rem" not in out
