@@ -526,6 +526,8 @@ Early scored video experiment and four vertical `9:16` storyboard keyframes test
 ::: {.g-col-6 .g-col-md-3 .cyber-card}
 ![Shot 01 — Janie at the Lamppost](../images/shot01_janie_lamppost.webp){width="100%"}
 
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only NPC — not a mechanical SRM contact."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
+
 **Shot 01:** Janie leaning against the cast-iron lamppost with powdered-sugar beignets as the brass trio plays behind her.
 :::
 
@@ -596,12 +598,25 @@ Takahashi family portrait on the tatami inside `~`, anchoring the twins' matured
 
 All studio reference sheets below follow the neutral light-grey DSLR dual-panel turnaround standard. **Fellow players' PCs (such as Mercy and Phoenix) are intentionally excluded from this public gallery.**
 
+```{=html}
+<div class="ip-badge-row" style="margin: 0.75rem 0 1.1rem 0;">
+  <span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span>
+  <span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span>
+  <span class="ip-badge tier-t1" title="Tier 1 SRMG Canon — Connection rating is locked."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>T1 · SRMG Canon</span>
+  <span class="ip-badge tier-t2" title="Tier 2 Mission-Briefing Canon or official SR6 setting NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>T2 · Mission / SR6</span>
+  <span class="ip-badge tier-t3" title="Tier 3 Non-Canon / GM-Gifted or Chargen Contact — Connection rating can be raised."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>T3 · Bespoke</span>
+  <span class="ip-badge tier-story" title="Narrative-only NPC or personal PC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC / PC</span>
+  <a href="../../../reference/creative_reuse_and_ai_policy.html#badge-legend" style="font-size: 0.78rem; margin-left: 4px;">Policy &amp; Legend →</a>
+</div>
+```
+
 ### Takahashi Family & Kin
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Reiko Takahashi (`r31-K0`)
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Personal player character."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Personal PC</span></div>`{=html}
 ![Reiko Takahashi Studio Reference Sheet](../images/ref_reiko.webp){width="100%"}
 
 Deep indigo-navy kimono-collar silk jacket, Solar Gold / Neon Indigo / Abyssal Nightshade Triple Braid, inner left wrist Dead Pixel.
@@ -611,6 +626,7 @@ Deep indigo-navy kimono-collar silk jacket, Solar Gold / Neon Indigo / Abyssal N
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Cleo
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only original NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
 ![Cleo Studio Reference Sheet](../images/ref_cleo.webp){width="100%"}
 
 Silver-white hair, silver-furred feline ears, hazel-amber eyes, crimson-and-charcoal cardigan.
@@ -620,6 +636,7 @@ Silver-white hair, silver-furred feline ears, hazel-amber eyes, crimson-and-char
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Ouro
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only original NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
 ![Ouro Studio Reference Sheet](../images/ref_ouro.webp){width="100%"}
 
 Pan-Asian systems alchemist, glowing phosphor-green grid smartvisor, dark ribbed charcoal sweater.
@@ -629,6 +646,7 @@ Pan-Asian systems alchemist, glowing phosphor-green grid smartvisor, dark ribbed
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card}
 #### Percy
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only original NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
 ![Percy Studio Reference Sheet](../images/ref_percy.webp){width="100%"}
 
 Cobalt-blue and solar-gold wind-swept hair, dark technician coat with cobalt-and-gold trim.
@@ -638,6 +656,7 @@ Cobalt-blue and solar-gold wind-swept hair, dark technician coat with cobalt-and
 
 ::: {.g-col-12 .g-col-md-6 .cyber-card}
 #### Brynne Taggart
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs' Shadowrun setting. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t1" title="Tier 1 SRMG Canon — Connection rating is locked."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>T1 · SRMG Canon</span></div>`{=html}
 ![Brynne Taggart Studio Reference Sheet](../images/ref_brynne_taggart.webp){width="100%"}
 
 Long deep-copper hair with golden-blonde bang streak, smoky amber-gold eyes, light freckles, black zip-front leather vest, right-shoulder theatrical face tattoo.
@@ -649,12 +668,13 @@ Long deep-copper hair with golden-blonde bang streak, smoky amber-gold eyes, lig
 
 ### Seattle & Campaign Supporting Cast
 
-> **IP & Reuse Note:** Original AI-generated studio sheets below are free to reuse as visual references. Official *Shadowrun* / SRM setting NPCs (such as **Shiko** and **Ni Ni Xiaolu**) remain the intellectual property of Catalyst Game Labs; check publisher guidelines for commercial projects.
+> **IP & Reuse Note:** Original AI-generated studio sheets below are free to reuse as visual references. Underlying *Shadowrun* / SRM characters belong to Catalyst Game Labs; check publisher guidelines for commercial projects.
 
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### SegFault
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Appears in printed module PM 2081-01; underlying character belongs to Catalyst Game Labs. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t3" title="Tier 3 Non-Canon — GM-gifted contact (not in written briefing rewards); Connection rating can be raised."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>T3 · Bespoke</span></div>`{=html}
 ![SegFault Studio Reference Sheet](../images/ref_segfault.webp){width="100%"}
 
 19-year-old Puyallup human technomancer, unruly burnt rust-red wavy hair, dense freckles, scuffed matte-charcoal armor jacket over faded `FUCHS` tee.
@@ -664,6 +684,7 @@ Long deep-copper hair with golden-blonde bang streak, smoky amber-gold eyes, lig
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Piper
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs' Shadowrun setting. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t1" title="Tier 1 SRMG Canon — Connection rating is locked."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>T1 · SRMG Canon</span></div>`{=html}
 ![Piper Studio Reference Sheet](../images/ref_piper.webp){width="100%"}
 
 Voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey and teal ringer tee.
@@ -673,6 +694,7 @@ Voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks,
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### M0dem
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Appears in printed module SRM 2081-20; underlying character belongs to Catalyst Game Labs. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t3" title="Tier 3 Non-Canon — GM-gifted contact (not in written briefing rewards); Connection rating can be raised."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>T3 · Bespoke</span></div>`{=html}
 ![M0dem Studio Reference Sheet](../images/ref_m0dem.webp){width="100%"}
 
 Capitol Hill decker, black knit beanie, left-temple datajack with cyan micro-LED, dark bomber over grey zip hoodie.
@@ -682,6 +704,7 @@ Capitol Hill decker, black knit beanie, left-temple datajack with cyan micro-LED
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Rout3r
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Appears in printed module SRM 2081-20; underlying character belongs to Catalyst Game Labs. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t3" title="Tier 3 Non-Canon — GM-gifted contact (not in written briefing rewards); Connection rating can be raised."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>T3 · Bespoke</span></div>`{=html}
 ![Rout3r Studio Reference Sheet](../images/ref_rout3r.webp){width="100%"}
 
 Capitol Hill decker, heather-grey knit beanie over sandy-brown hair, right-temple datajack with amber-orange micro-LED, olive-drab field jacket over black hoodie.
@@ -690,7 +713,8 @@ Capitol Hill decker, heather-grey knit beanie over sandy-brown hair, right-templ
 :::
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
-#### Ni Ni Xiaolu *(SRM Setting NPC)*
+#### Ni Ni Xiaolu
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs' Shadowrun setting. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t1" title="Tier 1 SRMG Canon — Connection rating is locked."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>T1 · SRMG Canon</span></div>`{=html}
 ![Ni Ni Xiaolu Studio Reference Sheet](../images/ref_ni_ni_xiaolu.webp){width="100%"}
 
 Octagon Triad '426' Johnson, sleek chin-length black bob, pale lavender-silver eyeshadow, crimson lipstick, white mandarin-collar silk blouse, obsidian dragon-embroidered blazer.
@@ -699,7 +723,8 @@ Octagon Triad '426' Johnson, sleek chin-length black bob, pale lavender-silver e
 :::
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
-#### Shiko *(Official SR6 Setting NPC)*
+#### Shiko
+`<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs' Shadowrun setting. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t2" title="Official SR6 setting NPC (not a standard SRMG locked contact)."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>SR6 Setting NPC</span></div>`{=html}
 ![Shiko Studio Reference Sheet](../images/ref_shiko.webp){width="100%"}
 
 Evo A.I. in a pale sky-blue and white sakura *furisode* with midnight-navy obi, layered black bob with midnight-indigo under-layer highlights, and luminous star-filled indigo night-sky cybereyes.

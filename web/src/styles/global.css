@@ -495,7 +495,70 @@ pre code {
   border-bottom-color: var(--accent);
 }
 
-/* Filter Pills & Cards for Interactive Views */
+/* IP & SRM Tier Badge Iconography */
+.ip-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.35rem 0 0.7rem 0;
+  align-items: center;
+}
+.ip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-decoration: none !important;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.ip-badge svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.ip-cc {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(94, 234, 212, 0.45);
+}
+.ip-cgl {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(252, 211, 77, 0.45);
+}
+.ip-ask {
+  color: #f9a8d4;
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(249, 168, 212, 0.45);
+}
+.tier-t1 {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(252, 165, 165, 0.45);
+}
+.tier-t2 {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(125, 211, 252, 0.45);
+}
+.tier-t3 {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(196, 181, 253, 0.45);
+}
+.tier-story {
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(167, 243, 208, 0.4);
+}
+
 .sr6-pill-bar {
   display: flex;
   flex-wrap: wrap;

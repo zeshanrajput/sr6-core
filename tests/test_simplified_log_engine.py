@@ -324,3 +324,50 @@ def test_unified_contacts_registry_and_nondestructive_sqlite_upsert(tmp_path):
     assert row is not None and row[0] == "Enriched Cast Bio"
 
 
+def test_three_tier_npc_schema_and_connection_locking():
+    from sr6core.character.contacts import is_connection_locked
+
+    # Tier 1: SRMG Canon (connection locked)
+    piper = get_contact("Piper")
+    assert piper is not None
+    assert piper["tier"] == "srmg_canon"
+    assert piper["ip_owner"] == "publisher"
+    assert is_connection_locked("Piper") is True
+    assert is_connection_locked("Brynne Taggart") is True
+
+    # Tier 2: Mission-Briefing Canon (canonical=True, connection raisable)
+    teddy = get_contact("Teddy Chin")
+    assert teddy is not None
+    assert teddy["canonical"] is True
+    assert teddy["tier"] == "mission_canon"
+    assert teddy["ip_owner"] == "publisher"
+    assert is_connection_locked("Teddy Chin") is False
+    assert is_connection_locked("Alexander Sloane") is False
+
+    # Tier 3: Non-Canon / GM-Gifted printed module NPCs (connection raisable, publisher IP)
+    for npc_name in ("SegFault", "M0dem & Rout3r"):
+        npc = get_contact(npc_name)
+        assert npc is not None
+        assert npc["canonical"] is False
+        assert npc["tier"] == "non_canon"
+        assert npc["ip_owner"] == "publisher"
+        assert is_connection_locked(npc_name) is False
+
+    # Narrative-only original NPC is not a mechanical contact
+    assert get_contact("Janie") is None
+
+    # Ledger enforcement: Tier 1 stays locked; Tier 2 and Tier 3 can raise Connection
+    reset_log_state()
+    contact("Piper", connection=2, loyalty=1)
+    contact("Piper", connection=5)
+    assert _GLOBAL_LOG_STATE["Contacts"]["Piper"]["connection"] == 2
+
+    contact("Teddy Chin", connection=4, loyalty=1)
+    contact("Teddy Chin", connection=5)
+    assert _GLOBAL_LOG_STATE["Contacts"]["Teddy Chin"]["connection"] == 5
+
+    contact("SegFault", connection=2, loyalty=2)
+    contact("SegFault", connection=3)
+    assert _GLOBAL_LOG_STATE["Contacts"]["SegFault"]["connection"] == 3
+
+

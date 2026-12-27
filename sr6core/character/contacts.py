@@ -144,6 +144,11 @@ def get_contacts_registry() -> Dict[str, Dict[str, Any]]:
         entry["types_str"] = ", ".join(parsed) if parsed else "General"
         if not entry.get("region"):
             entry["region"] = "GEN"
+        if not entry.get("tier"):
+            entry["tier"] = "srmg_canon" if entry.get("canonical") else "non_canon"
+        if not entry.get("ip_owner"):
+            entry["ip_owner"] = "publisher" if entry.get("canonical") or entry.get("missions") else "player"
+        entry["connection_locked"] = (entry["tier"] == "srmg_canon")
 
     return _CONTACTS_REGISTRY
 
@@ -198,6 +203,14 @@ def is_canonical_contact(name: str) -> bool:
     if c:
         return bool(c.get("canonical", False))
     return name.strip() in CANONICAL_CONTACTS
+
+
+def is_connection_locked(name: str) -> bool:
+    """Returns True only for Tier 1 SRMG canon contacts whose Connection rating cannot be raised."""
+    c = get_contact(name)
+    if c:
+        return bool(c.get("connection_locked", c.get("tier") == "srmg_canon"))
+    return False
 
 
 def normalize_contacts_list(contacts_data: Any) -> List[Dict[str, Any]]:

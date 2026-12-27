@@ -13,6 +13,7 @@ from typing import Dict, Any, List, Optional, Tuple, Union
 
 from sr6core.character.contacts import (
     is_canonical_contact,
+    is_connection_locked,
     get_canonical_contact,
     get_contact,
     parse_contact_types,
@@ -494,6 +495,9 @@ def contact(
     if c_reg:
         canonical_name = c_reg.get("name", name_clean)
         is_canon = c_reg.get("canonical", False)
+        tier = c_reg.get("tier", "srmg_canon" if is_canon else "non_canon")
+        ip_owner = c_reg.get("ip_owner", "publisher" if is_canon or c_reg.get("missions") else "player")
+        is_conn_locked = bool(c_reg.get("connection_locked", tier == "srmg_canon"))
         eff_conn = c_reg.get("connection", connection if connection is not None else 1)
         eff_type = type_name or c_reg.get("job", "")
         eff_region = region or c_reg.get("region", "GEN")
@@ -504,6 +508,9 @@ def contact(
     else:
         canonical_name = name_clean
         is_canon = is_canonical_contact(name_clean)
+        tier = "srmg_canon" if is_canon else "non_canon"
+        ip_owner = "publisher" if is_canon else "player"
+        is_conn_locked = is_connection_locked(name_clean)
         eff_conn = connection if connection is not None else 1
         eff_type = type_name
         eff_region = region if region else "GEN"
@@ -530,6 +537,9 @@ def contact(
             "name": canonical_name,
             "canonical_name": canonical_name,
             "is_canonical": is_canon,
+            "tier": tier,
+            "ip_owner": ip_owner,
+            "connection_locked": is_conn_locked,
             "connection": eff_conn,
             "loyalty": eff_loyalty,
             "favors": fp,
@@ -548,8 +558,8 @@ def contact(
             c_info["types"] = eff_types
             c_info["types_str"] = ", ".join(eff_types)
         
-        # Connection: immutable for canonical contacts; can increase for non-canon (or override if force)
-        if connection is not None and (force or (not is_canon and connection > c_info["connection"])):
+        # Connection: immutable for Tier 1 SRMG canon contacts; raisable for Tier 2 & Tier 3 (or override if force)
+        if connection is not None and (force or (not is_conn_locked and connection > c_info["connection"])):
             c_info["connection"] = connection
         
         if loyalty is not None and (force or loyalty > c_info["loyalty"]):

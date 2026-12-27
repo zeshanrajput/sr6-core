@@ -4,11 +4,13 @@ alexander_sloan:
   description: 'Uses: Private investigation, bounty hunting, police contacts, job
     offers | Types: Criminal, Law Enforcement'
   id: alexander_sloan
+  ip_owner: publisher
   job: Etoile PI / Fixer
   missions:
   - SRM 2083-14
   name: Alexander Sloan
   region: NOLA
+  tier: mission_canon
   types: Criminal, Law Enforcement
   uses: Private investigation, bounty hunting, police contacts, job offers
 alexander_sloane:
@@ -18,6 +20,7 @@ alexander_sloane:
   description: 'Uses: Private investigation, bounty hunting, police contacts, job
     offers | Types: Criminal, Law Enforcement'
   id: alexander_sloane
+  ip_owner: publisher
   job: Etoile PI / Fixer
   missions:
   - SRM 2083-14
@@ -26,6 +29,7 @@ alexander_sloane:
   source: SRM 2083-14
   srm_official: true
   srm_region: New Orleans
+  tier: mission_canon
   types: Criminal, Law Enforcement
   uses: Private investigation, bounty hunting, police contacts, job offers
 alice_krom:
@@ -33,33 +37,39 @@ alice_krom:
   connection: 2
   description: 'Uses: Music, entertainment, local scene | Types: Entertainment, Street'
   id: alice_krom
+  ip_owner: publisher
   job: Musician
   missions:
   - SRM.2083.15
   name: Alice Krom
   region: NOLA
+  tier: mission_canon
   types: Entertainment, Street
 aloysius_springinsguth:
   canonical: false
   connection: 3
   description: NOLA antique instrument dealer and talismonger.
   id: aloysius_springinsguth
+  ip_owner: publisher
   job: Sound of Silence Music Shop Owner
   missions:
   - SRM.2083.12
   name: Aloysius Springinsguth
   region: NOLA
+  tier: non_canon
   types: Magic, Street
 ayanda_shieldbearer_mahlangu:
   canonical: false
   connection: 3
   description: Combat broadcast producer in Desert Wars.
   id: ayanda_shieldbearer_mahlangu
+  ip_owner: publisher
   job: Mystic Edge Producer
   missions:
   - CMP.2083.14
   name: Ayanda 'Shieldbearer' Mahlangu
   region: DW
+  tier: non_canon
   types: Corporate, Street
 ayumi_tanaka:
   archetype: Yakuza Oyabun Contact
@@ -68,6 +78,7 @@ ayumi_tanaka:
   description: 'Uses: Watada-rengo introductions, safehouses, katana procurement |
     Types: Criminal'
   id: ayumi_tanaka
+  ip_owner: publisher
   job: Yakuza Oyabun Contact
   missions: []
   name: Ayumi Tanaka
@@ -75,6 +86,7 @@ ayumi_tanaka:
   source: SRM Season 9 (Neo-Tokyo)
   srm_official: true
   srm_region: Neo-Tokyo
+  tier: srmg_canon
   types: Criminal
   uses: Watada-rengo introductions, safehouses, katana procurement
 becky_99:
@@ -84,6 +96,7 @@ becky_99:
   description: 'Uses: Desolation Angels, getting jobs, Chicago CZ smuggling | Types:
     Criminal, Street'
   id: becky_99
+  ip_owner: publisher
   job: Fixer / Gang Leader
   missions: []
   name: Becky 99
@@ -91,6 +104,7 @@ becky_99:
   source: SRM Season 8 (Chicago)
   srm_official: true
   srm_region: Chicago
+  tier: srmg_canon
   types: Criminal, Street
   uses: Desolation Angels, getting jobs, Chicago CZ smuggling
 big_louie:
@@ -98,33 +112,39 @@ big_louie:
   connection: 3
   description: Seattle fixer met during Top Chef.
   id: big_louie
+  ip_owner: publisher
   job: Fixer
   missions:
   - CMP.2081.FT
   name: Big Louie
   region: SEA
+  tier: non_canon
   types: Criminal, Street
 blackstone:
   canonical: false
   connection: 3
   description: Seattle underworld informant.
   id: blackstone
+  ip_owner: publisher
   job: Street Contact
   missions:
   - SRM.2081.18
   name: Blackstone
   region: SEA
+  tier: non_canon
   types: Street, Criminal
 bookie:
   canonical: false
   connection: 3
   description: Ancients gang bookmaker and fence.
   id: bookie
+  ip_owner: publisher
   job: Ancients Bookie
   missions:
   - SRM.2081.07
   name: Bookie
   region: SEA
+  tier: non_canon
   types: Criminal, Street
 brynne_taggart:
   archetype: Fixer
@@ -133,6 +153,7 @@ brynne_taggart:
   description: 'Uses: Getting jobs, fencing gear, gangs (Shadowrun Missions Seattle)
     | Types: Criminal, Street'
   id: brynne_taggart
+  ip_owner: publisher
   job: Fixer
   missions:
   - SRM 2081-01
@@ -144,6 +165,7 @@ brynne_taggart:
   source: SRMG v2.4 (SRM 2081-01)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal, Street
   uses: Getting jobs, fencing gear, gangs
 cedar:
@@ -153,6 +175,7 @@ cedar:
   description: 'Uses: Talismongering, magical supplies, Salish artifacts | Types:
     Magic'
   id: cedar
+  ip_owner: publisher
   job: Talismonger
   missions:
   - SRM 2083-20
@@ -162,6 +185,7 @@ cedar:
   source: SRM 2083-14
   srm_official: true
   srm_region: New Orleans
+  tier: mission_canon
   types: Magic
   uses: Talismongering, magical supplies, Salish artifacts
 claudette_laurier:
@@ -170,6 +194,7 @@ claudette_laurier:
   connection: 5
   description: 'Uses: Getting jobs, magical traditions | Types: Criminal, Matrix'
   id: claudette_laurier
+  ip_owner: publisher
   job: Order of the Golden Dawn Librarian
   missions: []
   name: Claudette Laurier
@@ -177,6 +202,7 @@ claudette_laurier:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Matrix
   uses: Getting jobs, magical traditions
 coffin_girls:
@@ -184,44 +210,52 @@ coffin_girls:
   connection: 3
   description: French Quarter courtesans and information guild.
   id: coffin_girls
+  ip_owner: publisher
   job: Independent Courtesans Group
   missions:
   - SRM.2083.18
   name: Coffin Girls
   region: NOLA
+  tier: non_canon
   types: Street, Criminal
 col_deborah_kentwell:
   canonical: false
   connection: 5
   description: Military fixer and officer with Thunder Corps.
   id: col_deborah_kentwell
+  ip_owner: publisher
   job: Thunder Corps Fixer
   missions:
   - CMP.2083.16
   name: Col. Deborah Kentwell
   region: DW
+  tier: non_canon
   types: Corporate, Government
 col_treylor:
   canonical: false
   connection: 3
   description: Desert Wars logistical contact.
   id: col_treylor
+  ip_owner: publisher
   job: Thunder Corps Fixer
   missions:
   - CMP.2083.15
   name: Col. Treylor
   region: DW
+  tier: non_canon
   types: Corporate, Government
 daniel_fortune:
   canonical: false
   connection: 3
   description: NOLA contact met during Dunkelzahn Fan Club.
   id: daniel_fortune
+  ip_owner: publisher
   job: Local Guide
   missions:
   - SRM.2083.03
   name: Daniel Fortune
   region: NOLA
+  tier: non_canon
   types: Street
 debass:
   archetype: Digital Killers Face
@@ -229,6 +263,7 @@ debass:
   connection: 3
   description: 'Uses: Arson, data broker, Matrix | Types: Criminal, Matrix'
   id: debass
+  ip_owner: publisher
   job: Guild of Digital Killers Face
   missions: []
   name: deBass
@@ -236,6 +271,7 @@ debass:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Matrix
   uses: Arson, data broker, Matrix
 detective_remy_leblanc:
@@ -243,22 +279,26 @@ detective_remy_leblanc:
   connection: 3
   description: NOMs police detective.
   id: detective_remy_leblanc
+  ip_owner: publisher
   job: NOLA Detective
   missions:
   - SRM.2083.20
   name: Detective Remy LeBlanc
   region: NOLA
+  tier: non_canon
   types: Law Enforcement
 dixie_lamin:
   canonical: false
   connection: 4
   description: Awakened Naga gladiator and Desert Wars personality.
   id: dixie_lamin
+  ip_owner: publisher
   job: Desert Wars Naga
   missions:
   - CMP.2083.14
   name: Dixie L'Amin
   region: DW
+  tier: non_canon
   types: Magic, Street
 doc_coughlin:
   archetype: Medical Doctor
@@ -266,6 +306,7 @@ doc_coughlin:
   connection: 3
   description: 'Medical | Types: Medical'
   id: doc_coughlin
+  ip_owner: publisher
   job: Medical
   missions: []
   name: Doc Coughlin
@@ -273,6 +314,7 @@ doc_coughlin:
   source: SRMG v2.4
   srm_official: true
   srm_region: Kentucky
+  tier: srmg_canon
   types: Medical
   uses: Medical care, Cyberware repairs
 dominique_augustin:
@@ -280,11 +322,13 @@ dominique_augustin:
   connection: 4
   description: Security officer at Wolverine Security.
   id: dominique_augustin
+  ip_owner: publisher
   job: Wolverine Security Officer
   missions:
   - SRM.2083.03
   name: Dominique Augustin
   region: NOLA
+  tier: non_canon
   types: Corporate, Law Enforcement
 donovan_pyke:
   archetype: Shadow Chapters Leader
@@ -293,6 +337,7 @@ donovan_pyke:
   description: 'Uses: Getting jobs, politics, Shadow Chapters (Shadowrun Missions
     Seattle) | Types: Corporate, Magic (Not available after 2081-24)'
   id: donovan_pyke
+  ip_owner: publisher
   job: Shadow Chapters Leader
   missions:
   - SRM 2081-12
@@ -302,6 +347,7 @@ donovan_pyke:
   source: SRMG v2.4 (SRM 2081-12)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Corporate, Magic
   uses: Getting jobs, politics, Shadow Chapters
 dr_laureline_dodd:
@@ -309,11 +355,13 @@ dr_laureline_dodd:
   connection: 5
   description: Lead researcher exploring 4th World ruins in Kentucky.
   id: dr_laureline_dodd
+  ip_owner: publisher
   job: Arcano-Archeologist
   missions:
   - CMP.2081.19
   name: Dr. Laureline Dodd
   region: KY
+  tier: non_canon
   types: Academic, Magic
 dr_martin_tate:
   archetype: Street Doc
@@ -322,6 +370,7 @@ dr_martin_tate:
   description: 'Uses: Cyberware surgery, bug spirit trauma, containment zone medicine
     | Types: Medical, Street'
   id: dr_martin_tate
+  ip_owner: publisher
   job: Street Doc
   missions: []
   name: Dr. Martin Tate
@@ -329,6 +378,7 @@ dr_martin_tate:
   source: SRM Season 8 (Chicago)
   srm_official: true
   srm_region: Chicago
+  tier: srmg_canon
   types: Medical, Street
   uses: Cyberware surgery, bug spirit trauma, containment zone medicine
 duan_yuhai:
@@ -336,22 +386,26 @@ duan_yuhai:
   connection: 4
   description: 88s Triad sub-boss in Seattle.
   id: duan_yuhai
+  ip_owner: publisher
   job: Triad Sub-Boss
   missions:
   - SRM.2081.17
   name: Duan Yuhai
   region: SEA
+  tier: non_canon
   types: Criminal
 ebon_abirashur:
   canonical: false
   connection: 1
   description: Submerged ocean dragon entity.
   id: ebon_abirashur
+  ip_owner: publisher
   job: Leviathan Dragon
   missions:
   - CMP.2083.14
   name: Ebon Abirashur
   region: DW
+  tier: non_canon
   types: Magic
 eddie_wei:
   archetype: Triad Johnson
@@ -360,6 +414,7 @@ eddie_wei:
   description: 'Uses: Business and economics, getting jobs, triads (Shadowrun Missions
     Seattle) | Types: Criminal, Matrix (Not available after 2081-24)'
   id: eddie_wei
+  ip_owner: publisher
   job: Triad Johnson
   missions:
   - SRM 2081-02
@@ -370,6 +425,7 @@ eddie_wei:
   source: SRMG v2.4 (SRM 2081-02)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal, Matrix
   uses: Business and economics, getting jobs, triads
 fernand_amato:
@@ -379,6 +435,7 @@ fernand_amato:
   description: 'Uses: Getting jobs, fencing gear, organized crime | Types: Criminal,
     Street'
   id: fernand_amato
+  ip_owner: publisher
   job: Kozlowski Capo
   missions: []
   name: Fernand Amato
@@ -386,6 +443,7 @@ fernand_amato:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Street
   uses: Getting jobs, fencing gear, organized crime
 fernand_anato:
@@ -394,10 +452,12 @@ fernand_anato:
   description: 'Uses: Getting jobs, fencing gear, organized crime | Types: Criminal,
     Street'
   id: fernand_anato
+  ip_owner: publisher
   job: Kozlowski Capo
   missions: []
   name: Fernand Anato
   region: NOLA
+  tier: srmg_canon
   types: Criminal, Street
   uses: Getting jobs, fencing gear, organized crime
 four_gurds:
@@ -406,11 +466,13 @@ four_gurds:
   description: 'Uses: Pharmaceutical manufacturing, chemistry lore, Renraku Arcology
     legacy archival files| Types: Matrix, Medical'
   id: four_gurds
+  ip_owner: publisher
   job: Free AI (Pharmaforge Controller)
   missions:
   - SRM 2081-12
   name: 4Gurds
   region: SEA
+  tier: non_canon
   types: Matrix, Medical
 garret_wade:
   archetype: Government Agent
@@ -418,6 +480,7 @@ garret_wade:
   connection: 3
   description: 'Government | Types: Government'
   id: garret_wade
+  ip_owner: publisher
   job: Government
   missions: []
   name: Garret Wade
@@ -425,6 +488,7 @@ garret_wade:
   source: SRMG v2.4
   srm_official: true
   srm_region: Kentucky
+  tier: srmg_canon
   types: Government
   uses: Government clearances, licenses
 granny:
@@ -432,31 +496,37 @@ granny:
   connection: 6
   description: Elder spirit/druidic leader in Kentucky.
   id: granny
+  ip_owner: publisher
   job: Lady of the Autumn Wind
   missions:
   - CMP.2081.18
   name: Granny
   region: KY
+  tier: non_canon
   types: Magic
 guild_of_freelance_assets:
   canonical: false
   connection: 7
   description: International shadow asset conclave.
   id: guild_of_freelance_assets
+  ip_owner: player
   job: Conclave
   missions: []
   name: Guild of Freelance Assets
   region: GEN
+  tier: non_canon
   types: Corporate, Street
 hana:
   canonical: false
   connection: 6
   description: Wuxing-backed awakened pop star and talismonger.
   id: hana
+  ip_owner: player
   job: Wuxing Talismonger / Pop Idol
   missions: []
   name: Hana
   region: SEA
+  tier: non_canon
   types: Magic, Corporate
 indomitable_will:
   archetype: River People Sysop
@@ -464,6 +534,7 @@ indomitable_will:
   connection: 3
   description: 'Uses: Banking, HVAC systems, Matrix | Types: Corporate, Matrix'
   id: indomitable_will
+  ip_owner: publisher
   job: River People Sysop
   missions: []
   name: Indomitable Will
@@ -471,6 +542,7 @@ indomitable_will:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Corporate, Matrix
   uses: Banking, HVAC systems, Matrix
 j_p_chakraborty:
@@ -480,6 +552,7 @@ j_p_chakraborty:
   description: 'Uses: Business and economics, getting jobs, fashion | Types: Corporate,
     Matrix'
   id: j_p_chakraborty
+  ip_owner: publisher
   job: Aurelian Design Model
   missions: []
   name: J. P. Chakraborty
@@ -488,6 +561,7 @@ j_p_chakraborty:
   srm_id: jp_chakraborty
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Corporate, Matrix
   uses: Business and economics, getting jobs, fashion
 jeanie_trudel:
@@ -495,11 +569,13 @@ jeanie_trudel:
   connection: 1
   description: Downtown dive bartender.
   id: jeanie_trudel
+  ip_owner: publisher
   job: Bartender
   missions:
   - SRM.2081.06
   name: Jeanie Trudel
   region: SEA
+  tier: non_canon
   types: Street
 jinjin:
   canonical: true
@@ -507,11 +583,13 @@ jinjin:
   description: 'Uses: Border runs, smuggling, vehicle repairs, Ork Underground (Shadowrun
     Missions Seattle) | Types: Street'
   id: jinjin
+  ip_owner: publisher
   job: Coyote
   missions:
   - SRM 2081-10
   name: JinJin
   region: SEA
+  tier: mission_canon
   types: Street
   uses: Border runs, smuggling, vehicle modifications, Ork Underground (Shadowrun
     Missions Seattle)
@@ -521,6 +599,7 @@ jolene_price:
   connection: 7
   description: 'Uses: Getting jobs, dragons, mafia | Types: Corporate, Street'
   id: jolene_price
+  ip_owner: publisher
   job: Riverboat Alliance Leader
   missions: []
   name: Jolene Price
@@ -528,6 +607,7 @@ jolene_price:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Corporate, Street
   uses: Getting jobs, dragons, mafia
 julian_muntefering:
@@ -537,6 +617,7 @@ julian_muntefering:
   description: 'Uses: Corporate playground rumors, drones, rigging research (Shadowrun
     Missions Seattle) | Types: Corporate, Engineering'
   id: julian_muntefering
+  ip_owner: publisher
   job: Corporate Kid
   missions:
   - SRM 2081-08
@@ -545,6 +626,7 @@ julian_muntefering:
   source: SRMG v2.4 (SRM 2081-08)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Corporate, Engineering
   uses: Corporate playground rumors, drones, rigging research
 julian_müntefering:
@@ -553,11 +635,13 @@ julian_müntefering:
   description: 'Uses: Corporate playground rumors, drones, rigging research (Shadowrun
     Missions Seattle) | Types: Corporate, Engineering'
   id: julian_müntefering
+  ip_owner: publisher
   job: Corporate Kid
   missions:
   - SRM 2081-08
   name: Julian Müntefering
   region: SEA
+  tier: srmg_canon
   types: Corporate, Engineering
   uses: Corporate playground rumors, drones, rigging research (Shadowrun Missions
     Seattle)
@@ -566,11 +650,13 @@ kaatje:
   connection: 2
   description: Amsterdam local singer/performer.
   id: kaatje
+  ip_owner: publisher
   job: Young Entertainer
   missions:
   - CMP.2083.04
   name: Kaatje
   region: AMS
+  tier: non_canon
   types: Street
 kenji_sato:
   archetype: Corporate Fixer
@@ -579,6 +665,7 @@ kenji_sato:
   description: 'Uses: Renraku contracts, Neo-Tokyo paydata, import/export | Types:
     Corporate, Matrix'
   id: kenji_sato
+  ip_owner: publisher
   job: Corporate Fixer
   missions: []
   name: Kenji Sato
@@ -586,6 +673,7 @@ kenji_sato:
   source: SRM Season 9 (Neo-Tokyo)
   srm_official: true
   srm_region: Neo-Tokyo
+  tier: srmg_canon
   types: Corporate, Matrix
   uses: Renraku contracts, Neo-Tokyo paydata, import/export
 kiara_shaw:
@@ -593,12 +681,14 @@ kiara_shaw:
   connection: 4
   description: Knight Errant liaison and corporate fixer in Amsterdam.
   id: kiara_shaw
+  ip_owner: publisher
   job: Knight Errant Company Suit
   missions:
   - CMP.2081.10
   - CMP.2083.04
   name: Kiara Shaw
   region: AMS
+  tier: non_canon
   types: Corporate, Law Enforcement
 kingston:
   archetype: Shadowrunner / Street Samurai
@@ -607,6 +697,7 @@ kingston:
   description: 'Uses: Shadowrunners, street rumors (Shadowrun Missions Seattle) |
     Types: Criminal, Street'
   id: kingston
+  ip_owner: publisher
   job: Shadowrunner/Street Samurai
   missions:
   - SRM 2081-02
@@ -617,6 +708,7 @@ kingston:
   source: SRMG v2.4 (SRM 2081-02)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal, Street
   uses: Shadowrunners, street rumors
 kirt_liger:
@@ -624,11 +716,13 @@ kirt_liger:
   connection: 3
   description: Underground gladiator mechanic and body mod specialist.
   id: kirt_liger
+  ip_owner: publisher
   job: Cybercatman / Body Modder
   missions:
   - SRM.2081.21
   name: Kirt Liger
   region: SEA
+  tier: non_canon
   types: Engineering, Street
 lady_brane_deigh:
   archetype: Arch-Mage / Seelie Court
@@ -637,6 +731,7 @@ lady_brane_deigh:
   description: 'Magic (Special Note: This contact cannot be called during a mission.)
     | Types: Magic'
   id: lady_brane_deigh
+  ip_owner: publisher
   job: Magic
   missions: []
   name: Lady Brane Deigh
@@ -644,6 +739,7 @@ lady_brane_deigh:
   source: SRMG v2.4
   srm_official: true
   srm_region: Kentucky / Astral
+  tier: srmg_canon
   types: Magic
   uses: Forbidden magic (Cannot be called during missions)
 lady_siobhan:
@@ -652,6 +748,7 @@ lady_siobhan:
   connection: 6
   description: 'Magic | Types: Magic'
   id: lady_siobhan
+  ip_owner: publisher
   job: Magic
   missions: []
   name: Lady Siobhan
@@ -659,6 +756,7 @@ lady_siobhan:
   source: SRMG v2.4
   srm_official: true
   srm_region: Kentucky
+  tier: srmg_canon
   types: Magic
   uses: High magic, rituals, foci
 lanyap:
@@ -668,6 +766,7 @@ lanyap:
   description: 'Uses: Getting jobs, fencing gear, gambling, Matrix, ex-shadowrunner
     network | Types: Criminal, Matrix'
   id: lanyap
+  ip_owner: publisher
   job: Fixer
   missions:
   - SRM.2083.15
@@ -676,6 +775,7 @@ lanyap:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Matrix
   uses: Getting jobs, fencing gear, gambling, Matrix
 laurig_heartwell:
@@ -684,11 +784,13 @@ laurig_heartwell:
   description: 'Uses: Ancient Sumeria, arcane research, HMHVV, Redmond Barrens (Shadowrun
     Missions Seattle) | Types: Academic, Magic'
   id: laurig_heartwell
+  ip_owner: publisher
   job: Arcane Researcher
   missions:
   - SRM 2081-10
   name: Laurig Heartwell
   region: SEA
+  tier: mission_canon
   types: Academic, Magic
   uses: Ancient Sumeria, arcane research, HMHVV, Redmond Barrens (Shadowrun Missions
     Seattle)
@@ -698,6 +800,7 @@ le_tigre:
   connection: 5
   description: 'Uses: Getting jobs, parties, modeling | Types: Corporate, Magic'
   id: le_tigre
+  ip_owner: publisher
   job: Epoch Model
   missions: []
   name: Le Tigre
@@ -705,6 +808,7 @@ le_tigre:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Corporate, Magic
   uses: Getting jobs, parties, modeling
 league_of_laveau:
@@ -712,23 +816,41 @@ league_of_laveau:
   connection: 6
   description: Houngan and mambo conclave across New Orleans.
   id: league_of_laveau
+  ip_owner: publisher
   job: Voodoo Organization
   missions:
   - SRM.2083.18
   name: League of Laveau
   region: NOLA
+  tier: non_canon
   types: Magic
 liao_fa_ren:
   canonical: false
   connection: 3
   description: Hong Kong investigative reporter.
   id: liao_fa_ren
+  ip_owner: publisher
   job: Rookie Journalist
   missions:
   - CMP.2083.05
   name: Liao Fa Ren
   region: HK
+  tier: non_canon
   types: Street, Academic
+m0dem_and_rout3r:
+  canonical: false
+  connection: 3
+  description: 'Capitol Hill decker duo (SRM 2081-20: Fairweather Light; gifted by
+    GM outside written briefing rewards).'
+  id: m0dem_and_rout3r
+  ip_owner: publisher
+  job: 'Matrix: Decker Duo'
+  missions:
+  - SRM 2081-20
+  name: M0dem & Rout3r
+  region: SEA
+  tier: non_canon
+  types: Matrix
 maccallister:
   archetype: Fixer
   canonical: true
@@ -736,6 +858,7 @@ maccallister:
   description: 'Uses: Getting jobs, matrix, street scenes (Shadowrun Missions Seattle)
     | Types: Matrix, Street'
   id: maccallister
+  ip_owner: publisher
   job: Fixer
   missions:
   - SRM 2081-04
@@ -744,6 +867,7 @@ maccallister:
   source: SRMG v2.4 (SRM 2081-04)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Matrix, Street
   uses: Getting jobs, matrix, street scenes
 moenen:
@@ -751,44 +875,52 @@ moenen:
   connection: 5
   description: Underground matrix broker across United Netherlands.
   id: moenen
+  ip_owner: publisher
   job: UNL Infobroker
   missions:
   - CMP.2083.02
   name: Moenen
   region: AMS
+  tier: non_canon
   types: Matrix, Criminal
 monsieur_johnson:
   canonical: false
   connection: 5
   description: French Quarter corporate Johnson.
   id: monsieur_johnson
+  ip_owner: publisher
   job: NOLA Johnson
   missions:
   - SRM.2083.19
   name: Monsieur Johnson
   region: NOLA
+  tier: non_canon
   types: Corporate
 mr_fa:
   canonical: false
   connection: 4
   description: Hong Kong corporate bureaucrat.
   id: mr_fa
+  ip_owner: publisher
   job: Corporate Middle Manager
   missions:
   - CMP.2083.05
   name: Mr. Fa
   region: HK
+  tier: non_canon
   types: Corporate
 ms_margaret:
   canonical: false
   connection: 1
   description: Elderly hospital volunteer.
   id: ms_margaret
+  ip_owner: publisher
   job: Hospital Volunteer
   missions:
   - SRM.2081.02
   name: Ms. Margaret
   region: SEA
+  tier: non_canon
   types: Medical, Street
 ms_snow:
   archetype: Shadow Chapters Johnson
@@ -797,6 +929,7 @@ ms_snow:
   description: 'Uses: Corporate rumors, getting jobs, military (Shadowrun Missions
     Seattle) | Types: Corporate, Government'
   id: ms_snow
+  ip_owner: publisher
   job: Shadow Chapters Johnson
   missions:
   - SRM 2081-09
@@ -806,6 +939,7 @@ ms_snow:
   source: SRMG v2.4 (SRM 2081-09)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Corporate, Government
   uses: Corporate rumors, getting jobs, military
 ni_ni_xiaolu:
@@ -815,6 +949,7 @@ ni_ni_xiaolu:
   description: 'Uses: Getting jobs, drugs, street rumors, triads (Shadowrun Missions
     Seattle) | Types: Criminal'
   id: ni_ni_xiaolu
+  ip_owner: publisher
   job: Triad Johnson
   missions:
   - SRM 2081-01
@@ -825,6 +960,7 @@ ni_ni_xiaolu:
   source: SRMG v2.4 (SRM 2081-01)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal
   uses: Getting jobs, drugs, street rumors, triads
 old_man:
@@ -833,6 +969,7 @@ old_man:
   connection: 3
   description: 'Uses: Getting jobs, gun smuggling, voodoo | Types: Criminal, Magic'
   id: old_man
+  ip_owner: publisher
   job: Zobop Lieutenant
   missions: []
   name: Old Man
@@ -840,6 +977,7 @@ old_man:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Magic
   uses: Getting jobs, gun smuggling, voodoo
 piotr_krolik:
@@ -847,11 +985,13 @@ piotr_krolik:
   connection: 4
   description: NOLA Vory lieutenant at Jackalope Ranch.
   id: piotr_krolik
+  ip_owner: publisher
   job: Vory Borjevik
   missions:
   - SMH.2083.02
   name: Piotr Krolik
   region: NOLA
+  tier: non_canon
   types: Criminal, Street
 piper:
   archetype: Street Kid
@@ -860,6 +1000,7 @@ piper:
   description: 'Uses: Seattle Underground guide, rumors, history (Shadowrun Missions
     Seattle) | Types: Street'
   id: piper
+  ip_owner: publisher
   job: Street Kid
   missions:
   - SRM 2081-04
@@ -870,6 +1011,7 @@ piper:
   source: SRMG v2.4 (SRM 2081-04)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Street
   uses: Seattle Underground guide, rumors, history
 polyphemous_paul_pellagios:
@@ -877,11 +1019,13 @@ polyphemous_paul_pellagios:
   connection: 1
   description: Desert Wars trid extra.
   id: polyphemous_paul_pellagios
+  ip_owner: publisher
   job: Background Actor
   missions:
   - CMP.2083.16
   name: Polyphemous 'Paul' Pellagios
   region: DW
+  tier: non_canon
   types: Street
 queen_brane:
   canonical: true
@@ -889,21 +1033,25 @@ queen_brane:
   description: 'Magic (Special Note: This contact cannot be called during a mission.)
     | Types: Magic'
   id: queen_brane
+  ip_owner: publisher
   job: Magic
   missions: []
   name: Queen Brane
   region: KY
+  tier: srmg_canon
   types: Magic
 ree_dolly_hacker:
   canonical: false
   connection: 4
   description: Kentucky street racer and talismonger.
   id: ree_dolly_hacker
+  ip_owner: publisher
   job: Talismonger and Racer
   missions:
   - CMP.2081.18
   name: Ree 'Dolly' Hacker
   region: KY
+  tier: non_canon
   types: Magic, Street
 reilly_dragman:
   archetype: Novice Magician
@@ -911,6 +1059,7 @@ reilly_dragman:
   connection: 1
   description: 'Magic | Types: Magic'
   id: reilly_dragman
+  ip_owner: publisher
   job: Magic
   missions: []
   name: Reilly Dragman
@@ -918,6 +1067,7 @@ reilly_dragman:
   source: SRMG v2.4
   srm_official: true
   srm_region: Kentucky
+  tier: srmg_canon
   types: Magic
   uses: Street magic, minor talismans
 renee_martin:
@@ -926,6 +1076,7 @@ renee_martin:
   connection: 4
   description: 'Uses: Getting jobs, magic, voodoo, zombies | Types: Corporate, Magic'
   id: renee_martin
+  ip_owner: publisher
   job: League of Laveau Liaison
   missions: []
   name: Renee Martin
@@ -933,6 +1084,7 @@ renee_martin:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Corporate, Magic
   uses: Getting jobs, magic, voodoo, zombies
 renée_martin:
@@ -940,10 +1092,12 @@ renée_martin:
   connection: 4
   description: 'Uses: Getting jobs, magic, voodoo, zombies | Types: Corporate, Magic'
   id: renée_martin
+  ip_owner: publisher
   job: League of Laveau Liaison
   missions: []
   name: Renée Martin
   region: NOLA
+  tier: srmg_canon
   types: Corporate, Magic
   uses: Getting jobs, magic, voodoo, zombies
 roanoke:
@@ -953,6 +1107,7 @@ roanoke:
   description: 'Uses: Getting jobs, environmental science, shamanism | Types: Criminal,
     Matrix'
   id: roanoke
+  ip_owner: publisher
   job: Ecological Activist
   missions: []
   name: Roanoke
@@ -960,6 +1115,7 @@ roanoke:
   source: SRMG v2.4
   srm_official: true
   srm_region: New Orleans
+  tier: srmg_canon
   types: Criminal, Matrix
   uses: Getting jobs, environmental science, shamanism
 rodina:
@@ -968,11 +1124,13 @@ rodina:
   description: 'Uses: ACHE sprawl lore, gang muscle, underground trade (Shadowrun
     Missions Seattle) | Types: Criminal, Street'
   id: rodina
+  ip_owner: publisher
   job: ACHE Gang Leader
   missions:
   - SRM 2081-12
   name: Rodina
   region: SEA
+  tier: mission_canon
   types: Criminal, Street
   uses: ACHE sprawl lore, gang muscle, underground trade (Shadowrun Missions Seattle)
 saint_james:
@@ -982,6 +1140,7 @@ saint_james:
   description: 'Uses: Corporations, getting jobs (Shadowrun Missions Seattle), fencing
     gear, gangs | Types: Criminal, Street (Not available after 2081-24)'
   id: saint_james
+  ip_owner: publisher
   job: Fixer
   missions:
   - SRM 2081-06
@@ -993,14 +1152,30 @@ saint_james:
   source: SRMG v2.4 (SRM 2081-06)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal, Street
   uses: Corporations, getting jobs, fencing gear, gangs
+segfault:
+  canonical: false
+  connection: 2
+  description: Scruffy female human technomancer from Puyallup (PM 2081-01; gifted
+    by GM outside written briefing rewards).
+  id: segfault
+  ip_owner: publisher
+  job: 'Matrix: Technomancer (Puyallup)'
+  missions:
+  - PM 2081-01
+  name: SegFault
+  region: SEA
+  tier: non_canon
+  types: Matrix
 sigrun:
   canonical: false
   connection: 5
   description: Queen consort of the United Netherlands (Marikka von Harbou), former
     runner and Nordic mage, House Oranje-Nassau Johnson.
   id: sigrun
+  ip_owner: publisher
   job: House Oranje-Nassau Johnson
   missions:
   - CMP.2081.12
@@ -1008,12 +1183,14 @@ sigrun:
   - CMP.2083.02
   name: Sigrûn
   region: AMS
+  tier: non_canon
   types: Government, Magic, Corporate
 sigrún:
   canonical: false
   connection: 5
   description: High-society Johnson representing Dutch royal interests.
   id: sigrún
+  ip_owner: publisher
   job: House Oranje-Nassau Johnson
   missions:
   - CMP.2081.12
@@ -1021,12 +1198,14 @@ sigrún:
   - CMP.2083.02
   name: Sigrún
   region: AMS
+  tier: non_canon
   types: Corporate, Government
 simon_andrews:
   canonical: false
   connection: 5
   description: Saeder-Krupp corporate Johnson operating out of Amsterdam.
   id: simon_andrews
+  ip_owner: publisher
   job: Saeder-Krupp Johnson
   missions:
   - CMP.2081.11
@@ -1034,39 +1213,46 @@ simon_andrews:
   - CMP.2083.04
   name: Simon Andrews
   region: AMS
+  tier: non_canon
   types: Corporate
 spiinicop:
   canonical: false
   connection: 2
   description: Penose matrix security decker.
   id: spiinicop
+  ip_owner: publisher
   job: Penose Spider
   missions:
   - CMP.2083.01
   name: SpiiniCop
   region: AMS
+  tier: non_canon
   types: Matrix, Criminal
 squint:
   canonical: false
   connection: 2
   description: Amsterdam boat and canal smuggler.
   id: squint
+  ip_owner: publisher
   job: Smuggler
   missions:
   - CMP.2081.11
   name: Squint
   region: AMS
+  tier: non_canon
   types: Criminal, Street
 swango:
   canonical: false
   connection: 3
   description: Renton street rapper and urban scout.
   id: swango
+  ip_owner: publisher
   job: Rapper
   missions:
   - SRM.2081.05
   name: Swango
   region: SEA
+  tier: non_canon
   types: Street
 teddy_chin:
   canonical: true
@@ -1074,11 +1260,13 @@ teddy_chin:
   description: 'Uses: Triad deals, negotiations, street rumors, nightclub contacts
     (Shadowrun Missions Seattle) | Types: Criminal, Magic'
   id: teddy_chin
+  ip_owner: publisher
   job: Triad Fixer / Negotiator
   missions:
   - SRM 2081-13
   name: Teddy Chin
   region: SEA
+  tier: mission_canon
   types: Criminal, Magic
   uses: Triad deals, negotiations, street rumors, nightclub contacts (Shadowrun Missions
     Seattle)
@@ -1087,22 +1275,26 @@ thaddeus:
   connection: 3
   description: Kentucky mercenary and street fighter.
   id: thaddeus
+  ip_owner: publisher
   job: Street Samurai
   missions:
   - CMP.2081.19
   name: Thaddeus
   region: KY
+  tier: non_canon
   types: Street
 the_frisian:
   canonical: false
   connection: 6
   description: Crime boss of the Amsterdam Penose syndicate.
   id: the_frisian
+  ip_owner: publisher
   job: Crime Lord of the Dutch Penose syndicate
   missions:
   - CMP.2081.09
   name: The Frisian
   region: AMS
+  tier: non_canon
   types: Criminal
 toil:
   archetype: Fixer
@@ -1111,6 +1303,7 @@ toil:
   description: 'Uses: Drugs, exotic dancer clubs, getting jobs (Shadowrun Missions
     Seattle) | Types: Criminal, Street'
   id: toil
+  ip_owner: publisher
   job: Fixer
   missions:
   - SRM 2081-04
@@ -1123,6 +1316,7 @@ toil:
   source: SRMG v2.4 (SRM 2081-04)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Criminal, Street
   uses: Drugs, exotic dancer clubs, getting jobs
 trubble:
@@ -1132,6 +1326,7 @@ trubble:
   description: 'Uses: Bodyguards, insults, talismans (Shadowrun Missions Seattle)
     | Types: Magic'
   id: trubble
+  ip_owner: publisher
   job: Bodyguard
   missions:
   - SRM 2081-04
@@ -1143,6 +1338,7 @@ trubble:
   source: SRMG v2.4 (SRM 2081-04)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Magic
   uses: Bodyguards, insults, talismans
 trudy:
@@ -1150,11 +1346,13 @@ trudy:
   connection: 2
   description: Cutters ganger lieutenant.
   id: trudy
+  ip_owner: publisher
   job: Cutters Lieutenant
   missions:
   - SRM.2081.07
   name: Trudy
   region: SEA
+  tier: non_canon
   types: Criminal, Street
 vincent_grisome:
   archetype: Seattle University Professor
@@ -1163,6 +1361,7 @@ vincent_grisome:
   description: 'Uses: Life Blood magic, thaumaturgy, university conclave | Types:
     Academic, Magic'
   id: vincent_grisome
+  ip_owner: publisher
   job: Seattle University Professor
   missions: []
   name: Vincent Grisome
@@ -1170,6 +1369,7 @@ vincent_grisome:
   source: SRMG v2.4
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Academic, Magic
   uses: Life Blood magic, thaumaturgy, university conclave
 vincent_grisome_thd_phd:
@@ -1178,10 +1378,12 @@ vincent_grisome_thd_phd:
   description: 'Uses: Life Blood magic, thaumaturgy, Seattle University conclave (Shadowrun
     Missions Seattle) | Types: Academic, Magic'
   id: vincent_grisome_thd_phd
+  ip_owner: publisher
   job: Seattle University Professor
   missions: []
   name: Vincent Grisome, Th.D., Ph.D.
   region: SEA
+  tier: srmg_canon
   types: Academic, Magic
   uses: Life Blood magic, thaumaturgy, Seattle University conclave (Shadowrun Missions
     Seattle)
@@ -1192,6 +1394,7 @@ whiskey:
   description: 'Uses: Medicine, street docs (Shadowrun Missions Seattle) | Types:
     Medical'
   id: whiskey
+  ip_owner: publisher
   job: Street Doc
   missions:
   - SRM 2081-02
@@ -1201,6 +1404,7 @@ whiskey:
   source: SRMG v2.4 (SRM 2081-02)
   srm_official: true
   srm_region: Seattle
+  tier: srmg_canon
   types: Medical
   uses: Medicine, street docs
 white_jackalope:
@@ -1208,20 +1412,24 @@ white_jackalope:
   connection: 2
   description: Sentient emergent jackalope critter.
   id: white_jackalope
+  ip_owner: publisher
   job: Emergent Lifeform
   missions:
   - SMH.2083.02
   name: White Jackalope
   region: NOLA
+  tier: non_canon
   types: Matrix, Magic
 zobop:
   canonical: false
   connection: 6
   description: Bokor sect operating in the shadows of New Orleans.
   id: zobop
+  ip_owner: publisher
   job: Voodoo Organization
   missions:
   - SRM.2083.18
   name: Zobop
   region: NOLA
+  tier: non_canon
   types: Magic, Criminal

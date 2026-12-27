@@ -48,10 +48,26 @@ bin/
 
 # Binary documents & other players' character lore (kept locally, not published)
 *.docx
+*.odt
 *.pdf
 !templates/SR6-Character-Sheet-Fillable.pdf
 characters/reiko/reference/Rei_oniisama/
 characters/reiko/reference/BunnyR/
+characters/reiko/reference/Cassandra/
+characters/reiko/reference/ESMe/
+characters/reiko/reference/Fox/
+characters/reiko/reference/Mercy/
+characters/reiko/reference/Mithral/
+characters/reiko/reference/Phoenix/
+characters/reiko/reference/rei_suzuki.md
+characters/reiko/reference/bunnyr.md
+characters/reiko/reference/mithral.md
+characters/reiko/reference/fox.md
+characters/reiko/reference/esme.md
+characters/reiko/reference/mercy.md
+characters/reiko/reference/phoenix.md
+characters/reiko/reference/cassandra.md
+reference/campaign_pcs.md
 scratch/
 
 # Raw transcripts, session chat logs & external character creator dumps (kept local-only)
