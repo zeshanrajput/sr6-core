@@ -63,3 +63,25 @@ For every downloaded `flowmusic.app` take (`video (N).mp4`):
 - **Full-Length MV Encode:** `-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart` (`~20–35 MB` preserves rain, bokeh, and dermal circuits far better than `<10 MB`).
 - **Release & Book:** Upload to `character-media-v1` with the `ashe_` prefix and wire `<video controls poster="...">` into `characters/AshE/chapters/mefeed.qmd`.
 - **Discord Inline Embed:** Paste the **bare** GitHub Pages `.mp4` URL on its own line (never a masked `[text](url)` link, which suppresses Discord's in-app video player).
+
+---
+
+## 6. 4-Gate Stills-First, `1.5 FPS` Forensic QA & Dynamic Pacing
+
+1. **Gate 1–2 (Stills Before Video):** Never animate an unverified still. Reject and regenerate any still with wrong-way traffic, nose-to-nose paired subjects, daylight/night continuity breaks, canon drift (e.g., food/plates near EI drone hulls), or wrong wheel/LED colors.
+2. **AI Motion Physics & Scale Guardrails:**
+   - **One-way elevated decks only:** `100%` crimson taillights receding on rear/aerial shots, or `100%` white headlights approaching on front-tracking shots. Zero center medians splitting skaters.
+   - **Explicit camera-axis lock:** State `"DIRECT REAR-THREE-QUARTER CHASE FACING STRAIGHT FORWARD AWAY FROM CAMERA — NEVER facing each other"`.
+   - **Sparse foreground crowds:** Cap walking street scenes at `4–5` well-separated pedestrians to prevent occlusion pop-outs.
+   - **Matched-speed & parallel alignment:** For police/convoy tracking, lock vehicle count and require `"100% STRAIGHT and PARALLEL to lane stripes — zero sideways drift"`.
+   - **Speed & scale:** Bake horizontal motion blur + `85mm` telephoto vehicle scale rulers (SUV, box truck, bus, taxi) + `"separate 4-wheel motorized inline speed-skates"`, and trim `src_start >= 1.5s` to cut `v=0` spin-up.
+3. **Deterministic Frame-0 RGB MSE Matching:** Always match downloaded Flow `.mp4` frame 0 against verified `stills/*.webp` via `ffmpeg` + `numpy` RGB MSE (`< 150`) before renaming into `broll/`. Never trust gallery order or tile titles.
+4. **Gate 3–4 (`>= 1.5 FPS` Window Audit — Never Rely on Sparse Sheets Alone):**
+   - Run `ffmpeg` scene-cut detection (`select='gt(scene,0.22)'`).
+   - Visually inspect **every** new/replaced clip at **`>= 1.5 FPS`** across its *exact kept window* (`src_start..src_end`) checking for: (a) disappearing/spawning people or vehicles, (b) oncoming/wrong-way traffic vs. subject heading, (c) wheel/outfit LED color swaps, (d) sideways vehicle drift or VTOL/drone pop-in, and (e) garbled overhead highway signs (trim `src_end` before they become legible).
+   - If direct video inspection returns `omitted: unavailable`, render a `1.5 FPS` JPEG contact sheet and inspect at high resolution.
+5. **RMS-Synced Pacing, Money Shots & Nonlinear `speed_ramp`:**
+   - Profile the master track (`8 kHz` mono RMS in `2s` windows) before laying out `timeline.yaml` so quiet bridges hold longer and climax hero clips land dead on the loudest peak.
+   - Contrast atmospheric holds with `1.2–1.8s` tactile macro inserts, stunt beats, and hook singing close-ups.
+   - Use `speed_ramp` (`pan_surge`, `slow_snap_fast`, `fast_snap_slow`) in `timeline.yaml` for RIFE-supersampled acceleration/deceleration.
+6. **Final Muxed Render Audit:** Always extract the final verification contact sheet *directly from the muxed `output_mp4`* (never just raw `broll/` clips) to catch stale `work_dir` caches, and verify `ffprobe` (`duration`, `1280×720`, `24fps`, H.264 + AAC).

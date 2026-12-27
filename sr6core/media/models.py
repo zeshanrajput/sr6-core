@@ -54,6 +54,7 @@ class TimelineClip(BaseModel):
     label: str = ""
     vidstab: bool = False
     force_rife: bool = False
+    speed_ramp: str = ""
 
 
 class ScrollSpec(BaseModel):
@@ -62,6 +63,7 @@ class ScrollSpec(BaseModel):
     scroll_end_s: float = 11.0
     audio_loop_a_end: float = 9.5
     audio_loop_b_end: float = 10.0
+    audio_single_slice: bool = False
     inset_image: Optional[str] = None
     title: str = "Special Thanks"
     subtitle: str = ""

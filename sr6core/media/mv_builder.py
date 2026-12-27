@@ -23,6 +23,7 @@ from sr6core.media.models import MVTimelineSpec, ScrollSpec, TimelineClip
 from sr6core.media.triage import probe_duration
 
 _AUDIO_BITRATE_RE = re.compile(r"^[1-9]\d*[kKmM]?$")
+_VALID_SPEED_RAMPS = {"", "pan_surge", "slow_snap_fast", "fast_snap_slow", "splash_dip", "go_double_time"}
 
 SCROLL_FONT_CANDIDATES: Dict[str, tuple[str, ...]] = {
     "serif_bold": (
@@ -169,6 +170,11 @@ def validate_timeline(spec: MVTimelineSpec, base_dir: Path, check_files: bool = 
         if not spec.allow_reuse and clip.src in seen_src:
             raise ValueError(f"Duplicate clip reuse: {clip.src} at {clip.label or i}.")
         seen_src.add(clip.src)
+        if clip.speed_ramp not in _VALID_SPEED_RAMPS:
+            raise ValueError(
+                f"Invalid speed_ramp '{clip.speed_ramp}' on {clip.label or i} "
+                f"(expected one of {sorted(_VALID_SPEED_RAMPS)})."
+            )
         if clip.src_end <= clip.src_start:
             raise ValueError(f"Invalid src_start/src_end on {clip.label or i}.")
         if i > 0:
@@ -204,7 +210,8 @@ def _render_non_rife_segment(
     if out_seg.exists() and not force:
         return out_seg
 
-    src = (base_dir / clip.src) if not Path(clip.src).is_absolute() else Path(clip.src)
+    src = ((base_dir / clip.src) if not Path(clip.src).is_absolute() else Path(clip.src)).resolve()
+    out_seg = out_seg.resolve()
     vf_parts = [
         f"trim=start={clip.src_start}:end={clip.src_end}",
         "setpts=PTS-STARTPTS",
@@ -255,7 +262,8 @@ def _render_rife_segment(
     if out_seg.exists() and not force:
         return out_seg
 
-    src = (base_dir / clip.src) if not Path(clip.src).is_absolute() else Path(clip.src)
+    src = ((base_dir / clip.src) if not Path(clip.src).is_absolute() else Path(clip.src)).resolve()
+    out_seg = out_seg.resolve()
     raw_dir = work_dir / f"rife_in_{idx:02d}"
     out_dir = work_dir / f"rife_out_{idx:02d}"
     shutil.rmtree(raw_dir, ignore_errors=True)
@@ -297,6 +305,112 @@ def _render_rife_segment(
     )
     shutil.rmtree(raw_dir, ignore_errors=True)
     shutil.rmtree(out_dir, ignore_errors=True)
+    return out_seg
+
+
+def _compute_ramp_indices(n_out: int, n_src: int, mode: str) -> List[int]:
+    """Compute warped frame indices via integrated speed-weight CDF."""
+    import numpy as np
+
+    if n_out <= 1 or n_src <= 1:
+        return [0] * max(0, n_out)
+
+    u = np.linspace(0.0, 1.0, 1024)
+    if mode == "pan_surge":
+        # Accelerates smoothly through the middle, slows gracefully out over the last second at scale
+        w = 0.48 + 1.85 * (np.sin(np.pi * u) ** 2) * (1.0 - 0.35 * u)
+    elif mode == "slow_snap_fast":
+        # Dramatic slow-mo snapping into hyper-speed on the beat
+        w = 0.45 + 1.75 * 0.5 * (1.0 + np.tanh(8.0 * (u - 0.48)))
+    elif mode == "fast_snap_slow":
+        # Rushes in fast then brakes into silky slow-mo hero settle
+        w = 0.45 + 1.75 * 0.5 * (1.0 - np.tanh(8.0 * (u - 0.52)))
+    elif mode == "splash_dip":
+        # Brisk lead-up, silky slow-mo dip right over the first splash, accelerates back out
+        w = 1.45 - 1.03 * np.exp(-((u - 0.38) / 0.16) ** 2)
+    elif mode == "go_double_time":
+        # Normal 1.0x entry snapping into ~2.0x double-time when "Go!" lands
+        w = 1.0 + 1.05 * 0.5 * (1.0 + np.tanh(12.0 * (u - 0.22)))
+    else:
+        raise ValueError(f"Unknown speed_ramp mode: {mode}")
+
+    cdf = np.cumsum(w)
+    cdf = (cdf - cdf[0]) / (cdf[-1] - cdf[0])
+    s = np.interp(np.linspace(0.0, 1.0, n_out), u, cdf)
+    return [min(n_src - 1, max(0, int(round(val * (n_src - 1))))) for val in s]
+
+
+def _render_ramped_segment(
+    idx: int,
+    clip: TimelineClip,
+    spec: MVTimelineSpec,
+    base_dir: Path,
+    work_dir: Path,
+    rife_avail: bool,
+    force: bool = False,
+) -> Path:
+    n_frames = round(clip.t_end * spec.fps) - round(clip.t_start * spec.fps)
+    label = clip.label or f"clip_{idx:02d}"
+    out_seg = work_dir / f"seg_{idx:02d}_{label}.mp4"
+    if out_seg.exists() and not force:
+        return out_seg
+
+    src = ((base_dir / clip.src) if not Path(clip.src).is_absolute() else Path(clip.src)).resolve()
+    out_seg = out_seg.resolve()
+    raw_dir = work_dir / f"ramp_raw_{idx:02d}"
+    rife_out_dir = work_dir / f"ramp_rife_{idx:02d}"
+    warp_dir = work_dir / f"ramp_warp_{idx:02d}"
+    for d in (raw_dir, rife_out_dir, warp_dir):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True, exist_ok=True)
+
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error", "-i", str(src),
+            "-vf", f"trim=start={clip.src_start}:end={clip.src_end},setpts=PTS-STARTPTS,scale={spec.width}:{spec.height}:flags=lanczos,setsar=1",
+            "-fps_mode", "passthrough", str(raw_dir / "frame_%06d.png"),
+        ],
+        check=True,
+    )
+    raw_frames = sorted(raw_dir.glob("*.png"))
+    if not raw_frames:
+        raise RuntimeError(f"No frames extracted for ramped clip {label} ({src})")
+
+    pool = raw_frames
+    if rife_avail:
+        k_frames = max(n_frames * 2, len(raw_frames) * 2)
+        with GPUResourceLock():
+            subprocess.run(
+                [
+                    spec.rife_exe,
+                    "-i", str(raw_dir), "-o", str(rife_out_dir),
+                    "-n", str(k_frames), "-m", spec.rife_model,
+                ],
+                check=True,
+            )
+        rife_frames = sorted(rife_out_dir.glob("*.png"))
+        if rife_frames:
+            pool = rife_frames
+
+    warp_indices = _compute_ramp_indices(n_frames, len(pool), clip.speed_ramp)
+    for out_i, src_i in enumerate(warp_indices, start=1):
+        dst_p = warp_dir / f"{out_i:08d}.png"
+        shutil.copyfile(pool[src_i], dst_p)
+
+    post_vf = f"{clip.fx},setsar=1" if clip.fx else "setsar=1"
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-v", "error",
+            "-framerate", str(spec.fps), "-i", str(warp_dir / "%08d.png"),
+            "-vf", post_vf,
+            "-frames:v", str(n_frames), "-r", str(spec.fps),
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-video_track_timescale", "24000", "-an", str(out_seg),
+        ],
+        check=True,
+    )
+    for d in (raw_dir, rife_out_dir, warp_dir):
+        shutil.rmtree(d, ignore_errors=True)
     return out_seg
 
 
@@ -392,19 +506,33 @@ def _render_supporter_scroll(
     shutil.rmtree(ep_dir, ignore_errors=True)
 
     fade_out_st = max(0.0, dur - 3.0)
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-i", str(master_audio), "-i", str(master_audio),
-            "-filter_complex",
-            f"[0:a]atrim=0:{scroll.audio_loop_a_end},asetpts=PTS-STARTPTS[a0];"
-            f"[1:a]atrim=0:{scroll.audio_loop_b_end},asetpts=PTS-STARTPTS[a1];"
-            f"[a0][a1]acrossfade=d=3.0:c1=tri:c2=tri,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_st:.2f}:d=3.0[a]",
-            "-map", "[a]", "-t", f"{dur:.2f}",
-            str(ep_aud),
-        ],
-        check=True,
-    )
+    if scroll.audio_single_slice:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-i", str(master_audio),
+                "-filter_complex",
+                f"[0:a]atrim=0:{dur:.2f},asetpts=PTS-STARTPTS,"
+                f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=2.8[a]",
+                "-map", "[a]", "-t", f"{dur:.2f}",
+                str(ep_aud),
+            ],
+            check=True,
+        )
+    else:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-i", str(master_audio), "-i", str(master_audio),
+                "-filter_complex",
+                f"[0:a]atrim=0:{scroll.audio_loop_a_end},asetpts=PTS-STARTPTS[a0];"
+                f"[1:a]atrim=0:{scroll.audio_loop_b_end},asetpts=PTS-STARTPTS[a1];"
+                f"[a0][a1]acrossfade=d=3.0:c1=tri:c2=tri,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_st:.2f}:d=3.0[a]",
+                "-map", "[a]", "-t", f"{dur:.2f}",
+                str(ep_aud),
+            ],
+            check=True,
+        )
     return ep_vid, ep_aud
 
 
@@ -427,11 +555,14 @@ def build_mv(
     rife_avail = Path(spec.rife_exe).is_file()
 
     rife_jobs: List[tuple[int, TimelineClip]] = []
+    ramp_jobs: List[tuple[int, TimelineClip]] = []
     cpu_jobs: List[tuple[int, TimelineClip]] = []
     for idx, clip in enumerate(spec.clips):
         dur = clip.t_end - clip.t_start
         avail = clip.src_end - clip.src_start
-        if rife_avail and (clip.force_rife or dur > avail * 1.05):
+        if clip.speed_ramp:
+            ramp_jobs.append((idx, clip))
+        elif rife_avail and (clip.force_rife or dur > avail * 1.05):
             rife_jobs.append((idx, clip))
         else:
             cpu_jobs.append((idx, clip))
@@ -447,6 +578,9 @@ def build_mv(
 
     for idx, clip in rife_jobs:
         seg_map[idx] = _render_rife_segment(idx, clip, spec, base_dir, work_dir, force)
+
+    for idx, clip in ramp_jobs:
+        seg_map[idx] = _render_ramped_segment(idx, clip, spec, base_dir, work_dir, rife_avail, force)
 
     ordered_segs = [seg_map[i] for i in range(len(spec.clips))]
     master_audio = (base_dir / spec.master_audio) if not Path(spec.master_audio).is_absolute() else Path(spec.master_audio)

@@ -1,0 +1,114 @@
+char_id: AshE
+title: "Overpass"
+master_audio: "../overpass.m4a"
+output_mp4: "../overpass_mv.mp4"
+fps: 24
+width: 1280
+height: 720
+crf: 24
+audio_bitrate: "128k"
+song_duration: 153.771
+min_shot_dur: 1.2
+allow_reuse: false
+work_dir: work_v8
+clips:
+  # ACT I — PLANNING & ROLLOUT (0.00 - 28.00)
+  - { t_start: 0.00, t_end: 4.20, src: "broll/B01.mp4", src_start: 0.50, src_end: 7.00, speed_ramp: pan_surge, camera_group: b01_aerial_corpo_ache, fx: "fade=t=in:st=0:d=0.6", label: 01_b01_aerial_corpo_ache }
+  - { t_start: 4.20, t_end: 6.80, src: "broll/N01.mp4", src_start: 0.40, src_end: 3.00, camera_group: n01_id_pike_crosswalk, label: 02_n01_id_pike_crosswalk }
+  - { t_start: 6.80, t_end: 11.80, src: "broll/B02.mp4", src_start: 0.80, src_end: 5.80, camera_group: b02_ouro_telemetry, label: 03_b02_ouro_telemetry }
+  - { t_start: 11.80, t_end: 16.00, src: "broll/N02.mp4", src_start: 1.50, src_end: 5.70, camera_group: n02_i5_packed_renraku, label: 04_n02_i5_packed_renraku }
+  - { t_start: 16.00, t_end: 20.40, src: "broll/N03.mp4", src_start: 1.00, src_end: 5.40, camera_group: n03_obso1337_window, label: 05_n03_obso1337_window }
+  - { t_start: 20.40, t_end: 24.20, src: "broll/N05.mp4", src_start: 1.80, src_end: 5.60, camera_group: n05_scoot_weave_traffic, label: 06_n05_scoot_weave_traffic }
+  - { t_start: 24.20, t_end: 28.00, src: "broll/B04.mp4", src_start: 1.00, src_end: 4.80, fx: "hflip", camera_group: b04_jackrabbit_rain, label: 07_b04_jackrabbit_rain }
+
+  # ACT II — MOVING INTO POSITION & LAUNCH (28.00 - 76.40)
+  - { t_start: 28.00, t_end: 32.40, src: "broll/N06.mp4", src_start: 1.80, src_end: 6.20, camera_group: n06_lanesplit_85mm_suv, label: 08_n06_lanesplit_85mm_suv }
+  - { t_start: 32.40, t_end: 36.60, src: "broll/B21_repB.mp4", src_start: 0.10, src_end: 3.90, speed_ramp: splash_dip, camera_group: b21_repb_puddle_salvage, label: 09_b21_repb_puddle_salvage }
+  - { t_start: 36.60, t_end: 40.80, src: "broll/B10.mp4", src_start: 0.00, src_end: 4.00, force_rife: true, camera_group: b10_twin_profile_inpaint, label: 10_b10_twin_profile_inpaint }
+  - { t_start: 40.80, t_end: 44.00, src: "broll/N07.mp4", src_start: 1.80, src_end: 5.00, camera_group: n07_viaduct_bus_sprint, label: 11_n07_viaduct_bus_sprint }
+  - { t_start: 44.00, t_end: 46.60, src: "broll/H01.mp4", src_start: 0.20, src_end: 2.80, camera_group: h01_segfault_point_signal, label: 12_h01_segfault_point_signal }
+  - { t_start: 46.60, t_end: 48.20, src: "broll/M01.mp4", src_start: 1.00, src_end: 2.60, camera_group: m01_throttle_snap, label: 13_m01_throttle_snap }
+  - { t_start: 48.20, t_end: 49.80, src: "broll/M03.mp4", src_start: 2.60, src_end: 4.20, camera_group: m03_deck_execute, label: 14_m03_deck_execute }
+  - { t_start: 49.80, t_end: 51.40, src: "broll/M02.mp4", src_start: 0.20, src_end: 1.80, camera_group: m02_knuckle_spark, label: 15_m02_knuckle_spark }
+  - { t_start: 51.40, t_end: 54.00, src: "broll/N08.mp4", src_start: 1.80, src_end: 6.40, speed_ramp: go_double_time, camera_group: n08_hoodcam_semi_slingshot, label: 16_n08_hoodcam_semi_slingshot }
+  - { t_start: 54.00, t_end: 58.20, src: "broll/K01.mp4", src_start: 1.20, src_end: 5.40, camera_group: k01_chorus1_explosive_launch, label: 17_k01_chorus1_explosive_launch }
+  - { t_start: 58.20, t_end: 61.80, src: "broll/M06.mp4", src_start: 0.60, src_end: 4.20, camera_group: m06_hook_singing_cu, label: 18_m06_hook_singing_cu }
+  - { t_start: 61.80, t_end: 65.60, src: "broll/N10.mp4", src_start: 1.80, src_end: 5.60, camera_group: n10_overpass_light_ribbons, label: 19_n10_overpass_light_ribbons }
+  - { t_start: 65.60, t_end: 69.20, src: "broll/B17.mp4", src_start: 0.40, src_end: 4.00, camera_group: b17_piper_jackrabbit_banter, label: 20_b17_piper_jackrabbit_banter }
+  - { t_start: 69.20, t_end: 72.80, src: "broll/N11.mp4", src_start: 1.80, src_end: 5.40, camera_group: n11_skybridge_taillight_river, label: 21_n11_skybridge_taillight_river }
+  - { t_start: 72.80, t_end: 76.40, src: "broll/B20.mp4", src_start: 1.20, src_end: 4.80, camera_group: b20_modem_ar_map, label: 22_b20_modem_ar_map }
+
+  # ACT III — THE FREE MED-SUPPLY HEIST & UNDERGROUND DROP-OFF (76.40 - 106.00)
+  - { t_start: 76.40, t_end: 81.20, src: "broll/H02.mp4", src_start: 2.00, src_end: 6.80, camera_group: h02_medsupply_maglock_breach, label: 23_h02_medsupply_maglock_breach }
+  - { t_start: 81.20, t_end: 85.20, src: "broll/H03.mp4", src_start: 0.40, src_end: 4.40, camera_group: h03_twins_grab_medcrates, label: 24_h03_twins_grab_medcrates }
+  - { t_start: 85.20, t_end: 89.80, src: "broll/B18.mp4", src_start: 0.00, src_end: 4.60, camera_group: b18_vtol_inpaint_a, label: 25_b18_vtol_inpaint_a }
+  - { t_start: 89.80, t_end: 94.80, src: "broll/B30.mp4", src_start: 0.80, src_end: 6.80, speed_ramp: pan_surge, camera_group: b30_crane_pullback, label: 26_b30_crane_pullback }
+  - { t_start: 94.80, t_end: 99.00, src: "broll/N18.mp4", src_start: 1.50, src_end: 5.70, camera_group: n18_elliott_bay_vtols, label: 27_n18_elliott_bay_vtols }
+  - { t_start: 99.00, t_end: 106.00, src: "broll/H04.mp4", src_start: 0.50, src_end: 7.50, camera_group: h04_underground_clinic_dropoff, label: 28_h04_underground_clinic_dropoff }
+
+  # ACT IV — KE PURSUIT, STUN-BLAST CLIMAX & VICTORY PIZZA CELEBRATION (106.00 - 153.771)
+  - { t_start: 106.00, t_end: 110.00, src: "broll/H05.mp4", src_start: 1.00, src_end: 5.00, camera_group: h05_bay04_alarm_ke_launch, label: 29_h05_bay04_alarm_ke_launch }
+  - { t_start: 110.00, t_end: 113.80, src: "broll/B15.mp4", src_start: 1.50, src_end: 5.30, camera_group: b15_ke_drone_sweep, label: 30_b15_ke_drone_sweep }
+  - { t_start: 113.80, t_end: 117.80, src: "broll/N12.mp4", src_start: 1.50, src_end: 5.50, camera_group: n12_ke_cruisers_viaduct, label: 31_n12_ke_cruisers_viaduct }
+  - { t_start: 117.80, t_end: 121.60, src: "broll/M04.mp4", src_start: 1.20, src_end: 5.00, speed_ramp: slow_snap_fast, camera_group: m04_semi_spark_stunt, label: 32_m04_semi_spark_stunt }
+  - { t_start: 121.60, t_end: 125.40, src: "broll/N17.mp4", src_start: 1.80, src_end: 5.60, camera_group: n17_overtake_85mm_taxi, label: 33_n17_overtake_85mm_taxi }
+  - { t_start: 125.40, t_end: 130.20, src: "broll/K02.mp4", src_start: 1.00, src_end: 5.80, camera_group: k02_drone_stun_ambush, label: 34_k02_drone_stun_ambush }
+  - { t_start: 130.20, t_end: 135.20, src: "broll/K03.mp4", src_start: 1.00, src_end: 6.00, camera_group: k03_drone_stun_climax, label: 35_k03_drone_stun_climax }
+  - { t_start: 135.20, t_end: 138.80, src: "broll/N16.mp4", src_start: 1.80, src_end: 5.40, camera_group: n16_aerial_arcology_weave, label: 36_n16_aerial_arcology_weave }
+  - { t_start: 138.80, t_end: 143.20, src: "broll/N19.mp4", src_start: 1.00, src_end: 5.40, camera_group: n19_obso1337_celebration, label: 37_n19_obso1337_celebration }
+  - { t_start: 143.20, t_end: 148.60, src: "broll/N14.mp4", src_start: 1.00, src_end: 6.40, camera_group: n14_sodo_pizza_crew, label: 38_n14_sodo_pizza_crew }
+  - { t_start: 148.60, t_end: 153.771, src: "broll/B31.mp4", src_start: 0.80, src_end: 5.971, camera_group: b31_puddle_outro, fx: "fade=t=out:st=2.971:d=2.2", label: 39_b31_puddle_outro }
+
+scroll:
+  enabled: true
+  duration_s: 16.5
+  scroll_end_s: 11.0
+  audio_loop_a_end: 9.5
+  audio_loop_b_end: 10.0
+  audio_single_slice: true
+  inset_image: "../../images/ashe_neon_overpass_skates.webp"
+  title: "INDIGO & GOLD — NIGHT RUN CREW"
+  subtitle: "Thank you to our Embers, Seattle & MeFeed Family"
+  sections:
+    - header: "Friends & Contacts"
+      color: [251, 146, 60]
+      items:
+        - "Piper & SegFault"
+        - "M0dem & Rout3r"
+        - "Cleo · Reiko · 4Gurds"
+        - "Percy · Ouro · Venn"
+        - "Brynne · Julian · Taz"
+        - "Ni Ni Xiaolu · Teddy Chin"
+        - "Shiko · Ueda Masanori"
+        - "Ayane Misutoraru · River People"
+        - "ChaOS · Janie · FOX · R0cksY"
+        - "Lian · Jax · Velvet"
+        - "Mokara Jones · Dixie El-Aminar"
+        - "Ayanda \"Shieldbearer\" Mahlangu"
+        - "Ebon Abinashor · Miss Sidewinder"
+        - "Piotr Krolik · Jolene Price"
+        - "Donovan Pyke · Gov. Corrine Potter"
+        - "Kringle Kris & Krampus"
+    - header: "Co-Runners & Table"
+      color: [125, 211, 252]
+      items:
+        - "ArrogantNinja"
+        - "Bast"
+        - "Connor2847"
+        - "Fire Wraith"
+        - "Hibiki54"
+        - "Inirlan"
+        - "Jolthead"
+        - "Mithral"
+        - "OliK"
+        - "Reggie"
+        - "runnerblank"
+        - "Silicon Mage"
+        - "Snowcrash"
+        - "Wyntr"
+  gm_header: "Extra Special Thanks — Our GMs"
+  gm_names:
+    - "JaGator"
+    - "Kira_Capalu"
+    - "Medtec28"
+  signoff: "Stay bright, keep the static weird.  — Ash & E"
