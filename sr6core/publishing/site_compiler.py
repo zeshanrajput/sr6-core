@@ -118,8 +118,9 @@ def _evaluate_qmd_python(markdown_text: str, file_dir: Path, ns: Dict[str, Any])
 
 def _transform_quarto_syntax(md_text: str) -> str:
     """
-    Transform Quarto raw `{=html}` blocks, `:::` fenced divs (callouts, grids, cyber-cards,
-    panel-tabsets), Pandoc `{...}` image/link attributes, and `.qmd`/`.md` internal links.
+    Transform Quarto raw `{=html}` blocks and inline spans, `:::` fenced divs
+    (callouts, grids, cyber-cards, panel-tabsets, inline `style`), Pandoc `{...}`
+    image/link attributes, and `.qmd`/`.md` internal links.
     """
     # 1. Unwrap ```{=html} ... ``` into raw HTML blocks surrounded by blank lines
     md_text = re.sub(
@@ -129,11 +130,25 @@ def _transform_quarto_syntax(md_text: str) -> str:
         flags=re.DOTALL,
     )
 
-    # 2. Pandoc image attributes: ![alt](src){width="95%" fig-align="center"}
+    # 2. Unwrap inline Pandoc raw HTML spans (`<tag>...</tag>`{=html}) outside fenced code blocks
+    inline_html_re = re.compile(r"`([^`\n]+)`\{=html\}")
+    fence_split_re = re.compile(r"(^[ \t]{0,3}```[^\n]*\n[\s\S]*?^[ \t]{0,3}```[ \t\r]*$)", re.MULTILINE)
+    md_parts = fence_split_re.split(md_text)
+    for i in range(0, len(md_parts), 2):
+        md_parts[i] = inline_html_re.sub(lambda m: m.group(1), md_parts[i])
+    md_text = "".join(md_parts)
+
+    # 3. Pandoc image attributes: ![alt](src){width="95%" fig-align="center"}
     def _replace_img_attrs(m: re.Match[str]) -> str:
         alt, src, attrs = m.group(1), m.group(2), m.group(3)
         w_m = re.search(r'width=["\']?([^"\'\s}]+)["\']?', attrs)
-        w_style = f"max-width:{w_m.group(1)};width:100%;" if w_m else "max-width:100%;"
+        if w_m:
+            w_val = w_m.group(1)
+            if re.fullmatch(r"\d+(?:\.\d+)?", w_val):
+                w_val = f"{w_val}px"
+            w_style = f"max-width:{w_val};width:100%;"
+        else:
+            w_style = "max-width:100%;"
         align_cls = " sr6-fig-center" if "center" in attrs else ""
         cap = f"<figcaption>{html.escape(alt)}</figcaption>" if alt and len(alt) < 140 else ""
         return (
@@ -144,7 +159,20 @@ def _transform_quarto_syntax(md_text: str) -> str:
 
     md_text = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)\{([^}]+)\}", _replace_img_attrs, md_text)
 
-    # 3. Pandoc link attributes: [Label](href){.btn .btn-primary target="_blank" download="..."}
+    # 4. Rewrite relative `.qmd` / `.md` hrefs (excluding `output/roll20/*_macros.md` & external URLs) to `.html`
+    #    Run before link-attribute expansion so attributed links (`[Label](doc.md){.btn}`) are rewritten too.
+    def _rewrite_md_link(m: re.Match[str]) -> str:
+        prefix, path_part, anchor = m.group(1), m.group(2), m.group(3) or ""
+        if path_part.startswith(("http://", "https://", "mailto:", "file:")):
+            return m.group(0)
+        if "output/roll20/" in path_part:
+            return m.group(0)
+        new_path = re.sub(r"\.(?:qmd|md)$", ".html", path_part)
+        return f"{prefix}({new_path}{anchor})"
+
+    md_text = re.sub(r"(\[[^\]]*\])\(([^)#\s]+\.(?:qmd|md))(#[^)\s]+)?\)", _rewrite_md_link, md_text)
+
+    # 5. Pandoc link attributes: [Label](href){.btn .btn-primary target="_blank" download="..."}
     def _replace_link_attrs(m: re.Match[str]) -> str:
         label_md, href, attrs = m.group(1), m.group(2), m.group(3)
         classes = ["sr6-btn" if ".btn" in attrs else ""]
@@ -162,19 +190,7 @@ def _transform_quarto_syntax(md_text: str) -> str:
 
     md_text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)\{([^}]+)\}", _replace_link_attrs, md_text)
 
-    # 4. Rewrite relative `.qmd` / `.md` hrefs (excluding `output/roll20/*_macros.md` & external URLs) to `.html`
-    def _rewrite_md_link(m: re.Match[str]) -> str:
-        prefix, path_part, anchor = m.group(1), m.group(2), m.group(3) or ""
-        if path_part.startswith(("http://", "https://", "mailto:", "file:")):
-            return m.group(0)
-        if "output/roll20/" in path_part:
-            return m.group(0)
-        new_path = re.sub(r"\.(?:qmd|md)$", ".html", path_part)
-        return f"{prefix}({new_path}{anchor})"
-
-    md_text = re.sub(r"(\[[^\]]*\])\(([^)#\s]+\.(?:qmd|md))(#[^)\s]+)?\)", _rewrite_md_link, md_text)
-
-    # 5. Parse Quarto `:::` fenced divs with a stack
+    # 6. Parse Quarto `:::` fenced divs with a stack
     lines = md_text.splitlines()
     out_lines: List[str] = []
     stack: List[str] = []
@@ -196,7 +212,9 @@ def _transform_quarto_syntax(md_text: str) -> str:
         m_open = open_re.match(stripped)
         if m_open:
             spec = m_open.group(2)
-            classes = [c.lstrip(".") for c in re.findall(r"\.[a-zA-Z0-9_\-]+", spec)]
+            style_m = re.search(r'\bstyle=(?:"([^"]*)"|\'([^\']*)\')', spec)
+            spec_no_attrs = re.sub(r'\b[a-zA-Z_:][\w:.-]*=(?:"[^"]*"|\'[^\']*\')', "", spec)
+            classes = [c.lstrip(".") for c in re.findall(r"\.[a-zA-Z0-9_\-]+", spec_no_attrs)]
             div_cls = ["sr6-block"]
             if any(c.startswith("callout-") for c in classes):
                 ctype = next(c.split("-", 1)[1] for c in classes if c.startswith("callout-"))
@@ -210,8 +228,10 @@ def _transform_quarto_syntax(md_text: str) -> str:
                     div_cls.append(f"sr6-{gc}")
             if "panel-tabset" in classes:
                 div_cls.append("sr6-tabset")
+            style_val = (style_m.group(1) if style_m.group(1) is not None else style_m.group(2)) if style_m else ""
+            style_attr = f' style="{html.escape(style_val, quote=True)}"' if style_val else ""
             stack.append("div")
-            out_lines.append(f'\n<div class="{" ".join(div_cls)}">\n')
+            out_lines.append(f'\n<div class="{" ".join(div_cls)}"{style_attr}>\n')
             continue
 
         m_close = close_re.match(stripped)
