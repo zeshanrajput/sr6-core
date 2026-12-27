@@ -49,7 +49,6 @@
 | **2** | **`403 Forbidden`** | Darkwave / Cyberpunk Synthpop Clapback | `3:01` | `403_forbidden.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/561b141b-abae-4a86-ae17-913b0851af67) |
 | **3** | **`Techno Rain`** | Late-Night Darkwave Album Cut | `2:52` | `techno_rain.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/870a0198-b953-4dc6-ae1d-54aa5f08f390) |
 | **4** | **`Next Week`** *(Bonus Track)* | Downtempo Indie Alt-Pop / Neo-Soul Ballad | `2:59` | `next_week.m4a` |
-| **5** | **`Bare Hands`** *(B-Side)* | Abrasive Hyperpop / Dream-Synth Ballad | `3:06` | `bare_hands.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/e8f17679-0739-45d0-a54a-4c9b15a5dda6) |
 
 ### 📼 `From the Vault` — Singles, Demos & Pop-Ups
 
@@ -57,12 +56,13 @@
 
 | # | Track | Style / Cut | Duration | Media / Stream |
 | :---: | :--- | :--- | :---: | :--- |
-| **1** | **`Taking Back December`** *(New Holiday Single)* | 2000s Pop-Princess Punk-Rock / Live-Band Holiday Anthem | `3:35` | `taking_back_december.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/9cdd361d-f585-4728-b4f3-cee6cfa28107) |
-| **2** | **`根回し (Nemawashi)`** | Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B | `3:04` | `nemawashi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810) |
-| **3** | **`義 (Yi)`** | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
-| **4** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
-| **5** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
-| **6** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
+| **1** | **`Bare Hands`** *(B-Side)* | Cinematic Darkwave / Midtempo Electro-Pop Ballad | `3:06` | `bare_hands.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/e8f17679-0739-45d0-a54a-4c9b15a5dda6) |
+| **2** | **`Taking Back December`** *(New Holiday Single)* | 2000s Pop-Princess Punk-Rock / Live-Band Holiday Anthem | `3:35` | `taking_back_december.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/9cdd361d-f585-4728-b4f3-cee6cfa28107) |
+| **3** | **`根回し (Nemawashi)`** | Gen-5 Tokyo-Seoul Garage Pop / Electro-R&B | `3:04` | `nemawashi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810) |
+| **4** | **`義 (Yi)`** | Haunting Darkwave / Noir Synth-Chanson | `3:20` | `yi.m4a` · [Flow Music ↗](https://www.flowmusic.app/song/94ae1da7-219a-44dd-ab69-f90357ca1e4f) |
+| **5** | **`#NotAGunAdept`** | Debut Single (Pop-Punk / Synthpop) | `2:32` | `i03_not_a_gun_adept.m4a` |
+| **6** | **`Amazing Grace`** *(One Take)* | Aisling A Cappella (SynthV) | `—` | `aisling_amazing_grace.m4a` |
+| **7** | **`God Rest Ye Merry, Gentlemen`** | Holiday Acoustic Duet Pop-Up | `1:14` | `god_rest_ye_merry.m4a` |
 
 ---
 

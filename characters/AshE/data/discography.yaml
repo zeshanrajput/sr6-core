@@ -16,6 +16,18 @@ profile:
     - { src: "/characters/AshE/images/etain_synth.webp", caption: "Étaín — Keytar Synth & Production (Solar-Gold)" }
 
 tracks:
+  - id: "bare_hands"
+    title: "Bare Hands"
+    collection: "From the Vault — Singles & Pop-Ups"
+    featured: true
+    style: "Cinematic Darkwave / Midtempo Electro-Pop Ballad"
+    duration: "3:06"
+    audio_src: "/characters/AshE/media/bare_hands.m4a"
+    cover_src: "/characters/AshE/images/bare_hands_cover.webp"
+    flow_url: "https://www.flowmusic.app/song/e8f17679-0739-45d0-a54a-4c9b15a5dda6"
+    timeline: "Post-PM 2081-01 (Late-Night B-Side)"
+    dedication: "For the one who needs no translator"
+
   - id: "the_theft"
     title: "The Theft"
     collection: "From the Vault — Singles & Pop-Ups"
