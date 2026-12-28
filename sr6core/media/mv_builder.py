@@ -11,19 +11,33 @@ Deterministic 24fps integer-frame music video builder driven by `timeline.yaml`:
 
 from __future__ import annotations
 
+import math
 import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from sr6core.media.gpu_lock import GPUResourceLock
 from sr6core.media.models import MVTimelineSpec, ScrollSpec, TimelineClip
 from sr6core.media.triage import probe_duration
 
 _AUDIO_BITRATE_RE = re.compile(r"^[1-9]\d*[kKmM]?$")
-_VALID_SPEED_RAMPS = {"", "pan_surge", "slow_snap_fast", "fast_snap_slow", "splash_dip", "go_double_time"}
+
+SPEED_RAMP_CURVES: Dict[str, Callable[[float], float]] = {
+    # Accelerates smoothly through the middle, slows gracefully out over the last second at scale
+    "pan_surge": lambda u: 0.48 + 1.85 * (math.sin(math.pi * u) ** 2) * (1.0 - 0.35 * u),
+    # Dramatic slow-mo snapping into hyper-speed on the beat
+    "slow_snap_fast": lambda u: 0.45 + 1.75 * 0.5 * (1.0 + math.tanh(8.0 * (u - 0.48))),
+    # Rushes in fast then brakes into silky slow-mo hero settle
+    "fast_snap_slow": lambda u: 0.45 + 1.75 * 0.5 * (1.0 - math.tanh(8.0 * (u - 0.52))),
+    # Brisk lead-up, silky slow-mo dip right over the first splash, accelerates back out
+    "splash_dip": lambda u: 1.45 - 1.03 * math.exp(-((u - 0.38) / 0.16) ** 2),
+    # Normal 1.0x entry snapping into ~2.0x double-time when "Go!" lands
+    "go_double_time": lambda u: 1.0 + 1.05 * 0.5 * (1.0 + math.tanh(12.0 * (u - 0.22))),
+}
+_VALID_SPEED_RAMPS = frozenset({"", *SPEED_RAMP_CURVES})
 
 SCROLL_FONT_CANDIDATES: Dict[str, tuple[str, ...]] = {
     "serif_bold": (
@@ -113,7 +127,7 @@ def _validate_scroll(scroll: ScrollSpec, base_dir: Path, check_files: bool) -> N
             f"scroll.scroll_end_s must be within [0, duration_s={scroll.duration_s}] "
             f"(got {scroll.scroll_end_s})."
         )
-    if scroll.audio_loop_a_end <= 0 or scroll.audio_loop_b_end <= 0:
+    if not scroll.audio_single_slice and (scroll.audio_loop_a_end <= 0 or scroll.audio_loop_b_end <= 0):
         raise ValueError("scroll.audio_loop_a_end and scroll.audio_loop_b_end must be > 0.")
     for idx, sec in enumerate(scroll.sections):
         if not isinstance(sec, dict):
@@ -270,74 +284,76 @@ def _render_rife_segment(
     shutil.rmtree(out_dir, ignore_errors=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    # Extract native FPS frames (omit fps=24 prior to RIFE)
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error", "-i", str(src),
-            "-vf", f"trim=start={clip.src_start}:end={clip.src_end},setpts=PTS-STARTPTS,scale={spec.width}:{spec.height}:flags=lanczos,setsar=1",
-            "-fps_mode", "passthrough", str(raw_dir / "frame_%06d.png"),
-        ],
-        check=True,
-    )
-
-    with GPUResourceLock():
+    try:
+        # Extract native FPS frames (omit fps=24 prior to RIFE)
         subprocess.run(
             [
-                spec.rife_exe,
-                "-i", str(raw_dir), "-o", str(out_dir),
-                "-n", str(n_frames), "-m", spec.rife_model,
+                "ffmpeg", "-y", "-v", "error", "-i", str(src),
+                "-vf", f"trim=start={clip.src_start}:end={clip.src_end},setpts=PTS-STARTPTS,scale={spec.width}:{spec.height}:flags=lanczos,setsar=1",
+                "-fps_mode", "passthrough", str(raw_dir / "frame_%06d.png"),
             ],
             check=True,
         )
 
-    post_vf = f"{clip.fx},setsar=1" if clip.fx else "setsar=1"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-framerate", str(spec.fps), "-i", str(out_dir / "%08d.png"),
-            "-vf", post_vf,
-            "-frames:v", str(n_frames), "-r", str(spec.fps),
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-video_track_timescale", "24000", "-an", str(out_seg),
-        ],
-        check=True,
-    )
-    shutil.rmtree(raw_dir, ignore_errors=True)
-    shutil.rmtree(out_dir, ignore_errors=True)
+        with GPUResourceLock():
+            subprocess.run(
+                [
+                    spec.rife_exe,
+                    "-i", str(raw_dir), "-o", str(out_dir),
+                    "-n", str(n_frames), "-m", spec.rife_model,
+                ],
+                check=True,
+            )
+
+        post_vf = f"{clip.fx},setsar=1" if clip.fx else "setsar=1"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-framerate", str(spec.fps), "-i", str(out_dir / "%08d.png"),
+                "-vf", post_vf,
+                "-frames:v", str(n_frames), "-r", str(spec.fps),
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-video_track_timescale", "24000", "-an", str(out_seg),
+            ],
+            check=True,
+        )
+    finally:
+        shutil.rmtree(raw_dir, ignore_errors=True)
+        shutil.rmtree(out_dir, ignore_errors=True)
     return out_seg
 
 
 def _compute_ramp_indices(n_out: int, n_src: int, mode: str) -> List[int]:
     """Compute warped frame indices via integrated speed-weight CDF."""
-    import numpy as np
-
+    weight_fn = SPEED_RAMP_CURVES.get(mode)
+    if weight_fn is None:
+        raise ValueError(f"Unknown speed_ramp mode: {mode}")
     if n_out <= 1 or n_src <= 1:
         return [0] * max(0, n_out)
 
-    u = np.linspace(0.0, 1.0, 1024)
-    if mode == "pan_surge":
-        # Accelerates smoothly through the middle, slows gracefully out over the last second at scale
-        w = 0.48 + 1.85 * (np.sin(np.pi * u) ** 2) * (1.0 - 0.35 * u)
-    elif mode == "slow_snap_fast":
-        # Dramatic slow-mo snapping into hyper-speed on the beat
-        w = 0.45 + 1.75 * 0.5 * (1.0 + np.tanh(8.0 * (u - 0.48)))
-    elif mode == "fast_snap_slow":
-        # Rushes in fast then brakes into silky slow-mo hero settle
-        w = 0.45 + 1.75 * 0.5 * (1.0 - np.tanh(8.0 * (u - 0.52)))
-    elif mode == "splash_dip":
-        # Brisk lead-up, silky slow-mo dip right over the first splash, accelerates back out
-        w = 1.45 - 1.03 * np.exp(-((u - 0.38) / 0.16) ** 2)
-    elif mode == "go_double_time":
-        # Normal 1.0x entry snapping into ~2.0x double-time when "Go!" lands
-        w = 1.0 + 1.05 * 0.5 * (1.0 + np.tanh(12.0 * (u - 0.22)))
-    else:
-        raise ValueError(f"Unknown speed_ramp mode: {mode}")
+    steps = 1024
+    cdf: List[float] = []
+    acc = 0.0
+    for k in range(steps):
+        u = k / (steps - 1)
+        acc += weight_fn(u)
+        cdf.append(acc)
+    cdf0 = cdf[0]
+    span = cdf[-1] - cdf0
+    norm_cdf = [(val - cdf0) / span for val in cdf]
 
-    cdf = np.cumsum(w)
-    cdf = (cdf - cdf[0]) / (cdf[-1] - cdf[0])
-    s = np.interp(np.linspace(0.0, 1.0, n_out), u, cdf)
-    return [min(n_src - 1, max(0, int(round(val * (n_src - 1))))) for val in s]
+    indices: List[int] = []
+    last_step = steps - 1
+    max_src = n_src - 1
+    for i in range(n_out):
+        target_u = i / (n_out - 1)
+        pos = target_u * last_step
+        lo = min(last_step, int(pos))
+        hi = min(last_step, lo + 1)
+        frac = pos - lo
+        s = norm_cdf[lo] + (norm_cdf[hi] - norm_cdf[lo]) * frac
+        indices.append(min(max_src, max(0, int(round(s * max_src)))))
+    return indices
 
 
 def _render_ramped_segment(
@@ -363,54 +379,55 @@ def _render_ramped_segment(
     for d in (raw_dir, rife_out_dir, warp_dir):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True, exist_ok=True)
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-i", str(src),
+                "-vf", f"trim=start={clip.src_start}:end={clip.src_end},setpts=PTS-STARTPTS,scale={spec.width}:{spec.height}:flags=lanczos,setsar=1",
+                "-fps_mode", "passthrough", str(raw_dir / "frame_%06d.png"),
+            ],
+            check=True,
+        )
+        raw_frames = sorted(raw_dir.glob("*.png"))
+        if not raw_frames:
+            raise RuntimeError(f"No frames extracted for ramped clip {label} ({src})")
 
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error", "-i", str(src),
-            "-vf", f"trim=start={clip.src_start}:end={clip.src_end},setpts=PTS-STARTPTS,scale={spec.width}:{spec.height}:flags=lanczos,setsar=1",
-            "-fps_mode", "passthrough", str(raw_dir / "frame_%06d.png"),
-        ],
-        check=True,
-    )
-    raw_frames = sorted(raw_dir.glob("*.png"))
-    if not raw_frames:
-        raise RuntimeError(f"No frames extracted for ramped clip {label} ({src})")
+        pool = raw_frames
+        if rife_avail:
+            k_frames = max(n_frames * 2, len(raw_frames) * 2)
+            with GPUResourceLock():
+                subprocess.run(
+                    [
+                        spec.rife_exe,
+                        "-i", str(raw_dir), "-o", str(rife_out_dir),
+                        "-n", str(k_frames), "-m", spec.rife_model,
+                    ],
+                    check=True,
+                )
+            rife_frames = sorted(rife_out_dir.glob("*.png"))
+            if rife_frames:
+                pool = rife_frames
 
-    pool = raw_frames
-    if rife_avail:
-        k_frames = max(n_frames * 2, len(raw_frames) * 2)
-        with GPUResourceLock():
-            subprocess.run(
-                [
-                    spec.rife_exe,
-                    "-i", str(raw_dir), "-o", str(rife_out_dir),
-                    "-n", str(k_frames), "-m", spec.rife_model,
-                ],
-                check=True,
-            )
-        rife_frames = sorted(rife_out_dir.glob("*.png"))
-        if rife_frames:
-            pool = rife_frames
+        warp_indices = _compute_ramp_indices(n_frames, len(pool), clip.speed_ramp)
+        for out_i, src_i in enumerate(warp_indices, start=1):
+            dst_p = warp_dir / f"{out_i:08d}.png"
+            shutil.copyfile(pool[src_i], dst_p)
 
-    warp_indices = _compute_ramp_indices(n_frames, len(pool), clip.speed_ramp)
-    for out_i, src_i in enumerate(warp_indices, start=1):
-        dst_p = warp_dir / f"{out_i:08d}.png"
-        shutil.copyfile(pool[src_i], dst_p)
-
-    post_vf = f"{clip.fx},setsar=1" if clip.fx else "setsar=1"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-framerate", str(spec.fps), "-i", str(warp_dir / "%08d.png"),
-            "-vf", post_vf,
-            "-frames:v", str(n_frames), "-r", str(spec.fps),
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-video_track_timescale", "24000", "-an", str(out_seg),
-        ],
-        check=True,
-    )
-    for d in (raw_dir, rife_out_dir, warp_dir):
-        shutil.rmtree(d, ignore_errors=True)
+        post_vf = f"{clip.fx},setsar=1" if clip.fx else "setsar=1"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-framerate", str(spec.fps), "-i", str(warp_dir / "%08d.png"),
+                "-vf", post_vf,
+                "-frames:v", str(n_frames), "-r", str(spec.fps),
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-video_track_timescale", "24000", "-an", str(out_seg),
+            ],
+            check=True,
+        )
+    finally:
+        for d in (raw_dir, rife_out_dir, warp_dir):
+            shutil.rmtree(d, ignore_errors=True)
     return out_seg
 
 
@@ -435,77 +452,86 @@ def _render_supporter_scroll(
     ep_dir = work_dir / "epilogue_frames"
     shutil.rmtree(ep_dir, ignore_errors=True)
     ep_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        f_title = resolve_scroll_font("serif_bold", 22)
+        f_sub = resolve_scroll_font("serif_italic", 18)
+        f_hdr = resolve_scroll_font("serif_bold", 21)
+        f_body = resolve_scroll_font("mono", 18)
+        f_sign = resolve_scroll_font("serif_italic", 21)
 
-    f_title = resolve_scroll_font("serif_bold", 22)
-    f_sub = resolve_scroll_font("serif_italic", 18)
-    f_hdr = resolve_scroll_font("serif_bold", 21)
-    f_body = resolve_scroll_font("mono", 18)
-    f_sign = resolve_scroll_font("serif_italic", 21)
+        still = None
+        sx = sy = sw = sh = 0
+        if scroll.inset_image:
+            inset_path = (
+                (base_dir / scroll.inset_image)
+                if not Path(scroll.inset_image).is_absolute()
+                else Path(scroll.inset_image)
+            )
+            still = Image.open(inset_path).convert("RGB")
+            still.thumbnail((500, 500))
+            sw, sh = still.size
+            sx, sy = 48, (spec.height - sh) // 2
 
-    still = None
-    sx = sy = sw = sh = 0
-    if scroll.inset_image:
-        inset_path = (
-            (base_dir / scroll.inset_image)
-            if not Path(scroll.inset_image).is_absolute()
-            else Path(scroll.inset_image)
+        scroll_lines, gm_y_in_block = build_scroll_lines(
+            scroll, f_title=f_title, f_sub=f_sub, f_hdr=f_hdr, f_body=f_body
         )
-        still = Image.open(inset_path).convert("RGB")
-        still.thumbnail((500, 500))
-        sw, sh = still.size
-        sx, sy = 48, (spec.height - sh) // 2
+        start_y = 740
+        stop_y = 220 - gm_y_in_block
+        scroll_end_t = scroll.scroll_end_s
+        cx = 910 if still is not None else spec.width // 2
 
-    scroll_lines, gm_y_in_block = build_scroll_lines(
-        scroll, f_title=f_title, f_sub=f_sub, f_hdr=f_hdr, f_body=f_body
-    )
-    start_y = 740
-    stop_y = 220 - gm_y_in_block
-    scroll_end_t = scroll.scroll_end_s
-    cx = 910 if still is not None else spec.width // 2
+        for f_idx in range(n_frames):
+            t = f_idx / spec.fps
+            frame = Image.new("RGB", (spec.width, spec.height), (11, 14, 20))
+            draw = ImageDraw.Draw(frame)
+            if still is not None:
+                frame.paste(still, (sx, sy))
+                draw.rectangle([sx - 2, sy - 2, sx + sw + 1, sy + sh + 1], outline=(100, 116, 139), width=2)
 
-    for f_idx in range(n_frames):
-        t = f_idx / spec.fps
-        frame = Image.new("RGB", (spec.width, spec.height), (11, 14, 20))
-        draw = ImageDraw.Draw(frame)
-        if still is not None:
-            frame.paste(still, (sx, sy))
-            draw.rectangle([sx - 2, sy - 2, sx + sw + 1, sy + sh + 1], outline=(100, 116, 139), width=2)
+            prog = min(1.0, t / scroll_end_t) if scroll_end_t > 0 else 1.0
+            cur_y = start_y + (stop_y - start_y) * prog
+            y = cur_y
+            for text, font, color, sp in scroll_lines:
+                if text and -40 <= y <= spec.height + 20:
+                    draw.text((cx, y), text, font=font, fill=color, anchor="ma")
+                y += sp
 
-        prog = min(1.0, t / scroll_end_t) if scroll_end_t > 0 else 1.0
-        cur_y = start_y + (stop_y - start_y) * prog
-        y = cur_y
-        for text, font, color, sp in scroll_lines:
-            if text and -40 <= y <= spec.height + 20:
-                draw.text((cx, y), text, font=font, fill=color, anchor="ma")
-            y += sp
+            if scroll.signoff and t >= scroll_end_t + 0.4:
+                alpha = min(1.0, (t - (scroll_end_t + 0.4)) / 1.4)
+                c_sign = tuple(int(11 + (v - 11) * alpha) for v in (216, 180, 254))
+                draw.text((cx, 395), scroll.signoff, font=f_sign, fill=c_sign, anchor="ma")
 
-        if scroll.signoff and t >= scroll_end_t + 0.4:
-            alpha = min(1.0, (t - (scroll_end_t + 0.4)) / 1.4)
-            c_sign = tuple(int(11 + (v - 11) * alpha) for v in (216, 180, 254))
-            draw.text((cx, 395), scroll.signoff, font=f_sign, fill=c_sign, anchor="ma")
+            if t < 1.0:
+                fade = t / 1.0
+                frame = Image.eval(frame, lambda p: int(p * fade))
+            elif t > dur - 2.0:
+                fade = max(0.0, (dur - t) / 2.0)
+                frame = Image.eval(frame, lambda p: int(p * fade))
 
-        if t < 1.0:
-            fade = t / 1.0
-            frame = Image.eval(frame, lambda p: int(p * fade))
-        elif t > dur - 2.0:
-            fade = max(0.0, (dur - t) / 2.0)
-            frame = Image.eval(frame, lambda p: int(p * fade))
+            frame.save(ep_dir / f"{f_idx + 1:08d}.png")
 
-        frame.save(ep_dir / f"{f_idx + 1:08d}.png")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error", "-framerate", str(spec.fps),
+                "-i", str(ep_dir / "%08d.png"),
+                "-r", str(spec.fps), "-frames:v", str(n_frames), "-video_track_timescale", "24000",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-an", str(ep_vid),
+            ],
+            check=True,
+        )
+    finally:
+        shutil.rmtree(ep_dir, ignore_errors=True)
 
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error", "-framerate", str(spec.fps),
-            "-i", str(ep_dir / "%08d.png"),
-            "-r", str(spec.fps), "-frames:v", str(n_frames), "-video_track_timescale", "24000",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-an", str(ep_vid),
-        ],
-        check=True,
-    )
-    shutil.rmtree(ep_dir, ignore_errors=True)
-
-    fade_out_st = max(0.0, dur - 3.0)
+    target_in = 0.6 if scroll.audio_single_slice else 0.8
+    target_out = 2.8 if scroll.audio_single_slice else 3.0
+    fade_in_d = min(target_in, dur * 0.5)
+    if dur >= target_in + 3.0:
+        fade_out_d = target_out
+        fade_out_st = dur - 3.0
+    else:
+        fade_out_d = min(target_out, dur * 0.5)
+        fade_out_st = max(0.0, dur - fade_out_d)
     if scroll.audio_single_slice:
         subprocess.run(
             [
@@ -513,7 +539,7 @@ def _render_supporter_scroll(
                 "-i", str(master_audio),
                 "-filter_complex",
                 f"[0:a]atrim=0:{dur:.2f},asetpts=PTS-STARTPTS,"
-                f"afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_st:.2f}:d=2.8[a]",
+                f"afade=t=in:st=0:d={fade_in_d:.2f},afade=t=out:st={fade_out_st:.2f}:d={fade_out_d:.2f}[a]",
                 "-map", "[a]", "-t", f"{dur:.2f}",
                 str(ep_aud),
             ],
@@ -527,7 +553,7 @@ def _render_supporter_scroll(
                 "-filter_complex",
                 f"[0:a]atrim=0:{scroll.audio_loop_a_end},asetpts=PTS-STARTPTS[a0];"
                 f"[1:a]atrim=0:{scroll.audio_loop_b_end},asetpts=PTS-STARTPTS[a1];"
-                f"[a0][a1]acrossfade=d=3.0:c1=tri:c2=tri,afade=t=in:st=0:d=0.8,afade=t=out:st={fade_out_st:.2f}:d=3.0[a]",
+                f"[a0][a1]acrossfade=d=3.0:c1=tri:c2=tri,afade=t=in:st=0:d={fade_in_d:.2f},afade=t=out:st={fade_out_st:.2f}:d={fade_out_d:.2f}[a]",
                 "-map", "[a]", "-t", f"{dur:.2f}",
                 str(ep_aud),
             ],
