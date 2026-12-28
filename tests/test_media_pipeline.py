@@ -305,7 +305,30 @@ def test_build_mv_dispatches_speed_ramp_and_cleans_temp_dirs(tmp_path: Path, mon
     assert res["valid"] is True
     assert dispatched == [(0, "pan_surge", False)]
 
-    # Direct cleanup check when extraction fails inside _render_ramped_segment.
+
+def test_render_ramped_segment_cleans_temp_dirs_on_failure(tmp_path: Path, monkeypatch):
+    (tmp_path / "a.mp4").write_bytes(b"")
+    spec = MVTimelineSpec(
+        char_id="test",
+        title="Cleanup Test",
+        master_audio="master.m4a",
+        output_mp4="out.mp4",
+        song_duration=5.0,
+        min_shot_dur=3.5,
+        rife_exe=str(tmp_path / "missing_rife"),
+        clips=[
+            TimelineClip(
+                t_start=0.0,
+                t_end=5.0,
+                src="a.mp4",
+                src_start=0.0,
+                src_end=5.0,
+                camera_group="g1",
+                speed_ramp="pan_surge",
+                label="ramp0",
+            ),
+        ],
+    )
     work_dir = tmp_path / "ramp_fail_work"
     work_dir.mkdir()
 
