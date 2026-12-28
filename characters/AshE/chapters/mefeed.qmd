@@ -66,6 +66,37 @@
 
 ---
 
+## 🎙️ 2:00 AM Behind the Glass — *Bare Hands* Vocal Take
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 16.2K Reshares · #BareHands #StudioHours #BehindTheGlass #Embers #IndigoAndGold*
+>
+> **ONE TAKE. NO CLICK TRACK. 02:04 AM.** 🎙️💜💛
+>
+> **Ash:** Someone asked if we actually cut the *Bare Hands* vocals in the middle of the night or just turned the studio lights down for vibes—exhibit A!! E grabbed this off the booth cam while I was doing the whisper verse and honestly I didn't even notice the shutter until after the take ended. Also yes, I know I look like I'm about to pass out from feelings. That's called *art*, Embers. 😭💜<br>
+> **E:** Technical correction: the shutter was silent, the gain staging was immaculate, and the booth cam is technically my property. For the record, every fader move in that verse was live—no post-hoc vocal rides, no safety net. Also, stop zooming in on the console ledge asking whose teacup that is; studio props remain off-limits to fandom forensics. 💛
+
+![Behind-the-scenes 2:00 AM vocal session still for Bare Hands — Aisling singing softly at the condenser mic in the dark vocal booth while Étaín watches from behind the studio glass at the mixing console](../images/bare_hands_studio_still.webp){width="85%"}
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    THE WAY E IS WATCHING ASH THROUGH THE GLASS LIKE A GUARDIAN ANGEL WITH HER HAND ON THE CONSOLE?? I am not surviving this era. Also how does Ash record an entire whisper verse without headphones?? 🕯️😭
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem_CapHill</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill // Decker</span><br>
+    respectfully that mixing console is cleaner than our entire apartment. also solid soundproofing—tell E we want the spec sheet on those wood diffusers.
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> In-ear wireless monitoring + zero tangled cords ruining the pigtails, <strong>@EmberTrace_SEA</strong>!! ✨💜<br>
+    <strong>E:</strong> <strong>@M0dem_CapHill</strong> Keeping a studio cleaner than Table Six is a remarkably low bar, but thank you. Diffuser specs are proprietary. 💛
+  </div>
+</div>
+```
+
+---
+
 ## 🕯️ B-Side Drop: `Bare Hands` *(Indigo & Gold)*
 
 > **Posted by `@AshE_Official`** · *Seattle Local Grid · B-Side Cut · #BareHands #IndigoAndGold #Embers #LateNightCut*

@@ -439,6 +439,13 @@ Rainy Seattle Night Market candid with M0dem, Aisling, Étaín, and Rout3r under
 :::
 
 ::: {.cyber-card}
+#### `Bare Hands` 2:00 AM Vocal Session (`bare_hands_studio_still.webp`)
+![Bare Hands 2:00 AM Studio Vocal Session Still](../images/bare_hands_studio_still.webp){fig-align="center" width="100%"}
+
+Behind-the-scenes 2:00 AM studio candid from the *Bare Hands* vocal session—Aisling singing close-mic in the vocal booth while Étaín watches from the control-room console behind the glass.
+:::
+
+::: {.cyber-card}
 #### Vashon Island × AshE Flagship Showroom (`vashon_island_collab.webp`)
 ![Vashon Island x AshE Matrix Flagship Showroom](../images/vashon_island_collab.webp){fig-align="center" width="100%"}
 
