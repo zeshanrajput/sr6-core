@@ -244,6 +244,18 @@ def test_scroll_audio_single_slice_and_fade_clamping(tmp_path: Path, monkeypatch
     aud_short = captured_cmds[-1]
     assert "afade=t=in:st=0:d=0.60,afade=t=out:st=1.00:d=1.00" in " ".join(aud_short)
 
+    work_mid_single = tmp_path / "w_mid_single"
+    work_mid_single.mkdir()
+    mv_builder._render_supporter_scroll(_scroll_spec(3.0, True), tmp_path, work_mid_single, master_audio_path, force=True)
+    aud_mid_single = captured_cmds[-1]
+    assert "afade=t=in:st=0:d=0.60,afade=t=out:st=1.50:d=1.50" in " ".join(aud_mid_single)
+
+    work_mid_loop = tmp_path / "w_mid_loop"
+    work_mid_loop.mkdir()
+    mv_builder._render_supporter_scroll(_scroll_spec(3.2, False), tmp_path, work_mid_loop, master_audio_path, force=True)
+    aud_mid_loop = captured_cmds[-1]
+    assert "afade=t=in:st=0:d=0.80,afade=t=out:st=1.60:d=1.60" in " ".join(aud_mid_loop)
+
     work_loop = tmp_path / "w_loop"
     work_loop.mkdir()
     mv_builder._render_supporter_scroll(_scroll_spec(16.5, False), tmp_path, work_loop, master_audio_path, force=True)

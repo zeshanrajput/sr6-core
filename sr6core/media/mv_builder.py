@@ -526,8 +526,12 @@ def _render_supporter_scroll(
     target_in = 0.6 if scroll.audio_single_slice else 0.8
     target_out = 2.8 if scroll.audio_single_slice else 3.0
     fade_in_d = min(target_in, dur * 0.5)
-    fade_out_d = target_out if dur >= 3.0 else min(target_out, dur * 0.5)
-    fade_out_st = max(0.0, dur - 3.0) if dur >= 3.0 else max(0.0, dur - fade_out_d)
+    if dur >= target_in + 3.0:
+        fade_out_d = target_out
+        fade_out_st = dur - 3.0
+    else:
+        fade_out_d = min(target_out, dur * 0.5)
+        fade_out_st = max(0.0, dur - fade_out_d)
     if scroll.audio_single_slice:
         subprocess.run(
             [
