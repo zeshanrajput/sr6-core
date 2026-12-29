@@ -8,6 +8,8 @@ Tanaka Ryo sat on a low tatami cushion across from Ni Ni Xiaolu, his posture hel
 
 Between them on the cedar wood, resting precisely six inches from her right hand, lay her customized Ares Predator heavy pistol, its mother-of-pearl grip catching the amber glow of the charcoal burner. Outside the rice-paper sliding door, the broad silhouette of Teddy Chin stood post in the corridor, his cybernetic arms crossed over his chest while the distant harbor foghorn sounded once across the water.
 
+![Tea in Tacoma — Tanaka Ryo and Ni Ni Xiaolu at Xingfu Chaguan](../images/tea_in_tacoma.webp){width="100%"}
+
 Ni Ni set the clay teapot down with a soft, deliberate click against the cedar tray. “The Cutters have pulled their enforcers back from the West Seattle bridge,” she said, her voice smooth, level, and quiet in the enclosed space. “Bookie’s Ancients agreed to keep their bike patrols east of the river. And Baxter’s bootleg Bliss refinery in Puyallup is cold slag.”
 
 She paused, her gaze fixing on the calm symmetry of his face with sharp, analytical appraisal. “My courier brought back the credstick basket from the noodle cart,” she continued, her tone conversational yet probing. “You left the Bliss capsule on the street.”
