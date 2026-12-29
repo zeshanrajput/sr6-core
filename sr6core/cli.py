@@ -203,10 +203,16 @@ def main():
     s_mf.add_argument("--title", required=True, type=str, help="Post heading title")
     s_mf.add_argument("--date", type=str, default=None, help="In-universe or OOC date label")
     s_mf.add_argument("--mission", type=str, default=None, help="Mission tag (e.g. Post-SRM 2081-10)")
+    s_mf.add_argument("--posted-by", type=str, default=None, help="Author handle for byline blockquote (e.g. @AshE_Official)")
+    s_mf.add_argument("--meta", type=str, default=None, help="Italic metadata/hashtags after byline (e.g. 'Seattle Local Grid · #StudioHours')")
+    s_mf.add_argument("--image", type=str, default=None, help="Relative WebP image src (e.g. ../images/still.webp)")
+    s_mf.add_argument("--image-alt", type=str, default=None, help="Alt text for --image (defaults to post title)")
+    s_mf.add_argument("--image-width", type=str, default=None, help="Optional image width attribute (e.g. 85%, 55%, 600px)")
     s_mf.add_argument("--audio", type=str, default=None, help="Relative audio src (e.g. ../media/track.m4a)")
     s_mf.add_argument("--video", type=str, default=None, help="Relative video src (e.g. ../media/track_mv.mp4)")
-    s_mf.add_argument("--poster", type=str, default=None, help="Relative poster src (e.g. ../images/cover.webp)")
+    s_mf.add_argument("--poster", type=str, default=None, help="Relative WebP poster src (e.g. ../images/cover.webp)")
     s_mf.add_argument("--body", type=str, default="", help="Post body text")
+    s_mf.add_argument("--body-file", type=str, default=None, help="Read multi-line Markdown/HTML post body from a UTF-8 file")
     s_mf.add_argument("--dry-run", action="store_true", help="Preview inserted block without writing")
 
     story_sync_parser = subparsers.add_parser("story-sync", help="Synchronize narrative chapters across _quarto.yml, index.qmd, and story_continuity.md")
@@ -1185,16 +1191,23 @@ def main():
                 print(f"     Audio: {res['audio_file']} (uploaded={res['uploaded']})")
 
         elif args.subcommand == "mefeed-add":
+            from pathlib import Path
             from sr6core.narrative.mefeed import add_mefeed_post
             res = add_mefeed_post(
                 char_id=args.char,
                 title=args.title,
                 date_label=args.date,
                 mission=args.mission,
+                posted_by=args.posted_by,
+                meta_line=args.meta,
+                image_src=args.image,
+                image_alt=args.image_alt,
+                image_width=args.image_width,
                 audio_src=args.audio,
                 video_src=args.video,
                 poster_src=args.poster,
                 body=args.body,
+                body_file=Path(args.body_file) if args.body_file else None,
                 dry_run=args.dry_run,
             )
             tag = "[DRY RUN]" if res["dry_run"] else "[OK]"
