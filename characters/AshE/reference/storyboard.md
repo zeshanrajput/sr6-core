@@ -145,3 +145,23 @@
 
 * **4. Bellevue Mall Ambush — *Mystery Admirer / Auto-Tune Crimes* (`POSTED` — `mefeed.qmd` + `bellevue_mall_paparazzi.webp`):**
   * **Status:** **Published** as a comedic `@SeattleGridGossip` / `@AshE_Official` paparazzi post (no song needed; Imugi, Cassy-chan, and Julian kept anonymous). Features AshE's real album/promo art composited onto the signing-table prints.
+* **5. New Year's Eve Backseat First Kiss — *Aisling & SegFault* (`STAGED LOCALLY` — [nye_backseat_kiss.webp](../images/nye_backseat_kiss.webp), Held for `12/31` New Year's Eve MeFeed Post):**
+  * **Status:** **Staged locally** (`2720×1530` `2K` `.webp` registered in `visual_anchors.md`; hold off on `mefeed.qmd`, `visual_spec.qmd`, and public push until **New Year's Eve**).
+  * **Origin & Visual Locks:** Adapted from **JaGator**'s New Year's Eve fan-art concept preserving the parked black-leather 3-row SUV with embossed **Raccoon (left)** and **Fox (right)** front headrests and rain-misted golden NYE party confetti bokeh outside; petite Aisling (`1.4m`, cream-and-champagne-gold brocade cheongsam) flares in brilliant pastel-indigo **Resonance Bleed** (`#7B68EE` / `#9370DB`) during her first kiss with **SegFault** (styled burnt rust-red evening waves, concealer-softened freckles, black evening dress, and living **Data Structure** necklace + cuff bracelet glinting with sympathetic indigo-gold Resonance lattice).
+
+---
+
+## Debut LP Roadmap: `Indigo & Gold` (Held for Post-`SRM 2081-24` Release)
+
+### Locked Two-Track Closer: `Ending A` + `Ending E` *(Staged Locally, Held Until Album Drop)*
+* **Late-Album Sequence:** `The Theft` → `Bare Hands` (hard-stop power cut) → **`Ending A`** ([ending_a.m4a](../media/ending_a.m4a), `3:42`, [Flow Music](https://www.flowmusic.app/song/2929e64a-96ea-48c2-8cfa-9667f5e50c7a), [ending_a_song_package.md](../media/ending_a_song_package.md), [ending_a_cover.webp](../images/ending_a_cover.webp)) → **`Ending E`** ([ending_e.m4a](../media/ending_e.m4a), `3:50`, [Flow Music](https://www.flowmusic.app/song/3bdfc52b-1de0-493a-ac60-396ee72794dd), [ending_e_song_package.md](../media/ending_e_song_package.md), [ending_e_cover.webp](../images/ending_e_cover.webp)).
+* **Dramatic & Musical Architecture:** *Neon Genesis Evangelion* Episode 25 two-chair spotlight confession × *NieR: Automata* (`Kowareta Sekai no Uta`, Endings `[A]` & `[E]`, `A` + `E` = `AshE`) in unbroken `72 BPM` `F-sharp minor` with drumless solo-violin/cello + lone decaying piano note codas. Simple titles (`Ending A` / `Ending E`) let the lyrics carry *All the Light / All the Dark* without cognitive burden.
+* **Audio Fidelity Lock:** Local `.m4a` copies are bit-exact `48 kHz` stereo AAC stream copies (`uv run sr6 media master-song` omitting `--preset`, `-c:a copy`) with `2081` MP4 tags and embedded `2K` covers. Hold off on `discography.yaml`, `mefeed.qmd`, jukebox wiring, and GitHub Release `--publish` until the album is ready to drop.
+
+### Next Milestone — Final LP A-Side (`SRM 2081-24 | Punk Rock v Dad Rock`, `01/06/2027`, GM `JaGator`)
+* **Target Single:** At least one more high-energy, session-inspired **EDM A-side** (`~132–136 BPM` Cyber-Pop-Punk / Electro-House: distorted electric Strat riffs + chopped sawtooth synth drops + four-on-the-floor kick) coming out of the Seattle Season Finale (`Eddie Wei`: *"I suppose it could have gone a lot worse. This wasn't the first time Eddie had been wrong this year."*) to announce `Indigo & Gold` and bridge the high-voltage front half into the late-album B-side/closer descent.
+* **Upcoming Bookings Logged on Deck (Post-Finale / 2083 Arc):**
+  * `SRM 2081-16` (*It Ends, it Begins*, `01/10/2027`, GM `Kira_Capalu`) — Ni Ni Xiaolu Triad yacht-party data steal (`126 BPM` French-Touch / Luxury Bass-House).
+  * `SRM 2083-02` (*Fashionable Cyberpunk Planeteers*, `01/09/2027`, GM `Seraph`) — corporate polluters & rival fashion corps (`124 BPM` Runway Electro-Funk / Nu-Disco).
+  * `CMP 2081-06` (*Neo-Tokyo Twilight 02 | Forbidden Beta Test*, `01/15/2027`, GM `JaGator`) — Imperial Neo-Tokyo extraction.
+  * `CMP 2083-09/10` (*K-Pocalypse 01 & 02*, `01/24` & `01/31/2027`, GM `Medtec28`) — Happy Island luxury party free-for-all (`130 BPM` K-EDM / Hyperpop).
