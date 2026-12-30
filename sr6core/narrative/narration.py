@@ -11,6 +11,7 @@ import sys
 from typing import List, Tuple, Optional
 import numpy as np
 
+MARKDOWN_IMAGE_EMBED_RE = re.compile(r'!\[[^\]]*\]\([^)\n]*\)(?:\{[^}\n]*\})?')
 
 
 def clean_markdown_for_tts(text: str) -> str:
@@ -22,8 +23,8 @@ def clean_markdown_for_tts(text: str) -> str:
     text = text.replace('—', ', ').replace('–', ', ')
     text = text.replace('…', '...')
     
-    # 1. Remove Markdown image embeds completely: ![alt](path)
-    text = re.sub(r'!\[.*?\]\(.*?\)', '', text)
+    # 1. Remove Markdown image embeds (including optional Pandoc/Quarto {...} attributes)
+    text = MARKDOWN_IMAGE_EMBED_RE.sub('', text)
     
     # 2. Convert Markdown links [text](url) to just text
     text = re.sub(r'\[(.*?)\]\(.*?\)', r'\1', text)

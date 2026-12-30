@@ -111,5 +111,20 @@ class TestNarrationEngine(unittest.TestCase):
         self.assertIn("lead back home", cleaned)
 
 
+    def test_clean_markdown_strips_pandoc_image_attributes(self):
+        raw = (
+            '![Tea in Tacoma — Tanaka Ryo and Ni Ni Xiaolu](../images/tea_in_tacoma.webp){width="100%"}\n\n'
+            '![Glade still](../images/chroot.webp){fig-align="center" width="80%"}\n\n'
+            'Before ![Inline](../images/dot.webp){width="24"} and [a link](https://example.com) with {braces}.\n'
+        )
+        cleaned = clean_markdown_for_tts(raw)
+        self.assertNotIn("tea_in_tacoma", cleaned)
+        self.assertNotIn("width=", cleaned)
+        self.assertNotIn("fig-align", cleaned)
+        self.assertNotIn("100%", cleaned)
+        self.assertNotIn("80%", cleaned)
+        self.assertIn("Before  and a link with {braces}.", cleaned)
+
+
 if __name__ == "__main__":
     unittest.main()

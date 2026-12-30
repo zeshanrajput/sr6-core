@@ -206,3 +206,21 @@ def test_continuity_resolve_character_dir():
     assert report["chapter_count"] >= 37
     first_file = report["chapters"][0]["filename"]
     assert first_file.startswith("01")
+
+
+def test_audio_prep_strips_pandoc_image_attributes():
+    """Verifies Pandoc/Quarto image attribute blocks do not leak tokens into audio prep scans."""
+    sample_prose = (
+        '![Tea in Tacoma](../images/tea_in_tacoma.webp){fig-align="center" width="100%" fig-cap="Zylos tears"}\n'
+        "Ni Ni set the clay teapot down with a quiet click.\n"
+    )
+    report, err = scan_audio_prep(sample_prose)
+    assert err is None
+    assert report is not None
+
+    het_words = [h["word"].lower() for h in report["heteronyms"]]
+    unmapped_names = [u["term"] for u in report["unmapped_terms"]]
+    assert "tears" not in het_words
+    assert "Zylos" not in unmapped_names
+    assert "Tea" not in unmapped_names
+

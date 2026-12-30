@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Set
 
-from sr6core.narrative.narration import get_pronunciation_dictionary
+from sr6core.narrative.narration import MARKDOWN_IMAGE_EMBED_RE, get_pronunciation_dictionary
 from sr6core.narrative.linter import PROXIMITY_STOP_WORDS
 
 COMMON_TTS_HETERONYMS = [
@@ -89,8 +89,8 @@ def _clean_line_for_scanning(line: str) -> str:
     """Strips HTML tags, links, images, and headers while preserving italic markers and text."""
     # Strip HTML tags
     cleaned = re.sub(r"<[^>]+>", "", line)
-    # Strip Markdown image embeds
-    cleaned = re.sub(r"!\[.*?\]\(.*?\)", "", cleaned)
+    # Strip Markdown image embeds (including optional Pandoc/Quarto {...} attributes)
+    cleaned = MARKDOWN_IMAGE_EMBED_RE.sub("", cleaned)
     # Convert Markdown links [text](url) to text
     cleaned = re.sub(r"\[(.*?)\]\(.*?\)", r"\1", cleaned)
     # Strip standalone URLs
