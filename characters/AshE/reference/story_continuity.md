@@ -50,7 +50,7 @@
   * *Visual Anchor:* `images/ref_mercy.webp` (*Rainy Day Seattle* — pink side-ponytail w/ light-blue ribbon & cat-head clip, translucent iridescent blue-pink rain hoodie over black crop top, pink backpack w/ white cat-head charm, dark denim shorts, chunky pink platform boots).
   * *Canon & AshE Interaction:* Fellow EI rotating daily disguises by city to survive; ran `PM 2081-01` and `SRM 2081-22` alongside AshE (non-lethal shock gloves, `-1,000¥` team Heat bribe, Underground legwork via Piper) while hauling military gear (AK, Predator, katana) beneath a teen disguise. Active on MeFeed as **`@Streetdoc_Mercy`** (SHC social-media wellness outreach).
 * **Piper (`she/her`, Female Ork Street Kid & Awakened MysAd — Seattle Underground):**
-  * *Visual Anchor:* `images/ref_piper.webp` (voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey & teal ringer tee).
+  * *Visual Anchor:* `images/ref_piper.webp` (voluminous curly chestnut-auburn hair, dense freckles, youthful lower ork tusks, teal-blue choker, light-grey & teal ringer tee) & `images/piper_ork_underground.webp` (Seattle Ork Underground narrative still w/ customized Dodge Scoot).
   * *Canon & AshE Interaction:* Underground street kid & legwork ally (`C2/L2`, `PM 2081-01`) who guided Mercy into the ACHE and tended Narcoject-sedated rivals; when AshE thanked and paid her, her one request was *"try to be nice to the locals."*
 * **Janie (`she/her`, 11yo Human Technomancer — Lower Ninth Ward, New Orleans):**
   * *Visual Anchor:* `images/shot01_janie_lamppost.webp` (11yo human girl from extreme Lower Ninth Ward poverty).

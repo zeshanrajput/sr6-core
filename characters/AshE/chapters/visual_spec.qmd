@@ -446,6 +446,13 @@ Behind-the-scenes 2:00 AM studio candid from the *Bare Hands* vocal session—Ai
 :::
 
 ::: {.cyber-card}
+#### Piper in the Ork Underground (`piper_ork_underground.webp`)
+![Piper in the Seattle Ork Underground](../images/piper_ork_underground.webp){fig-align="center" width="100%"}
+
+Grounded 35mm film still of Seattle Ork Underground Mystic Adept and runner contact Piper sitting on a cargo crate beneath Pioneer Square beside her customized turquoise Dodge Scoot.
+:::
+
+::: {.cyber-card}
 #### Vashon Island × AshE Flagship Showroom (`vashon_island_collab.webp`)
 ![Vashon Island x AshE Matrix Flagship Showroom](../images/vashon_island_collab.webp){fig-align="center" width="100%"}
 
