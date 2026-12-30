@@ -6,9 +6,9 @@ identity:
   tradition: Hermetic
   mortype: Mystic Adept
   system: shadowrun6e
-  karma: 5
+  karma: 0
   lifetime_karma: 0
-  nuyen: 3575
+  nuyen: 215
   lifetime_nuyen: 0
   heat: 0
 attributes:
@@ -21,9 +21,9 @@ attributes:
   intuition: 3
   charisma: 2
   edge: 2
-  magic: 5
+  magic: 6
   resonance: 0
-  essence: 4.1
+  essence: 5.12
   power_points: 4.0
 qualities:
   positive:
@@ -111,7 +111,40 @@ knowledge_skills: []
 contacts: {}
 reputation: {}
 total_reputation: 0
-drones: []
+drones:
+- name: Shiawase Bi-Drone Man-At-Arms
+  ref: shiawase_bi_drone_man_at_arms
+  handling: 3
+  handling_off_road: 3
+  speed: 10
+  accel: 5
+  body: 10
+  armor: 8
+  pilot: 2
+  sensor: 2
+  notes: Carries disguised keytar housing Cyberhack R1, Hermes Chariot, Agent Box,
+    Scratch-Built Junk RCC, and 4x External Program Carriers; Agent R6 jumps in via
+    Drone Master
+  stock_equipment:
+  - Anthroform Cyberlimbs (STR 3)
+  - Right-Arm Standard Weapon Mount
+  - Fine Manipulation Hands
+  - Reinforced Endo-Frame & Armored Kevlar Plates
+- name: Chrysler-Nissan Jackrabbit (w/ Rigger Cocoon)
+  ref: chrysler_nissan_jackrabbit
+  handling: 3
+  handling_off_road: 5
+  speed: 15
+  accel: 20
+  body: 8
+  armor: 4
+  pilot: 2
+  sensor: 1
+  seats: 3
+  modifications:
+  - Rigger Cocoon (R6 passenger protection, Fire Res 2, biomonitor, 4 hrs O2)
+  notes: Mobile physical sanctuary protecting MAD Dalek while astrally projecting
+    or in VR
 weapons: []
 armors:
 - name: Ares SecureTech SkinShield
@@ -129,47 +162,87 @@ matrix_devices:
   - configurator
   - exploit
   - stealth
-- name: Transys Avalon
-  ref: transys_avalon
-  type: commlink
+  - autosoft_host
+  - drone_master
+  - special_agent_hacking
+  - quartermaster
+  - secret_agent
+- name: Cyberhack (Rating 1)
+  ref: cyberhack
+  type: cyberhack
+  rating: 1
+  data_processing: 1
+  firewall: 3
+  notes: External RCC-sized brick in keytar rig; Stun-only biofeedback even in Hot-Sim
+    VR; no DP/FW swap or VR Init bonus
+- name: Agent Box (Hacked Transys Avalon)
+  ref: agent_box
+  type: agent_box
   device_rating: 6
-gear:
-- name: Savior Medkit (Rating 6)
-  ref: savior_medkit
   rating: 6
-- name: Nanopaste Disguise Kit
-  ref: nanopaste_disguise_kit
+  programs:
+  - agent_r6
+  notes: Hosts Rating 6 Agent (12d / +3 bought Teamwork hits); own Matrix CM 11
+- name: Scratch-Built Junk RCC
+  ref: scratch_built_junk
+  type: rcc
+  device_rating: 1
+  data_processing: 3
+  firewall: 2
+  notes: Wired to Agent Box strictly as drone-slave bridge for Drone Master (per [SRMG-0152])
+  device_type: RCC
+  rating: 1
+- name: Meta Link
+  ref: meta_link
+  type: commlink
+  device_rating: 1
+gear:
 - name: Contacts (Rating 3 w/ Flare Comp, Image Link, Low-Light Vision)
   ref: contacts
   rating: 3
+- name: Agent Program (Rating 6)
+  ref: agent_program
+  rating: 6
+- name: External Program Carrier
+  ref: external_program_carrier
+  qty: 4
+- name: 'Autosoft: Maneuvering (Man-At-Arms, Rating 4)'
+  ref: autosoft_maneuvering
+  rating: 4
+- name: 'Autosoft: Clearsight (Rating 4)'
+  ref: autosoft_clearsight
+  rating: 4
 cyberware:
-- name: Cyberjack (Rating 1)
-  ref: cyberjack
-  rating: 1
-  grade: alphaware
-  essence: 0.8
-- name: Skilljack (Rating 5)
+- name: Skilljack (Rating 4)
   ref: skilljack
-  rating: 5
+  rating: 4
   grade: used
-  essence: 0.6
-- name: Skillwires (Rating 5)
+  essence: 0.44
+- name: Skillwires (Rating 4)
   ref: skillwires
-  rating: 5
+  rating: 4
   grade: used
-  essence: 0.5
+  essence: 0.44
 activesofts:
-- name: 'Activesoft: Firearms'
-  ref: soft_firearms
-  rating: 5
-  skill: firearms
+- name: 'Activesoft: Cracking'
+  ref: soft_cracking
+  rating: 4
+  skill: cracking
 - name: 'Activesoft: Electronics'
   ref: soft_electronics
-  rating: 5
+  rating: 4
   skill: electronics
 sprite_powers: []
-sins: []
-licenses: []
+sins:
+- name: Fake SIN (Rating 6)
+  rating: 6
+licenses:
+- name: 'Fake License: Magician'
+  rating: 1
+- name: 'Fake License: Cyberdeck'
+  rating: 1
+- name: 'Fake License: Agent'
+  rating: 1
 living_persona: {}
 synergies: {}
 exceptions: []

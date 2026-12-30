@@ -24,8 +24,7 @@ This build is incubating in the **[Character Lab](../index.qmd)** (Taxonomy: **M
 :::
 
 The character was created using the Life Path rules in Sixth World Companion (6WC p. 30–48).
-This build implements a Dalakitnon Mystic Adept equipped with an implanted cyberjack and skillwires system (Option B),
-combining full astral/magical mastery with formidable Matrix capabilities and hot-swappable skillwire flexibility.
+This build implements a Dalakitnon Mystic Adept equipped with a **Used Skill Rig (Skilljack 4 + Skillwires 4, `0.88 Ess`) paired with an external Cyberhack R1, Cyberdeck, Agent Box, and Drone-Control Suite**, carried inside a disguised **keytar rig on a Shiawase Bi-Drone Man-At-Arms**, with a **Chrysler-Nissan Jackrabbit + Rigger Cocoon** providing physical protection during astral projection and VR. Note that the Skilljack provides DNI/wired interface (leaving `0.12 Ess` headroom inside the `1.00 Ess` boundary in case a strict SRM GM requires a separate `0.10 Ess` Datajack, which would still total `0.98 Ess` $\le 0.99$ with zero additional Magic loss).
 
 Per 6WC p. 32:
 > "You must take exactly eight life modules. You may take one—and only one—module twice."
@@ -138,7 +137,7 @@ from sr6core.character.ledger import adept_power, language, knowledge_skill, met
 
 ## Adult Life Modules
 
-To acquire the **Used Skill Rig PACK B** (skilljack 5 + skillwires 5) and an **Alphaware Cyberjack Rating 1**, alongside a cyberdeck and full runner gear, life modules are selected to maximize funding (accumulating **250,000¥**), bring Magic to 6 pre-ware, max Logic at 8, reach Willpower 5, and balance remaining picks between Agility and Intuition.
+To acquire the **Used Skill Rig (Skilljack 4 + Skillwires 4, `0.88 Ess`)**, an external **Cyberhack R1**, a **Hermes Chariot cyberdeck**, an **Agent Box + Rating 6 Agent** with *Hack & Slash* drone-control programs, a **Shiawase Bi-Drone Man-At-Arms** keytar caddy, a **Chrysler-Nissan Jackrabbit w/ Rigger Cocoon**, and runner gear, life modules are selected to maximize funding (accumulating **250,000¥**), bring Magic to 6 pre-ware, max Logic at 8, reach Willpower 5, and balance remaining picks between Agility and Intuition.
 
 ### 1. Magical Studies (Choice: Awakened Only)
 
@@ -304,7 +303,7 @@ The character possesses **3 Inherent Metatype Traits** and exactly **6 Selected 
 4. **Brilliant Heuristics**
    * **Source**: *Hack & Slash* p. 80 | **Cost**: 10 Karma
    * **Mechanics**: By spending a **Minor Action** to calibrate processing architecture immediately prior to taking a Matrix Action on a cyberdeck, add **half the Data Processing attribute (rounded up)** as bonus dice to the test.
-   * **Tactical Synergy**: With the Alphaware Cyberjack Rating 1 providing **Data Processing 4**, this grants a flat **+2 bonus dice** on any calibrated Matrix test (boosting Hacking / Cracking and Software / Electronics from 14 to **16 dice**!).
+   * **Tactical Synergy**: With the **Cyberhack Rating 1** providing **Data Processing 1**, this still grants **+1 bonus die** (`1 / 2` rounded up) on any calibrated Matrix test (upgrading to **+2 dice** at Cyberhack R3/R4 with Data Processing 3!).
 5. **Mentor Spirit (Wise Warrior)**
    * **Source**: *SR6 Core* p. 70, 166 | **Cost**: 10 Karma
    * **Mechanics**: The Wise Warrior is skilled in the art of war, approaching battle as a tactical exercise of mind and body.
@@ -335,72 +334,79 @@ The character possesses **3 Inherent Metatype Traits** and exactly **6 Selected 
 
 ---
 
-## Finishing Touches: Option B (Skillwires & Cyberjack Array)
+## Finishing Touches: 0.88-Essence Skill Rig, Cyberhack & Agent Box Array
 
-With **250,000¥** in accumulated resources and Magic starting at **6**, we implement **Option B**: implanting a **Used Skill Rig PACK B** and an **Alphaware Cyberjack Rating 1**.
+With **250,000¥** in accumulated resources and Magic starting at **6**, we stay strictly under `1.00 Essence` loss by implanting a **Used Skill Rig (R4/R4, `0.88 Ess`)** and offloading Matrix processing to an external **Cyberhack R1**, **Hermes Chariot cyberdeck**, and **Agent Box + Rating 6 Agent** housed in a disguised keytar rig carried by a **Shiawase Bi-Drone Man-At-Arms**.
 
-### 1. Augmentation Array & Essence Impact ($\le 2.0$ Essence Loss)
+### 1. Augmentation Array & Essence Impact ($\le 0.99$ Essence Loss)
 
-* **Skill Rig PACK B (Used, 6WC p. 62)**:
-  * Augmentations: Skilljack Rating 5 (Used) + Skillwires Rating 5 (Used)
-  * Essence Cost: **1.10 Essence** `{python} inc('Essence', -1.10)`
-  * Cost: **125,000¥** `{python} inc('Nuyen', -125000)`
-  * Capacity: Can run any Knowsofts or Linguasofts and up to two Rating 5 Activesofts simultaneously.
-  * Included Software: 1 Rating 5 Activesoft (**Cracking 5**)
-* **Cyberjack Rating 1 (Alphaware, CRB p. 283)**:
-  * Base Essence: 1.0 | Alphaware Multiplier: x0.8 -> **0.80 Essence Cost** `{python} inc('Essence', -0.80)`
-  * Cost: 45,000 x 1.2 = **54,000¥** `{python} inc('Nuyen', -54000)` | Availability: 3 + 1 = 4(L)
-  * Persona Matrix Attributes: Data Processing **4**, Firewall **3**
-  * Matrix VR Initiative Bonus: +1 Initiative Die (Cold-sim 2d6 / Hot-sim 3d6)
+* **Used Skill Rig (R4/R4, 6WC p. 62)**:
+  * Augmentations: Skilljack Rating 4 (Used) + Skillwires Rating 4 (Used)
+  * Essence Cost: **0.88 Essence** `{python} inc('Essence', -0.88)`
+  * Cost: **100,000¥** `{python} inc('Nuyen', -100000)`
+  * Capacity: Can run any Knowsofts or Linguasofts and up to two Rating 4 Activesofts simultaneously.
+  * Included Software: 1 Rating 4 Activesoft (**Cracking 4**)
 * **Total Essence & Magic Impact**:
-  * Total Essence Loss: $1.10 + 0.80 = \mathbf{1.90\text{ Essence}}$ (Strictly $\le 2.0$)
-  * Remaining Essence: **4.10**
-  * Magic Reduction: 2 whole Essence boundaries crossed -> Magic drops from 6 to **4** `{python} inc('Magic', -2)`
+  * Total Essence Loss: **0.88 Essence** (Strictly $\le 0.99$; leaves **0.12 Ess** buffer inside the `1.00 Ess` boundary if a strict SRM GM requires a separate `0.10 Ess` Datajack, totaling `0.98 Ess` with zero extra Magic loss)
+  * Remaining Essence: **5.12**
+  * Magic Reduction: Only **1** whole Essence boundary crossed $\rightarrow$ Magic drops from 6 to **5** `{python} inc('Magic', -1)`
 
-### 2. The Skillwire System & Karma Arbitrage
+*(The Alphaware Cyberjack Rating 1 is removed entirely, saving **0.80 Essence**, **54,000¥**, and **+1 permanent Magic** across the entire build.)*
 
-Activesofts replace physical active skills (everything not based on Magic or Resonance). Because magic cannot be channeled through wires, Sorcery (3) and Conjuring (6) remain purely natural. For Matrix and meatspace tasks, the Skill Rig unlocks massive efficiency:
+### 2. The Skillwire System, Cyberhack & Agent Box
 
-* **Activesoft #1 (Included in PACK B)**: **Cracking (Rating 5)**
-* **Activesoft #2 (Purchased)**: **Electronics (Rating 5)**: `{python} inc('Nuyen', -25000)` (25,000¥)
-* **Wireless Skillwire Bonus**: When connected to the Matrix, skillwires provide a **+1 dice pool modifier** to all skills used through them.
-* **Matrix Dice Pools with Logic 8**:
-  * Hacking / Cracking (Activesoft 5 + Logic 8 + 1 wireless): **14 dice**
-  * Software / Electronics (Activesoft 5 + Logic 8 + 1 wireless): **14 dice**
-  * Matrix Initiative: Intuition 3 + Logic 8 = 11 + 2d6 (Cold-sim) or 11 + 3d6 (Hot-sim)
-* **Hot-Swappable Flexibility**:
-  * Slotting an Activesoft for **Firearms (Rating 5)** immediately yields **9 dice** (Skill 5 + Agility 3 + 1 wireless).
-  * Slotting **Athletics (Rating 5)** or **Stealth (Rating 5)** immediately yields **9 dice**.
+Activesofts replace physical active skills (everything not based on Magic or Resonance). Because magic cannot be channeled through wires, Sorcery (3) and Conjuring (6) remain purely natural. For Matrix and meatspace tasks, the Skill Rig + Cyberhack + Agent Box unlocks high-floor hacking while preserving **Magic 6** at chargen:
+
+* **Activesoft #1 (Included in Used Skill Rig)**: **Cracking (Rating 4)**
+* **Activesoft #2 (Purchased)**: **Electronics (Rating 4)**: `{python} inc('Nuyen', -20000)` (20,000¥)
+* **Wireless Skillwire + Skilljack Bonus**: When connected to the Matrix, skillwires provide a **+1 dice pool modifier** to all skills used through them (*CRB* p. 287), and a wireless skilljack (*CRB* p. 284) expands active soft capacity to `Rating × 4` and allows spending Edge on skillsoft tests.
+* **Cyberhack Rating 1 (*Hack & Slash* p. 34, Avail 3I)**:
+  * Cost: **20,000¥** `{python} inc('Nuyen', -20000)` | Data Processing **1**, Firewall **3**
+  * **Key Advantage**: **Stun-only Biofeedback damage even in Hot-Sim VR** (*H&S* p. 33–34), protecting a Body 2 mage from lethal biofeedback spikes. Still triggers **+1 die** via *Brilliant Heuristics* (`DP 1 / 2` rounded up; upgrades to **+2 dice** at Cyberhack R3/R4).
+  * **Operational Tradeoffs**: **+0d6 VR Initiative** (no cyberjack initiative bonus), **cannot swap DP and FW** attributes, **no Cyberjack-gated Matrix Edge Actions** (*Reality Filter* / *Response Increase* are custom deck components banned in SRM), and **bulky RCC-sized Illegal hardware** (disguised inside the **keytar rig** carried by the Man-At-Arms drone; MAD Dalek connects directly for hacking scenes or operates remotely from the Jackrabbit's Rigger Cocoon).
+* **Agent Box + Rating 6 Agent (*Hack & Slash* pp. 43, 60)**:
+  * **Agent Program (Rating 6, Avail 6L)**: **9,000¥** `{python} inc('Nuyen', -9000)`. Provides automatic Teamwork assistance (`12` dice $\rightarrow$ **+3 bought hits** on every Matrix action) and shares deck access and programs.
+  * **Agent Box (Hacked Transys Avalon Commlink, DR 6)**: **2,500¥** `{python} inc('Nuyen', -2500)`. Gives the Agent its own Matrix Condition Monitor (`8 + 6/2 = 11`) so Matrix damage does not spill onto the cyberdeck, and frees cyberdeck program slots.
+* **Matrix Dice Pools**:
+  * **Base (Logic 8)**: Cracking / Electronics (4, Skillwires) + LOG (8) + Wireless (1) + *Brilliant Heuristics* (1) + Agent R6 Teamwork (3) = **17d6**
+  * **Buffed (Quickened *Increase Attribute: Logic* to 12)**: Cracking / Electronics (4, Skillwires) + LOG (12) + Wireless (1) + *Brilliant Heuristics* (1) + Agent R6 Teamwork (3) = **21d6**
+  * Matrix Initiative: Intuition 3 + DP 1 = **4 + 1d6** (Cold-sim) or **4 + 2d6** (Hot-sim) — offset by Stun-only biofeedback.
+* **Hot-Swappable Meatspace Flexibility**:
+  * Slotting an Activesoft for **Firearms (Rating 4)**, **Athletics (Rating 4)**, or **Stealth (Rating 4)** immediately yields **8d6** (Skill 4 + Agility 3 + 1 wireless).
 * **Karma Savings**:
-  * Raising Cracking and Electronics naturally from rank 1 to 5 would cost **140 Karma** ($2 \times [10 + 15 + 20 + 25]$).
-  * Rebuying Magic from 4 back to 5 post-chargen costs only **25 Karma** (New Rating $5 \times 5 = 25\text{ Karma}$).
-  * This generates over **115+ net Karma in savings**, allowing immediate high-level Matrix competence while preserving character progression for metamagics and initiating.
+  * Raising Cracking and Electronics naturally from rank 1 to 4 costs **90 Karma** ($2 \times [10 + 15 + 20]$). Staying under `1.00 Ess` eliminates the second Essence boundary Magic loss completely, allowing starting **Magic 6** straight out of chargen!
 
 ---
 
-### 3. Cyberdeck & Runner Equipment Budget
+### 3. Cyberdeck, Keytar Drone Caddy, Vehicle & Runner Equipment Budget
 
-After the Skill Rig (125,000¥), Cyberjack (54,000¥), and extra Activesoft (25,000¥), **46,000¥** remains:
+After the Used Skill Rig (100,000¥), Electronics Activesoft (20,000¥), Cyberhack R1 (20,000¥), Agent Program R6 (9,000¥), and Agent Box (2,500¥), **98,500¥** remains:
 
-* **Cyberdeck: Erika MCD-6**:
-  * Device Rating: 1 | Attack: 4 | Sleaze: 2 | Program Slots: 1
-  * Cost: **11,000¥** `{python} inc('Nuyen', -11000)` | Availability: 4(I)
-* **Remaining Gear Suite (35,000¥)**:
+* **Cyberdeck: Hermes Chariot** (*CRB* p. 267, Avail 4I):
+  * Device Rating: 2 | Attack: 5 | Sleaze: 4 | Program Slots: 2
+  * Cost: **49,500¥** `{python} inc('Nuyen', -49500)`
+* **Mobile Astral/VR Sanctuary & Keytar-Caddy Drone (25,560¥)**:
+  * **Chrysler-Nissan Jackrabbit** (*CRB* p. 301, BOD 8 / ARM 4 / PILOT 2, 3 seats): `{python} inc('Nuyen', -11000)` (11,000¥)
+  * **Rigger Cocoon** (*Double Clutch* p. 129, Avail 4, R6 passenger protection, Fire Res 2, biomonitor, 4 hrs O2 — protects MAD Dalek while astrally projecting or in VR): `{python} inc('Nuyen', -3000)` (3,000¥)
+  * **Shiawase Bi-Drone Man-At-Arms** (*Double Clutch* p. 118, Avail 3, BOD 10 / ARM 8 / PILOT 2 / SENS 2, STR 3 limbs, standard weapon mount — carries the disguised keytar rig containing the Cyberhack, Hermes Chariot, Agent Box, RCC, and program carriers): `{python} inc('Nuyen', -4500)` (4,500¥)
+  * **Scratch-Built Junk RCC** (*CRB* p. 268, DR 1, Avail 1L — wired to Agent Box strictly as a drone-slave bridge for `Drone Master`, per `[SRMG-0152]`): `{python} inc('Nuyen', -1400)` (1,400¥)
+  * **4× External Program Carriers** (*H&S* pp. 38–39, Avail 1, `150¥` ea.): `{python} inc('Nuyen', -600)` (600¥)
+  * **Agent Cyberprograms** (*H&S* pp. 57–59): `Autosoft Host` (`60¥`), `Drone Master` (`250¥`), `Special Agent: Hacking` (`250¥`), `Quartermaster` (`250¥`), `Secret Agent` (`250¥`): `{python} inc('Nuyen', -1060)` (1,060¥)
+  * **Basic Autosofts** (*CRB* p. 272): `Maneuvering (Man-At-Arms) R4` (`2,000¥`), `Clearsight R4` (`2,000¥`) — when jumped in via `Drone Master`, the R6 Agent rolls `6 + 4 = 10d6`!: `{python} inc('Nuyen', -4000)` (4,000¥)
+* **Remaining Gear Suite (23,440¥)**:
+  * Rating 6 Fake SIN (`15,000¥`) + 3 Rating 1 Fake Licenses (Magician, Cyberdeck, Agent — `600¥`, upgrade in early play): `{python} inc('Nuyen', -15600)` (15,600¥)
   * Low Lifestyle (1 Month Prepaid): `{python} inc('Nuyen', -2000)` (2,000¥)
-  * TBD (Rating 6 Fake SIN) + Licenses (Magician, Cyberjack, Cyberdeck): `{python} inc('Nuyen', -17400)` (17,400¥)
-  * Transys Avalon Commlink (DR 6): `{python} inc('Nuyen', -2500)` (2,500¥)
+  * Meta Link Commlink (Personal DR 1): `{python} inc('Nuyen', -100)` (100¥)
   * Ares SecureTech SkinShield Armor (+2 DR, concealed): `{python} inc('Nuyen', -3150)` (3,150¥)
   * Contacts R3 (Image Link, Flare Comp, Low-Light Vision): `{python} inc('Nuyen', -1375)` (1,375¥)
-  * Savior Medkit (R6) & Refill: `{python} inc('Nuyen', -2300)` (2,300¥)
-  * Nanopaste Disguise Kit & Refill: `{python} inc('Nuyen', -1700)` (1,700¥)
-  * Cyberprograms (Browse, Configurator, Exploit, Stealth): `{python} inc('Nuyen', -1000)` (1,000¥)
+  * Core Cyberprograms (Browse, Configurator, Exploit, Stealth): `{python} inc('Nuyen', -1000)` (1,000¥)
   * Starting Pocket Cash: `{python} Nuyen`¥
 
 ---
 
 ### 4. Customization Karma, Initiation, and Coven Membership
 
-* **Customization Karma Accumulated**: `{python} Karma` Karma (41 Karma available)
+* **Customization Karma Accumulated**: `{python} Karma` Karma (64 Karma available)
 * **Join Magical Coven — Order of the Redhawk**:
   * Per *Street Wyrd* p. 128 (*Making, Joining, and Leaving Groups*), joining an existing magical group requires spending **6 Karma**: `{python} inc('Karma', -6)`
   * Membership provides access to magical lodge facilities, Hermetic research repositories, reagents sourcing, and group ritual support. (Can alternatively represent the *Guild of Freelance Assets*, Conclave C7 / L8).
@@ -409,20 +415,20 @@ After the Skill Rig (125,000¥), Cyberjack (54,000¥), and extra Activesoft (25,
   * Coven Benefit (*Street Wyrd* p. 129): Being an active member of a magical group reduces initiation cost by the group's Loyalty rating (**Loyalty 8** $\rightarrow$ -8 Karma).
   * Discounted Initiation Cost: $11 - 8 = \mathbf{3\text{ Karma}}$ `{python} inc('Karma', -3)` `{python} metamagic('Quickening', notes='Allows permanent sustaining of spells without dice pool penalty.')`
   * *Arbitrage & Savings*: Purchasing Loyalty 8 upfront slashes initiation from 11 Karma to **3 Karma**, saving **8 Karma** vs unaligned base and **4 Karma** vs Loyalty 4!
-* **The Magic Rebuy Economy**:
-  * Per *SR6 CRB* p. 66, raising an attribute with customization Karma costs (New Rating x 5) Karma.
-  * Rebuying Magic from 4 back to 5 costs **25 Karma** (New Rating $5 \times 5 = 25\text{ Karma}$): `{python} inc('Magic')`, `{python} inc('Karma', -25)`
-  * This restores starting Magic to **5**.
+* **Starting Magic 6 Unlock (1-Essence Savings)**:
+  * Per *SR6 CRB* p. 66, raising an attribute with customization Karma costs (New Rating $\times$ 5) Karma.
+  * Because the `0.88 Ess` loadout only dropped Magic from 6 to **5**, spending **30 Karma** (New Rating $6 \times 5 = 30\text{ Karma}$) raises Magic directly to **6** at chargen: `{python} inc('Magic')`, `{python} inc('Karma', -30)`
+  * This immediately unlocks the **Initiate Grade 6 ceiling**, **6 focus slots**, **Individual Force 6 cap**, and **30 Total Bonded Force cap** (*City Edition*) on Day 1!
 * **Sorcery Specialization (Spellcasting)**:
   * Per *CRB* p. 68, 95, acquiring the **Spellcasting** specialization for Sorcery costs **5 Karma**: `{python} inc('Karma', -5)`
-  * Adds **+2 dice to all Spellcasting tests across all magic schools** (Health, Combat, Detection, Illusion, Manipulation), pushing the baseline Spellcasting pool (Sorcery 3 + Spec 2 + Improved Ability 3 + MAG 5) to **13 dice** (buying 3 hits deterministically, or **16–17 dice** with Power Focus / Qi Focus), while sustained *Increase Attribute: Logic* elevates Hermetic Drain Resistance (WIL 5 + LOG 12) to **17 dice** (buying 4 hits deterministically on Drain!).
+  * Adds **+2 dice to all Spellcasting tests across all magic schools** (Health, Combat, Detection, Illusion, Manipulation), pushing the baseline Spellcasting pool (Sorcery 3 + Spec 2 + Improved Ability 3 + MAG 6) to **14 dice** (and Conjuring to **14 dice**!), while sustained *Increase Attribute: Logic* elevates Hermetic Drain Resistance (WIL 5 + LOG 12) to **17 dice** (buying 4 hits deterministically on Drain!).
 * **Purchase Additional Power Points (4.0 PP Total)**:
   * Per *SRMG v2.4* p. 54 (`[SRMG-0323]`), Mystic Adepts in Life Path gain 2.0 free PP (from 4 remaining pre-ware Magic points after selecting 2 spells) and may purchase additional Power Points at **5 Karma per 0.5 PP** up to Magic.
   * Purchasing **+2.0 PP** (4 increments of 0.5 PP) costs **20 Karma**: `{python} inc('Karma', -20)`
   * Total Power Points: **4.0 PP** (plus 1 free level of Improved Ability: Conjuring from Wise Warrior Mentor Spirit!).
 * **Karma Carried into Play**:
   * Remaining Customization Karma: **`{python} Karma` Karma** in reserve (safely $\le 5$ Karma ceiling, fully compliant with CRB p. 66).
-* **Initial Spells & Power Points (at Magic 5, Initiate Grade 1)**:
+* **Initial Spells & Power Points (at Magic 6, Initiate Grade 1)**:
   * **Free Spells (from Magic)**:
     1. **Increase Reflexes** (*CRB* p. 138): Health Spell, Sustained. Adds +1 Initiative Score and +1 Initiative Die per hit on Spellcasting test (max +4 dice). High-priority target for **Quickening** to achieve permanent 4d6 initiative dice in meatspace without bioware!
     2. **Increase Attribute** (*CRB* p. 138): Health Spell, Sustained. Increases a designated attribute (such as Logic, Intuition, or Agility) by +1 per net hit up to metatype augmented max (+4). Another premier target for **Quickening**!
@@ -468,7 +474,7 @@ Under *SRM Guide v2.4* (pp. 17–20, 47, 59–60), downtime actions between miss
   * *Action & Nuyen Dividends:* Rather than wasting 1 Major Downtime Action every other SRM to maintain Loyalty 8, we intentionally allow Loyalty to decay by 1 rating per month. Freeing these Major Actions liberates **4 Major Downtime Actions** across Months 1–4 and saves **¥4,800** in unspent dues across Months 1 & 2!
   * *The Loyalty 4 Floor:* At Loyalty 4, maintenance costs only **1 Minor Downtime Action per month** and dues drop to **¥350/mo** ($50 \times \text{Connection 7}$). This permanently preserves a **-4 Karma initiation discount** forever while leaving every single SRM Major Downtime Action unencumbered.
   * *The 2-Karma Difference:* Delaying an initiation like Grade 7 from Loyalty 6 to the Loyalty 4 floor costs only **2 Karma** ($10 + 7 - 4 = 13\text{K}$ vs $10 + 7 - 6 = 11\text{K}$). Freezing 35 Karma to raise Magic 6 $\rightarrow$ 7 purely to beat coven decay starves the character of table performance for 4–5 missions to save a trivial 2 Karma!
-  * Natural Magic 5 $\rightarrow$ 6 (30 Karma) is purchased strictly to unlock the Initiate Grade 6 ceiling ($\text{Grade} \le \text{Magic}$ per *CRB* p. 167 `[ERRATA-0027]`), while Magic 7+ is deferred until deep progression after all core foci are fully bonded.
+  * Starting at **Magic 6** unlocks the **Initiate Grade 6 ceiling** ($\text{Grade} \le \text{Magic}$ per *CRB* p. 167 `[ERRATA-0027]`), **6 focus slots**, **Individual Force 6 cap**, and **30 Total Bonded Force cap** from Day 1—while Magic 7+ is deferred until deep progression after all core foci are fully bonded.
 * **The Hooder R3 Synergy:**
   * Hooder (Rating 3) mandates **¥3,000/month** in charitable donations (*6WC*, p. 137).
   * Under *SRMG v2.4* p. 19, this monthly donation directly funds the **Work for the People** Minor Downtime Action (+1 Karma per month) at zero additional nuyen charge!
@@ -482,27 +488,27 @@ Under *SRM Guide v2.4* (pp. 17–20, 47, 59–60), downtime actions between miss
 
 ### 2. Master Unified Progression Queue (Three-Tracker Priority)
 
-Progression runs across three parallel queues: **Tracker 1 (Major Actions: Initiations Grades 2–7 via Coven Decay)**, **Tracker 2 (Karma: Qi Foci, Item Attunement, Power Focus R3, Magic `5 -> 6 -> 7`, *Analytical Mind*)**, and **Tracker 3 (Nuyen: Force 4 Qi Foci `12k¥` each $\rightarrow$ Power Focus R3 `54k¥` $\rightarrow$ Deltaware Cyberjack R2 `162.5k¥`)**.
+Progression runs across three parallel queues: **Tracker 1 (Major Actions: Initiations Grades 2–7 via Coven Decay)**, **Tracker 2 (Karma: Qi Foci, Item Attunement, Power Focus R3, Magic `6 -> 7`, *Analytical Mind*)**, and **Tracker 3 (Nuyen: Force 4 Qi Foci `12k¥` each $\rightarrow$ Power Focus R3 `54k¥` $\rightarrow$ Cyberhack R4 `80k¥` $\rightarrow$ Alpha Skill Rig PACK B `265k¥` / PACK A `318k¥`)**.
 
-Initiations are strictly time-gated by the Coven Loyalty decay schedule (Order of the Redhawk starting at Loyalty 8, decaying by 1 rating each month: Month 1 @ L8, Month 2 @ L7, Month 3 @ L6, Month 4 @ L5, Month 5+ @ L4 floor). Every month that elapses without initiating permanently forfeits a point of initiation discount. Early progression coordinates time-gated initiations (Grades 2–5 at Magic 5), early foci bonding (Qi Focus Sorcery R1, Power Focus Rating 3), Magic 5 $\rightarrow$ 6 to unlock Grade 6, and lets Grade 7+ land softly at the permanent Loyalty 4 floor.
+Initiations are strictly time-gated by the Coven Loyalty decay schedule (Order of the Redhawk starting at Loyalty 8, decaying by 1 rating each month: Month 1 @ L8, Month 2 @ L7, Month 3 @ L6, Month 4 @ L5, Month 5+ @ L4 floor). Every month that elapses without initiating permanently forfeits a point of initiation discount. Because MAD Dalek already starts at **Magic 6**, Grades 2–6 are completely unlocked on Day 1 without spending 30 Karma on Magic mid-cascade!
 
 | Step | Target Upgrade | Category | Cost | Downtime Action Required | Primary Tactical & Architectural Role |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **01** | **Initiation Grade 2**<br>• *Centering* | Metamagic | 4 Karma* | 1 Major Action<br>*(SRM #1 / Month 1)* | *CRB* 164: Cost $10+2-8=4\text{K}$ at **Loyalty 8**. Adds Initiate Grade (+2) to Drain Resistance tests. Baseline drain resistance pool jumps to **18+ dice** with sustained attribute buffs (Willpower 5 + Logic 12 + Centering 2 = 19d, buying 4 hits). |
-| **02** | **Qi Focus: Improved Sorcery (R1)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159: Force 4 (1.0 PP). Stacks with natural Improved Ability (R3) to reach **+4 max skill bonus**. Spellcasting rises from 13 to **14 dice**! Instant downtime buy. |
+| **01** | **Initiation Grade 2**<br>• *Centering* | Metamagic | 4 Karma* | 1 Major Action<br>*(SRM #1 / Month 1)* | *CRB* 164: Cost $10+2-8=4\text{K}$ at **Loyalty 8**. Adds Initiate Grade (+2) to Drain Resistance tests. Baseline drain resistance pool jumps to **19d6** with sustained attribute buffs (Willpower 5 + Logic 12 + Centering 2 = 19d, buying 4 hits). |
+| **02** | **Qi Focus: Improved Sorcery (R1)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159: Force 4 (1.0 PP). Stacks with natural Improved Ability (R3) to reach **+4 max skill bonus**. Spellcasting rises from 14 to **15 dice**! Instant downtime buy. |
 | **03** | **Initiation Grade 3**<br>• *Channeling* | Metamagic | 5 Karma* | 1 Major Action<br>*(SRM #2 / Month 1)* | *Street Wyrd* 118: Cost $10+3-8=5\text{K}$ (**still at Loyalty 8!**). Unlocks the **Session 4 Symbiont Milestone**: lets summoned spirits inhabit MAD Dalek for `+Force/2` Physical Attributes, Hardened Armor, and spirit powers while keeping full spellcasting control. *(End of Month 1: Loyalty decays $8 \rightarrow 7$).* |
-| **04** | **Initiation Grade 4**<br>• *Masking* | Metamagic | 7 Karma* | 1 Major Action<br>*(SRM #3 / Month 2)* | *CRB* 165: Cost $10+4-7=7\text{K}$ at **Loyalty 7**. Opposes Assensing with $\text{Magic (5)} + \text{Initiate Grade (4)} = \mathbf{9\text{ dice}}$, disguising aura as mundane and masking foci. |
+| **04** | **Initiation Grade 4**<br>• *Masking* | Metamagic | 7 Karma* | 1 Major Action<br>*(SRM #3 / Month 2)* | *CRB* 165: Cost $10+4-7=7\text{K}$ at **Loyalty 7**. Opposes Assensing with $\text{Magic (6)} + \text{Initiate Grade (4)} = \mathbf{10\text{ dice}}$, disguising aura as mundane and masking foci. |
 | **05** | **Initiation Grade 5**<br>• *Adept Item Attunement*<br>*(Cyberdeck — Cracking)* | Metamagic | 8 Karma*<br>+10K Bond | 1 Major Action<br>*(SRM #4 / Month 2)* | *Street Wyrd* 84–85 / *SRMG* 46–47: Cost $10+5-7=8\text{K}$ at **Loyalty 7**. Attuning the cyberdeck costs $10\text{ Karma}$ and adds Initiate Grade (+4 max) to **all Cracking tests**. Eliminates need for Cracking Qi Focus (saving 12 Force!). *(End of Month 2: Loyalty decays $7 \rightarrow 6$).* |
-| **06** | **Power Focus (Rating 3)** | Power Focus | 54,000¥<br>+18 Karma | 1 Minor Action<br>*(Avail 9L, via CMP / runs)* | *CRB* 155: Force 3. **The Power Focus Arbitrage**. Adds **+3 to effective Magic** on all Magic tests: Spellcasting leaps to **17 dice**, Conjuring to **16 dice** (hits **4 bought hits** threshold deterministically!), Drain Resistance to **22+ dice**! |
-| **07** | **Attribute: Magic 5 $\rightarrow$ 6** | Attribute | 30 Karma | None (Between runs) | **Prioritized via CMP Banked Karma**. Unlocks Initiate Grade 6 ceiling ($\text{Grade} \le \text{Magic}$) and expands Focus Bonding Cap to **30 Force** (*City Edition*). |
-| **08** | **Initiation Grade 6**<br>• *Extended Masking* | Metamagic | 10 Karma* | 1 Major Action<br>*(SRM #5 / Month 3)* | *Street Wyrd* 119: Cost $10+6-6=10\text{K}$ at **Loyalty 6** (**Prereq: Masking**). Extends aura masking to cover all quickened spells and cyberware signatures. *(End of Month 3: Loyalty decays $6 \rightarrow 5$).* |
-| **09** | **Qi Focus: Improved Conjuring (R1)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159; *SSWFAQ-0069*: Force 4 (1.0 PP). Stacks with Adept R1 + Wise Warrior (+1) + Power Focus 3 for **17 dice** on Conjuring! Legal at Magic $\le 6$ (unlike illegal Force 8 foci). |
-| **10** | **Qi Focus: Improved Conjuring (R1 - Focus #2)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159; *SSWFAQ-0069*: Force 4 (1.0 PP). Second Force 4 focus stacks to achieve the **+4 max augmented skill cap** $\rightarrow$ Conjuring jumps to **18 dice**! Total bonded Force = 15 / 30. |
-| **11** | **Quality: Analytical Mind** | Positive Quality | 6 Karma<br>*(2x 3K)* | None (Between runs) | *CRB* 70: Stacked alongside native **Analytics** adept power to provide redundant Edge generation across Logic tests without diverting critical early initiation Karma. |
-| **12** | **The Loyalty 4 Soft Landing**<br>• *Coven Maintenance at Floor* | Downtime | ¥350/mo<br>1 Minor/mo | 1 Minor Action/mo<br>*(Month 4+)* | Coven reaches Loyalty 4 floor. Maintenance locked at 1 Minor action and ¥350/mo dues, preserving permanent **-4 Karma discount** on all subsequent initiations forever. |
-| **13** | **Attribute: Magic 6 $\rightarrow$ 7** | Attribute | 35 Karma | None (Between runs) | Banked via post-CMP / run Karma. Unlocks Initiate Grade 7 ceiling ($\text{Grade} \le \text{Magic}$) and expands Focus Bonding Cap to **35 Force**. |
-| **14** | **Initiation Grade 7**<br>• *Absorption* or *Flexible Signature* | Metamagic | 13 Karma | 1 Major Action<br>*(SRM #7+ / Loyalty 4 floor)* | *Street Wyrd* 118 / *CRB* 165: Cost $10+7-4=\mathbf{13\text{K}}$ at **Loyalty 4 floor**. Subtle mana absorption or astral signature alteration. |
-| **15** | **Cyberware: Deltaware Cyberjack R2** | Cranial Ware | 162,500¥<br>*(0.75 Ess)* | 1 Week (Black Clinic) | Replaces Alphaware R1 (0.80 Ess) with Deltaware R2 (0.75 Ess). Net Essence rises from 4.10 $\rightarrow$ **4.15** (zero Magic loss). Frees **0.15 Essence buffer** for a Delta Smartlink (0.10 Ess, 10,000¥). DP rises to 5, Firewall to 4. *Brilliant Heuristics* bonus leaps from +2 to **+3 dice**! |
+| **06** | **Power Focus (Rating 3)** | Power Focus | 54,000¥<br>+18 Karma | 1 Minor Action<br>*(Avail 9L, via CMP / runs)* | *CRB* 155: Force 3. **The Power Focus Arbitrage**. Adds **+3 to effective Magic** on all Magic tests: Spellcasting leaps to **18 dice**, Conjuring to **17 dice** (hits **4 bought hits** threshold deterministically!), Drain Resistance to **22+ dice**! |
+| **07** | **Initiation Grade 6**<br>• *Extended Masking* | Metamagic | 10 Karma* | 1 Major Action<br>*(SRM #5 / Month 3)* | *Street Wyrd* 119: Cost $10+6-6=10\text{K}$ at **Loyalty 6** (**Prereq: Masking**). Unlocked immediately at starting **Magic 6**! Extends aura masking to cover all quickened spells and cyberware signatures. *(End of Month 3: Loyalty decays $6 \rightarrow 5$).* |
+| **08** | **Qi Focus: Improved Conjuring (R1)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159; *SSWFAQ-0069*: Force 4 (1.0 PP). Stacks with Adept R1 + Wise Warrior (+1) + Power Focus 3 for **18 dice** on Conjuring! Legal at Magic 6 (Force 4 $\le 6$). |
+| **09** | **Qi Focus: Improved Conjuring (R1 - Focus #2)** | Qi Focus | 12,000¥<br>+8 Karma | 1 Minor Action<br>*(Avail 4L, between runs)* | *CRB* 155, 159; *SSWFAQ-0069*: Force 4 (1.0 PP). Second Force 4 focus stacks to achieve the **+4 max augmented skill cap** $\rightarrow$ Conjuring jumps to **19 dice**! Total bonded Force = 15 / 30. |
+| **10** | **Quality: Analytical Mind** | Positive Quality | 6 Karma<br>*(2x 3K)* | None (Between runs) | *CRB* 70: Stacked alongside native **Analytics** adept power to provide redundant Edge generation across Logic tests without diverting critical early initiation Karma. |
+| **11** | **The Loyalty 4 Soft Landing**<br>• *Coven Maintenance at Floor* | Downtime | ¥350/mo<br>1 Minor/mo | 1 Minor Action/mo<br>*(Month 4+)* | Coven reaches Loyalty 4 floor. Maintenance locked at 1 Minor action and ¥350/mo dues, preserving permanent **-4 Karma discount** on all subsequent initiations forever. |
+| **12** | **Attribute: Magic 6 $\rightarrow$ 7** | Attribute | 35 Karma | None (Between runs) | Banked via post-CMP / run Karma. Unlocks Initiate Grade 7 ceiling ($\text{Grade} \le \text{Magic}$) and expands Focus Bonding Cap to **35 Force**. |
+| **13** | **Initiation Grade 7**<br>• *Absorption* or *Flexible Signature* | Metamagic | 13 Karma | 1 Major Action<br>*(SRM #7+ / Loyalty 4 floor)* | *Street Wyrd* 118 / *CRB* 165: Cost $10+7-4=\mathbf{13\text{K}}$ at **Loyalty 4 floor**. Subtle mana absorption or astral signature alteration. |
+| **14** | **Hardware: Cyberhack R4** | External Hardware | 80,000¥<br>*(Avail 6I)* | Market Purchase<br>*(Sell back R1)* | Upgrades external Cyberhack R1 (`DP 1 / FW 3`) to R4 (`DP 3 / FW 6`). *Brilliant Heuristics* bonus jumps from +1 to **+2 dice** (`DP 3 / 2` rounded up), Firewall hits **6**, and Matrix Init rises by +2. Zero Essence loss! |
+| **15** | **Cyberware: Alpha Skill Rig PACK B $\rightarrow$ PACK A** | Skillwire Array | 265,000¥ / 318,000¥<br>*(0.80 / 0.96 Ess)* | 1 Week (Clinic) | Replaces Used R4/R4 (`0.88 Ess`) with **Alpha PACK B** (R5/R5, **`0.80 Ess`**, +1d all wired skills & leaves `0.20 Ess` buffer for Alpha Datajack if needed!) and eventually **Alpha PACK A** (R6/R6, **`0.96 Ess`**, +2d all wired skills). Stays **$\le 0.99$ Ess forever** with zero Magic loss! |
 
 *\*Initiation costs reflect the SRM 2-missions-per-month cadence where degradation occurs every OTHER initiation: Grade 2 (SRM 1 @ L8: 4K), Grade 3 (SRM 2 @ L8: 5K), Grade 4 (SRM 3 @ L7: 7K), Grade 5 (SRM 4 @ L7: 8K), Grade 6 (SRM 5 @ L6: 10K). Subsequent initiations at the Loyalty 4 floor cost $10 + \text{Grade} - 4$.*
 
@@ -571,9 +577,9 @@ Under *SR6 CRB* p. 154–155 and *City Edition: Seattle* p. 154–155 (`[SR6H-07
 
 ---
 
-## Final Character Totals (Option B Applied)
+## Final Character Totals (0.88-Ess Cyberhack + Agent Box Build)
 
-* Final Magic (Post-Ware & Post-Karma Rebuy): **`{python} Magic`**
+* Final Magic (Post-Ware & Post-Karma Raise): **`{python} Magic`**
 * Initiate Grade: **1** (Metamagic: **Quickening**)
 * Final Essence: **`{python} Essence`**
 * Free Spells: **Increase Reflexes**, **Increase Attribute**
@@ -586,30 +592,29 @@ Under *SR6 CRB* p. 154–155 and *City Edition: Seattle* p. 154–155 (`[SR6H-07
 
 ## Starting Operational Pools
 
-* **Astral**: Spellcasting (Sorcery 3 + Spec 2 + Improved Ability 3 + MAG 5) = **13d6** | Conjuring (6 + Improved Ability 2 + MAG 5) = **13d6** | Hermetic Drain (WIL 5 + LOG 12 via Quickened *Increase Attribute*) = **17d6** (4 bought hits)
-* **Matrix**: Cracking / Electronics (5, Skillwires) + LOG (12) + Brilliant Heuristics (2) + Wireless (1) = **20d6**
-* **Physical**: Firearms / Stealth / Athletics (Skillwires 5) + AGI (3) = **8d6**
-* **Social**: Con / Influence (Skillwires 5) + CHA (2) + Wireless (1) = **8d6**
+* **Astral**: Spellcasting (Sorcery 3 + Spec 2 + Improved Ability 3 + MAG 6) = **14d6** | Conjuring (6 + Improved Ability 2 + MAG 6) = **14d6** | Hermetic Drain (WIL 5 + LOG 12 via Quickened *Increase Attribute*) = **17d6** (4 bought hits)
+* **Matrix**: Cracking / Electronics (4, Skillwires) + LOG (12) + Wireless (1) + *Brilliant Heuristics* (1) + Agent R6 Teamwork (3) = **21d6**
+* **Physical**: Firearms / Stealth / Athletics (Skillwires 4) + AGI (3) + Wireless (1) = **8d6**
+* **Social**: Con / Influence (Skillwires 4) + CHA (2) + Wireless (1) = **7d6**
 * **Defense**: REA (2) + INT (7 via Quickened *Increase Attribute*) = **9d6**
 * **Initiative**: 4d6 (Quickened *Increase Reflexes*, 2 Major Actions)
-* **Edge Engine**: Brilliant Heuristics (Matrix) + Wise Warrior (-1 Edge cost on Combat spells & Influence)
+* **Edge Engine**: *Brilliant Heuristics* (Matrix) + *Wise Warrior* (-1 Edge cost on Combat spells & Influence) + Stun-only Hot-Sim VR Biofeedback
 
 ---
 
 ## Session 4 Checkpoint (SRM Mulligan Gate: +28 Karma / +30,000¥)
 
-*Resources Available:* **`33 Karma`** (`5K` banked + `28K`) and **`¥33,575`** (`¥3,575` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
+*Resources Available:* **`28 Karma`** (`0K` banked + `28K`) and **`¥30,215`** (`¥215` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
 
 * **Major Actions (All 4 used under Coven Decay L8 $\rightarrow$ L7):** Initiation Grade 2 (`Centering`, `4K` @ L8), Grade 3 (`Channeling`, `5K` @ L8), Grade 4 (`Masking`, `7K` @ L7), Grade 5 (`Adept Item Attunement: Cyberdeck`, `8K` @ L7).
-* **Karma Queue (`32K` spent, `1K` left):** `24K` (Initiations 2–5) + `8K` (**Qi Focus: Improved Sorcery R1**, Force 4, Avail 4L).
-* **Nuyen Queue (`¥12,000` spent, `¥21,575` banked toward Power Focus R3):** `¥12,000` (**Force 4 Sorcery Qi Focus**), preserving `¥21,575` toward the `¥54,000` Power Focus R3 milestone.
+* **Karma Queue (`24K` spent, `4K` banked toward Force 4 Sorcery Qi Focus):** `24K` (Initiations 2–5), with `4K` remaining toward the `8K` Force 4 **Qi Focus: Improved Sorcery R1** (bonded in Session 5).
+* **Nuyen Queue (`¥3,200` utility kit, `¥27,015` banked — or bank full `¥30,215`):** Optional utility kit (**Savior Medkit R6** + **Nanopaste Disguise Kit**, ~`¥3,200`), preserving `¥27,015` toward the `¥54,000` Power Focus R3 / `¥12,000` Force 4 Qi Foci milestones.
 * **Session 4 Operational Pools:**
-  * **Astral**: Spellcasting **14d6** (`+1` Qi Focus) | Conjuring **13d6** | Hermetic Drain **19d6** (`+2` Centering) | Aura Defense **9d6** (*Masking*) | **Channeling Symbiont Active** (`+Force/2` Phys Attrs + Spirit Powers)
-  * **Matrix**: **20d6** *(ready for `+4` Cyberdeck Attunement in Session 5)*
+  * **Astral**: Spellcasting **14d6** *(15d6 once Qi Focus bonded in S5)* | Conjuring **14d6** | Hermetic Drain **19d6** (`+2` Centering) | Aura Defense **10d6** (MAG 6 + *Masking* 4) | **Channeling Symbiont Active** (`+Force/2` Phys Attrs + Spirit Powers)
+  * **Matrix**: **21d6** *(ready for `+4` Cyberdeck Attunement in S5)*
   * **Physical**: 8d6 *(boosted to 11–12d6+ while Channeling)*
-  * **Social**: 8d6
+  * **Social**: 7d6
   * **Defense**: 9d6
   * **Initiative**: 4d6 (2 Major Actions)
-  * **Edge Engine**: Brilliant Heuristics + Wise Warrior
-  * **Bonus TEK**: +105
-  * **Key Unlocks**: Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Force 4 Sorcery Qi Focus (14d6 Spellcasting / 19d6 Drain), ¥21.6k banked toward Power Focus R3
+  * **Edge Engine**: *Brilliant Heuristics* + *Wise Warrior* + Stun-only Hot-Sim VR
+  * **Key Unlocks**: Starting **Magic 6** (full Grade 6 / 30 Force ceiling unlocked Day 1!), Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Agent Box + R6 Agent (**21d6** Matrix), Man-At-Arms keytar caddy + Jackrabbit Rigger Cocoon, `4K` & `¥27.0k` (`¥30.2k` without optional utility kit) banked toward Power Focus R3 / Qi Foci
