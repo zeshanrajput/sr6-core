@@ -13,11 +13,11 @@ Prefer the deterministic **`uv run sr6 media`** CLI for repeatable mastering, ta
 | Task | Command / Reference |
 | :--- | :--- |
 | Validate `lyric-craft` package (+ optional Lyria API gen) | `uv run sr6 media song-prep <pkg.md> [--generate]` |
-| Master, scrub `2081` atoms, split GPU stems, publish | `uv run sr6 media master-song <audio> --char <id> [--pkg <pkg.md>] [--preset diaphragm_warm\|cyberpunk] [--cover <img>] [--stems] [--publish]` |
+| Master, scrub `2081` atoms, split GPU stems, publish | `uv run sr6 media master-song <audio> --char <id> [--pkg <pkg.md>] [--cover <img>] [--stems] [--publish]` *(FlowMusic: omit `--preset` for lossless `-c:a copy`; `--preset diaphragm_warm\|cyberpunk` is **SynthV raw vocals only**)* |
 | FFT sync, cut/strobe triage, contact sheets, starter timeline | `uv run sr6 media triage <master> <takes_dir> [--whisper]` |
 | Render 24fps integer-frame MV (w/ RIFE `speed_ramp`) from `timeline.yaml` | `uv run sr6 media build-mv <timeline.yaml> [--promo] [--publish]` |
 | Generate WebP stills (Nano Banana 3) / video (Omni 1.2 Flash) | `uv run sr6 media visual --char <id> --refs @Aisling --prompt "..." [--video] --out <path>` |
-| Add reverse-chronological MeFeed post | `uv run sr6 story mefeed-add --char AshE --title "..." --audio "../media/<track>.m4a"` |
+| Add reverse-chronological MeFeed post (audio, MV, or WebP still) | `uv run sr6 story mefeed-add --char AshE --title "..." [--posted-by "@AshE_Official"] [--meta "..."] [--image "../images/<still>.webp" --image-width "85%"] [--audio "../media/<track>.m4a"] [--video "../media/<mv>.mp4" --poster "../images/<cover>.webp"] [--body-file <path>]` |
 
 ## Detailed References (Read Only What You Need)
 

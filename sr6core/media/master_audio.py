@@ -19,6 +19,8 @@ from sr6core.character.manager import CharacterManager
 from sr6core.media.gpu_lock import GPUResourceLock
 from sr6core.media.song_prep import parse_song_package
 
+# DSP presets are for dry Synthesizer V `.wav` vocal renders only.
+# Already-mastered FlowMusic `.m4a` tracks must use default `preset="none"` (`-c:a copy`).
 MASTERING_PRESETS: Dict[str, str] = {
     "diaphragm_warm": "lowpass=f=7800,equalizer=f=3600:width_type=o:width=1.2:g=-1.5,loudnorm=I=-16:LRA=18:TP=-1.5,apad=pad_dur=2",
     "cyberpunk": "chorus=0.5:0.9:50|60|40:0.4|0.32|0.3:0.25|0.4|0.3:2|2.3|1.3,loudnorm=I=-14:LRA=11:TP=-1.0",
@@ -107,6 +109,7 @@ def master_song(
     stems: bool = False,
     publish: bool = False,
     slug: Optional[str] = None,
+    force_preset: bool = False,
 ) -> Dict[str, Any]:
     """Master audio, scrub metadata to 2081, optionally split stems, and optionally publish."""
     if not audio_path.is_file():
@@ -123,6 +126,17 @@ def master_song(
     media_dir.mkdir(parents=True, exist_ok=True)
 
     pkg = parse_song_package(pkg_path) if (pkg_path and pkg_path.is_file()) else None
+    if preset != "none" and not force_preset:
+        is_m4a = audio_path.suffix.lower() == ".m4a"
+        is_flowmusic = pkg is not None and (pkg.engine or "").strip().lower() == "flowmusic"
+        if is_m4a or is_flowmusic:
+            reason = "input is .m4a" if is_m4a else "song package engine is flowmusic"
+            raise ValueError(
+                f"Refusing to apply DSP preset '{preset}' because {reason}. "
+                "DSP presets (diaphragm_warm, cyberpunk) are for dry SynthV .wav renders only; "
+                "FlowMusic tracks must omit --preset (preset='none') for lossless -c:a copy. "
+                "Pass --force-preset (force_preset=True) to override intentionally."
+            )
     final_title = title or (pkg.title if pkg else audio_path.stem.replace("_", " ").title())
     final_slug = slug or _slugify(final_title)
     artist = resolve_artist_name(cinfo, char_id)
@@ -130,10 +144,10 @@ def master_song(
     lyrics = pkg.lyrics if pkg else ""
 
     out_m4a = media_dir / f"{final_slug}.m4a"
-    cmd: List[str] = ["ffmpeg", "-y", "-v", "error", "-i", str(audio_path)]
+    cmd: List[str] = ["ffmpeg", "-y", "-v", "error", "-i", str(audio_path), "-vn"]
     af = MASTERING_PRESETS.get(preset)
     if af:
-        cmd.extend(["-af", af, "-c:a", "aac", "-b:a", "192k"])
+        cmd.extend(["-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k"])
     elif audio_path.suffix.lower() == ".m4a":
         cmd.extend(["-c:a", "copy"])
     else:

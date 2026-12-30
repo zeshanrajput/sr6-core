@@ -8,6 +8,7 @@ and optionally generates audio directly via the official `google-genai` Lyria AP
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -126,10 +127,34 @@ def prep_song_package(
         if spec.lyrics:
             prompt += f"\nLyrics:\n{spec.lyrics}"
         interaction = client.interactions.create(model=model, input=prompt)
-        audio_bytes = getattr(interaction, "output_audio", None)
-        if audio_bytes:
-            audio_out = out_dir / f"{slug}.mp3"
-            audio_out.write_bytes(audio_bytes)
-            result["generated_audio"] = str(audio_out)
+        audio_obj = getattr(interaction, "output_audio", None)
+        if audio_obj is not None:
+            if isinstance(audio_obj, (bytes, bytearray)):
+                raw_bytes = bytes(audio_obj)
+                mime_type = "audio/mp3"
+            else:
+                data = getattr(audio_obj, "data", None)
+                mime_type = (getattr(audio_obj, "mime_type", None) or "audio/mp3").lower()
+                if isinstance(data, str):
+                    raw_bytes = base64.b64decode(data)
+                elif isinstance(data, (bytes, bytearray)):
+                    raw_bytes = bytes(data)
+                else:
+                    raw_bytes = b""
+            if raw_bytes:
+                ext_map = {
+                    "audio/wav": "wav",
+                    "audio/mp3": "mp3",
+                    "audio/mpeg": "mp3",
+                    "audio/m4a": "m4a",
+                    "audio/mp4": "m4a",
+                    "audio/flac": "flac",
+                    "audio/ogg": "ogg",
+                    "audio/aac": "aac",
+                }
+                ext = ext_map.get(mime_type, "mp3")
+                audio_out = out_dir / f"{slug}.{ext}"
+                audio_out.write_bytes(raw_bytes)
+                result["generated_audio"] = str(audio_out)
 
     return result

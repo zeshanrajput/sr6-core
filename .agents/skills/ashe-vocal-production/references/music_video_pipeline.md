@@ -61,7 +61,7 @@ For every downloaded `flowmusic.app` take (`video (N).mp4`):
 ## 5. Publishing & Discord Delivery
 
 - **Full-Length MV Encode:** `-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart` (`~20–35 MB` preserves rain, bokeh, and dermal circuits far better than `<10 MB`).
-- **Release & Book:** Upload to `character-media-v1` with the `ashe_` prefix and wire `<video controls poster="...">` into `characters/AshE/chapters/mefeed.qmd`.
+- **Release & Book:** Upload to `character-media-v1` with the `ashe_` prefix and publish to `characters/AshE/chapters/mefeed.qmd` via `uv run sr6 story mefeed-add --char AshE --title "..." --video "../media/<mv>.mp4" --poster "../images/<cover>.webp"` (optionally with `--posted-by`, `--meta`, and `--body-file`).
 - **Discord Inline Embed:** Paste the **bare** GitHub Pages `.mp4` URL on its own line (never a masked `[text](url)` link, which suppresses Discord's in-app video player).
 
 ---

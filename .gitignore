@@ -30,6 +30,7 @@ characters/*/scratch/
 characters/*/media/**/work*/
 characters/*/media/**/triage/
 characters/*/media/**/stems/
+characters/*/media/*_mv/
 *.wav
 *.mp3
 *.m4a

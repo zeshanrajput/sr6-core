@@ -581,4 +581,98 @@ def test_master_song_harmonizes_artist_and_default_album(tmp_path: Path, monkeyp
     assert captured["artist"] == "AshE"
     assert captured["album"] == "AshE Singles"
     assert captured["date"] == "2081"
+    assert "-vn" in captured["cmd"]
+    assert "-c:a" in captured["cmd"]
+    assert captured["cmd"][captured["cmd"].index("-c:a") + 1] == "copy"
+
+
+def test_master_song_preset_pins_48khz_and_drops_video(tmp_path: Path, monkeypatch):
+    char_dir = tmp_path / "AshE"
+    char_dir.mkdir()
+    master_yaml = char_dir / "AshE_master.yaml"
+    master_yaml.write_text("", encoding="utf-8")
+    audio_in = tmp_path / "synthv_raw.wav"
+    audio_in.write_bytes(b"fake")
+
+    fake_cinfo = {
+        "id": "AshE",
+        "name": "AshE",
+        "path": str(master_yaml),
+        "exists": True,
+        "config": {"handle": "AshE", "name": "AshE"},
+        "data": {"identity": {"handle": "AshE"}},
+    }
+
+    class FakeCharacterManager:
+        def get_character(self, char_id: str):
+            return fake_cinfo
+
+    captured: dict = {}
+
+    def fake_run(cmd, check=True):
+        captured["cmd"] = cmd
+
+    monkeypatch.setattr(master_audio, "CharacterManager", FakeCharacterManager)
+    monkeypatch.setattr(master_audio.subprocess, "run", fake_run)
+    monkeypatch.setattr(master_audio, "scrub_and_tag_m4a", lambda *a, **kw: None)
+
+    master_audio.master_song(
+        audio_path=audio_in,
+        char_id="AshE",
+        title="Vocal Test",
+        preset="diaphragm_warm",
+    )
+
+    cmd = captured["cmd"]
+    assert "-vn" in cmd
+    assert "-ar" in cmd
+    assert cmd[cmd.index("-ar") + 1] == "48000"
+
+
+def test_master_song_blocks_preset_on_m4a_and_flowmusic(tmp_path: Path, monkeypatch):
+    import pytest
+
+    char_dir = tmp_path / "AshE"
+    char_dir.mkdir()
+    master_yaml = char_dir / "AshE_master.yaml"
+    master_yaml.write_text("", encoding="utf-8")
+    m4a_in = tmp_path / "track.m4a"
+    m4a_in.write_bytes(b"fake")
+    wav_in = tmp_path / "track.wav"
+    wav_in.write_bytes(b"fake")
+    pkg_md = tmp_path / "pkg.md"
+    pkg_md.write_text(
+        "# Song Package: Test\n\n## Production Spec\n- **Engine:** `flowmusic`\n- **Profile:** `synthpop`\n",
+        encoding="utf-8",
+    )
+
+    fake_cinfo = {
+        "id": "AshE",
+        "name": "AshE",
+        "path": str(master_yaml),
+        "exists": True,
+        "config": {"handle": "AshE", "name": "AshE"},
+        "data": {"identity": {"handle": "AshE"}},
+    }
+
+    class FakeCharacterManager:
+        def get_character(self, char_id: str):
+            return fake_cinfo
+
+    captured: dict = {}
+    monkeypatch.setattr(master_audio, "CharacterManager", FakeCharacterManager)
+    monkeypatch.setattr(master_audio.subprocess, "run", lambda cmd, check=True: captured.update(cmd=cmd))
+    monkeypatch.setattr(master_audio, "scrub_and_tag_m4a", lambda *a, **kw: None)
+
+    with pytest.raises(ValueError, match="force_preset"):
+        master_audio.master_song(audio_path=m4a_in, char_id="AshE", title="T", preset="cyberpunk")
+
+    with pytest.raises(ValueError, match="flowmusic"):
+        master_audio.master_song(audio_path=wav_in, char_id="AshE", pkg_path=pkg_md, title="T", preset="diaphragm_warm")
+
+    master_audio.master_song(audio_path=m4a_in, char_id="AshE", title="T", preset="cyberpunk", force_preset=True)
+    cmd = captured["cmd"]
+    assert "-vn" in cmd
+    assert "-ar" in cmd
+    assert cmd[cmd.index("-ar") + 1] == "48000"
 

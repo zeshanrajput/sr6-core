@@ -36,6 +36,7 @@ def handle_media_command(args: argparse.Namespace) -> None:
             stems=args.stems,
             publish=args.publish,
             slug=args.slug,
+            force_preset=getattr(args, "force_preset", False),
         )
         print(f"[OK] Mastered & tagged (2081) -> {res['output_m4a']}")
         print(f"     Embed: {res['embed_html']}")
