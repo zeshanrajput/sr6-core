@@ -66,6 +66,47 @@
 
 ---
 
+## 🎆 00:00:04 // Backseat Resonance Bleed (Happy 2082!!)
+
+*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 24.6K Reshares · #Happy2082 #MidnightKiss #ResonanceBleed #NYEDate #Embers*
+
+![Midnight NYE candid between the SUV's Raccoon and Fox headrests as Aisling flares pastel-indigo kissing SegFault in the Puyallup rain](../images/nye_backseat_kiss.webp){width="85%"}
+
+> **NEW YEAR, ZERO FIREWALLS. HAPPY 2082, EMBERS!!** 🎆💜✨
+>
+> **Ash:** Wrapped up our `403 Forbidden` remaster pass just in time to swap out of studio sweats, borrow our favorite self-driving rig to scoop up the crew in the rain, and roll into the most chaotic Puyallup studio party of the year—heated garage, extension cords and pillows stacked by the wall, synthahol bubbly upstairs, extra ball-drops and treats on the floor, and half the room debating whether Seattle traffic law technically lets a dog drive. Right before the countdown hit midnight, Seggie and I ducked out to the backseat just to catch our breath in the quiet... and okay YES I lit up bright enough to trip the cabin diagnostic cam and no I am NOT apologizing!! Best start to `2082` ever. Stay bright, keep the ones you care about close, and happy New Year, Embers!! 💜🎆<br>
+> **E:** Editorial Addendum: All GPS coordinates, plate strings, and Puyallup host identifiers were scrubbed to `0.0` before my sister was allowed anywhere near the upload button. For the record: (1) the vehicle was stationary in park, (2) despite spirited legal arguments inside, the onboard pilot—not a canine—handled transport, (3) I kept `@M0dem` and `@Rout3r` away from both the punch bowl and the spare extension cords all night as promised, and (4) anyone making weird remarks in the replies about my sister's harmonic telemetry spike starts `2082` on our hardware blocklist. Happy New Year. 💛
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    first of all, if anybody screenshots me out of my armor coat and Füchs tee I'm bricking your commlink before noon. second of all... yeah, okay, lighting up the whole backseat like an indigo neon sign and making my cuff hum for twenty minutes straight was kinda unfair. happy 2082, sparky. 💜⚡
+  </div>
+  <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
+    YOOO LOOK AT YOU TWO!! 😭💜✨ We were wondering where y'all vanished to right when the midnight ball-drops and extension-cord chaos kicked off inside!! Also Seggie cleaning up THAT good needs to be framed in Ward 4 immediately!! Happy 2082!! 🎆🥂
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    Can confirm <strong>@Rout3r</strong> and I touched zero unauthorized hosts, zero lodge doors, and zero extension cords under E's supervision. 10/10 party, 10/10 autosoft parallel park—still think the dog could've made the green lights back to Capitol Hill though.
+  </div>
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    EXCUSE ME?! MIDNIGHT BACKSEAT KISS DROP AT 00:00?! THE PASTEL-INDIGO CIRCUIT FLARE?? HER JEWELRY GLOWING BACK?? THE LITTLE RACCOON AND FOX HEADRESTS?! I AM CRYING ON MY LIVING ROOM FLOOR HAPPY 2082 EMBERS 😭💜🎆
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> TOO LATE <strong>@SegFault_Puyallup</strong> IT'S ALREADY MY WALLPAPER 💜✨ And thank you <strong>@Piper_Tunnels</strong>, hope everybody who crashed by the pillows stayed warm!! Happy 2082, Embers!! 🔥💜<br>
+    <strong>E:</strong> <strong>@M0dem</strong> Surviving until 01:30 without a packet violation qualifies as a New Year's miracle. Do not test your luck before January second. 💛
+  </div>
+</div>
+```
+
+---
+
 ## 🛴 Underground Scoot Pit-Stop // Piper's Workshop
 
 *(OOC Timeline: Seattle Ork Underground · Downtown Transition)*

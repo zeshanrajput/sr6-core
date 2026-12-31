@@ -22,7 +22,7 @@
 | **Janie** | `Tier B (River People Ward)` | Eleven-year-old NOLA technomancer rescued in *13 Field Trip*; carries a Dissonant scar beneath her ribs from *33 Code Freeze* | Reiko `13, 33`, AshE `03` |
 | **Percy, Cleo, Ouro, Taz, 4Gurds** | `Tier B (Kin)` | Elder siblings, Reiko's constant companion sprite (Taz always stays with Reiko), and Floor 281 industrial apothecary | Reiko `24–40`, AshE `01–02, 04–05` |
 | **Brynne Taggart** | `Tier B (Kin)` | "Aunt Brynne" — Seattle Fixer & cultural hearth-anchor | Reiko canon, AshE `01` |
-| **SegFault** | `Tier B (Peer Contact C2/L2)` | 19yo Puyallup technomancer; Stouffer-Madison truce & `Next Week` inspiration | `PM 2081-01`, `mefeed` |
+| **SegFault** | `Tier B (Peer Contact C2/L2)` | 19yo Puyallup technomancer; Stouffer-Madison truce, `Next Week` inspiration & `2081→2082` NYE first kiss w/ Aisling | `PM 2081-01`, `mefeed` |
 | **M0dem & Rout3r** | `Tier B (Peer Contact C3/L2)` | Capitol Hill decker duo; Obso-1337 Table Six & `403 Forbidden` clapback | `SRM 2081-20`, `mefeed` |
 | **Piper** | `Tier B (Peer Contact C2/L2)` | Ork Underground MysAd; legwork ally & Underground show regular | `PM 2081-01`, `mefeed` |
 | **ChaOS** | `Tier B (Spared Rival)` | Underground decker spared by Aisling's Narcoject DART | `PM 2081-01`, `mefeed` |
@@ -44,8 +44,8 @@
 *Shared Thematic Anchor (`Candle in the Darkness`):* With the single exception of the warm Stouffer-Madison hotel truce (`next_week_hotel_still.webp`), every vignette for these young people / child soldiers carries a **somber, weathered, quiet tone**—kids asking for the chance to grow up.
 
 * **SegFault (`she/her`, 19yo Human Technomancer — Puyallup Barrens):**
-  * *Visual Anchor:* `images/ref_segfault.webp` (lean angular face, dark-hazel eyes, dense freckles, unruly burnt rust-red wavy hair, oversized scuffed matte-charcoal armor jacket over faded black `FUCHS` tour tee w/ winged acid-green-mohawk logo).
-  * *Canon & AshE Interaction:* Cornered on the 6th floor of the Stouffer-Madison Hotel with Miss Sidewinder's crew (`PM 2081-01`); AshE chose a bloodless overnight truce over Narcoject cocktails & takeout lo mein (`next_week_hotel_still.webp`), earning AshE-exclusive `+1 FP` (`C2/L2`). Direct inspiration for *Next Week* Verse 2.
+  * *Visual Anchor:* `images/ref_segfault.webp` (lean angular face, dark-hazel eyes, dense freckles, unruly burnt rust-red wavy hair, oversized scuffed matte-charcoal armor jacket over faded black `FUCHS` tour tee w/ winged acid-green-mohawk logo), `images/next_week_hotel_still.webp` (Stouffer-Madison truce), & `images/nye_backseat_kiss.webp` (`2081 → 2082` NYE first kiss w/ Aisling).
+  * *Canon & AshE Interaction:* Cornered on the 6th floor of the Stouffer-Madison Hotel with Miss Sidewinder's crew (`PM 2081-01`); AshE chose a bloodless overnight truce over Narcoject cocktails & takeout lo mein (`next_week_hotel_still.webp`), earning AshE-exclusive `+1 FP` (`C2/L2`). Direct inspiration for *Next Week* Verse 2. Shared her first kiss with Aisling in the backseat of the parked 3-row SUV outside the rain-misted Puyallup studio party at midnight `2081 → 2082` (`nye_backseat_kiss.webp`, `mefeed.qmd`).
 * **Mercy / `JUN0-TMS-AI` (`@Streetdoc_Mercy`, `she/her`, Emergent Intelligence & Rigger — Hunted by Renraku & Ares):**
   * *Visual Anchor:* `images/ref_mercy.webp` (*Rainy Day Seattle* — pink side-ponytail w/ light-blue ribbon & cat-head clip, translucent iridescent blue-pink rain hoodie over black crop top, pink backpack w/ white cat-head charm, dark denim shorts, chunky pink platform boots).
   * *Canon & AshE Interaction:* Fellow EI rotating daily disguises by city to survive; ran `PM 2081-01` and `SRM 2081-22` alongside AshE (non-lethal shock gloves, `-1,000¥` team Heat bribe, Underground legwork via Piper) while hauling military gear (AK, Predator, katana) beneath a teen disguise. Active on MeFeed as **`@Streetdoc_Mercy`** (SHC social-media wellness outreach).

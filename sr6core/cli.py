@@ -207,7 +207,7 @@ def main():
     s_mf.add_argument("--meta", type=str, default=None, help="Italic metadata/hashtags after byline (e.g. 'Seattle Local Grid · #StudioHours')")
     s_mf.add_argument("--image", type=str, default=None, help="Relative WebP image src (e.g. ../images/still.webp)")
     s_mf.add_argument("--image-alt", type=str, default=None, help="Alt text for --image (defaults to post title)")
-    s_mf.add_argument("--image-width", type=str, default=None, help="Optional image width attribute (e.g. 85%, 55%, 600px)")
+    s_mf.add_argument("--image-width", type=str, default=None, help="Optional image width attribute (e.g. 85%%, 55%%, 600px)")
     s_mf.add_argument("--audio", type=str, default=None, help="Relative audio src (e.g. ../media/track.m4a)")
     s_mf.add_argument("--video", type=str, default=None, help="Relative video src (e.g. ../media/track_mv.mp4)")
     s_mf.add_argument("--poster", type=str, default=None, help="Relative WebP poster src (e.g. ../images/cover.webp)")

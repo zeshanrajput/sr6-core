@@ -147,9 +147,8 @@
 
 * **4. Bellevue Mall Ambush — *Mystery Admirer / Auto-Tune Crimes* (`POSTED` — `mefeed.qmd` + `bellevue_mall_paparazzi.webp`):**
   * **Status:** **Published** as a comedic `@SeattleGridGossip` / `@AshE_Official` paparazzi post (no song needed; Imugi, Cassy-chan, and Julian kept anonymous). Features AshE's real album/promo art composited onto the signing-table prints.
-* **5. New Year's Eve Backseat First Kiss — *Aisling & SegFault* (`STAGED LOCALLY` — [nye_backseat_kiss.webp](../images/nye_backseat_kiss.webp), Held for `12/31` New Year's Eve MeFeed Post):**
-  * **Status:** **Staged locally** (`2720×1530` `2K` `.webp` registered in `visual_anchors.md`; hold off on `mefeed.qmd`, `visual_spec.qmd`, and public push until **New Year's Eve**).
-  * **Origin & Visual Locks:** Adapted from **JaGator**'s New Year's Eve fan-art concept preserving the parked black-leather 3-row SUV with embossed **Raccoon (left)** and **Fox (right)** front headrests and rain-misted golden NYE party confetti bokeh outside; petite Aisling (`1.4m`, cream-and-champagne-gold brocade cheongsam) flares in brilliant pastel-indigo **Resonance Bleed** (`#7B68EE` / `#9370DB`) during her first kiss with **SegFault** (styled burnt rust-red evening waves, concealer-softened freckles, black evening dress, and living **Data Structure** necklace + cuff bracelet glinting with sympathetic indigo-gold Resonance lattice).
+* **5. New Year's Eve Backseat First Kiss — *Aisling & SegFault* (`POSTED` — `mefeed.qmd` + `visual_spec.qmd` + [nye_backseat_kiss.webp](../images/nye_backseat_kiss.webp)):**
+  * **Status:** **Published** as `@AshE_Official`'s `2081 → 2082` New Year's Eve midnight drop from the Puyallup studio party (`2720×1530` `2K` `.webp` surfaced in `mefeed.qmd`, `visual_spec.qmd`, and `visual_anchors.md`; OPSEC-scrubbed, zero fellow-PC dialogue fabricated).
 
 ---
 
