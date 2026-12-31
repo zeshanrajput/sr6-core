@@ -211,6 +211,7 @@ def main():
     s_mf.add_argument("--audio", type=str, default=None, help="Relative audio src (e.g. ../media/track.m4a)")
     s_mf.add_argument("--video", type=str, default=None, help="Relative video src (e.g. ../media/track_mv.mp4)")
     s_mf.add_argument("--poster", type=str, default=None, help="Relative WebP poster src (e.g. ../images/cover.webp)")
+    s_mf.add_argument("--captions", type=str, default=None, help="Relative WebVTT captions src (e.g. ../media/track_mv.vtt)")
     s_mf.add_argument("--body", type=str, default="", help="Post body text")
     s_mf.add_argument("--body-file", type=str, default=None, help="Read multi-line Markdown/HTML post body from a UTF-8 file")
     s_mf.add_argument("--dry-run", action="store_true", help="Preview inserted block without writing")
@@ -528,9 +529,24 @@ def main():
     m_mv = media_sub.add_parser("build-mv", help="Build a music video deterministically from a declarative timeline.yaml")
     m_mv.add_argument("timeline", type=str, help="Path to timeline.yaml")
     m_mv.add_argument("--promo", action="store_true", help="Also encode a <10MB 720p Discord promo cut")
+    m_mv.add_argument("--promo-captions", type=str, default=None, help="Optional .ass karaoke subtitle file to burn into --promo cut only")
     m_mv.add_argument("--publish", action="store_true", help="Upload rendered MV to character-media-v1 GitHub Release")
     m_mv.add_argument("--force", action="store_true", help="Rebuild all segments ignoring cache")
     m_mv.add_argument("--validate-only", action="store_true", help="Validate timeline invariants without rendering")
+
+    m_ls = media_sub.add_parser("lyrics-sync", help="Align canonical lyrics with speaker tags to master audio (.vtt/.srt/.ass)")
+    m_ls.add_argument("audio", type=str, help="Path to master audio file (.m4a/.wav/.mp3)")
+    m_ls.add_argument("--lyrics", type=str, default=None, help="Path to Song Package markdown or plain lyrics file")
+    m_ls.add_argument("--out-stem", type=str, default=None, help="Output filename stem (e.g. characters/AshE/media/nemawashi_mv)")
+    m_ls.add_argument("--model", type=str, default="small", help="faster-whisper model size (default: small)")
+    m_ls.add_argument("--max-dur", type=float, default=None, help="Optional max caption duration cap in seconds")
+    m_ls.add_argument("--ass", action="store_true", help="Also emit styled .ass karaoke subtitle file")
+    m_ls.add_argument("--ass-out", type=str, default=None, help="Optional explicit output path for .ass file")
+    m_ls.add_argument("--vtt-karaoke", action="store_true", help="Include inline WebVTT word-level timestamps")
+    m_ls.add_argument("--json", action="store_true", help="Save editable <stem>.lyrics.json cue manifest")
+    m_ls.add_argument("--from-json", type=str, default=None, help="Re-export .vtt/.srt/.ass from edited JSON without running Whisper")
+    m_ls.add_argument("--prompt", type=str, default="", help="Optional short Whisper initial_prompt vocabulary hint (e.g. 'Nemawashi, obi, sake')")
+    m_ls.add_argument("--title", type=str, default=None, help="Optional title metadata for ASS script info")
 
     m_vis = media_sub.add_parser("visual", help="Generate WebP stills (Nano Banana 3) or video (Omni 1.2 Flash) with @Reference anchor resolution")
     m_vis.add_argument("--char", required=True, type=str, help="Character portfolio ID")
@@ -1207,6 +1223,7 @@ def main():
                 audio_src=args.audio,
                 video_src=args.video,
                 poster_src=args.poster,
+                captions_src=args.captions,
                 body=args.body,
                 body_file=Path(args.body_file) if args.body_file else None,
                 dry_run=args.dry_run,

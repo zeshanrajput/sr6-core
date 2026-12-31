@@ -8,6 +8,7 @@ profile:
   headline_release: "INDIGO & GOLD EP + TAKING BACK DECEMBER OUT NOW"
   playlist_url: "https://www.flowmusic.app/playlist/b225b0f2-5ed1-4821-8ec4-b585b272431e"
   vault_playlist_url: "https://www.flowmusic.app/playlist/8da01908-b629-4e11-a811-0c736fd4c0c1"
+  # youtube_playlist_url: "https://www.youtube.com/playlist?list=REPLACE_WITH_UNLISTED_PLAYLIST_ID"
   bio_ash: "Hey Embers!! Indie synth-pop, electric Strat riffs, live-action-meets-2D-anime AMVs, and unapologetic Seattle shadow-lore deep dives. Debut EP Indigo & Gold and new single 義 (Yi) out NOW! Stay bright, keep the static weird, and remember: there is literally nothing suspicious in the diagnostics log."
   bio_etain: "Ballistic paper-crane telemetry claims remain peer-reviewed and non-negotiable. Also stop DMing us asking for our home node address."
   hero_images:
@@ -48,8 +49,10 @@ tracks:
     duration: "3:35"
     audio_src: "/characters/AshE/media/taking_back_december.m4a"
     video_src: "/characters/AshE/media/taking_back_december_mv.mp4"
+    captions_src: "/characters/AshE/media/taking_back_december_mv.vtt"
     cover_src: "/characters/AshE/images/taking_back_december_cover.webp"
     flow_url: "https://www.flowmusic.app/song/9cdd361d-f585-4728-b4f3-cee6cfa28107"
+    # youtube_url: "https://youtu.be/REPLACE_WITH_UNLISTED_VIDEO_ID"
     timeline: "Post-SMH 2081-01 (Drek the Halls)"
     dedication: "For everyone who knows kindness isn't for sale—and keeps the lights on in the rain"
 
@@ -61,8 +64,10 @@ tracks:
     duration: "3:04"
     audio_src: "/characters/AshE/media/nemawashi.m4a"
     video_src: "/characters/AshE/media/nemawashi_mv.mp4"
+    captions_src: "/characters/AshE/media/nemawashi_mv.vtt"
     cover_src: "/characters/AshE/images/nemawashi_cover.webp"
     flow_url: "https://www.flowmusic.app/song/b6e1ab9b-f425-45f7-bbe2-ca17e940e810"
+    # youtube_url: "https://youtu.be/REPLACE_WITH_UNLISTED_VIDEO_ID"
     timeline: "Post-CMP 2081-05 (Late Night Radio)"
     dedication: "For Neo-Tokyo — tending the roots"
 
@@ -87,8 +92,10 @@ tracks:
     duration: "2:34"
     audio_src: "/characters/AshE/media/overpass.m4a"
     video_src: "/characters/AshE/media/overpass_mv.mp4"
+    captions_src: "/characters/AshE/media/overpass_mv.vtt"
     cover_src: "/characters/AshE/images/ashe_hybrid_jam.webp"
     flow_url: "https://www.flowmusic.app/song/7561fdc0-b8e8-491d-8e78-4165ed5c483d"
+    # youtube_url: "https://youtu.be/REPLACE_WITH_UNLISTED_VIDEO_ID"
     timeline: "Post-PM 2081-02"
 
   - id: "403_forbidden"
@@ -122,7 +129,9 @@ tracks:
     duration: "2:59"
     audio_src: "/characters/AshE/media/next_week.m4a"
     video_src: "/characters/AshE/media/next_week_unplugged_mv.mp4"
+    captions_src: "/characters/AshE/media/next_week_unplugged_mv.vtt"
     cover_src: "/characters/AshE/images/aisling_guitar.webp"
+    # youtube_url: "https://youtu.be/REPLACE_WITH_UNLISTED_VIDEO_ID"
     timeline: "Post-PM 2081-01 (Mayhem & Misdirection)"
 
   - id: "not_a_gun_adept"

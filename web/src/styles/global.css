@@ -644,3 +644,25 @@ pre code {
     display: none;
   }
 }
+
+/* WebVTT Closed Captions — @AshE_Official Indigo & Gold Speaker Styling */
+video::cue {
+  background: rgba(6, 9, 17, 0.80);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  line-height: 1.35;
+}
+
+video::cue(v[voice="Ash"]) {
+  color: #d8b4fe;
+}
+
+video::cue(v[voice="E"]) {
+  color: #fcd34d;
+}
+
+video::cue(v[voice="AshE"]) {
+  color: #f8fafc;
+}

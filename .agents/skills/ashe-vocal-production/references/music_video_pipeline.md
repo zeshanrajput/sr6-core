@@ -58,11 +58,17 @@ For every downloaded `flowmusic.app` take (`video (N).mp4`):
 
 ---
 
-## 5. Publishing & Discord Delivery
+## 5. Captions, Karaoke Promos, Publishing & Discord Delivery
 
+- **Lyrics Alignment (`.vtt` + `.srt` + Optional `.ass` Karaoke):**
+  - Always align against the **master `.m4a`** (never the epilogue-padded `*_mv.mp4`) so cues terminate before the Supporter Scroll begins:
+    - `uv run sr6 media lyrics-sync characters/AshE/media/<track>.m4a --lyrics <song_package.md|lyrics.txt> --out-stem characters/AshE/media/<mv_stem> --ass-out characters/AshE/media/<mv_dir>/captions.ass --json`
+  - **Soft Captions for Full MVs:** Ship clean full MVs with sidecar `<mv_stem>.vtt` (`<v Ash>` pastel-indigo, `<v E>` solar-gold, `<v AshE>` white) wired via `<track kind="captions" src="../media/<mv_stem>.vtt" srclang="en" label="Lyrics (EN)" default>`, and upload `<mv_stem>.srt` to YouTube CC (Unlisted mirror).
+  - **Burned-In Karaoke for Promos / B-Sides Only:** Pass `--promo --promo-captions <file.ass>` (or set `captions_ass` in `timeline.yaml`) to `sr6 media build-mv` to burn `\kf` karaoke sweeps strictly into the `--promo` cut while leaving the main MV clean.
+  - **Zero-Cost Edits:** Adjust timestamps inside the `.lyrics.json` manifest and re-export with `--from-json <file>` without re-running Whisper.
 - **Full-Length MV Encode:** `-c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart` (`~20–35 MB` preserves rain, bokeh, and dermal circuits far better than `<10 MB`).
-- **Release & Book:** Upload to `character-media-v1` with the `ashe_` prefix and publish to `characters/AshE/chapters/mefeed.qmd` via `uv run sr6 story mefeed-add --char AshE --title "..." --video "../media/<mv>.mp4" --poster "../images/<cover>.webp"` (optionally with `--posted-by`, `--meta`, and `--body-file`).
-- **Discord Inline Embed:** Paste the **bare** GitHub Pages `.mp4` URL on its own line (never a masked `[text](url)` link, which suppresses Discord's in-app video player).
+- **Release & Book:** Upload to `character-media-v1` with the `ashe_` prefix and publish to `characters/AshE/chapters/mefeed.qmd` via `uv run sr6 story mefeed-add --char AshE --title "..." --video "../media/<mv>.mp4" --poster "../images/<cover>.webp" --captions "../media/<mv>.vtt"` (optionally with `--posted-by`, `--meta`, and `--body-file`).
+- **Discord Inline Embed:** Paste the **bare** GitHub Pages `.mp4` URL on its own line (never a masked `[text](url)` link, which suppresses Discord's in-app video player). Note that Discord ignores sidecar `.vtt` tracks, so link the Unlisted YouTube URL when captions are desired.
 
 ---
 

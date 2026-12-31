@@ -74,11 +74,28 @@ class ScrollSpec(BaseModel):
     signoff: str = ""
 
 
+class TimedWord(BaseModel):
+    text: str
+    start_s: float
+    end_s: float
+
+
+class LyricCue(BaseModel):
+    index: int
+    text: str
+    speaker: str = "AshE"
+    section: str = ""
+    start_s: float = 0.0
+    end_s: float = 0.0
+    words: List[TimedWord] = Field(default_factory=list)
+
+
 class MVTimelineSpec(BaseModel):
     char_id: str
     title: str
     master_audio: str
     output_mp4: str
+    captions_ass: Optional[str] = None
     fps: int = 24
     width: int = 1280
     height: int = 720

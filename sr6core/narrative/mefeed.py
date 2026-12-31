@@ -60,6 +60,7 @@ def add_mefeed_post(
     audio_src: Optional[str] = None,
     video_src: Optional[str] = None,
     poster_src: Optional[str] = None,
+    captions_src: Optional[str] = None,
     image_src: Optional[str] = None,
     image_alt: Optional[str] = None,
     image_width: Optional[str] = None,
@@ -75,12 +76,19 @@ def add_mefeed_post(
         raise ValueError("Pass either body or body_file, not both.")
     if (image_alt is not None or image_width is not None) and not image_src:
         raise ValueError("image_alt and image_width require image_src.")
+    if captions_src and not video_src:
+        raise ValueError("captions_src requires video_src.")
 
     resolved_body = Path(body_file).read_text(encoding="utf-8") if body_file is not None else body
     clean_image = _validate_asset_src(image_src, "image_src", require_webp=True) if image_src else None
     clean_width = _validate_image_width(image_width) if image_width else None
     clean_poster = _validate_asset_src(poster_src, "poster_src", require_webp=True) if poster_src else None
     clean_video = _validate_asset_src(video_src, "video_src") if video_src else None
+    clean_captions = _validate_asset_src(captions_src, "captions_src") if captions_src else None
+    if clean_captions and not clean_captions.lower().startswith(("http://", "https://")):
+        bare_cap = re.split(r"[?#]", clean_captions, maxsplit=1)[0]
+        if Path(bare_cap).suffix.lower() != ".vtt":
+            raise ValueError(f"captions_src must use a .vtt caption path (got {clean_captions!r}).")
     clean_audio = _validate_asset_src(audio_src, "audio_src") if audio_src else None
 
     if mefeed_path_override is not None:
@@ -131,10 +139,19 @@ def add_mefeed_post(
         lines.append("")
     if clean_video:
         poster_attr = f' poster="{html.escape(clean_poster, quote=True)}"' if clean_poster else ""
-        lines.append(
-            f'<video controls preload="metadata" width="100%"{poster_attr} '
-            f'src="{html.escape(clean_video, quote=True)}"></video>'
-        )
+        if clean_captions:
+            lines.append(
+                f'<video controls preload="metadata" width="100%"{poster_attr}>'
+                f'<source src="{html.escape(clean_video, quote=True)}" type="video/mp4">'
+                f'<track kind="captions" src="{html.escape(clean_captions, quote=True)}" '
+                f'srclang="en" label="Lyrics (EN)" default>'
+                f'</video>'
+            )
+        else:
+            lines.append(
+                f'<video controls preload="metadata" width="100%"{poster_attr} '
+                f'src="{html.escape(clean_video, quote=True)}"></video>'
+            )
         lines.append("")
     if clean_audio:
         lines.append(

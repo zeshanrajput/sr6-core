@@ -562,12 +562,20 @@ def _render_supporter_scroll(
     return ep_vid, ep_aud
 
 
+def _escape_ffmpeg_filter_path(path: Path) -> str:
+    """Escape a filesystem path for FFmpeg filter arguments (Windows drive colons & quotes)."""
+    posix = path.resolve().as_posix()
+    posix = posix.replace("\\", r"\\").replace(":", r"\:").replace("'", r"\'")
+    return posix
+
+
 def build_mv(
     timeline_path: Path,
     promo: bool = False,
     publish: bool = False,
     force: bool = False,
     validate_only: bool = False,
+    promo_captions: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Build an MV deterministically from `timeline.yaml`."""
     spec = MVTimelineSpec.from_yaml(timeline_path)
@@ -659,10 +667,19 @@ def build_mv(
 
     if promo:
         promo_mp4 = out_mp4.with_name(f"{out_mp4.stem}_promo.mp4")
+        vf = "scale=1280:720"
+        ass_candidate: Optional[Path] = promo_captions
+        if ass_candidate is None and spec.captions_ass:
+            raw_ass = Path(spec.captions_ass)
+            ass_candidate = raw_ass if raw_ass.is_absolute() else (base_dir / raw_ass)
+        if ass_candidate is not None:
+            if not ass_candidate.is_file():
+                raise FileNotFoundError(f"Promo ASS captions file not found: {ass_candidate}")
+            vf = f"scale=1280:720,ass='{_escape_ffmpeg_filter_path(ass_candidate)}'"
         subprocess.run(
             [
                 "ffmpeg", "-y", "-v", "error", "-i", str(out_mp4),
-                "-vf", "scale=1280:720", "-c:v", "libx264", "-preset", "slow", "-crf", "28",
+                "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "28",
                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
                 str(promo_mp4),
             ],

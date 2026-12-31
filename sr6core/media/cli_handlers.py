@@ -69,6 +69,7 @@ def handle_media_command(args: argparse.Namespace) -> None:
             publish=args.publish,
             force=args.force,
             validate_only=args.validate_only,
+            promo_captions=Path(args.promo_captions) if args.promo_captions else None,
         )
         if args.validate_only:
             print(f"[OK] Timeline valid: {res['clips']} clips, {res['duration']:.3f}s")
@@ -78,6 +79,31 @@ def handle_media_command(args: argparse.Namespace) -> None:
                 print(f"     Promo: {res['promo_mp4']}")
             if res.get("published_asset"):
                 print(f"     Published: {res['published_asset']}")
+
+    elif sub == "lyrics-sync":
+        from sr6core.media.lyrics_sync import sync_lyrics
+
+        res = sync_lyrics(
+            audio_path=Path(args.audio),
+            lyrics_path=Path(args.lyrics) if args.lyrics else None,
+            out_stem=Path(args.out_stem) if args.out_stem else None,
+            model_size=args.model,
+            max_duration=args.max_dur,
+            emit_ass=args.ass,
+            ass_path=Path(args.ass_out) if args.ass_out else None,
+            vtt_karaoke=args.vtt_karaoke,
+            save_json=args.json,
+            from_json=Path(args.from_json) if args.from_json else None,
+            title=args.title,
+            initial_prompt=args.prompt,
+        )
+        print(f"[OK] Synced {res['cues']} cues (last end {res['last_cue_end_s']:.3f}s / {res['duration_s']:.3f}s)")
+        print(f"     VTT: {res['vtt_path']}")
+        print(f"     SRT: {res['srt_path']}")
+        if res.get("ass_path"):
+            print(f"     ASS: {res['ass_path']}")
+        if res.get("json_path"):
+            print(f"     JSON: {res['json_path']}")
 
     elif sub == "visual":
         from sr6core.media.models import VisualShotSpec
@@ -104,4 +130,4 @@ def handle_media_command(args: argparse.Namespace) -> None:
             res = generate_visual_asset(args.char, shot)
             print(f"[OK] Generated {res['mode']} -> {res['output']}")
     else:
-        raise ValueError("Specify a media subcommand: song-prep, master-song, triage, build-mv, visual")
+        raise ValueError("Specify a media subcommand: song-prep, master-song, triage, build-mv, lyrics-sync, visual")
