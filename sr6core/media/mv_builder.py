@@ -16,7 +16,7 @@ import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+from pathlib import Path, PurePath
 from typing import Any, Callable, Dict, List, Optional
 
 from sr6core.media.gpu_lock import GPUResourceLock
@@ -562,9 +562,9 @@ def _render_supporter_scroll(
     return ep_vid, ep_aud
 
 
-def _escape_ffmpeg_filter_path(path: Path) -> str:
+def _escape_ffmpeg_filter_path(path: PurePath) -> str:
     """Escape a filesystem path for FFmpeg filter arguments (Windows drive colons & quotes)."""
-    posix = path.resolve().as_posix()
+    posix = path.resolve().as_posix() if isinstance(path, Path) else path.as_posix()
     posix = posix.replace("\\", r"\\").replace(":", r"\:").replace("'", r"\'")
     return posix
 

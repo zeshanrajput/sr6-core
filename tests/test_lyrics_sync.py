@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pytest
 
@@ -190,11 +190,17 @@ def test_render_vtt_srt_and_ass():
     assert r"{\kf50}Keep" in ass
 
 
-def test_escape_ffmpeg_filter_path():
-    p = Path(r"C:\GitHub\sr6-core\characters\AshE\media\nemawashi_mv\captions.ass")
-    escaped = _escape_ffmpeg_filter_path(p)
-    assert "C\\:" in escaped or ":" not in escaped.replace("\\:", "")
-    assert "\\" not in escaped.replace("\\:", "").replace("\\'", "")
+def test_escape_ffmpeg_filter_path(tmp_path: Path):
+    native = tmp_path / "nemawashi_mv" / "Ash's captions.ass"
+    escaped_native = _escape_ffmpeg_filter_path(native)
+    assert r"\'" in escaped_native
+    assert ":" not in escaped_native.replace("\\:", "")
+    assert "\\" not in escaped_native.replace("\\:", "").replace("\\'", "")
+
+    win = PureWindowsPath(r"C:\GitHub\sr6-core\characters\AshE\media\nemawashi_mv\captions.ass")
+    escaped_win = _escape_ffmpeg_filter_path(win)
+    assert "C\\:" in escaped_win
+    assert "\\" not in escaped_win.replace("\\:", "").replace("\\'", "")
 
 
 def test_mefeed_add_with_captions(tmp_path: Path):
