@@ -17,7 +17,12 @@ from sr6core.media.mv_builder import (
     resolve_scroll_font,
     validate_timeline,
 )
-from sr6core.media.song_prep import check_exclude_isolation, parse_song_package
+from sr6core.media.song_prep import (
+    check_exclude_isolation,
+    extract_output_audio,
+    parse_song_package,
+    prep_song_package,
+)
 from sr6core.media.triage import SAMPLE_RATE, classify_shots, compute_fft_offset
 from sr6core.media.visual import save_as_webp
 
@@ -676,3 +681,116 @@ def test_master_song_blocks_preset_on_m4a_and_flowmusic(tmp_path: Path, monkeypa
     assert "-ar" in cmd
     assert cmd[cmd.index("-ar") + 1] == "48000"
 
+
+def test_extract_output_audio_variants():
+    import base64
+    from types import SimpleNamespace
+
+    payload = b"RIFFdemoWAVE"
+    b64 = base64.b64encode(payload).decode("ascii")
+
+    # Empty / unsupported payloads return None
+    assert extract_output_audio(None) is None
+    assert extract_output_audio(b"") is None
+    assert extract_output_audio(bytearray()) is None
+    assert extract_output_audio(SimpleNamespace(data="   ", mime_type="audio/wav")) is None
+    assert extract_output_audio(SimpleNamespace(data=12345, mime_type="audio/wav")) is None
+    assert extract_output_audio({"data": b"", "mime_type": "audio/wav"}) is None
+
+    # Raw bytes / bytearray default to mp3
+    assert extract_output_audio(payload) == (payload, "mp3")
+    assert extract_output_audio(bytearray(payload)) == (payload, "mp3")
+
+    # SDK AudioContent-like objects: standard, parameterized, aliased, and unknown MIME types
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/wav")) == (payload, "wav")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/mp4; codecs=mp4a.40.2")) == (payload, "m4a")
+    assert extract_output_audio(SimpleNamespace(data=payload, mime_type=" audio/X-WAV ")) == (payload, "wav")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/aiff")) == (payload, "aiff")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/opus")) == (payload, "opus")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/webm")) == (payload, "webm")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/l16")) == (payload, "pcm")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/x-flac")) == (payload, "flac")
+    assert extract_output_audio(SimpleNamespace(data=b64, mime_type="audio/x-unknown")) == (payload, "mp3")
+
+    # Data URI prefix strips header and infers MIME when mime_type is unset
+    assert extract_output_audio(
+        SimpleNamespace(data=f"data:audio/flac;base64,{b64}", mime_type=None)
+    ) == (payload, "flac")
+
+    # Explicit mime_type takes precedence over blank data URI MIME
+    assert extract_output_audio(
+        SimpleNamespace(data=f"data:;base64,{b64}", mime_type="audio/wave; rate=48000")
+    ) == (payload, "wav")
+
+    # Dict-shaped payloads work identically
+    assert extract_output_audio({"data": b64, "mime_type": "audio/ogg"}) == (payload, "ogg")
+
+
+def test_prep_song_package_generate_writes_typed_audio(tmp_path: Path, monkeypatch):
+    import base64
+    import subprocess
+    import sys
+    from types import ModuleType, SimpleNamespace
+
+    from sr6core.media import song_prep
+
+    pkg = tmp_path / "ending_demo_song_package.md"
+    pkg.write_text(
+        """# Song Package: Ending Demo
+
+## Production Spec
+- **Engine:** `flowmusic`
+- **Profile:** `ballad`
+- **BPM / Key:** `72 BPM, F# minor`
+- **Style Prompt:** Sparse felt piano and solo cello in F-sharp minor
+- **Exclude Styles:** drums in intro, major key
+- **Phonetic Notes:** None
+
+## Lyrics
+[Verse 1]
+Cold metal chair
+""",
+        encoding="utf-8",
+    )
+
+    payload = b"RIFFfakeWAVbytes"
+    b64 = base64.b64encode(payload).decode("ascii")
+    responses = [
+        SimpleNamespace(output_audio=SimpleNamespace(data=b64, mime_type="audio/wav; codecs=1")),
+        SimpleNamespace(output_audio=None),
+    ]
+
+    class FakeInteractions:
+        def create(self, model: str, input: str):
+            return responses.pop(0)
+
+    class FakeClient:
+        def __init__(self, api_key: str):
+            assert api_key == "test-key"
+            self.interactions = FakeInteractions()
+
+    fake_dotenv = ModuleType("dotenv")
+    fake_dotenv.load_dotenv = lambda: None
+    fake_google = ModuleType("google")
+    fake_genai = ModuleType("google.genai")
+    fake_genai.Client = FakeClient
+    fake_google.genai = fake_genai
+
+    monkeypatch.setitem(sys.modules, "dotenv", fake_dotenv)
+    monkeypatch.setitem(sys.modules, "google", fake_google)
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(
+        song_prep,
+        "run_lyric_lint",
+        lambda path: subprocess.CompletedProcess(args=[], returncode=0, stdout="OK", stderr=""),
+    )
+
+    out_dir = tmp_path / "out"
+    res1 = prep_song_package(pkg, generate=True, out_dir=out_dir)
+    expected_wav = out_dir / "ending_demo.wav"
+    assert Path(res1["generated_audio"]) == expected_wav
+    assert expected_wav.read_bytes() == payload
+
+    res2 = prep_song_package(pkg, generate=True, out_dir=out_dir)
+    assert res2["generated_audio"] is None
