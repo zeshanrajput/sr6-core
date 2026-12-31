@@ -71,6 +71,9 @@ characters/reiko/reference/cassandra.md
 reference/campaign_pcs.md
 scratch/
 
+# Local-only audio generation specs (Ask First policy — never publish)
+characters/*/reference/audio_spec.md
+
 # Raw transcripts, session chat logs & external character creator dumps (kept local-only)
 **/transcript.json
 **/transcript.md

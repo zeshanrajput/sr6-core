@@ -22,3 +22,4 @@ Draft coupled **Song Packages** grounded in TTRPG context (`character_log.qmd`, 
 - **Genre Matrix & Per-Section Syllable Caps:** [references/genre_and_fusion_matrix.md](./references/genre_and_fusion_matrix.md)
 
 Gate A must pass with **0 errors and 0 warnings** (and positive `Style Prompt` free of `"no X"` negations — isolate unwanted pulls in `Exclude Styles`).
+When drafting for a character, read `characters/<id>/reference/audio_spec.md` if present for locked vocal DNA, phonetic locks, and genre-scoped exclusions.
