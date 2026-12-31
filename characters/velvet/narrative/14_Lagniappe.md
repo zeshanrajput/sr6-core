@@ -6,7 +6,7 @@ Hurricane Lorenzo's outer rain bands lashed the cypress shutters of *The Gnome's
 
 Velvet occupied the end chair, holding Travis Fontenot's broad-shouldered frame against the pull of tight fascia and heavy bone. His oil-stained coveralls hung open over a faded Tombstones Urban Brawl shirt, steel-toe boots planted square on the grit floor. Old refinery chemical scars traced his thickened forearms, and a faint ghost of solvent clung near his left cuff. Velvet let the folded bill pass him twice without touching the powder. Instead, he kept one calloused palm wrapped around a heavy, dark-glassed bottle of local stout, lifting it on cue with the booth's toasts so the opaque brown glass hid how little he had actually drunk over the past hour.
 
-Across the wet wood, Roanoke stayed clear of the novacoke too. Unbleached cotton and coarse natural linen hung loosely from her shoulders with the cuffs rolled back, exposing deep, genuine chemical scarring from toxic cleanup sites along both hands and forearms. Before the party peaked, Velvet pulled a fresh cocktail napkin from the brass holder, clicked open a plastic ballpoint, and wrote his commcode in blunt print above three words: *At your service.* He slid the paper past overlapping condensation rings to stop near her elbow, then stood early to slip out.
+Across the wet wood, Roanoke stayed clear of the novacoke too. A petite elf with amber eyes and sun-tanned, furrowed skin that made her mid-twenties look closer to forty, she wore unbleached cotton and coarse natural linen loose across her shoulders, cuffs rolled back over pale, deep chemical scarring from toxic cleanup sites along both hands and forearms. Before the party peaked, Velvet pulled a fresh cocktail napkin from the brass holder, clicked open a plastic ballpoint, and wrote his commcode in blunt print above three words: *At your service.* He slid the paper past overlapping condensation rings to stop near her elbow, then stood early to slip out.
 
 He stepped into the narrow vestibule, letting the inner door swing shut behind him until the jukebox dropped to a dull throb and rainwater hissed under the street threshold. Roanoke followed him away from the booth and leaned one shoulder against the peeling paint. Her expression spoke of amusement, clearly half-expecting a smooth operator's late-night move.
 
@@ -67,6 +67,8 @@ Roanoke stood her ground under the awning without flinching, though her spirit r
 "Those scars on his arms weren't mine," Ryo said, his voice lighter and unhurried against the drumming tin roof. "They belonged to a Destrehan roughneck who didn't walk out of the last chemical spill. Tonight was his debt to collect. When you dial the number on that napkin, this is the one who picks up, even if I'm less to your taste than he was."
 
 Roanoke's breath caught against the rain. In the astral, the brittle green-and-rust shell around her heart splintered open, flooding her spirit ribbons with a raw, aching swell of deep cypress gold and violet. She stepped across the narrow dry space under the awning and closed her scarred fingers around Ryo's bare wrist, holding tight against the warm, smooth skin above the stained cuff.
+
+![Threshold at Boomerang — Tanaka Ryo and Roanoke beneath the levee awning ahead of Hurricane Lorenzo](../images/lagniappe_levee_still.webp){width="100%"}
 
 Velvet kept his own engineered gravity leashed behind his ribs, leaving the air between them flat and unadorned. The tremor in her grip and the sudden, fierce warmth radiating off her aura belonged entirely to her.
 

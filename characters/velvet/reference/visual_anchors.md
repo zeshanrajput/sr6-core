@@ -37,6 +37,22 @@ Physical shifts via *Cosmetic Control (R2)* carry a visceral somatic toll (bone 
 
 ## 4. Canonical Reference Images (`images/`)
 
+* `images/ref_velvet.webp` — **Studio Turnaround Sheet (Velvet / Tanaka Ryo):** 16:9 dual-panel DSLR photorealistic studio turnaround (Left: straight-on front; Right: 3/4 projection) on a plain neutral dark/medium-grey cyclorama matching the portfolio reference standard. Locks Dalakitnon facial geometry, porcelain-pale skin, layered silver-white hair with subtle lilac undertone, obsidian irises, pointed ears with discreet silver piercings, dark charcoal matte-silk overcoat, dark high-collared shirt, and the darkened copper and nephrite jade segmented collar focus (*MCI-EXP-884-LUNA*) bound with crimson silk cord.
 * `images/Velvet.webp` — **Core Baseline Portrait:** Stylized portrait of Velvet in a Neo-Tokyo lounge, showcasing the silver-white hair, delicate elf ears, and high-fashion aesthetic.
 * `images/tea_in_tacoma.webp` — **Narrative Still — Chapter 08 (*Tea in Tacoma*) (16:9):** Cinematic 35mm film still of Tanaka Ryo (Velvet) and Octagon Triad Red Pole Ni Ni Xiaolu in a private cedar tea room at *Xingfu Chaguan* on the Tacoma waterfront. Captures the simmering cast-iron kettle over glowing charcoal, steaming celadon cups, and Ni Ni's pearl-gripped Ares Predator resting untouched on the polished cedar table between them under the watchful silhouette of Teddy Chin outside the misty shoji screen.
+* `images/lagniappe_levee_still.webp` — **Narrative Still — Chapter 14 (*Lagniappe*) (16:9):** Cinematic 35mm anamorphic neo-noir still of Tanaka Ryo (Velvet, from `ref_velvet.webp`) and Roanoke (from `reference/images/roanoke_ref.webp`) beneath the dripping corrugated tin awning of *Boomerang* on the Mississippi River levee berm in Destrehan's Cancer Alley ahead of Hurricane Lorenzo. Captures Ryo in oil-stained roughneck coveralls with his darkened copper and nephrite jade collar (*MCI-EXP-884-LUNA*) glimpsed at the throat, rainwater dripping off his fingertips after the Musok *Songsin* threshold libation, while Roanoke—in her dark canvas jacket over unbleached linen—gently clasps his smooth bare wrist with her chemical-scarred hand as subtle cypress-gold, moss-green, and twilight-violet astral ribbons soften around her aura against the flaring petrochemical refinery skyline.
 * `images/heroictoken_2026-07-26_14-10-12_001.webp` — **VTT Token:** Circular token crop of Velvet's baseline portrait with a metallic techno-frame.
+
+---
+
+## 5. Recurring NOLA Cast Visual Anchors
+
+### Roanoke (GreenWar Ecological Activist / Ms. Johnson)
+
+* **Canonical Reference Image:** [`../../../reference/images/roanoke_ref.webp`](../../../reference/images/roanoke_ref.webp) (`reference/images/roanoke_ref.webp`) — 16:9 dual-panel DSLR photorealistic studio turnaround (Left: straight-on front; Right: 3/4 projection) on a plain neutral dark/medium-grey cyclorama.
+* **Metatype & Heritage:** Petite **Gulf Coast Caucasian / Southern US** female elf with clearly visible pointed elven ears. **Strictly non-Asian features.**
+* **Age & Weathering:** Chronologically mid-twenties, but looks prematurely older (late 30s to ~40) from severe Gulf sun exposure and hazardous cleanup work—deeply tanned, sun-freckled, weathered skin pulled tight with early furrows and hard lines around her eyes, cheeks, and brow.
+* **Eyes & Hair:** Sharp **warm amber eyes**; wind-tangled, **sun-bleached light brown / sandy chestnut hair** tied back loosely with stray wisps.
+* **Signature Scars:** Deep, pale, tight crisscrossed chemical burn and toxic-cleanup scars prominently mapped across both bare forearms, wrists, and hands, contrasting against her tanned, freckled skin.
+* **Wardrobe:** Natural fibers only (faded dark green cotton t-shirt, loose unbleached coarse linen/boho shirt, weathered dark-canvas utility jacket with rolled sleeves, brown cargo pants, black combat boots).
+* **Reference-Image Isolation Rule (Anti-Bleed Guardrail):** When illustrating Velvet alongside Roanoke (e.g., *14_Lagniappe*), agents **MUST** pair `characters/velvet/images/ref_velvet.webp` with `reference/images/roanoke_ref.webp` and **MUST NOT** pass `tea_in_tacoma.webp` (which features East Asian Triad Red Pole Ni Ni Xiaolu) as a reference image, to prevent East Asian facial-feature bleed onto Roanoke.

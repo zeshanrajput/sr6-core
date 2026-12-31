@@ -2,35 +2,43 @@
 
 ## Overview
 
-Roanoke is an elven Ms. Johnson and anti-corporate activist operating in New Orleans, known for her intense ideological focus, disregard for collateral damage, and protective loyalty toward her allies.1Physical Appearance
+Roanoke is an elven Ms. Johnson and anti-corporate activist operating in New Orleans, known for her intense ideological focus, disregard for collateral damage, and protective loyalty toward her allies. *(Table-recalled birth name: **Sarah G…** — pending confirmation from the live Roll20 table sheet; consistent with a Gulf Coast Southern / Cajun or Anglo-Celtic origin.)*
 
-Metatype & Frame: Female elf of petite build with sun-damaged skin.1
+## Canonical Visual Anchor
 
-Attire: Pragmatic street gear consisting of a dark green t-shirt, brown cargo pants, and black combat boots.1
+* **Reference Image:** [`reference/images/roanoke_ref.webp`](../../../../reference/images/roanoke_ref.webp) — 16:9 dual-panel DSLR photorealistic studio turnaround (Left: straight-on front; Right: 3/4 projection) on a plain neutral dark/medium-grey cyclorama.
+* **Metatype & Heritage:** Female elf of petite build; **non-Asian, Gulf Coast Southern / Caucasian** facial features with clearly visible delicate pointed elven ears.
+* **Age & Complexion:** Chronologically in her **mid-twenties**, but appears **prematurely older (late 30s to ~40)** due to severe sun damage and chemical exposure—deeply tanned, sun-freckled, weathered skin pulled slightly tight with early furrows and hard lines around her eyes, cheeks, and brow.
+* **Eyes & Hair:** Sharp, intense **warm amber eyes** (established in `26 SIGTSTP.md`); wind-tangled, **sun-bleached light brown / sandy chestnut hair** tied back loosely in a practical style with stray wisps.
+* **Signature Scars:** Deep, pale, tight crisscrossed chemical burn scars and old briar/cleanup ridges prominently crosshatching both forearms, wrists, and hands, contrasting starkly against her sun-tanned skin.
+* **Attire:** Natural fibers exclusively—faded dark green cotton t-shirt or loose unbleached coarse linen/boho shirt under a weathered dark-canvas utility jacket (rolled cuffs), brown cargo pants, and black combat boots.
 
-Personality & Disposition
+## Physical Appearance
 
-Anti-Corporate Fanaticism: Described by local fixer Lanyap as an anti-corporate fanatic who generally shows little concern for money or collateral damage.1
+* **Metatype & Frame:** Female elf of petite build with sun-damaged, weathered skin.
+* **Attire:** Pragmatic natural-fiber street gear consisting of a dark green t-shirt, brown cargo pants, and black combat boots (or loose-fitting natural-fiber boho clothing / homemade plain white shirt and pants).
 
-Direct & No-Nonsense: Conducts business with immediate focus, skipping preambles or small talk during meetings.1
+## Personality & Disposition
 
-Loyal & Protective: Demonstrates strong personal loyalty to her friends. Following the burglary of Cedar's talismonger shop, Roanoke secured a bayou safehouse for Cedar and hired shadowrunners out of her own funds to recover the stolen items.1
+* **Anti-Corporate Fanaticism:** Described by local fixer Lanyap as an anti-corporate fanatic who generally shows little concern for money or collateral damage. Left home at sixteen; joined GreenWar (*Collapsing Now*, p. 20).
+* **Direct & No-Nonsense:** Conducts business with immediate focus, skipping preambles or small talk during meetings. Cheerful demeanor on the surface, but very quick to anger.
+* **Loyal & Protective:** Demonstrates strong personal loyalty to her friends. Following the burglary of Cedar's talismonger shop, Roanoke secured a bayou safehouse for Cedar and hired shadowrunners out of her own funds to recover the stolen items.
 
-Abilities & Network
+## Abilities & Network
 
-Negotiation & Social Expertise: A formidable negotiator with a high level of social influence (Social Rating 7; Influence & Negotiation pool of 14).1
+* **Negotiation & Social Expertise:** A formidable negotiator with a high level of social influence (Social Rating 7; Influence & Negotiation pool of 14).
+* **Spirit Allies:** Holds strong connections with local toxic free spirits. If attacked, eight spirits will come to her defense, including four Force 5 toxic earth spirits (spirits of barrens) and four Force 6 toxic water spirits (spirits of pollution).
 
-Spirit Allies: Holds strong connections with local toxic free spirits. If attacked, eight spirits will come to her defense, including four Force 5 toxic earth spirits (spirits of barrens) and four Force 6 toxic water spirits (spirits of pollution).1
+## Canonical Mission Appearance Audit
 
-Appearances & Campaign Role
+* **SRM 2083 Bestiary:** Mid-twenties elf woman who looks older; skin seems a little tight with additional wrinkles; deep scarring along hands and arms from attempting to clean up eco-disaster sites; always dressed in natural fibers; vegan (most frequent stop: Plantation Greens). Left home at sixteen and joined GreenWar (*Collapsing Now*, p. 20). Cheerful demeanor, very quick to anger.
+* **SRM 2083-02 (*Fashion Storm*):** Many scars on her arms; young skin furrowed with ridges making it difficult to determine her age; wears ill-fitting locally-sourced clothing / plain white homemade shirt and pants with confidence.
+* **SRM 2083-14 (*Deepest Roots*):** Primary Ms. Johnson hiring the runner team for 6,000 to 7,000 nuyen per runner to retrieve two stolen foci (Saint Cuthbert's rib bone fragment and Josephine de Beauharnais's handheld mirror). Described as a petite female elf with sun-damaged skin in pragmatic street gear (dark green t-shirt, brown cargo pants, black combat boots).
+* **SRM 2083-16 (*Crossfire Hurricane*):** Tanned, middle-aged-looking elf woman in loose-fitting boho-style clothing at *Boomerang*, whose voice belies a much younger countenance than her appearance.
+* **SRM 2083-17 (*FashioNOLA*):** At *Soylent Greenhouse* vegan cafe, described as "all hard lines and weathered skin" *(note: the module text contains a typo "Ronoake" and an author metatype slip calling her a "human" woman, underscoring how heavily weathered her face reads; canonical metatype across the Bestiary and 2083-02/14/16 is **elf**)*.
+* **SRM 2083-20 (*The Ghoul of Gentilly*):** Commlink call only; no physical description.
 
-Featured Mission: SRM 2083-14: Deepest Roots.1
-
-Role: Primary Ms. Johnson hiring the runner team for 6,000 to 7,000 nuyen per runner to retrieve two stolen foci (Saint Cuthbert's rib bone fragment and Josephine de Beauharnais's handheld mirror).1
-
-Primary Meeting Location: Plantation Greens Vegan Restaurant in Marrero, located within the Free West Bank (Security Zone Z).
-
-Plantation Greens is described in the document as follows:
+## Primary Meeting Location: Plantation Greens Vegan Restaurant
 
 * **Location:** Marrero, New Orleans (Free West Bank, Security Zone Z).
 * **Type & Atmosphere:** A small, casual, low-key vegan restaurant.

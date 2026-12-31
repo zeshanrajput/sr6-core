@@ -1101,6 +1101,10 @@ renée_martin:
   types: Corporate, Magic
   uses: Getting jobs, magic, voodoo, zombies
 roanoke:
+  appearance: Petite Gulf Coast Caucasian female elf (non-Asian); chronologically mid-twenties
+    but looks late-30s from sun-damaged, tanned, furrowed skin and freckles; warm amber
+    eyes; sun-bleached light brown hair; deep pale chemical scars along hands and forearms;
+    natural-fiber clothing only.
   archetype: Ecological Activist
   canonical: true
   connection: 3
@@ -1109,7 +1113,12 @@ roanoke:
   id: roanoke
   ip_owner: publisher
   job: Ecological Activist
-  missions: []
+  missions:
+  - SRM 2083-02
+  - SRM 2083-14
+  - SRM 2083-16
+  - SRM 2083-17
+  - SRM 2083-20
   name: Roanoke
   region: NOLA
   source: SRMG v2.4
@@ -1118,6 +1127,7 @@ roanoke:
   tier: srmg_canon
   types: Criminal, Matrix
   uses: Getting jobs, environmental science, shamanism
+  visual_anchor: reference/images/roanoke_ref.webp
 rodina:
   canonical: true
   connection: 2
