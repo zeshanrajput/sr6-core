@@ -71,6 +71,19 @@ ayanda_shieldbearer_mahlangu:
   region: DW
   tier: non_canon
   types: Corporate, Street
+ayane_misutoraru:
+  canonical: false
+  connection: 6
+  description: Personal secretary to MCT Chairwoman Samba Oi in Seattle.
+  id: ayane_misutoraru
+  ip_owner: publisher
+  job: MCT Executive Secretary
+  missions:
+  - SRM 2081-20
+  name: Ayane Misutoraru
+  region: SEA
+  tier: non_canon
+  types: Corporate
 ayumi_tanaka:
   archetype: Yakuza Oyabun Contact
   canonical: true
@@ -287,6 +300,19 @@ detective_remy_leblanc:
   region: NOLA
   tier: non_canon
   types: Law Enforcement
+dixie_el_aminar:
+  canonical: false
+  connection: 4
+  description: Awakened Naga fixer, mage, and Desert Wars personality.
+  id: dixie_el_aminar
+  ip_owner: publisher
+  job: Desert Wars Naga Fixer / Mage
+  missions:
+  - CMP.2083.14
+  name: Dixie El-Aminar
+  region: DW
+  tier: non_canon
+  types: Magic, Street
 dixie_lamin:
   canonical: false
   connection: 4
@@ -381,6 +407,19 @@ dr_martin_tate:
   tier: srmg_canon
   types: Medical, Street
   uses: Cyberware surgery, bug spirit trauma, containment zone medicine
+duan_yahui:
+  canonical: false
+  connection: 3
+  description: 88s Triad-affiliated Johnson in Seattle.
+  id: duan_yahui
+  ip_owner: publisher
+  job: Triad Sub-Boss / Johnson
+  missions:
+  - SRM.2081.17
+  name: Duan Yahui
+  region: SEA
+  tier: non_canon
+  types: Criminal
 duan_yuhai:
   canonical: false
   connection: 4
@@ -394,6 +433,19 @@ duan_yuhai:
   region: SEA
   tier: non_canon
   types: Criminal
+ebon_abinashor:
+  canonical: false
+  connection: 1
+  description: Submerged Leviathan dracoform entity.
+  id: ebon_abinashor
+  ip_owner: publisher
+  job: Leviathan Dragon
+  missions:
+  - CMP.2083.14
+  name: Ebon Abinashor
+  region: DW
+  tier: non_canon
+  types: Magic
 ebon_abirashur:
   canonical: false
   connection: 1
@@ -491,6 +543,19 @@ garret_wade:
   tier: srmg_canon
   types: Government
   uses: Government clearances, licenses
+governor_corrine_potter:
+  canonical: false
+  connection: 11
+  description: Governor of the Free City of Seattle (Emerald City; PM 2081-01).
+  id: governor_corrine_potter
+  ip_owner: publisher
+  job: Governor of the Free City of Seattle
+  missions:
+  - PM 2081-01
+  name: Governor Corrine Potter
+  region: SEA
+  tier: non_canon
+  types: Government
 granny:
   canonical: false
   connection: 6
@@ -528,6 +593,19 @@ hana:
   region: SEA
   tier: non_canon
   types: Magic, Corporate
+hliang_win:
+  canonical: false
+  connection: 6
+  description: Burmese Foreign Minister elevated to executive leadership in Rangoon.
+  id: hliang_win
+  ip_owner: publisher
+  job: Burmese Foreign Minister / President
+  missions:
+  - CMP 2083-07
+  name: Hliang Win
+  region: GEN
+  tier: non_canon
+  types: Government
 indomitable_will:
   archetype: River People Sysop
   canonical: true
@@ -724,6 +802,45 @@ kirt_liger:
   region: SEA
   tier: non_canon
   types: Engineering, Street
+kringle_chris:
+  canonical: false
+  connection: 6
+  description: Immortal Elf gear contact (Santa Claus; SMH 2081-01 Drek the Halls).
+  id: kringle_chris
+  ip_owner: publisher
+  job: Immortal Elf Gear Contact
+  missions:
+  - SMH 2081-01
+  name: Kringle Chris
+  region: SEA
+  tier: non_canon
+  types: Street, Magic
+kringle_kris:
+  canonical: false
+  connection: 6
+  description: Immortal Elf gear contact (Santa Claus; SMH 2081-01 Drek the Halls).
+  id: kringle_kris
+  ip_owner: publisher
+  job: Immortal Elf Gear Contact
+  missions:
+  - SMH 2081-01
+  name: Kringle Kris
+  region: GEN
+  tier: non_canon
+  types: Street, Magic
+kringle_rampus:
+  canonical: false
+  connection: 6
+  description: Immortal Elf boogeyman and magical infobroker (SMH 2081-01 Drek the Halls).
+  id: kringle_rampus
+  ip_owner: publisher
+  job: Immortal Elf Magical Infobroker
+  missions:
+  - SMH 2081-01
+  name: Kringle Rampus
+  region: SEA
+  tier: non_canon
+  types: Magic
 lady_brane_deigh:
   archetype: Arch-Mage / Seelie Court
   canonical: true
@@ -870,6 +987,19 @@ maccallister:
   tier: srmg_canon
   types: Matrix, Street
   uses: Getting jobs, matrix, street scenes
+miss_sidewinder:
+  canonical: false
+  connection: 3
+  description: Bellevue elf physical adept shadowrunner team leader.
+  id: miss_sidewinder
+  ip_owner: publisher
+  job: Shadowrunner Team Leader
+  missions:
+  - PM 2081-01
+  name: Miss Sidewinder
+  region: SEA
+  tier: non_canon
+  types: Street
 moenen:
   canonical: false
   connection: 5
@@ -883,6 +1013,32 @@ moenen:
   region: AMS
   tier: non_canon
   types: Matrix, Criminal
+mokara_jones:
+  canonical: false
+  connection: 3
+  description: Desert Wars fixer and corporate Johnson.
+  id: mokara_jones
+  ip_owner: publisher
+  job: Desert Wars Fixer / Johnson
+  missions:
+  - CMP 2083-13
+  name: Mokara Jones
+  region: DW
+  tier: non_canon
+  types: Street, Corporate
+morgan_cox:
+  canonical: false
+  connection: 6
+  description: Ares Macrotechnology Mr. Johnson operating in Southeast Asia.
+  id: morgan_cox
+  ip_owner: publisher
+  job: Ares Mr. Johnson
+  missions:
+  - CMP 2083-08
+  name: Morgan Cox
+  region: GEN
+  tier: non_canon
+  types: Corporate
 monsieur_johnson:
   canonical: false
   connection: 5
@@ -1100,6 +1256,18 @@ renée_martin:
   tier: srmg_canon
   types: Corporate, Magic
   uses: Getting jobs, magic, voodoo, zombies
+river_people:
+  canonical: false
+  connection: 7
+  description: New Orleans Emergent mixed-user group (~120 members, Mississippi Renovation Society host; Easy Come, Easy Go pp. 18-19; SRMG v2.4 p. 65).
+  id: river_people
+  ip_owner: publisher
+  job: NOLA Emergent MUG / Technomancer Network
+  missions: []
+  name: River People
+  region: NOLA
+  tier: non_canon
+  types: Matrix
 roanoke:
   appearance: Petite Gulf Coast Caucasian female elf (non-Asian); chronologically mid-twenties
     but looks late-30s from sun-damaged, tanned, furrowed skin and freckles; warm amber
@@ -1165,6 +1333,19 @@ saint_james:
   tier: srmg_canon
   types: Criminal, Street
   uses: Corporations, getting jobs, fencing gear, gangs
+sanda:
+  canonical: false
+  connection: 4
+  description: Karenni Enclave exporter and former politician Aye Chesa.
+  id: sanda
+  ip_owner: publisher
+  job: Karenni Exporter / Former Politician
+  missions:
+  - CMP 2083-08
+  name: Sanda
+  region: GEN
+  tier: non_canon
+  types: Corporate, Street
 segfault:
   canonical: false
   connection: 2
@@ -1179,6 +1360,20 @@ segfault:
   region: SEA
   tier: non_canon
   types: Matrix
+shiko:
+  canonical: true
+  connection: 3
+  description: 'Evo-origin Free A.I. in Neo-Tokyo (CMP 2081-05; SOTA 2084, p. 118); appears as a small Japanese woman in a kimono whose eyes are replaced by visions of a night sky. | Types: Matrix, Corporate'
+  id: shiko
+  ip_owner: publisher
+  job: 'Matrix: Evo / Kaleidoscope A.I.'
+  missions:
+  - CMP 2081-05
+  name: Shiko
+  region: TYO
+  tier: mission_canon
+  types: Matrix, Corporate
+  uses: Matrix legwork, Neo-Tokyo and Kaleidoscope A.I. networks
 sigrun:
   canonical: false
   connection: 5
@@ -1364,6 +1559,19 @@ trudy:
   region: SEA
   tier: non_canon
   types: Criminal, Street
+ueda_masanori:
+  canonical: false
+  connection: 2
+  description: Former Shiawase executive extracted from Fukai Ana corporate prison.
+  id: ueda_masanori
+  ip_owner: publisher
+  job: Former Shiawase Executive
+  missions:
+  - CMP 2081-05
+  name: Ueda Masanori
+  region: TYO
+  tier: non_canon
+  types: Corporate
 vincent_grisome:
   archetype: Seattle University Professor
   canonical: true
@@ -1430,6 +1638,32 @@ white_jackalope:
   region: NOLA
   tier: non_canon
   types: Matrix, Magic
+xiong_giuyin:
+  canonical: false
+  connection: 4
+  description: Wuxing Incorporated company suit in Seattle.
+  id: xiong_giuyin
+  ip_owner: publisher
+  job: Wuxing Company Suit
+  missions:
+  - SRM.2081.17
+  name: Xiong Giuyin
+  region: SEA
+  tier: non_canon
+  types: Corporate
+xiong_giuying:
+  canonical: false
+  connection: 4
+  description: Wuxing Incorporated company suit in Seattle.
+  id: xiong_giuying
+  ip_owner: publisher
+  job: Wuxing Company Suit
+  missions:
+  - SRM.2081.17
+  name: Xiong Giuying
+  region: SEA
+  tier: non_canon
+  types: Corporate
 zobop:
   canonical: false
   connection: 6

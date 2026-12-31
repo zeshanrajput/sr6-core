@@ -46,7 +46,7 @@ def _strip_diacritics(text: str) -> str:
 
 
 def _slugify_contact(name: str) -> str:
-    return name.lower().replace(" ", "_").replace("'", "").replace(".", "").replace(",", "").replace("-", "_")
+    return name.lower().replace(" ", "_").replace("'", "").replace('"', "").replace(".", "").replace(",", "").replace("-", "_")
 
 
 def parse_contact_types(val: Union[str, List[str], None]) -> List[str]:

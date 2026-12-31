@@ -256,6 +256,9 @@ contacts:
     name: Ms. Snow
     canonical_name: Ms. Snow
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 5
     loyalty: 2
     favors: 0
@@ -278,6 +281,9 @@ contacts:
     name: Ni Ni Xiaolu
     canonical_name: Ni Ni Xiaolu
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 3
     loyalty: 2
     favors: 1
@@ -299,6 +305,9 @@ contacts:
     name: Bookie
     canonical_name: Bookie
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -317,6 +326,9 @@ contacts:
     name: Trudy
     canonical_name: Trudy
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -335,6 +347,9 @@ contacts:
     name: Brynne Taggart
     canonical_name: Brynne Taggart
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 1
@@ -355,6 +370,9 @@ contacts:
     name: Eddie Wei
     canonical_name: Eddie Wei
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 1
@@ -376,6 +394,9 @@ contacts:
     name: Kingston
     canonical_name: Kingston
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 2
     favors: 0
@@ -397,6 +418,9 @@ contacts:
     name: Whiskey
     canonical_name: Whiskey
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 1
     favors: 0
@@ -415,6 +439,9 @@ contacts:
     name: Ms. Margaret
     canonical_name: Ms. Margaret
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 0
@@ -433,6 +460,9 @@ contacts:
     name: Simon Andrews
     canonical_name: Simon Andrews
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 0
@@ -450,6 +480,9 @@ contacts:
     name: Mr. Fa
     canonical_name: Mr. Fa
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -467,6 +500,9 @@ contacts:
     name: Liao Fa Ren
     canonical_name: Liao Fa Ren
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -486,6 +522,9 @@ contacts:
     name: Kiara Shaw
     canonical_name: Kiara Shaw
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -504,6 +543,9 @@ contacts:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 8
     loyalty: 1
     favors: 0
@@ -524,6 +566,9 @@ contacts:
     name: Rodina
     canonical_name: Rodina
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -544,6 +589,9 @@ contacts:
     name: Piper
     canonical_name: Piper
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 1
     favors: 0
@@ -563,6 +611,9 @@ contacts:
     name: Moenen
     canonical_name: Moenen
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 1
@@ -581,6 +632,9 @@ contacts:
     name: Sigrûn
     canonical_name: Sigrûn
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 0
@@ -602,6 +656,9 @@ contacts:
     name: Roanoke
     canonical_name: Roanoke
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 3
     loyalty: 2
     favors: 0
@@ -623,6 +680,9 @@ contacts:
     name: Fernand Amato
     canonical_name: Fernand Amato
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 0

@@ -183,6 +183,9 @@ contacts:
     name: River People
     canonical_name: River People
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 7
     loyalty: 6
     favors: 0
@@ -201,6 +204,9 @@ contacts:
     name: Cleo
     canonical_name: Cleo
     is_canonical: false
+    tier: non_canon
+    ip_owner: player
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -217,6 +223,9 @@ contacts:
     name: Reiko Takahashi
     canonical_name: Reiko Takahashi
     is_canonical: false
+    tier: non_canon
+    ip_owner: player
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -236,6 +245,9 @@ contacts:
     name: 4Gurds
     canonical_name: 4Gurds
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 0
@@ -252,6 +264,9 @@ contacts:
     name: Ni Ni Xiaolu
     canonical_name: Ni Ni Xiaolu
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 3
     loyalty: 3
     favors: 0
@@ -276,6 +291,9 @@ contacts:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 8
     loyalty: 2
     favors: 1
@@ -295,6 +313,9 @@ contacts:
     name: Piotr Krolik
     canonical_name: Piotr Krolik
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 2
     favors: 0
@@ -311,6 +332,9 @@ contacts:
     name: Ayane Misutoraru
     canonical_name: Ayane Misutoraru
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 2
     favors: 1
@@ -327,6 +351,9 @@ contacts:
     name: M0dem & Rout3r
     canonical_name: M0dem & Rout3r
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -343,6 +370,9 @@ contacts:
     name: Mokara Jones
     canonical_name: Mokara Jones
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -359,6 +389,9 @@ contacts:
     name: Governor Corrine Potter
     canonical_name: Governor Corrine Potter
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 11
     loyalty: 2
     favors: 1
@@ -375,6 +408,9 @@ contacts:
     name: Miss Sidewinder
     canonical_name: Miss Sidewinder
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -391,6 +427,9 @@ contacts:
     name: Piper
     canonical_name: Piper
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 2
     favors: 1
@@ -410,6 +449,9 @@ contacts:
     name: SegFault
     canonical_name: SegFault
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 2
     favors: 1
@@ -429,6 +471,9 @@ contacts:
     name: Teddy Chin
     canonical_name: Teddy Chin
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 3
     favors: 1
@@ -449,6 +494,9 @@ contacts:
     name: Dixie El-Aminar
     canonical_name: Dixie El-Aminar
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 2
     favors: 2
@@ -462,10 +510,13 @@ contacts:
     notes: CMP 2083-14 — Naga Female Fixer/Mage
     history:
     - 'CMP 2083-14 — Naga Female Fixer/Mage (Met: C4 L2, +2 FP)'
-  Ayanda "Shieldbearer" Mahlangu:
-    name: Ayanda "Shieldbearer" Mahlangu
-    canonical_name: Ayanda "Shieldbearer" Mahlangu
+  Ayanda 'Shieldbearer' Mahlangu:
+    name: Ayanda 'Shieldbearer' Mahlangu
+    canonical_name: Ayanda 'Shieldbearer' Mahlangu
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 2
@@ -485,6 +536,9 @@ contacts:
     name: Ebon Abinashor
     canonical_name: Ebon Abinashor
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 2
     favors: 2
@@ -501,6 +555,9 @@ contacts:
     name: Ueda Masanori
     canonical_name: Ueda Masanori
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 3
     favors: 0
@@ -520,7 +577,10 @@ contacts:
   Shiko:
     name: Shiko
     canonical_name: Shiko
-    is_canonical: false
+    is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 3
     favors: 0
@@ -530,12 +590,12 @@ contacts:
     - Matrix
     - Corporate
     types_str: Matrix, Corporate
-    description: 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing
-      meta-sapients, SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono;
-      eyes missing, replaced by visions of a night sky.'
-    notes: 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing
-      meta-sapients, SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono;
-      eyes missing, replaced by visions of a night sky.'
+    description: 'Evo-origin Free A.I. in Neo-Tokyo (CMP 2081-05; SOTA 2084, p. 118);
+      appears as a small Japanese woman in a kimono whose eyes are replaced by visions
+      of a night sky. | Types: Matrix, Corporate'
+    notes: 'Evo-origin Free A.I. in Neo-Tokyo (CMP 2081-05; SOTA 2084, p. 118); appears
+      as a small Japanese woman in a kimono whose eyes are replaced by visions of
+      a night sky. | Types: Matrix, Corporate'
     history:
     - 'CMP 2081-05 — Evo A.I., Waifu Origins (+2 base +1 DI bonus for valuing meta-sapients,
       SOTA 2084 p. 118). Appearance: small Japanese woman in a kimono; eyes missing,
@@ -545,6 +605,9 @@ contacts:
     name: Kringle Rampus
     canonical_name: Kringle Rampus
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 2
     favors: 1
@@ -562,6 +625,9 @@ contacts:
     name: Kringle Chris
     canonical_name: Kringle Chris
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 2
     favors: 1
@@ -579,6 +645,9 @@ contacts:
     name: Jolene Price
     canonical_name: Jolene Price
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 7
     loyalty: 2
     favors: 0
@@ -596,6 +665,9 @@ contacts:
     name: Eddie Wei
     canonical_name: Eddie Wei
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 2
     favors: 1
@@ -615,6 +687,9 @@ contacts:
     name: Julian Müntefering
     canonical_name: Julian Müntefering
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 1
     loyalty: 2
     favors: 1
@@ -634,6 +709,9 @@ contacts:
     name: Duan Yahui
     canonical_name: Duan Yahui
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -650,6 +728,9 @@ contacts:
     name: Xiong Giuying
     canonical_name: Xiong Giuying
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 2
     favors: 1

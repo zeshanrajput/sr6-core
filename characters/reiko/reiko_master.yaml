@@ -345,11 +345,14 @@ contacts:
     name: River People
     canonical_name: River People
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 7
     loyalty: 4
     favors: 0
     type: NOLA Emergent Group / MUG
-    region: GEN
+    region: NOLA
     types:
     - Matrix
     types_str: Matrix
@@ -365,6 +368,9 @@ contacts:
     name: Brynne Taggart
     canonical_name: Brynne Taggart
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 3
     favors: 2
@@ -389,6 +395,9 @@ contacts:
     name: Roanoke
     canonical_name: Roanoke
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 3
     loyalty: 3
     favors: 3
@@ -414,6 +423,9 @@ contacts:
     name: Piotr Krolik
     canonical_name: Piotr Krolik
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 0
@@ -432,6 +444,9 @@ contacts:
     name: Le Tigre
     canonical_name: Le Tigre
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 5
     loyalty: 2
     favors: 0
@@ -453,6 +468,9 @@ contacts:
     name: White Jackalope
     canonical_name: White Jackalope
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -471,6 +489,9 @@ contacts:
     name: Big Louie
     canonical_name: Big Louie
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -489,6 +510,9 @@ contacts:
     name: Dominique Augustin
     canonical_name: Dominique Augustin
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -507,6 +531,9 @@ contacts:
     name: Daniel Fortune
     canonical_name: Daniel Fortune
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -524,6 +551,9 @@ contacts:
     name: Renée Martin
     canonical_name: Renée Martin
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 2
     favors: 1
@@ -544,6 +574,9 @@ contacts:
     name: The Frisian
     canonical_name: The Frisian
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 0
@@ -561,6 +594,9 @@ contacts:
     name: Ree 'Dolly' Hacker
     canonical_name: Ree 'Dolly' Hacker
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -579,6 +615,9 @@ contacts:
     name: Granny
     canonical_name: Granny
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 1
@@ -597,6 +636,9 @@ contacts:
     name: Kiara Shaw
     canonical_name: Kiara Shaw
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 2
     favors: 0
@@ -617,6 +659,9 @@ contacts:
     name: Simon Andrews
     canonical_name: Simon Andrews
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 2
     favors: 1
@@ -637,6 +682,9 @@ contacts:
     name: Squint
     canonical_name: Squint
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -655,6 +703,9 @@ contacts:
     name: Dr. Laureline Dodd
     canonical_name: Dr. Laureline Dodd
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 1
@@ -673,6 +724,9 @@ contacts:
     name: Thaddeus
     canonical_name: Thaddeus
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -690,6 +744,9 @@ contacts:
     name: Duan Yuhai
     canonical_name: Duan Yuhai
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 0
@@ -707,23 +764,29 @@ contacts:
     name: Xiong Giuyin
     canonical_name: Xiong Giuyin
     is_canonical: false
-    connection: 1
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
+    connection: 4
     loyalty: 1
     favors: 0
-    type: ''
-    region: GEN
+    type: Wuxing Company Suit
+    region: SEA
     types:
-    - Street
-    types_str: Street
-    description: ''
-    notes: ''
+    - Corporate
+    types_str: Corporate
+    description: Wuxing Incorporated company suit in Seattle.
+    notes: Wuxing Incorporated company suit in Seattle.
     history:
-    - 'SRM.2081.17 (Met: C1 L0, +1 FP)'
+    - 'SRM.2081.17 (Met: C4 L0, +1 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
   Reilly Dragman:
     name: Reilly Dragman
     canonical_name: Reilly Dragman
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 1
     loyalty: 1
     favors: 1
@@ -741,6 +804,9 @@ contacts:
     name: Queen Brane
     canonical_name: Queen Brane
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 12
     loyalty: 1
     favors: 0
@@ -760,6 +826,9 @@ contacts:
     name: Kirt Liger
     canonical_name: Kirt Liger
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 1
@@ -778,6 +847,9 @@ contacts:
     name: Sigrún
     canonical_name: Sigrún
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 3
     favors: 1
@@ -800,6 +872,9 @@ contacts:
     name: Dixie L'Amin
     canonical_name: Dixie L'Amin
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -818,6 +893,9 @@ contacts:
     name: Ayanda 'Shieldbearer' Mahlangu
     canonical_name: Ayanda 'Shieldbearer' Mahlangu
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -836,6 +914,9 @@ contacts:
     name: Ebon Abirashur
     canonical_name: Ebon Abirashur
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 1
@@ -853,6 +934,9 @@ contacts:
     name: Col. Deborah Kentwell
     canonical_name: Col. Deborah Kentwell
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 1
@@ -871,6 +955,9 @@ contacts:
     name: Polyphemous 'Paul' Pellagios
     canonical_name: Polyphemous 'Paul' Pellagios
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 0
@@ -888,6 +975,9 @@ contacts:
     name: Fernand Anato
     canonical_name: Fernand Anato
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 0
@@ -907,6 +997,9 @@ contacts:
     name: Monsieur Johnson
     canonical_name: Monsieur Johnson
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 2
     favors: 0
@@ -925,6 +1018,9 @@ contacts:
     name: Swango
     canonical_name: Swango
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 0
@@ -943,6 +1039,9 @@ contacts:
     name: Toil
     canonical_name: Toil
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 3
     favors: 3
@@ -969,6 +1068,9 @@ contacts:
     name: Trubble
     canonical_name: Trubble
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 1
     loyalty: 3
     favors: 1
@@ -992,6 +1094,9 @@ contacts:
     name: SpiiniCop
     canonical_name: SpiiniCop
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1010,6 +1115,9 @@ contacts:
     name: Eddie Wei
     canonical_name: Eddie Wei
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 1
@@ -1031,6 +1139,9 @@ contacts:
     name: Julian Müntefering
     canonical_name: Julian Müntefering
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 1
     loyalty: 1
     favors: 0
@@ -1051,6 +1162,9 @@ contacts:
     name: Ni Ni Xiaolu
     canonical_name: Ni Ni Xiaolu
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 3
     loyalty: 4
     favors: 2
@@ -1077,6 +1191,9 @@ contacts:
     name: Bookie
     canonical_name: Bookie
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -1095,6 +1212,9 @@ contacts:
     name: Trudy
     canonical_name: Trudy
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1113,6 +1233,9 @@ contacts:
     name: Saint James
     canonical_name: Saint James
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 8
     loyalty: 2
     favors: 1
@@ -1135,6 +1258,9 @@ contacts:
     name: Jeanie Trudel
     canonical_name: Jeanie Trudel
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 0
@@ -1152,6 +1278,9 @@ contacts:
     name: Kingston
     canonical_name: Kingston
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 2
     favors: 0
@@ -1174,6 +1303,9 @@ contacts:
     name: Kaatje
     canonical_name: Kaatje
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1191,6 +1323,9 @@ contacts:
     name: Mr. Fa
     canonical_name: Mr. Fa
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
@@ -1208,6 +1343,9 @@ contacts:
     name: Liao Fa Ren
     canonical_name: Liao Fa Ren
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 1
@@ -1228,6 +1366,9 @@ contacts:
     name: Aloysius Springinsguth
     canonical_name: Aloysius Springinsguth
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 0
@@ -1247,6 +1388,9 @@ contacts:
     name: Jolene Price
     canonical_name: Jolene Price
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 7
     loyalty: 2
     favors: 0
@@ -1266,6 +1410,9 @@ contacts:
     name: Coffin Girls
     canonical_name: Coffin Girls
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 4
     favors: 0
@@ -1287,6 +1434,9 @@ contacts:
     name: Cedar
     canonical_name: Cedar
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 2
@@ -1307,6 +1457,9 @@ contacts:
     name: Detective Remy LeBlanc
     canonical_name: Detective Remy LeBlanc
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 2
     favors: 0
@@ -1325,6 +1478,9 @@ contacts:
     name: Claudette Laurier
     canonical_name: Claudette Laurier
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 5
     loyalty: 1
     favors: 0
@@ -1343,6 +1499,9 @@ contacts:
     name: League of Laveau
     canonical_name: League of Laveau
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 3
     favors: 1
@@ -1359,6 +1518,9 @@ contacts:
     name: Zobop
     canonical_name: Zobop
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 3
     favors: 1
@@ -1376,6 +1538,9 @@ contacts:
     name: Col. Treylor
     canonical_name: Col. Treylor
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 1
@@ -1394,6 +1559,9 @@ contacts:
     name: Moenen
     canonical_name: Moenen
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 5
     loyalty: 1
     favors: 1
@@ -1412,6 +1580,9 @@ contacts:
     name: Blackstone
     canonical_name: Blackstone
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 3
     loyalty: 1
     favors: 0
@@ -1430,6 +1601,9 @@ contacts:
     name: Alexander Sloane
     canonical_name: Alexander Sloane
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 0
@@ -1450,6 +1624,9 @@ contacts:
     name: Lanyap
     canonical_name: Lanyap
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 1
@@ -1470,6 +1647,9 @@ contacts:
     name: Alice Krom
     canonical_name: Alice Krom
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1489,6 +1669,9 @@ contacts:
     name: Donovan Pyke
     canonical_name: Donovan Pyke
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 8
     loyalty: 1
     favors: 0
@@ -1509,6 +1692,9 @@ contacts:
     name: Ms. Snow
     canonical_name: Ms. Snow
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 5
     loyalty: 1
     favors: 0
@@ -1529,6 +1715,9 @@ contacts:
     name: Rodina
     canonical_name: Rodina
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1549,6 +1738,9 @@ contacts:
     name: Piper
     canonical_name: Piper
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 2
     loyalty: 2
     favors: 0
@@ -1570,6 +1762,9 @@ contacts:
     name: 4Gurds
     canonical_name: 4Gurds
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 1
     loyalty: 1
     favors: 0
@@ -1593,6 +1788,9 @@ contacts:
     name: Teddy Chin
     canonical_name: Teddy Chin
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 1
@@ -1613,6 +1811,9 @@ contacts:
     name: JinJin
     canonical_name: JinJin
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 1
@@ -1632,6 +1833,9 @@ contacts:
     name: Laurig Heartwell
     canonical_name: Laurig Heartwell
     is_canonical: true
+    tier: mission_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 2
     loyalty: 1
     favors: 0
@@ -1652,14 +1856,17 @@ contacts:
     name: Hliang Win
     canonical_name: Hliang Win
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 1
     type: Burmese Foreign Minister / President
     region: Southeast Asia
     types:
-    - Street
-    types_str: Street
+    - Government
+    types_str: Government
     description: CMP 2083-07 Misplaced Loyalty
     notes: CMP 2083-07 Misplaced Loyalty
     history:
@@ -1668,6 +1875,9 @@ contacts:
     name: J. P. Chakraborty
     canonical_name: J. P. Chakraborty
     is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 4
     loyalty: 1
     favors: 0
@@ -1684,27 +1894,35 @@ contacts:
     history:
     - 'SRM.2083.13 (Met: C4 L0, +1 FP)'
     - Auto-Promoted to Loyalty 1 (-1 FP)
-  McAllister:
-    name: McAllister
-    canonical_name: McAllister
-    is_canonical: false
+  MacCallister:
+    name: MacCallister
+    canonical_name: MacCallister
+    is_canonical: true
+    tier: srmg_canon
+    ip_owner: publisher
+    connection_locked: true
     connection: 5
     loyalty: 1
     favors: 1
     type: Underground Fixer
     region: Seattle
     types:
-    - Criminal
+    - Matrix
     - Street
-    types_str: Criminal, Street
-    description: SRM 2081-04 Trailblazers
-    notes: SRM 2081-04 Trailblazers
+    types_str: Matrix, Street
+    description: 'Uses: Getting jobs, matrix, street scenes (Shadowrun Missions Seattle)
+      | Types: Matrix, Street'
+    notes: 'Uses: Getting jobs, matrix, street scenes (Shadowrun Missions Seattle)
+      | Types: Matrix, Street'
     history:
     - 'SRM 2081-04 Trailblazers (Met: C5 L1, +1 FP)'
   Morgan Cox:
     name: Morgan Cox
     canonical_name: Morgan Cox
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 1
@@ -1721,14 +1939,18 @@ contacts:
     name: Sanda
     canonical_name: Sanda
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 4
     loyalty: 1
     favors: 1
     type: Karenni Exporter / Former Politician
     region: Southeast Asia
     types:
+    - Corporate
     - Street
-    types_str: Street
+    types_str: Corporate, Street
     description: CMP 2083-08 Darkest Jungle
     notes: CMP 2083-08 Darkest Jungle
     history:
@@ -1737,14 +1959,17 @@ contacts:
     name: Kringle Rampus
     canonical_name: Kringle Rampus
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 1
     type: Immortal Elf Boogeyman / Magical Info Broker
     region: Global
     types:
-    - Street
-    types_str: Street
+    - Magic
+    types_str: Magic
     description: SMH 2081-01 Drek the Halls
     notes: SMH 2081-01 Drek the Halls
     history:
@@ -1753,6 +1978,9 @@ contacts:
     name: Kringle Kris
     canonical_name: Kringle Kris
     is_canonical: false
+    tier: non_canon
+    ip_owner: publisher
+    connection_locked: false
     connection: 6
     loyalty: 1
     favors: 1
@@ -1760,7 +1988,8 @@ contacts:
     region: Global
     types:
     - Street
-    types_str: Street
+    - Magic
+    types_str: Street, Magic
     description: SMH 2081-01 Drek the Halls
     notes: SMH 2081-01 Drek the Halls
     history:

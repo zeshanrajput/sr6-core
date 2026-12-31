@@ -356,6 +356,23 @@ def test_three_tier_npc_schema_and_connection_locking():
     # Narrative-only original NPC is not a mechanical contact
     assert get_contact("Janie") is None
 
+    # Double-quoted nickname resolution, Shiko Tier 2 canon, and River People publisher IP
+    ayanda = get_contact('Ayanda "Shieldbearer" Mahlangu')
+    assert ayanda is not None
+    assert ayanda["ip_owner"] == "publisher"
+
+    shiko = get_contact("Shiko")
+    assert shiko is not None
+    assert shiko["tier"] == "mission_canon"
+    assert shiko["canonical"] is True
+    assert shiko["ip_owner"] == "publisher"
+    assert is_connection_locked("Shiko") is False
+
+    river_people = get_contact("River People")
+    assert river_people is not None
+    assert river_people["ip_owner"] == "publisher"
+    assert river_people["connection"] == 7
+
     # Ledger enforcement: Tier 1 stays locked; Tier 2 and Tier 3 can raise Connection
     reset_log_state()
     contact("Piper", connection=2, loyalty=1)
