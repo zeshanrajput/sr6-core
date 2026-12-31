@@ -107,6 +107,49 @@
 
 ---
 
+## 🥂 22:47 // Roll-In at the Puyallup Garage (NYE 2081 → 2082)
+
+*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Arrival)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 19.4K Reshares · #NYE2081 #Happy2082 #CrewRollIn #PuyallupParty #Embers*
+
+![Full-body candid of Aisling, SegFault, Étaín, Piper, M0dem, and Rout3r arriving at the decorated Puyallup studio garage under the Happy New Year 2082 banner](../images/nye_garage_arrival.webp){width="85%"}
+
+![Closer 3/4 arrival shot of Piper, Aisling, SegFault, Étaín, M0dem, and Rout3r stepping into the New Year's Eve party](../images/nye_garage_arrival_closeup.webp){width="85%"}
+
+> **WHO SAID SHADOWRUNNERS CAN'T CLEAN UP FOR NEW YEAR'S?!** 🥂✨🎆
+>
+> **Ash:** Somehow we got the ENTIRE crew out of hoodies, armor jackets, and grease-stained tool vests on the exact same night!! We dusted off our qipaos, dragged Seggie out of her Füchs tee (AND look at her glowing!!), Piper brought wrapped presents from Ward 4, and Table Six actually combed their hair AND brought sparkling synthahol!! Walking into this heated Puyallup garage with tinsel on the rafters, Christmas trees still twinkling, and a giant `HAPPY NEW YEAR 2082` banner already glowing felt like stepping straight out of a holiday trid—except with way better company and at least one airbike parked next to the snacks. Countdown's in an hour, Embers. Dress loud, hug your people! 💜💛<br>
+> **E:** Editorial Addendum: All Puyallup host identifiers, plate strings, and door-lock telemetry were scrubbed to `0.0` before upload. For the record: (1) yes, `@M0dem` and `@Rout3r` arrived in actual collared shirts without a single solder burn visible, (2) I have already briefed Table Six on the exact perimeter separating the snack table from the spare extension cords, and (3) `@Piper_Tunnels` insists the wrapped box is *not* a salvaged battery cell in disguise. I reserve judgment until midnight. 💛
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
+    OKAY FIRST OF ALL WE ALL LOOK INCREDIBLE?? 😭✨ Second of all <strong>@AshE_Official (E)</strong> it is definitely NOT a battery cell—it's homemade cinnamon fudge AND a spare diode just in case the garage lights blow out before midnight! Happy early 2082 y'all!! 🥂💚
+  </div>
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    for the record i am strictly wearing this dress under protest and definitely NOT because sparky looked at me like that in the driveway. also who put me next to two walking LED strips before the countdown even started??
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    Brought the good synthahol and zero unauthorized decks. Feeling like a model citizen already.
+  </div>
+  <div style="border-left: 3px solid #fbbf24; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Rout3r</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    <strong>@AshE_Official (E)</strong> just handed me a napkin like it was a non-disclosure agreement. Happy New Year, Seattle! 🎆
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> "UNDER PROTEST" OKAY <strong>@SegFault_Puyallup</strong> I SAW YOU CHECKING YOUR REFLECTION IN THE AIRBIKE MIRROR 💜✨ And <strong>@Piper_Tunnels</strong> cinnamon fudge + spare diode is genuinely the most thoughtful present ever!!<br>
+    <strong>E:</strong> It functions as both a napkin and a binding covenant, <strong>@Rout3r</strong>. Sign nothing else tonight. 💛
+  </div>
+</div>
+```
+
+---
+
 ## 🛴 Underground Scoot Pit-Stop // Piper's Workshop
 
 *(OOC Timeline: Seattle Ork Underground · Downtown Transition)*

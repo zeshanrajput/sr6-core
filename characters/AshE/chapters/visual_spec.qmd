@@ -446,6 +446,20 @@ Behind-the-scenes 2:00 AM studio candid from the *Bare Hands* vocal session—Ai
 :::
 
 ::: {.cyber-card}
+#### New Year's Eve Puyallup Garage Party Arrival — Full-Body (`nye_garage_arrival.webp`)
+![New Year's Eve Puyallup Garage Party Arrival — Full-Body](../images/nye_garage_arrival.webp){fig-align="center" width="100%"}
+
+Grounded 35mm DSLR candid of Aisling (cream-and-champagne-gold brocade qipao, pastel-indigo circuits), SegFault (black spaghetti-strap evening dress, gold-and-dark-stone Data Structure necklace & cuff), Étaín (matte-obsidian & solar-gold brocade qipao, solar-gold circuits), Piper (deep-teal satin wrap top, cropped black leather jacket, teal choker, canonical lower ork tusks), M0dem (charcoal blazer, cyan left-temple datajack, sparkling synthahol bottle), and Rout3r (emerald shirt, navy jacket, amber right-temple datajack) stepping into the festively decorated Puyallup studio garage under the `HAPPY NEW YEAR 2082` banner.
+:::
+
+::: {.cyber-card}
+#### New Year's Eve Puyallup Garage Party Arrival — Closer 3/4 (`nye_garage_arrival_closeup.webp`)
+![New Year's Eve Puyallup Garage Party Arrival — Closer 3/4](../images/nye_garage_arrival_closeup.webp){fig-align="center" width="100%"}
+
+Closer 3/4 framing of the same Puyallup studio garage arrival (`Piper → Aisling → SegFault → Étaín → M0dem → Rout3r`) spotlighting warm expressions, Piper's canonical symmetrical lower ork tusks, Aisling and SegFault's matching NYE outfits, Étaín's crown braid and solar-gold qipao, and Table Six dressed up for the countdown.
+:::
+
+::: {.cyber-card}
 #### New Year's Eve Backseat First Kiss (`nye_backseat_kiss.webp`)
 ![New Year's Eve Backseat First Kiss — Aisling & SegFault](../images/nye_backseat_kiss.webp){fig-align="center" width="100%"}
 
