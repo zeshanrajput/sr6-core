@@ -15,11 +15,79 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from sr6core.media.models import SongPackageSpec
 
 NEGATIVE_STYLE_RE = re.compile(r"\b(no|without|not|avoid|never)\b", re.IGNORECASE)
+_DATA_URI_RE = re.compile(
+    r"^data:([^;,]+)?(?:;[^,]*)?;base64,(.*)$",
+    re.IGNORECASE | re.DOTALL,
+)
+AUDIO_MIME_EXTENSIONS: Dict[str, str] = {
+    "audio/wav": "wav",
+    "audio/x-wav": "wav",
+    "audio/wave": "wav",
+    "audio/mp3": "mp3",
+    "audio/mpeg": "mp3",
+    "audio/m4a": "m4a",
+    "audio/x-m4a": "m4a",
+    "audio/mp4": "m4a",
+    "audio/flac": "flac",
+    "audio/x-flac": "flac",
+    "audio/ogg": "ogg",
+    "audio/opus": "opus",
+    "audio/aac": "aac",
+    "audio/x-aac": "aac",
+    "audio/aiff": "aiff",
+    "audio/webm": "webm",
+    "audio/l16": "pcm",
+}
+
+
+def extract_output_audio(audio_obj: Any) -> Optional[Tuple[bytes, str]]:
+    """Decode a Lyria/Interactions `output_audio` payload into `(raw_bytes, file_ext)`.
+
+    Supports raw `bytes`/`bytearray`, SDK `AudioContent`-like objects, and dicts
+    with `data` (base64 string, `data:` URI, or bytes) and optional `mime_type`.
+    Returns `None` when no non-empty audio bytes are present.
+    """
+    if audio_obj is None:
+        return None
+
+    if isinstance(audio_obj, (bytes, bytearray)):
+        raw_bytes = bytes(audio_obj)
+        return (raw_bytes, "mp3") if raw_bytes else None
+
+    if isinstance(audio_obj, dict):
+        data = audio_obj.get("data")
+        mime_type = audio_obj.get("mime_type")
+    else:
+        data = getattr(audio_obj, "data", None)
+        mime_type = getattr(audio_obj, "mime_type", None)
+
+    uri_mime: Optional[str] = None
+    if isinstance(data, str):
+        text = data.strip()
+        if not text:
+            return None
+        match = _DATA_URI_RE.match(text)
+        if match:
+            uri_mime = match.group(1)
+            text = match.group(2)
+        raw_bytes = base64.b64decode(text)
+    elif isinstance(data, (bytes, bytearray)):
+        raw_bytes = bytes(data)
+    else:
+        return None
+
+    if not raw_bytes:
+        return None
+
+    raw_mime = mime_type if (mime_type and str(mime_type).strip()) else (uri_mime or "audio/mp3")
+    clean_mime = str(raw_mime).split(";", 1)[0].strip().lower() or "audio/mp3"
+    ext = AUDIO_MIME_EXTENSIONS.get(clean_mime, "mp3")
+    return raw_bytes, ext
 
 
 def _slugify(text: str) -> str:
@@ -127,34 +195,11 @@ def prep_song_package(
         if spec.lyrics:
             prompt += f"\nLyrics:\n{spec.lyrics}"
         interaction = client.interactions.create(model=model, input=prompt)
-        audio_obj = getattr(interaction, "output_audio", None)
-        if audio_obj is not None:
-            if isinstance(audio_obj, (bytes, bytearray)):
-                raw_bytes = bytes(audio_obj)
-                mime_type = "audio/mp3"
-            else:
-                data = getattr(audio_obj, "data", None)
-                mime_type = (getattr(audio_obj, "mime_type", None) or "audio/mp3").lower()
-                if isinstance(data, str):
-                    raw_bytes = base64.b64decode(data)
-                elif isinstance(data, (bytes, bytearray)):
-                    raw_bytes = bytes(data)
-                else:
-                    raw_bytes = b""
-            if raw_bytes:
-                ext_map = {
-                    "audio/wav": "wav",
-                    "audio/mp3": "mp3",
-                    "audio/mpeg": "mp3",
-                    "audio/m4a": "m4a",
-                    "audio/mp4": "m4a",
-                    "audio/flac": "flac",
-                    "audio/ogg": "ogg",
-                    "audio/aac": "aac",
-                }
-                ext = ext_map.get(mime_type, "mp3")
-                audio_out = out_dir / f"{slug}.{ext}"
-                audio_out.write_bytes(raw_bytes)
-                result["generated_audio"] = str(audio_out)
+        extracted = extract_output_audio(getattr(interaction, "output_audio", None))
+        if extracted is not None:
+            raw_bytes, ext = extracted
+            audio_out = out_dir / f"{slug}.{ext}"
+            audio_out.write_bytes(raw_bytes)
+            result["generated_audio"] = str(audio_out)
 
     return result
