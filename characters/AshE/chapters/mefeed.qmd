@@ -83,7 +83,7 @@
 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
   <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
-    first of all, if anybody screenshots me out of my armor coat and Füchs tee I'm bricking your commlink before noon. second of all... yeah, okay, lighting up the whole backseat like an indigo neon sign and making my cuff hum for twenty minutes straight was kinda unfair. happy 2082, sparky. 💜⚡
+    first of all, if anybody screenshots me out of my armor coat and Füchs tee I'm bricking your commlink before noon. second of all... yeah, okay, lighting up the whole backseat like an indigo neon sign and making my bracelet and necklace glow for twenty minutes straight was kinda unfair. happy 2082, sparky. 💜⚡
   </div>
   <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
