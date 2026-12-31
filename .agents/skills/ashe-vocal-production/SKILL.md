@@ -14,6 +14,7 @@ Prefer the deterministic **`uv run sr6 media`** CLI for repeatable mastering, ta
 | :--- | :--- |
 | Validate `lyric-craft` package (+ optional Lyria API gen) | `uv run sr6 media song-prep <pkg.md> [--generate]` |
 | Master, scrub `2081` atoms, split GPU stems, publish | `uv run sr6 media master-song <audio> --char <id> [--pkg <pkg.md>] [--cover <img>] [--stems] [--publish]` *(FlowMusic: omit `--preset` for lossless `-c:a copy`; `--preset diaphragm_warm\|cyberpunk` is **SynthV raw vocals only**)* |
+| Surgical local inpainting (ACE-Step 1.5, lossless splice) | `uv run sr6 media repaint <audio> --span START:END --caption "..." [--lyrics <file>] [--phonetic-sub ORIG=PHON] [--ref-window START:END] [--vocal-only] [--seeds 42,101] --out <path>` |
 | FFT sync, cut/strobe triage, contact sheets, starter timeline | `uv run sr6 media triage <master> <takes_dir> [--whisper]` |
 | Render 24fps integer-frame MV (w/ RIFE `speed_ramp`) from `timeline.yaml` | `uv run sr6 media build-mv <timeline.yaml> [--promo] [--promo-captions <file.ass>] [--publish]` |
 | Align canonical lyrics to master `.m4a` (`.vtt`, `.srt`, optional `.ass` karaoke) | `uv run sr6 media lyrics-sync <master.m4a> --lyrics <pkg_or_txt> --out-stem <stem> [--ass] [--json]` |

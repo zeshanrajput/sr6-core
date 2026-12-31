@@ -129,5 +129,37 @@ def handle_media_command(args: argparse.Namespace) -> None:
             )
             res = generate_visual_asset(args.char, shot)
             print(f"[OK] Generated {res['mode']} -> {res['output']}")
+    elif sub == "repaint":
+        from sr6core.media.repaint import run_repaint
+
+        res = run_repaint(
+            audio_path=Path(args.audio),
+            spans=args.span,
+            caption=args.caption,
+            out_path=Path(args.out),
+            lyrics_path=Path(args.lyrics) if args.lyrics else None,
+            phonetic_subs=args.phonetic_subs,
+            bpm=args.bpm,
+            key_scale=args.key,
+            vocal_language=args.vocal_language,
+            ref_window=args.ref_window,
+            checkpoint=args.checkpoint,
+            steps=args.steps,
+            cfg=args.cfg,
+            shift=args.shift,
+            repaint_mode=args.repaint_mode,
+            repaint_strength=args.repaint_strength,
+            crossfade_ms=args.crossfade_ms,
+            match_rms=not args.no_match_rms,
+            seeds=args.seeds,
+            vocal_only=args.vocal_only,
+            acestep_dir=Path(args.acestep_dir) if args.acestep_dir else None,
+        )
+        if res["mode"] == "audition":
+            print(f"[OK] Generated {len(res['candidates'])} repaint candidate(s) -> {res['candidates_dir']}")
+            for cand in res["candidates"]:
+                print(f"     {cand}")
+        else:
+            print(f"[OK] Repainted & spliced {len(res['spans'])} span(s) -> {res['output']}")
     else:
-        raise ValueError("Specify a media subcommand: song-prep, master-song, triage, build-mv, lyrics-sync, visual")
+        raise ValueError("Specify a media subcommand: song-prep, master-song, triage, build-mv, lyrics-sync, visual, repaint")

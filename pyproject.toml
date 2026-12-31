@@ -7,7 +7,7 @@ name = "sr6-core"
 version = "0.1.0"
 description = "Core rules engine, character creation auditor, multi-format exporter, RAG assistant, and interactive CLI manager for Shadowrun 6th Edition"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "pydantic>=2.0.0",
     "pyyaml>=6.0",
@@ -51,6 +51,9 @@ music = [
     "pedalboard>=0.9.0",
     "mido>=1.3.0",
     "librosa>=0.10.0",
+]
+studio = [
+    "sr6-core[media,transcription,narration,music]",
 ]
 
 [tool.uv.sources]
