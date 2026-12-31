@@ -125,7 +125,9 @@ def master_song(
     media_dir = char_dir / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
 
-    pkg = parse_song_package(pkg_path) if (pkg_path and pkg_path.is_file()) else None
+    if pkg_path is not None and not pkg_path.is_file():
+        raise FileNotFoundError(f"Song package not found: {pkg_path}")
+    pkg = parse_song_package(pkg_path) if pkg_path is not None else None
     if preset != "none" and not force_preset:
         is_m4a = audio_path.suffix.lower() == ".m4a"
         is_flowmusic = pkg is not None and (pkg.engine or "").strip().lower() == "flowmusic"

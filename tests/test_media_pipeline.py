@@ -794,3 +794,42 @@ Cold metal chair
 
     res2 = prep_song_package(pkg, generate=True, out_dir=out_dir)
     assert res2["generated_audio"] is None
+
+
+def test_master_song_missing_pkg_raises(tmp_path: Path, monkeypatch):
+    import pytest
+
+    char_dir = tmp_path / "AshE"
+    char_dir.mkdir()
+    master_yaml = char_dir / "AshE_master.yaml"
+    master_yaml.write_text("", encoding="utf-8")
+    wav_in = tmp_path / "track.wav"
+    wav_in.write_bytes(b"fake")
+
+    fake_cinfo = {
+        "id": "AshE",
+        "name": "AshE",
+        "path": str(master_yaml),
+        "exists": True,
+        "config": {"handle": "AshE", "name": "AshE"},
+        "data": {"identity": {"handle": "AshE"}},
+    }
+
+    class FakeCharacterManager:
+        def get_character(self, char_id: str):
+            return fake_cinfo
+
+    def fail_if_called(cmd, check=True):
+        raise AssertionError(f"subprocess.run should not be invoked: {cmd}")
+
+    monkeypatch.setattr(master_audio, "CharacterManager", FakeCharacterManager)
+    monkeypatch.setattr(master_audio.subprocess, "run", fail_if_called)
+
+    missing_pkg = tmp_path / "nonexistent_pkg.md"
+    with pytest.raises(FileNotFoundError, match="Song package not found"):
+        master_audio.master_song(
+            audio_path=wav_in,
+            char_id="AshE",
+            pkg_path=missing_pkg,
+            preset="diaphragm_warm",
+        )
