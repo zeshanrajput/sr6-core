@@ -51,7 +51,7 @@ CHARGEN_BASELINES: Dict[str, Dict[str, Any]] = {
         "Heat": 0,
     },
     "venn": {
-        "Nuyen": 760,
+        "Nuyen": 2760,
         "Karma": 4,
         "Submersion_Grade": 2,
         "Resonance": 6,

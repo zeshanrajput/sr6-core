@@ -10,61 +10,68 @@ This ledger itemizes character creation hardware, software, nanotech disguise ge
 
 ---
 
-### Drone Chassis & Installed Modifications
+### Anthroform Drone Chassis
 
-* **Shiawase Bi-Drone Man-at-Arms (Medium Anthro Drone):** *(Double Clutch, p. 117 — 4,500¥, Avail 3L)*
-  * `BOD 10 / ARM 8 / PLT 2 / SEN 2` (`3` w/ *Sensor Upgrade*), `10/10/10` mod slots, `3` Std Hardpoints (`1` stock arm mount), `STR 3` cyberlimbs.
-* **Passive Stealth Features:** *(Double Clutch, p. 139 — 1,000¥, 1 Elec slot)*
-  * `+1` detection Threshold / `-1` defender hit.
-* **Electrochromic Paint:** *(Double Clutch, p. 138 — 1,500¥, 1 Elec slot, Avail 2)*
-  * Alters surface color and livery as a Minor Action (core layer of Venn's nanotech *Resculpt* stack).
+* **Shiawase Bi-Drone Man-at-Arms (Medium Anthroform Drone):** *(Double Clutch, p. 117 — 4,500¥, Avail 3L)*
+  * *Stats:* Handling `3/3` | Accel `5` | Speed `5/10` | **Body `10`** | **Armor `8`** (`DR 18`, Stun `≤10` immune) | Pilot `2` | Sensor `2` | Avail `3L`.
+  * *Stock Features:* Anthroform cyberlimbs (`Strength 3`), `1×` factory right-arm Standard Weapon Mount, `3×` Standard Hardpoints total, `10/10/10` mod slots (`Chassis / Powertrain / Electronics`).
 
 ---
 
-### Data Structure Hardware & Workshops
+### Chassis Modifications
 
-* **Resonance Focus (Rating 4) Hardware:** *(Hack & Slash, p. 71 — 20,000¥)*
-  * Bonded for `4 Karma`; grants `+4` dice to Resonance-linked tests (`6 → 10` effective).
-* **Engineering [Industrial Mechanic] Shop:** *(CRB, p. 274 — 5,000¥)* + **Toolkit:** *(500¥)*
-* **Coding Shop:** *(Hack & Slash, p. 56 — 500¥)*
-  * Supports source-code encoding for upgrading **Nathan**'s Ally Sprite.
+* **Passive Stealth Features** *(Double Clutch, p. 139 — 1,000¥, `1` Electronics slot; `+1` detection Threshold / `-1` defender hit)*
+* **Electrochromic Paint** *(Double Clutch, p. 138 — 1,500¥, `1` Electronics slot, Avail 2; alters surface color and pattern as a Minor Action)*
 
 ---
 
-### Custom Autosofts (Rating 9 via Ouro's Atlanta Drone Shop)
+### Data Structure & Workshops
 
-* **Clearsight (R9):** *(4,500¥)*
-* **Evasion (R9):** *(4,500¥)*
-* **Maneuvering [Shiawase Man-at-Arms] (R9):** *(4,500¥)*
-* **Stealth [Shiawase Man-at-Arms] (R9):** *(4,500¥)*
-* **Close Combat (R9):** *(4,500¥)*
-* **Targeting [Heavy Pistols] (R9):** *(4,500¥)*
-* **Engineering [Industrial Mechanic] (R9):** *(4,500¥)*
+* **Resonance Focus (Rating 4) Data Structure Hardware:** *(Hack & Slash, p. 71 — 20,000¥; bonded for 4 Karma)*
+  * Adds `+4` dice to Resonance-linked tests, elevating effective Resonance from `6` to `10`.
+* **Engineering [Industrial Mechanic] Shop & Toolkit:** *(5,000¥ + 500¥ = 5,500¥)*
+  * Enables 50% DIY workshop pricing (*Double Clutch*, p. 120) on all post-chargen hull modifications.
+* **Coding Shop:** *(Hack & Slash, p. 56 — 500¥, Avail 4L)*
+  * Halves programming intervals and supports source-code encoding for upgrading **Nathan**'s Ally Sprite.
+
+---
+
+### Autosofts
+
+* **7× Rating 9 Autosofts ($7 \times 4,500¥ = 31,500¥$):**
+  * `Clearsight (R9)`
+  * `Evasion (R9)`
+  * `Maneuvering [Shiawase Man-at-Arms] (R9)`
+  * `Stealth [Shiawase Man-at-Arms] (R9)`
+  * `Close Combat (R9)`
+  * `Targeting [Heavy Pistols] (R9)`
+  * `Engineering [Industrial Mechanic] (R9)`
 
 ---
 
 ### Datasofts, Languages & Cyberprograms
 
-* **Personal Assistant (R6):** *(600¥)*
-* **Mapsoft (Atlanta & Coastal Georgia):** *(100¥)*
-* **Shopsoft (Drones, Weapons, Software):** *(150¥)*
-* **Soft Language: English (R5):** *(2,500¥)*
-* **Basic Cyberprograms (4 @ 60¥ = 240¥):** `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`.
-* **Standard Hacking & Rigger Programs (6 @ 250¥ = 1,500¥):** `Armor`, `Directional Shield`, `Encryption`, `Fork`, `Hitchhiker`, `Overclock`.
-* **Nexus Protocol:** *(1,000¥)* | **P-Ice Spines:** *(500¥)* | **MeFeed:** *(0¥)*.
+* **Datasofts & Linguasofts (3,350¥):**
+  * `Personal Assistant (R6)` *(600¥ — default Full Matrix Defense `+3` bought hits)*
+  * `Mapsoft (Atlanta & Coastal Georgia)` *(100¥)*
+  * `Shopsoft (Drones, Weapons, Software)` *(150¥)*
+  * `Soft Language: English (R5)` *(2,500¥)*
+* **Cyberprograms (2,240¥):**
+  * *Basic (`4 * 60¥`):* `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`
+  * *Hacking (`4 * 250¥`):* `Directional Shield`, `Fork`, `Hitchhiker`, `Overclock`
+  * *Rigger (`2 * 250¥`):* `Armor` *(CRB, p. 198 — `+2 DR`, `+2d6` Matrix Damage Resistance in hot sim)*, `Encryption` *(CRB, p. 198 — `+1 Firewall`)*
+  * *Specialty (`500¥`):* `P-Ice Spines` (`500¥`), `MeFeed` (`0¥`)
 
 ---
 
-### "Resculpt" Nanotech Disguise, Armor & Weaponry
+### "Resculpt" Nanotech Disguise & Weaponry
 
 * **Nanopaste Disguise:** *(Smooth Operations, pp. 122–123, 126 — 2,000¥, Avail 4I)*
   * Commlink-reconfigurable facial mask providing on-demand identity shifts without reapplication.
 * **Smart Cosmetics:** *(Smooth Operations, pp. 124, 126 — 850¥, Avail 4)*
   * PAN-linked color-shifting nanocosmetics for rapid subtle disguise maintenance.
-* **Armor Jacket (Weathered Oilskin Cut):** *(CRB, p. 265 — 1,000¥)*
-  * Worn over the `Man-at-Arms` frame (`0` mod slots).
 * **Colt Manhunter (Heavy Pistol):** *(1,500¥)*
-  * Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds.
+  * Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds. *(Nathan's weathered coastal oilskin duster is covered as lifestyle outerwear over the `Man-at-Arms` base `Armor 8`.)*
 
 ---
 

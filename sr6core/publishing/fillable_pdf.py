@@ -931,20 +931,25 @@ def build_pdf_field_map(
     primary_v = vehicles[0] if vehicles else None
     bod_b = attr_dict.get("BOD", {}).get("buffed", 1 if is_ai else bundle_attrs.get("body", 1))
     total_dr = derived.get("defense_rating", 0)
-    if armors:
+    if is_ai and primary_v:
+        v_bod = int(primary_v.get("body", 0))
+        v_chassis_arm = int(primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor", 0))))
+        worn_dr = int(armors[0].get("defense_rating", 0)) if armors else 0
+        eff_arm = max(v_chassis_arm, worn_dr)
+        v_shield_dr = int(primary_v.get("shield_dr", 0))
+        if armors and worn_dr > v_chassis_arm:
+            primary_armor_name = _clean_pdf_text(armors[0].get("name", ""))
+        else:
+            primary_armor_name = f"{_clean_pdf_text(primary_v.get('name', 'Chassis'))} Armor"
+        primary_armor_rtg = f"{eff_arm} (+{v_shield_dr} Shd)" if v_shield_dr > 0 else str(eff_arm)
+        if v_shield_dr > 0:
+            def_rating_str = f"{v_bod + eff_arm}({v_bod + eff_arm + v_shield_dr}) (Chassis)"
+        else:
+            def_rating_str = f"{v_bod + eff_arm} (Chassis)"
+    elif armors:
         primary_armor_name = _clean_pdf_text(armors[0].get("name", ""))
         primary_armor_rtg = str(armors[0].get("defense_rating", 0))
         def_rating_str = f"{int(bod_b) + int(total_dr)}"
-    elif is_ai and primary_v:
-        v_bod = int(primary_v.get("body", 0))
-        v_chassis_arm = int(primary_v.get("chassis_armor", primary_v.get("base_armor", primary_v.get("armor", 0))))
-        v_shield_dr = int(primary_v.get("shield_dr", 0))
-        primary_armor_name = f"{_clean_pdf_text(primary_v.get('name', 'Chassis'))} Armor"
-        primary_armor_rtg = f"{v_chassis_arm} (+{v_shield_dr} Shd)" if v_shield_dr > 0 else str(v_chassis_arm)
-        if v_shield_dr > 0:
-            def_rating_str = f"{v_bod + v_chassis_arm}({v_bod + v_chassis_arm + v_shield_dr}) (Chassis)"
-        else:
-            def_rating_str = f"{v_bod + v_chassis_arm} (Chassis)"
     else:
         primary_armor_name = "None"
         primary_armor_rtg = "0"
@@ -1142,7 +1147,7 @@ def build_pdf_field_map(
             "living network" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
             for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
         )
-        ln_sfx = ", Living Net PAN" if has_ln else ""
+        ln_sfx = ", PAN" if has_ln else ""
         has_symbiosis = bool(bundle.get("sprite_powers")) or any(
             "syntax error" in str(e.get("name", e) if isinstance(e, dict) else e).lower()
             for e in (char_data.get("echoes") or char_data.get("meta_echoes") or [])
@@ -1150,11 +1155,7 @@ def build_pdf_field_map(
         if has_symbiosis:
             lp_label = f"Living Persona (MDef {base_mdef}({all_in_mdef})d6{cm_sfx}{ln_sfx})"
         else:
-            lp_label = (
-                f"Living Persona (MDef {base_mdef}[{mdef_obj.get('dp_fw_pool', base_mdef - 1)}/{mdef_obj.get('slz_def_pool', 15)}]"
-                f"->{mdef_obj.get('fmd_ds_spike_pool', all_in_mdef)}/{mdef_obj.get('fmd_ds_res_pool', all_in_mdef)}d6, "
-                f"Soak {mdef_obj.get('soak_pool', 11)}d6, DR {mdef_obj.get('matrix_dr', 20)}{cm_sfx}{ln_sfx})"
-            )
+            lp_label = f"Living Persona (MDef {base_mdef}->{all_in_mdef}d6, Soak {mdef_obj.get('soak_pool', 11)}d6, DR {mdef_obj.get('matrix_dr', 20)}{cm_sfx}{ln_sfx})"
         if matrix_devs:
             d0 = matrix_devs[0]
             d0_name = _clean_pdf_text(d0.get("name", "Commlink"))

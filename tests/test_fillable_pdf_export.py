@@ -135,6 +135,7 @@ def test_fillable_pdf_velvet_and_venn(char_manager, tmp_path):
     n_pages, n_vals, _ = _read_pdf_widgets(str(venn_pdf))
     assert n_pages == 2
     assert n_vals["Essence"] == "6.0"
+    assert "18" in n_vals["Defense Rating"]
     assert "Resonance Wires" in n_vals["Spells/Preparations/Rituals/Complex Forms"] or "Attack Attribution" in n_vals["Spells/Preparations/Rituals/Complex Forms"]
 
 

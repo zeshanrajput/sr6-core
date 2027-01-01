@@ -267,18 +267,16 @@ Total CP spent on Skills: **8 CP**.
   * Mapsoft (Atlanta & Coastal Georgia): **100¥** `{python} inc('Nuyen', -100)`
   * Shopsoft (Drones, Weapons, Software): **150¥** `{python} inc('Nuyen', -150)`
   * Soft Language: English (R5): **2,500¥** `{python} inc('Nuyen', -2500)`
-* **Cyberprograms (`3,240¥`)**:
+* **Cyberprograms (`2,240¥`)**:
   * 4 Basic (`Baby Monitor, Emulator, Signal Scrubber, Toolbox` @ 60¥): **240¥** `{python} inc('Nuyen', -240)`
   * 6 Standard (`Armor, Directional Shield, Encryption, Fork, Hitchhiker, Overclock` @ 250¥): **1,500¥** `{python} inc('Nuyen', -1500)`
-  * `Nexus Protocol`: **1,000¥** `{python} inc('Nuyen', -1000)`
   * `P-Ice Spines`: **500¥** `{python} inc('Nuyen', -500)`
   * `MeFeed`: **0¥**
 
-### 5. "Resculpt" Nanotech Disguise & Street Kit (`5,350¥`)
+### 5. "Resculpt" Nanotech Disguise & Street Kit (`4,350¥`)
 * **Nanopaste Disguise** (*Smooth Operations*, pp. 122–123, 126): **2,000¥** `{python} inc('Nuyen', -2000)` *(Avail 4I; commlink-reconfigurable facial mask)*
 * **Smart Cosmetics** (*Smooth Operations*, pp. 124, 126): **850¥** `{python} inc('Nuyen', -850)` *(Avail 4; PAN-linked color-shifting nanocosmetics)*
-* **Armor Jacket** (*CRB*, p. 265 — weathered coastal oilskin cut): **1,000¥** `{python} inc('Nuyen', -1000)` *(worn over Man-at-Arms, `0` mod slots)*
-* **Colt Manhunter (Heavy Pistol)**: **1,500¥** `{python} inc('Nuyen', -1500)` *(w/ Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds)*
+* **Colt Manhunter (Heavy Pistol)**: **1,500¥** `{python} inc('Nuyen', -1500)` *(w/ Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds; Nathan's weathered oilskin duster is covered as lifestyle clothing over the `Man-at-Arms` base `Armor 8`)*
 
 ### 6. Identity & Lifestyle (`12,800¥`)
 * **Fake SIN (Rating 4)**: **10,000¥** `{python} inc('Nuyen', -10000)`
@@ -340,7 +338,7 @@ Total Contact Points Remaining: `{python} Contact_Points`
 
 ## Session 4 Checkpoint (SRM Mulligan Gate: +28 Karma / +30,000¥)
 
-*Resources Available:* **`32 Karma`** (`4K` banked + `28K`) and **`¥30,760`** (`¥760` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
+*Resources Available:* **`32 Karma`** (`4K` banked + `28K`) and **`¥32,760`** (`¥2,760` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
 
 * **Major Actions (2 of 4 used):** Submersion Grade 3 (**`Living Network`**, `5K` @ L8) + Grade 4 (**`Transcendent Network`**, `6K` @ L8).
 * **Karma Queue (`30K` spent, `2K` left):** `4K` (**Nathan: Level 1 Machine Ally Sprite**, Session 1) + `11K` (`Living` + `Transcendent Network`) + `5K` (**Diffusion [Firewall]**) + `5K` (**Cleaner**) + `5K` (**Resonance Spike**).

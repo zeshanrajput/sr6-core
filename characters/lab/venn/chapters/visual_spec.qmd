@@ -193,5 +193,5 @@ Active visual hardware tracked in [core/character_purchases.qmd](../core/charact
 | **Primary Chassis** | `Shiawase Bi-Drone Man-at-Arms` (`4,500¥`) | Compact `~1.50m` matte-grey anthroform frame, clean polymer-alloy joints, tight-ankle legs. |
 | **Surface Shift** | `Electrochromic Paint` (`1,500¥`, `1` Elec slot) | Instant colorway and pattern shifting across exterior panels (Minor Action). |
 | **Facial Disguise** | `Nanopaste Disguise` (`2,000¥`) + `Smart Cosmetics` (`850¥`) | Commlink-reconfigurable synthetic features recreating *Monad Resculpt* on demand. |
-| **Outerwear & Sidearm** | `Armor Jacket` (oilskin cut, `1,000¥`) + `Colt Manhunter` (`1,500¥`) | Nathan's weathered dark brown coastal oilskin duster; concealed silenced heavy pistol. |
+| **Outerwear & Sidearm** | Oilskin duster *(lifestyle)* + `Colt Manhunter` (`1,500¥`) | Nathan's weathered dark brown coastal oilskin duster over `Man-at-Arms` base `Armor 8`; concealed silenced heavy pistol. |
 | **Endgame Roadmap** | `Enhanced Sensors 8` + `Chameleon Coating 4` + `Realistic Features 4` | Penciled-in `10/10` Electronics slots restoring tactile/sensor fidelity for Nathan. |

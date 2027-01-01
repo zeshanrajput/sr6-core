@@ -10,7 +10,7 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 
 | Character | Status & Archetype | Planes<br>(D1 → S4) | OBS (0–20)<br>(D1 → S4) | Day-1 TEK (KER) | Session-4 TEK (KER) | Session-4 Mulligan Gate Highlights (+28K / +30,000¥) | Resource Audit |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
-| **Venn (Veronica & Nathan)** (`venn`) | `<LAB>` AI-Pilot Technomancer (Veronica & Nathan Ally Sprite) | **2/4 → 2/4** | **13 → 13** | **2,137** (21.37x) | **2,357** (23.57x, +220k) | Session-1 Nathan Ally Sprite, Living & Transcendent Network, Wheeled + RF1 + Chameleon 4 + Sensors 4 DIY | **PASS** (`4K`, `¥760`) |
+| **Venn (Veronica & Nathan)** (`venn`) | `<LAB>` AI-Pilot Technomancer (Veronica & Nathan Ally Sprite) | **2/4 → 2/4** | **13 → 13** | **2,136** (21.36x) | **2,356** (23.56x, +220k) | Session-1 Nathan Ally Sprite, Living & Transcendent Network, Wheeled + RF1 + Chameleon 4 + Sensors 4 DIY | **PASS** (`4K`, `¥2,760`) |
 | **Cyber Monad** (`cyber_monad`) | `<LAB>` Monad Street Samurai / Operative (Reference) | **3/4 → 3/4** | **14 → 14** | **1,960** (19.6x) | **2,125** (21.25x, +165k) | Streetdoc 1:7,000¥ conversion (+¥105k), Alphaware Cyberarm Essence recovery, Tae Kwon Do + Kick Attack, Firearms R6, Defense Floor 9d6, Fake SIN R4 | **PASS** (`3K`, `¥570`) |
 | **MAD Dalek** (`mad_dalek`) | `<LAB>` Mystic Adept Decker | **4/4 → 4/4** | **17 → 17** | **1,675** (16.75x) | **1,718** (17.18x, +43k) | Starting **Magic 6** (full Grade 6 / 30 Force ceiling unlocked Day 1!), Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Agent Box + R6 Agent (**21d6** Matrix), Man-At-Arms keytar caddy + Jackrabbit Rigger Cocoon, `4K` & `¥27.0k` (`¥30.2k` without optional utility kit) banked toward Power Focus R3 / Qi Foci | **PASS** (`0K`, `¥215`) |
 | **AshE (Étaín & Aisling)** (`AshE`) | `ACTIVE` AI-Pilot Technomancer (Twin PC + Ally Sprite) | **3/4 → 3/4** | **16 → 17** | **2,126** (21.26x) | **2,436** (24.36x, +310k) | Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY | **PASS** (`2K`, `¥710`) |
@@ -36,7 +36,7 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 
 | Character | Base Attrs | Ware Delta | Natural Skills | Pilot & Drones | Skillwires | Magic / Res / Monad | Anchored Buffs & Symbionts | Gear Capital | Quality Arbitrage | **Day-1 TEK** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Venn (Veronica & Nathan)** | 635 | 0 | 255 | 909 | 0 | 68 | 179 | 45 | 46 | **2,137** |
+| **Venn (Veronica & Nathan)** | 635 | 0 | 255 | 909 | 0 | 68 | 179 | 44 | 46 | **2,136** |
 | **Cyber Monad** | 565 | 340 | 320 | 0 | 450 | 30 | 0 | 208 | 47 | **1,960** |
 | **MAD Dalek** | 445 | 0 | 210 | 0 | 200 | 99 | 570 | 125 | 26 | **1,675** |
 | **AshE (Étaín & Aisling)** | 635 | 0 | 255 | 909 | 0 | 68 | 179 | 45 | 35 | **2,126** |

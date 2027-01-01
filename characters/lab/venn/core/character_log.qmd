@@ -27,7 +27,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2027-01-01** | *Character Creation (Point Buy 100)* | System | 4 | ¥760 | Spark 6.00 Pilot-AI Sourceror (`Man-at-Arms`, `Jack Jockey + Resonance Wires`, `GAS R3`, `Sprite Conduit + Symbiosis`, `4K` banked for Session-1 Nathan Ally Sprite) |
+| **2027-01-01** | *Character Creation (Point Buy 100)* | System | 4 | ¥2,760 | Spark 6.00 Pilot-AI Sourceror (`Man-at-Arms`, `Jack Jockey + Resonance Wires`, `GAS R3`, `Sprite Conduit + Symbiosis`, `4K` banked for Session-1 Nathan Ally Sprite) |
 
 ---
 

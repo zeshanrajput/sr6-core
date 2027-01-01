@@ -39,8 +39,8 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 
 * **Lifetime Karma:** `{python} log_totals.get('Lifetime_Karma', 4)`
 * **Current Karma:** `{python} log_totals.get('Karma', 4)`
-* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 760):,}"`
-* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 760):,}"`
+* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 2760):,}"`
+* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 2760):,}"`
 * **Hooder Commitment:** ¥3,000/month *(Fulton Free Clinic & Coastal Refugees)*
 * **Total Reputation:** `{python} log_totals.get('Total_Reputation', 0)`
 :::

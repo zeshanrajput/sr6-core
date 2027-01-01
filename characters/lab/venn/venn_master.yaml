@@ -11,8 +11,8 @@ identity:
   system: shadowrun6e
   karma: 4
   lifetime_karma: 4
-  nuyen: 760
-  lifetime_nuyen: 760
+  nuyen: 2760
+  lifetime_nuyen: 2760
   heat: 0
   submersion: 2
 attributes:
@@ -214,8 +214,15 @@ drones:
   - Fine Manipulation Hands
   - Reinforced Endo-Frame & Armored Kevlar Plates
   modifications:
-  - BOD 10 / ARM 8 / PLT 2 / SEN 2 (3 w/ Sensor Upgrade), 10/10/10 mod slots, 3 Std
-    Hardpoints (1 stock arm mount), STR 3 cyberlimbs.
+  - 'Stats: Handling 3/3 | Accel 5 | Speed 5/10 | Body 10 | Armor 8 (DR 18, Stun ≤10
+    immune) | Pilot 2 | Sensor 2 | Avail 3L.'
+  - 'Stock Features: Anthroform cyberlimbs (Strength 3), 1× factory right-arm Standard
+    Weapon Mount, 3× Standard Hardpoints total, 10/10/10 mod slots (Chassis / Powertrain
+    / Electronics).'
+  - Passive Stealth Features (Double Clutch, p. 139 — 1,000¥, 1 Electronics slot;
+    +1 detection Threshold / -1 defender hit)
+  - Electrochromic Paint (Double Clutch, p. 138 — 1,500¥, 1 Electronics slot, Avail
+    2; alters surface color and pattern as a Minor Action)
 weapons:
 - name: Colt Manhunter
   category: heavy_pistol
@@ -230,41 +237,66 @@ weapons:
   notes: Laser Sight / Smartlink (+2 AR, +2 Attack Dice), Silencer, Concealed Holster.
     16(c) clip.
 armors:
-- name: Armor Jacket
-  defense_rating: 4
-  notes: Weathered coastal oilskin cut
-matrix_devices:
-- name: Personal Assistant
-  rating: 6
-  qty: 1
-  accessories: []
-- name: Mapsoft
-  rating: 1
-  qty: 1
-  accessories: []
-- name: Shopsoft
-  rating: 1
-  qty: 1
-  accessories: []
-- name: Soft Language English
-  rating: 5
-  qty: 1
-  accessories: []
-- name: Nexus Protocol  | P-Ice Spines  | MeFeed .
-  rating: 1
-  qty: 1
-  accessories: []
+- name: Man-At-Arms Base Armor
+  defense_rating: 8
+  notes: Stock Shiawase Bi-Drone Man-at-Arms armored hull
+matrix_devices: []
+programs:
+- Baby Monitor
+- Emulator
+- Signal Scrubber
+- Toolbox
+- Directional Shield
+- Fork
+- Hitchhiker
+- Overclock
+- Armor
+- Encryption
+- P-Ice Spines
+- MeFeed
 lifestyles:
 - name: Low Lifestyle
   comfort: Low
 gear:
-- name: Resonance Focus (Rating 4) Hardware
+- name: Resonance Focus (Rating 4) Data Structure Hardware
   qty: 1
   rating: 4
-- name: Engineering [Industrial Mechanic] Shop
+- name: Engineering [Industrial Mechanic] Shop & Toolkit
   qty: 1
 - name: Coding Shop
   qty: 1
+- name: Mapsoft (Atlanta & Coastal Georgia)
+  qty: 1
+- name: Shopsoft (Drones, Weapons, Software)
+  qty: 1
+- name: Clearsight (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Evasion (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Maneuvering [Shiawase Man-at-Arms] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Stealth [Shiawase Man-at-Arms] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Close Combat (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Targeting [Heavy Pistols] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
+- name: Engineering [Industrial Mechanic] (R9)
+  qty: 1
+  category: Autosoft
+  rating: 9
 cyberware: []
 activesofts: []
 sprite_powers: []
