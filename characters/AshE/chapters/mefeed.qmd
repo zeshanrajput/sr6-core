@@ -107,6 +107,47 @@
 
 ---
 
+## 📡 23:18 // Repeater Duty & The Cross-Grid Family Toast (NYE 2081 → 2082)
+
+*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Uplink)*
+
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 21.1K Reshares · #NYE2081 #Happy2082 #FamilyToast #TableSix #PuyallupParty #Embers*
+
+![Étaín, M0dem, and Rout3r at the Puyallup garage workbench toasting Cleo, Percy, and Ouro through a holographic Matrix repeater](../images/nye_repeater_family_toast.webp){width="85%"}
+
+> **FIVE CITIES, ONE HOST, FORTY-TWO MINUTES TO SEATTLE MIDNIGHT.** 📡🥂✨
+>
+> **E:** While karaoke combat escalated upstairs to structural-hazard decibels (someone in a party hat just queued `#NotAGunAdept` and my sister sprinted up the stairwell two steps at a time), I put `@M0dem` and `@Rout3r` to productive use at the downstairs workbench wiring a local Matrix repeater into the party's pocket host. Right as midnight cleared the Central and Eastern grids, a very enterprising digital courier routed our elder siblings' tokens through the firewall—so **Cleo**, **Percy**, and **Ouro** all popped up over the workbench glass at once. Zero fried relays, zero touched extension cords, and every sibling accounted for before the Seattle ball drops. Happy early `2082` from the quiet end of the garage. 💛<br>
+> **Ash:** *(Voice-to-text from upstairs!!)* WAIT YOU TOOK THE FAMILY TOAST PHOTO WHILE I WAS HARMONIZING ON THE CHORUS?! STAY ON THE RELAY **@Cleo_KP** **@Percy_NOLA** **@Ouro_ATL** I AM COMING BACK DOWN WITH BUBBLY RIGHT NOW!! 😭💜🥂
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic</span><br>
+    Uplink latency is remarkably clean for a Puyallup workshop bench—give Table Six a gold star on my ledger. The obsidian-and-gold brocade suits you, little sister. Now minimize the packet analyzer and actually drink the bubbly before midnight. 🥂
+  </div>
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay</span><br>
+    Already 02:18 here. Tell <strong>@Rout3r</strong> his upper-band gain trim is 1.4 dB hot, and thank you both for leaving that orange shop extension cord coiled on the bench where it belongs. Happy 2082, E.
+  </div>
+  <div style="border-left: 3px solid #3b82f6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Percy_NOLA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· New Orleans // Bayou Relay</span><br>
+    Past 01:00 on the bayou and the brass bands down the road still haven't let up. Glad that crow-token found the relay—good seeing you holding the line in gold, E. Tell Ash we're staying connected till Seattle hits zero.
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    For the record, calibrating a pocket-host repeater bridge in a blazer under E's stopwatch while <em>#NotAGunAdept</em> blasts through the ceiling joists deserves hazard pay. Zero extension cords harmed!! 📡🥂
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>E:</strong> <strong>@Ouro_ATL</strong> Gain trim is already stepped down 1.4 dB, and <strong>@Cleo_KP</strong> the analyzer is officially minimized until January first. Glad you three made it through the gate. 💛<br>
+    <strong>Ash:</strong> MADE IT DOWNSTAIRS!! NOBODY LOG OFF TILL SEATTLE HITS MIDNIGHT!! 💜🎆
+  </div>
+</div>
+```
+
+---
+
 ## 🥂 22:47 // Roll-In at the Puyallup Garage (NYE 2081 → 2082)
 
 *(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Arrival)*
