@@ -481,6 +481,13 @@ Midnight `2081 → 2082` backseat candid framed between embossed Raccoon and Fox
 :::
 
 ::: {.cyber-card}
+#### New Year's Morning 2082 (`morning_after_2082.webp`)
+![New Year's Morning 2082 — Aisling & Étaín in the Puyallup Studio Loft](../images/morning_after_2082.webp){fig-align="center" width="100%"}
+
+January 1, 2082 morning-after 35mm film candid in the mezzanine studio loft above the Puyallup garage—Aisling curled on the velvet sofa in an oversized cream-and-apricot knit sweater laughing over viral midnight MeFeed pings with a steaming mug, while Étaín sits cross-legged beside a celadon teacup reviewing overnight repeater logs on her terminal amid scattered gold confetti and lingering holiday lights.
+:::
+
+::: {.cyber-card}
 #### Piper in the Ork Underground (`piper_ork_underground.webp`)
 ![Piper in the Seattle Ork Underground](../images/piper_ork_underground.webp){fig-align="center" width="100%"}
 
