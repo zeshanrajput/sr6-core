@@ -15,6 +15,7 @@ from sr6core.media.repaint import (
     encode_and_tag_output,
     parse_repaint_span,
     parse_seeds,
+    run_repaint,
     splice_repainted_segment,
     write_wav_f32,
 )
@@ -217,5 +218,61 @@ def test_compose_vocal_stem_mix_recovers_stereo_width_and_eq():
     sm_orig = float(np.sqrt(np.mean(o_s ** 2)) / np.sqrt(np.mean(o_m ** 2)))
     sm_mix = float(np.sqrt(np.mean(m_s ** 2)) / np.sqrt(np.mean(m_m ** 2)))
     assert abs(20.0 * np.log10(sm_mix / sm_orig)) < 1.0
+
+
+def test_run_repaint_master_passes_canonical_lyrics_override(tmp_path: Path, monkeypatch):
+    from sr6core.media import repaint
+
+    src_audio = tmp_path / "src.m4a"
+    src_audio.write_bytes(b"fake")
+    out_audio = tmp_path / "out.m4a"
+    lyrics_file = tmp_path / "lyrics.txt"
+    canonical = "Hold onto the foo tonight\n"
+    lyrics_file.write_text(canonical, encoding="utf-8")
+
+    pcm = np.zeros((48000, 2), dtype=np.float32)
+    captured_encode: list[dict] = []
+    captured_jobs_lyrics: list[str] = []
+
+    monkeypatch.setattr(repaint, "decode_audio_f32", lambda *a, **kw: pcm.copy())
+    monkeypatch.setattr(repaint, "write_wav_f32", lambda *a, **kw: None)
+
+    def fake_run_jobs(**kw):
+        captured_jobs_lyrics.append(kw["lyrics"])
+        raw_wav = tmp_path / "raw.wav"
+        raw_wav.write_bytes(b"fake")
+        return [{"id": "span1_seed42", "start_s": 0.1, "end_s": 0.5, "raw_wav": str(raw_wav), "success": True}]
+
+    def fake_encode(**kw):
+        captured_encode.append(kw)
+        return kw["out_path"]
+
+    monkeypatch.setattr(repaint, "run_repaint_jobs", fake_run_jobs)
+    monkeypatch.setattr(repaint, "encode_and_tag_output", fake_encode)
+
+    # Case A: canonical lyrics preserved even when phonetic_subs alter conditioning lyrics
+    run_repaint(
+        audio_path=src_audio,
+        spans=["0.1:0.5"],
+        caption="test",
+        out_path=out_audio,
+        lyrics_path=lyrics_file,
+        phonetic_subs=("foo=bar",),
+        seeds="42",
+    )
+    assert "bar" in captured_jobs_lyrics[-1]
+    assert "foo" not in captured_jobs_lyrics[-1]
+    assert captured_encode[-1]["lyrics_override"] == canonical
+
+    # Case B: omitting lyrics_path passes None so existing source ©lyr is not overwritten with ""
+    run_repaint(
+        audio_path=src_audio,
+        spans=["0.1:0.5"],
+        caption="test",
+        out_path=out_audio,
+        lyrics_path=None,
+        seeds="42",
+    )
+    assert captured_encode[-1]["lyrics_override"] is None
 
 

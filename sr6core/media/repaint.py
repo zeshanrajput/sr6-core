@@ -1020,7 +1020,12 @@ def run_repaint(
 
     final_wav = work_dir / "final_spliced.wav"
     write_wav_f32(final_wav, working, sample_rate=DEFAULT_SAMPLE_RATE)
-    encode_and_tag_output(wav_path=final_wav, out_path=out_path, src_audio=audio_path)
+    encode_and_tag_output(
+        wav_path=final_wav,
+        out_path=out_path,
+        src_audio=audio_path,
+        lyrics_override=canonical_lyrics or None,
+    )
     return {
         "mode": "master",
         "output": str(out_path),

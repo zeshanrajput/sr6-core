@@ -676,7 +676,7 @@ video::cue(v[voice="AshE"]) {
 
 .sr6-album-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--album-cols, 4), minmax(0, 1fr));
   gap: 0.65rem;
   margin-bottom: 0.9rem;
 }

@@ -229,9 +229,11 @@ const isAshe = charId === 'AshE';
 
           var panels = [];
           var labels = [];
+          var slugs = [];
           var thumbBtns = [];
           var strip = document.createElement('div');
           strip.className = 'sr6-album-strip';
+          strip.style.setProperty('--album-cols', String(Math.min(headings.length, 4)));
 
           var topNav = document.createElement('div');
           topNav.className = 'sr6-album-nav';
@@ -263,9 +265,12 @@ const isAshe = charId === 'AshE';
           headings.forEach(function (h3, idx) {
             var label = (h3.textContent || ('Moment ' + (idx + 1))).trim();
             var isEncrypted = label.indexOf('🔒') !== -1;
+            var slug = (h3.id || label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('moment-' + (idx + 1))).toLowerCase();
             labels.push(label);
+            slugs.push(slug);
 
             var panel = document.createElement('div');
+            panel.id = slug;
             panel.className = 'sr6-album-panel' + (isEncrypted ? ' is-encrypted' : '');
             panel.style.display = idx === 0 ? 'block' : 'none';
             panel.dataset.albumIdx = String(idx);
@@ -397,15 +402,28 @@ const isAshe = charId === 'AshE';
           panels.forEach(function (p) { album.appendChild(p); });
           album.appendChild(botNav);
 
-          var initialIdx = 0;
-          var h = (window.location.hash || '').toLowerCase();
-          if (h) {
-            if (h.indexOf('2247') !== -1 || h.indexOf('roll-in') !== -1) initialIdx = 0;
-            else if (h.indexOf('2318') !== -1 || h.indexOf('family-toast') !== -1) initialIdx = Math.min(1, panels.length - 1);
-            else if (h.indexOf('2348') !== -1 || h.indexOf('point-zero') !== -1) initialIdx = Math.min(2, panels.length - 1);
-            else if (h.indexOf('000004') !== -1 || h.indexOf('backseat') !== -1 || h.indexOf('midnight-kiss') !== -1) initialIdx = panels.length - 1;
+          function resolveHashIndex() {
+            var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+            if (!h) return -1;
+            var exactIdx = slugs.indexOf(h);
+            if (exactIdx !== -1) return exactIdx;
+            for (var si = 0; si < slugs.length; si++) {
+              if (slugs[si].indexOf(h) !== -1 || h.indexOf(slugs[si]) !== -1) {
+                return si;
+              }
+            }
+            return -1;
           }
-          showMoment(initialIdx, false);
+
+          var initialIdx = resolveHashIndex();
+          showMoment(initialIdx !== -1 ? initialIdx : 0, false);
+
+          window.addEventListener('hashchange', function () {
+            var targetIdx = resolveHashIndex();
+            if (targetIdx !== -1) {
+              showMoment(targetIdx, true);
+            }
+          });
         });
       }
 
