@@ -14,23 +14,39 @@ This document serves as the master visual design anchor file for **Venn**. It ma
 
 ## 1. Key Visual Reference Images
 
-* **[Venn - Salt Marsh Compound (St. Simon's Island)](../images/venn_boathouse.webp)** *(To be generated)*
-  * **File:** `images/venn_boathouse.webp`
-  * **Description:** Establishes Venn's primary physical appearance on St. Simon's Island—Nathan in a weathered oilskin coat over tactical cargo gear, standing on the boathouse dock with AR data feeds haloing his head.
-  
-* **[Veronica - Foundation Persona Avatar](../images/veronica_foundation.webp)** *(To be generated)*
-  * **File:** `images/veronica_foundation.webp`
-  * **Description:** Establishes Veronica's distinct digital persona in the Deep Matrix and Foundation—a hyper-real, luminescent female avatar composed of refined glass-fiber geometry, neon-cyan data conduits, and silver Otaku runes.
+### Master Studio Turnaround Sheets (`16:9` WebP)
+* **[Nathan Turrent — Act I Biological Host](../images/ref_nathan.webp)** (`images/ref_nathan.webp`) — Dual-panel front & three-quarter studio sheet: lean 23yo build, oilskin duster, subtle wrist/collar synthskin seams, titanium skilljack socket.
+* **[Veronica — Foundation Digital Avatar](../images/ref_veronica_avatar.webp)** (`images/ref_veronica_avatar.webp`) — Dual-panel studio sheet on dark backdrop: translucent silver-white fiber-optic light, electric-cyan data conduits, deep-indigo luminous eyes.
+* **[Veronica — Canonical Meatspace / Resculpt Reference](../images/ref_veronica_meatspace.webp)** (`images/ref_veronica_meatspace.webp`) — Locked from Ch 04: shoulder-length mousey brown hair with blonde highlights, brown-grey eyes, weathered dark coastal oilskin rain jacket over casual layers; canonical target for Resculpt / Nanopaste disguise.
+* **[Venn — Act II Launch Vessel (`Shiawase Bi-Drone Man-at-Arms`)](../images/ref_venn_chassis.webp)** (`images/ref_venn_chassis.webp`) — Dual-panel studio sheet: compact matte-grey anthroform chassis, blank synthetic faceplate, dual cyan-and-amber optics, weathered oilskin duster.
+* **[Ouro — Atlanta Drone Shop Contact (`AshE` Reference)](../../../AshE/images/ref_ouro.webp)** (`AshE/images/ref_ouro.webp`) — Phosphor-green grid smartvisor, dark ribbed charcoal crewneck sweater, tall `Ares Large Nurse MAID` meatspace frame.
 
-* **[Venn - Monad Resculpt (Veronica Physical Lead)](../images/venn_resculpt.webp)** *(To be generated)*
-  * **File:** `images/venn_resculpt.webp`
-  * **Description:** Establishes Venn when Veronica takes physical control via Monad Resculpt—a lean female shadowrunner frame, sharp facial features, mousey brown hair with blonde highlights, wearing a dark sleek jumpsuit.
+### Narrative Anthology Chapter Illustrations (`16:9` WebP)
+* **Ch 01 — [The Day a God Fell](../images/ch01_the_day_a_god_fell.webp)** (`images/ch01_the_day_a_god_fell.webp`)
+* **Ch 02 — [The Salt Marsh Node](../images/ch02_salt_marsh_node.webp)** (`images/ch02_salt_marsh_node.webp`)
+* **Ch 03 — [Threading the Wire](../images/ch03_threading_the_wire.webp)** (`images/ch03_threading_the_wire.webp`)
+* **Ch 04 — [A Night of Her Own](../images/ch04_night_of_her_own.webp)** (`images/ch04_night_of_her_own.webp`)
+* **Ch 05 — [Dual Icons](../images/ch05_dual_icons.webp)** (`images/ch05_dual_icons.webp`)
+* **Ch 06 — [The Sabotaged Berth](../images/ch06_sabotaged_berth.webp)** (`images/ch06_sabotaged_berth.webp`)
+* **Ch 07 — [The Voluntary Crossing](../images/ch07_the_voluntary_crossing.webp)** (`images/ch07_the_voluntary_crossing.webp`)
 
 ---
 
 ## 2. Universal Base Form & Visual Identity
 
-### Nathan Turrent (Physical Host Anchor)
+### Current Launch Form (Act II / 2085 — `Shiawase Bi-Drone Man-at-Arms`)
+
+* **Chassis Silhouette:** Human-scale Medium anthroform (`~1.45–1.55m`, agile and compact—Veronica would feel out of sorts in a Troll frame). Coated in matte-grey **`Electrochromic Paint`** capable of shifting color and pattern in seconds.
+* **Face & Disguise Layer (`"Resculpt"` Stack):** Smooth synthetic brow and articulated faceplate masked with commlink-reconfigurable **`Nanopaste Disguise`** and PAN-linked **`Smart Cosmetics`**, able to shift between Veronica's subtle features, Nathan's remembered face, or fresh street identities.
+* **Wardrobe & Signature Gear:** Nathan's weathered dark oilskin duster (cut as an `Armor Jacket`) draped over the polymer-alloy torso, tactical cargo trousers, and heavy boots; suppressed `Colt Manhunter` in a concealed holster.
+* **Sprite Signature:** When **Nathan** co-pilots via *Sprite Symbiosis*, warm amber machinist telemetry braids through Veronica's crisp electric-cyan (`#00FFFF`) optic feeds.
+
+### Supporting Contact Anchor — Ouro (Atlanta Drone Shop)
+
+* **Canonical Reference Sheet:** [`AshE/images/ref_ouro.webp`](../../../AshE/images/ref_ouro.webp)
+* **Meatspace Chassis & Presentation:** Operates his Atlanta workshop inside an **Ares Large Nurse MAID** (`Nurse MAID Troll`, ~`2.0m+`) anthroform drone frame with realistic synthskin and heavy-gauge limbs. Wears a dark ribbed charcoal crewneck sweater over broad shoulders; youthful East Asian features, neat short dark hair, composed analytical expression, and his signature translucent **phosphor-green grid smartvisor** casting soft emerald light across his cheekbones.
+
+### Act I Historical Form: Nathan Turrent (Biological Host, 2062–2085)
 
 * **Age & Height:** 23 years old (by 2085 launch; born 2062), 178 cm (~5'10"), athletic, pragmatic build.
 * **Facial Features:** High cheekbones, light stubble, clear blue-grey eyes that occasionally shift focus when tracking internal AR streams.

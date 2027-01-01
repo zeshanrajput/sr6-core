@@ -2,8 +2,8 @@ project:
   type: book
   output-dir: _book
   resources:
-    - ouro/output/pdf/
-    - ouro/output/roll20/
+    - cyber_monad/output/pdf/
+    - cyber_monad/output/roll20/
     - mad_dalek/output/pdf/
     - mad_dalek/output/roll20/
 
@@ -29,7 +29,7 @@ book:
         - sparks_template.md
     - part: "Incubating Builds (Holding Book)"
       chapters:
-        - ouro/character_build.qmd
+        - cyber_monad/character_build.qmd
         - mad_dalek/character_build.qmd
 
 format:

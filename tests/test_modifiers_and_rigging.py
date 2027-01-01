@@ -389,7 +389,7 @@ def test_weapon_attack_table_renderer():
     assert "**Amalgam Cestas" in table_md
     assert "**36 (42) / — / — / — / —**" in table_md
 
-    table_venn = get_weapon_attack_table("venn")
+    table_venn = get_weapon_attack_table("cyber_monad")
     assert "**Colt Manhunter**" in table_venn
     assert "**Unarmed Strike**" in table_venn
 
@@ -546,7 +546,7 @@ def test_tactical_action_pools_and_tables_union():
     from sr6core.rules.engine import get_tactical_action_table, get_monad_strategy_table, get_weapon_attack_table
 
     cm = CharacterManager()
-    char = cm.get_character_data("union")
+    char = cm.get_character_data("cyber_monad")
     assert char is not None
 
     # 1. Baseline Meatspace Mode (Chrome Active, Wireless ON)
@@ -564,25 +564,37 @@ def test_tactical_action_pools_and_tables_union():
     assert tactical_adren["defense"].total_pool >= 11
 
     # 3. Tables
-    tactical_table = get_tactical_action_table("union")
+    tactical_table = get_tactical_action_table("cyber_monad")
     assert "Firearms Attack" in tactical_table
     assert "d6**" in tactical_table
     assert "Hits**" in tactical_table
 
-    monad_table = get_monad_strategy_table("union")
+    monad_table = get_monad_strategy_table("cyber_monad")
     assert "Meatspace Baseline" in monad_table
     assert "Cyberlimb Overdrive" in monad_table
     assert "Matrix Living Persona" in monad_table
     assert "Monad Physical Attribute Boost" in monad_table
 
-    # 4. Monad Living Persona Matrix Stats
-    asdf = ModifierEngine.get_living_persona_asdf(char)
+    # 4. Monad Living Persona Matrix Stats (inline synthetic Monad fixture — venn is now Pilot-AI)
+    monad_fixture = {
+        "identity": {"id": "cyber_monad", "mortype": "Monad", "nanite_volume": 6},
+        "attributes": {
+            "body": 5, "agility": 1, "reaction": 2, "strength": 1,
+            "willpower": 7, "logic": 6, "intuition": 5, "charisma": 2,
+            "nanite_volume": 6,
+        },
+        "modifiers": [
+            {"name": "Neurochemical Regulator", "target": "attribute:charisma", "value": 1, "type": "augmentation", "enabled": True},
+            {"name": "Bio-Response Override", "target": "attribute:willpower", "value": 1, "type": "augmentation", "enabled": True},
+        ],
+    }
+    asdf = ModifierEngine.get_living_persona_asdf(monad_fixture)
     assert asdf["attack"] == 3  # CHA 2 + 1 Neurochem Regulator
     assert asdf["sleaze"] == 7  # INT 5 + 2 NV (Combat Priority 2)
     assert asdf["data_processing"] == 6  # LOG 6 + 0 NV
     assert asdf["firewall"] == 12  # WIL 8 (Base 5 + 2 CSS + 1 Bio-Response) + 4 NV (Combat Priority 1)
 
-    mdef = ModifierEngine.get_full_matrix_defense(char)
+    mdef = ModifierEngine.get_full_matrix_defense(monad_fixture)
     assert mdef["pool"] == 32  # WIL 8 + FW 12 + Full Defense FW 12 = 32d6
     assert mdef["effective_hits"] == 8
     assert mdef["base_persona_pool"] == 20

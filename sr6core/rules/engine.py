@@ -775,8 +775,6 @@ def get_scene_strategy_table(char_id: str = "velvet") -> str:
     cm = CharacterManager()
     char = cm.load_character(char_id)
     if not char:
-        if char_id.lower() == "venn":
-            return get_monad_strategy_table(char_id)
         return f"*(Character '{char_id}' not found)*"
 
     data = char["data"]
@@ -1059,7 +1057,7 @@ def get_matrix_asdf_derivation_table(char_id: str = "reiko") -> str:
     identity = data.get("identity", {})
     mortype = str(identity.get("mortype", "")).lower()
 
-    if "monad" in mortype or char_id == "venn":
+    if "monad" in mortype:
         attrs = data.get("attributes", {})
         cha = int(attrs.get("charisma", 2))
         int_val = int(attrs.get("intuition", 5))

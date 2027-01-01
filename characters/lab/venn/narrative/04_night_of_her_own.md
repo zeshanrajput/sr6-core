@@ -2,6 +2,8 @@
 
 <audio controls src="audio/04_night_of_her_own.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Veronica experiencing Savannah's River Street night market via Monad Resculpt](../images/ch04_night_of_her_own.webp){width="100%"}
+
 ## Log Entry - 2078-Oct-18
 
 ## Geocoordinate Resolution - Savannah Sprawl, River Street Market, CAS

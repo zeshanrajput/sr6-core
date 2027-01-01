@@ -23,13 +23,15 @@ characters:
     commlink_uuid: "e583c47a-8b64-46c2-9169-ba3db79c709e"
 
   venn:
-    name: "Venn"
+    name: "Venn (Veronica & Nathan)"
     repo: "characters/lab/venn"
     master_yaml: "venn_master.yaml"
     status: "prototype"
-    role: "Monad Street Samurai / Operative"
-    metatype: "Human"
-    mortype: "Monad (Human / AI Dual Entity)"
+    role: "AI-Pilot Technomancer (Veronica & Nathan Ally Sprite)"
+    metatype: "AI-Pilot AI"
+    stream: "Sourcerors"
+    mortype: "Technomancer"
+    commlink_uuid: "49240ec9-2a0d-43fc-a322-37bf31bc0a40"
 
   mad_dalek:
     name: "MAD Dalek"
@@ -42,16 +44,14 @@ characters:
     mortype: "Mystic Adept"
     commlink_uuid: "5433ac7e-8a1e-4cec-b6ce-bafad77504a9"
 
-  ouro:
-    name: "Ouro"
-    repo: "characters/lab/ouro"
-    master_yaml: "ouro_master.yaml"
+  cyber_monad:
+    name: "Cyber Monad"
+    repo: "characters/lab/cyber_monad"
+    master_yaml: "cyber_monad_master.yaml"
     status: "prototype"
-    role: "AI-Pilot Technomancer"
-    metatype: "AI-Pilot AI"
-    stream: "Sourcerors"
-    mortype: "Technomancer"
-    commlink_uuid: "49240ec9-2a0d-43fc-a322-37bf31bc0a40"
+    role: "Monad Street Samurai / Operative (Reference)"
+    metatype: "Human"
+    mortype: "Monad (Human / AI Dual Entity)"
 
   AshE:
     name: "AshE (Étaín & Aisling)"

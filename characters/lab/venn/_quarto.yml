@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: _book
   resources:
+    - images/
     - narrative/audio/
     - output/roll20/
     - output/pdf/
@@ -21,6 +22,7 @@ book:
         - core/character_log.qmd
         - core/character_purchases.qmd
         - chapters/twenty_questions.qmd
+        - chapters/visual_spec.qmd
         - chapters/narrative_outline.qmd
     - part: "Tabletop Mechanics & Audited Interplays"
       chapters:
@@ -33,7 +35,7 @@ book:
         - narrative/04_night_of_her_own.md
         - narrative/05_dual_icons_foundation.md
         - narrative/06_sabotaged_berth.md
-        - narrative/07_first_contract.md
+        - narrative/07_the_voluntary_crossing.md
 
 format:
   html:

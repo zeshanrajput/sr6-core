@@ -10,8 +10,8 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 
 | Character | Status & Archetype | Planes<br>(D1 → S4) | OBS (0–20)<br>(D1 → S4) | Day-1 TEK (KER) | Session-4 TEK (KER) | Session-4 Mulligan Gate Highlights (+28K / +30,000¥) | Resource Audit |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
-| **Takahashi Ouroboros** (`ouro`) | `<LAB>` AI-Pilot Technomancer | **3/4 → 3/4** | **15 → 15** | **2,282** (22.82x) | **2,532** (25.32x, +250k) | Level 1 Machine Ally Sprite, Electronics Spec (16d6), Living & Transcendent Network, Diffusion (FW) + Cleaner, Sensor 9 + Chameleon 4 + Wheeled DIY | **PASS** (`4K`, `¥410`) |
-| **Venn (Nathan & Veronica)** (`venn`) | `<LAB>` Monad Street Samurai / Operative | **3/4 → 3/4** | **14 → 14** | **1,960** (19.6x) | **2,125** (21.25x, +165k) | Streetdoc 1:7,000¥ conversion (+¥105k), Alphaware Cyberarm Essence recovery, Tae Kwon Do + Kick Attack, Firearms R6, Defense Floor 9d6, Fake SIN R4 | **PASS** (`3K`, `¥570`) |
+| **Venn (Veronica & Nathan)** (`venn`) | `<LAB>` AI-Pilot Technomancer (Veronica & Nathan Ally Sprite) | **2/4 → 2/4** | **13 → 13** | **2,137** (21.37x) | **2,357** (23.57x, +220k) | Session-1 Nathan Ally Sprite, Living & Transcendent Network, Wheeled + RF1 + Chameleon 4 + Sensors 4 DIY | **PASS** (`4K`, `¥760`) |
+| **Cyber Monad** (`cyber_monad`) | `<LAB>` Monad Street Samurai / Operative (Reference) | **3/4 → 3/4** | **14 → 14** | **1,960** (19.6x) | **2,125** (21.25x, +165k) | Streetdoc 1:7,000¥ conversion (+¥105k), Alphaware Cyberarm Essence recovery, Tae Kwon Do + Kick Attack, Firearms R6, Defense Floor 9d6, Fake SIN R4 | **PASS** (`3K`, `¥570`) |
 | **MAD Dalek** (`mad_dalek`) | `<LAB>` Mystic Adept Decker | **4/4 → 4/4** | **17 → 17** | **1,675** (16.75x) | **1,718** (17.18x, +43k) | Starting **Magic 6** (full Grade 6 / 30 Force ceiling unlocked Day 1!), Initiations 2–5 (`Centering`, `Channeling`, `Masking`, `Adept Item Attunement`), Agent Box + R6 Agent (**21d6** Matrix), Man-At-Arms keytar caddy + Jackrabbit Rigger Cocoon, `4K` & `¥27.0k` (`¥30.2k` without optional utility kit) banked toward Power Focus R3 / Qi Foci | **PASS** (`0K`, `¥215`) |
 | **AshE (Étaín & Aisling)** (`AshE`) | `ACTIVE` AI-Pilot Technomancer (Twin PC + Ally Sprite) | **3/4 → 3/4** | **16 → 17** | **2,126** (21.26x) | **2,436** (24.36x, +310k) | Submersions 3–4 (`New Sprite Type`, `Sprite Conduit`), Permanent Ally Sprite Aisling (`Override` + `Overclocking` = 2nd autonomous 5D6 body!), Twin Chameleon Coating 4 + Realistic Features R2 DIY | **PASS** (`2K`, `¥710`) |
 | **Velvet** (`velvet`) | `ACTIVE` Mystic Adept Face / Shaman | **2/4 → 2/4** | **13 → 13** | **1,653** (16.53x) | **1,698** (16.98x, +45k) | Baseline +28 Karma / +30,000¥ advancement projection | **PASS** (`0K`, `¥4,025`) |
@@ -23,8 +23,8 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 
 | Character | Astral | Matrix | Physical | Social | Def | Act | Edge | Soak | Sustain | Force | Perm | Burst | **OBS** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Takahashi Ouroboros** | 0d6 (0) | 15d6 (3) | 21d6 (3) | 10d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ | **15 / 20** |
-| **Venn (Nathan & Veronica)** | 0d6 (0) | 14d6 (3) | 16d6 (3) | 10d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | **14 / 20** |
+| **Venn (Veronica & Nathan)** | 0d6 (0) | 18d6 (3) | 15d6 (3) | 0d6 (0) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | ✅ | **13 / 20** |
+| **Cyber Monad** | 0d6 (0) | 14d6 (3) | 16d6 (3) | 10d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | **14 / 20** |
 | **MAD Dalek** | 17d6 (3) | 21d6 (3) | 8d6 (2) | 7d6 (1) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **17 / 20** |
 | **AshE (Étaín & Aisling)** | 0d6 (0) | 18d6 (3) | 19d6 (3) | 13d6 (2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **16 / 20** |
 | **Velvet** | 15d6 (3) | 0d6 (0) | 4d6 (0) | 24d6 (3) | ✅ | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | **13 / 20** |
@@ -36,8 +36,8 @@ See [Lab Overview & Evaluation Rubrics](index.qmd) for the full 20-point OBS, Da
 
 | Character | Base Attrs | Ware Delta | Natural Skills | Pilot & Drones | Skillwires | Magic / Res / Monad | Anchored Buffs & Symbionts | Gear Capital | Quality Arbitrage | **Day-1 TEK** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Takahashi Ouroboros** | 550 | 0 | 255 | 944 | 180 | 68 | 129 | 105 | 51 | **2,282** |
-| **Venn (Nathan & Veronica)** | 565 | 340 | 320 | 0 | 450 | 30 | 0 | 208 | 47 | **1,960** |
+| **Venn (Veronica & Nathan)** | 635 | 0 | 255 | 909 | 0 | 68 | 179 | 45 | 46 | **2,137** |
+| **Cyber Monad** | 565 | 340 | 320 | 0 | 450 | 30 | 0 | 208 | 47 | **1,960** |
 | **MAD Dalek** | 445 | 0 | 210 | 0 | 200 | 99 | 570 | 125 | 26 | **1,675** |
 | **AshE (Étaín & Aisling)** | 635 | 0 | 255 | 909 | 0 | 68 | 179 | 45 | 35 | **2,126** |
 | **Velvet** | 555 | 0 | 305 | 0 | 0 | 46 | 650 | 23 | 74 | **1,653** |

@@ -96,7 +96,7 @@ SEED_EXCEPTIONS: Dict[str, List[Dict[str, Any]]] = {
             "active": True
         }
     ],
-    "venn": [
+    "cyber_monad": [
         {
             "id": "cyborg_essence_tolerance",
             "title": "Full Conversion Monad 0.06 Essence Tolerance",
@@ -119,7 +119,36 @@ SEED_EXCEPTIONS: Dict[str, List[Dict[str, Any]]] = {
             "id": "hooder_karma_funding",
             "title": "Hooder Quality Downtime Karma Exchange",
             "category": "financial",
-            "description": "¥2,000/mo Hooder obligation directly funds the 'Working for the People' minor downtime action (+1 Karma).",
+            "description": "¥3,000/mo Hooder obligation directly funds the 'Working for the People' minor downtime action (+1 Karma).",
+            "source": "rules_and_downtime.qmd",
+            "gm": "SRM Campaign Baseline",
+            "active": True
+        }
+    ],
+    "venn": [
+        {
+            "id": "pilot_ai_sprite_symbiosis",
+            "title": "Sprite Symbiosis & Nathan Ally Sprite",
+            "category": "mechanics",
+            "description": "SRM waives Sprite Reputation for Sprite Symbiosis (SRMG v2.4, p. 65); Nathan bonds as a Level 1 Machine Ally Sprite in Session 1.",
+            "source": "SRMG v2.4 p. 65 / rules_and_downtime.qmd",
+            "gm": "SRM Campaign Baseline",
+            "active": True
+        },
+        {
+            "id": "resonance_wires_jack_jockey",
+            "title": "Resonance Wires + Jack Jockey Direct Connection",
+            "category": "mechanics",
+            "description": "Sustained Resonance Wires grants LOS remote direct connection, triggering Jack Jockey (no target Edge, no external PAN Firewall).",
+            "source": "Hack & Slash pp. 66, 82 / rules_and_downtime.qmd",
+            "gm": "Tabletop Baseline",
+            "active": True
+        },
+        {
+            "id": "hooder_karma_funding",
+            "title": "Hooder Quality Downtime Karma Exchange",
+            "category": "financial",
+            "description": "¥3,000/mo Hooder obligation directly funds the 'Working for the People' minor downtime action (+1 Karma).",
             "source": "rules_and_downtime.qmd",
             "gm": "SRM Campaign Baseline",
             "active": True

@@ -2,62 +2,56 @@
 title: "Character Creation (Point Buy)"
 identity:
   id: venn
-  name: Venn (Nathan & Veronica)
+  name: "Venn (Veronica & Nathan)"
   handle: Venn
-  real_name: Nathan & Veronica Turrent
-  metatype: Human
-  heritage: "Monad Dual Consciousness (Nathan: Human biological host / Veronica: Emergent AI fork sister)"
-  archetype: Monad Cyborg Street Decker & Infiltrator
-  nanite_volume: 6
+  real_name: "Veronica & Nathan Turrent"
+  metatype: AI-Pilot AI
+  stream: Sourcerors
+  mortype: Technomancer
+  gender: FEMALE
+  age: 24
   system: shadowrun6e
 ---
 
 # Character Creation (Point Buy)
 
-This page tracks the character creation budget, attribute allocation, skill ranks, quality choices, and starting resources using the **Point Buy** system (*Sixth World Companion*, p. 28-30 & *Shadowrun Missions Guide* v2.4).
+::: {.callout-note icon=false}
+## 🔬 Character Lab Prototype // Standalone Book
+This build is incubating in the **[Character Lab](../README.md)** (Taxonomy: **Ready Prototype**). Originally designed as a biological Monad (now archived as **[Cyber Monad](../cyber_monad/character_build.qmd)**), Venn has evolved onto the **Spark 6.00 Pilot-AI Sourceror Technomancer** chassis: **Veronica** inhabits a disguised `Shiawase Bi-Drone Man-at-Arms` and carries **Nathan's** surviving consciousness as a Session-1 **Level 1 Machine Ally Sprite**.
+:::
+
+::: {.callout-tip icon=false}
+## 🎲 At-the-Table Companion Tools
+* 📄 **Official Fillable PDF Sheet**: [Download PDF Sheet](output/pdf/venn_sheet.pdf){.btn .btn-primary target="_blank"} *(Official Catalyst 2-page fillable character dossier)*
+* 🎲 **Roll20 Genesis JSON**: [Download Roll20 JSON](output/roll20/venn_roll20.json){.btn .btn-outline-secondary target="_blank"} *(VTT import payload)*
+:::
+
+This page tracks the character creation process for **Venn (Veronica & Nathan Turrent)**, built using the Point Buy system (*Sixth World Companion*, pp. 28–30) and the Digital Intelligence rules (*Hack & Slash*, pp. 114–128).
 
 ```{python}
 #| echo: false
 #| include: false
 # Initial stats
-Body = 0
-Agility = 0
-Reaction = 0
-Strength = 0
+Firewall = 0
+Data_Processing = 0
+Sleaze = 0
+Attack = 0
 Willpower = 0
 Logic = 0
 Intuition = 0
 Charisma = 0
-Magic = 0
 Resonance = 0
-Nanite_Volume = 0
 Edge = 0
+Spark = 6.0
 
-Athletics = 0
-Biotech = 0
-Close_Combat = 0
-Con = 0
-Conjuring = 0
-Cracking = 0
-Electronics = 0
-Engineering = 0
-Exotic_Weapons = 0
-Firearms = 0
-Influence = 0
-Outdoors = 0
-Perception = 0
-Piloting = 0
-Sorcery = 0
-Stealth = 0
 Tasking = 0
+Electronics = 0
+Cracking = 0
 
 Karma = 0
 Nuyen = 0
-Essence = 6.00
 Contact_Points = 0
 Character_Points = 0
-Positive_Quality_Karma = 0
-Negative_Quality_Karma = 0
 
 def inc(name, amount=1):
     globals()[name] += amount
@@ -76,259 +70,288 @@ def inc_many(*pairs):
         res.append(f"{name} {op} {abs(amount)}")
     return ", ".join(res)
 
-from sr6core.character.ledger import knowledge_skill, language, modifier, monad_ability
+from sr6core.character.ledger import complex_form, echo, language, modifier, knowledge_skill
 ```
 
-Shadowrunners built with the Point Buy method start with **100 Character Points (CP)** and **50 customization Karma**.
+Shadowrunners built with Point Buy start with **100 Character Points (CP)** and **50 customization Karma** (*6WC*, p. 28).
 
 * `{python} assign('Character_Points', 100)`
 * `{python} assign('Karma', 50)`
 
 ---
 
-### 1. Choose Metatype / Metavariant
+## 1. Choose Your Metatype/Metavariant
 
-* Selected Metatype: **Human** *(Sixth World Companion, p. 28)*
-* Metatype Customization Cost: 0 CP / 0 Karma *(Sixth World Companion, p. 28)*
-* **Human Racial Traits:** +1 Edge Cap (Edge Max 7), 1 Free Adjustment Point.
-* **Racial Attribute Caps:** Body 6, Agility 6, Reaction 6, Strength 6, Willpower 6, Logic 6, Intuition 6, Charisma 6, Edge 7.
-
----
-
-## 2. Metatype, Heritage & Biological Nanite Volume
-
-* Heritage: Monad — Dual Consciousness Monad `{python} inc('Character_Points', -10)` *(Whisper Nets, p. 149)*
-  * **Monad Dual Identity:** Nathan (Human biological host) & Veronica (AI fork sister).
-  * Monads start with baseline **Nanite Volume (NV) = 1**: `{python} assign('Nanite_Volume', 1)`
-  * **Nanite Volume Increments (5 Adjustment Points @ 4 CP each):** `{python} inc_many(('Nanite_Volume', 5), ('Character_Points', -20))` *(Nanite Volume raised from 1 to **`{python} Nanite_Volume`**)*
-  * **Monad Abilities Purchase (*Sixth World Companion*, p. 27 & *Whisper Nets*, p. 145):** In Point Buy, special abilities (spells, complex forms, monad abilities) are purchased at **2 CP or 5 Karma each**. We purchase **6 Monad Abilities** with Karma (`-30 Karma`): `{python} inc('Karma', -30)`
-    1. **Monad Matrix Attributes:** `{python} monad_ability("Monad Matrix Attributes", effect="Synthesizes Living Persona ASDF (Attack: CHA, Sleaze: INT, Data Processing: LOG, Firewall: WIL) via internal nanite matrix co-processing.", action="Passive")`
-    2. **Resculpt:** `{python} monad_ability("Resculpt", effect="Extended Intuition + NV (16, 1 combat round) test to alter facial appearance, skin tone, and voice; grants +2 dice pool bonus on Disguise tests.", action="Extended Minor Actions")`
-    3. **Monad Toughness:** `{python} monad_ability("Monad Toughness", effect="Adds one-half Nanite Volume (+3 boxes at NV 6) to Condition Monitors (+2 Physical, +1 Stun), and shifts all Wound Modifiers down by one level.", action="Passive")`
-    4. **Physical Attribute Boost:** `{python} monad_ability("Physical Attribute Boost", effect="Minor Action: roll NV test (6 dice). Each hit can add +1 Minor Action per combat round or boost a physical attribute for duration.", action="Minor Action")`
-    5. **Rapid Cellular Healing:** `{python} monad_ability("Rapid Cellular Healing", effect="Minor or Major Action: roll NV test (6 dice) to reduce Condition Monitor damage boxes by hits (Major Action heals double hits and grants +1 situational Edge).", action="Minor or Major Action")`
-    6. **Adrenal Control:** `{python} monad_ability("Adrenal Control", effect="Minor Action: WIL + NV test to remain conscious and active when physical or stun condition monitors are full.", action="Minor Action")`
+* **Metatype**: **AI / Pilot AI** (*Hack & Slash*, p. 114) `{python} inc('Karma', 0)`
+* **Digital Intelligence Trait**: Living Persona Matrix attributes replace physical attributes (*Hack & Slash*, pp. 114–120):
+  * Body $\rightarrow$ **Firewall** (Base 1, Racial Max 6)
+  * Agility $\rightarrow$ **Data Processing** (Base 1, Racial Max 7)
+  * Reaction $\rightarrow$ **Sleaze** (Base 1, Racial Max 6)
+  * Strength $\rightarrow$ **Attack** (Base 1, Racial Max 7)
+* **Mental Attribute Maxima**:
+  * Willpower: Base 1, Racial Max 6
+  * Logic: Base 1, Racial Max 5
+  * Intuition: Base 1, Racial Max 8
+  * Charisma: Base 1, Racial Max 5
+* **Inherent Virtual Life Form Qualities** (*Hack & Slash*, p. 114):
+  * **Pilot Origins (Rating 1)**: Inherent free trait; enables native autosoft execution up to Data Processing. Kept at free Rating 1 so it consumes zero quality slots—*Override* handles active piloting.
+  * **Sensor Upgrade**: Inherent free trait granting `+1 Sensor` on inhabited drone chassis.
+* **Spark Integrity (Zero Codemods)**: Initial Spark **6.00**, Total Spark Loss **0.00** (`{python} round(Spark, 2)` remaining). Keeping Spark whole preserves **Natural Resonance 6** on Day 1.
 
 ---
 
-## 3. Special / Metatype Adjustment Points & Edge
+## 2. Choose Mundane, Awakened, or Emerged
 
-* All characters start with 1 Edge: `{python} assign('Edge', 1)`
-* **Human Metatype Free Adjustment Point** (+1 Edge) + **5 Purchased Adjustment Points** (20 CP):
-  * `{python} inc_many(('Edge', 6), ('Character_Points', -20))` *(Edge raised from 1 to **7 (MAX)**)*
-
----
-
-## 4. Qualities & Edge Engine Optimization
-
-Under standard SR6 character creation rules (*SR6 Core*, p. 65), characters can select a maximum of **6 total qualities** (excluding racial traits). We select exactly 4 Positive Qualities and 2 Negative Qualities:
-
-### Positive Qualities (4 Slots / 47 Karma)
-* **Augmentation Acclimation (Rating 10 — MAX):** `{python} inc_many(('Karma', -20), ('Positive_Quality_Karma', -20), ('Essence', 1.00))` *(Sixth World Companion, p. 132)*
-  * Reduces total Essence loss from installed cyberware and bioware by the full maximum of **1.00 Essence** (0.10 Essence per rating level).
-* **Redliner:** `{python} inc_many(('Karma', -10), ('Positive_Quality_Karma', -10))` *(Body Shop, p. 101)*
-  * With 4 full cyberlimbs (2 pairs: arms and legs), all cyberlimbs gain **+2 Strength and +2 Agility**! Grants +1 Physical Condition Monitor box per full pair (+2 boxes total).
-* **Cyber Singularity Seeker:** `{python} inc_many(('Karma', -10), ('Positive_Quality_Karma', -10))` *(Body Shop, p. 101)*
-  * With 4 full cyberlimbs (2 pairs), gain **+2 Willpower** (raising natural Willpower from 5 to **7**).
-* **Maximum Overdrive:** `{python} inc_many(('Karma', -7), ('Positive_Quality_Karma', -7))` *(Sixth World Companion, p. 129)*
-  * Gain +1 Edge whenever overdriving cyberware (e.g. Math SPU, Cyberlimbs, Attention Coprocessor, Nanohives).
-
-### Negative Qualities (2 Slots / +39 Karma)
-* **Cyberpsychosis (Rank 3 — MAX):** `{python} inc_many(('Karma', 24), ('Negative_Quality_Karma', 24))` *(Sixth World Companion, p. 136)*
-  * Requires Essence ≤ 1.00. Whenever Edge pool reaches 0, lose touch with situation/surroundings and suffer -1 Minor Action per round per level (-3 Minor Actions at Rank 3) until Edge is regained (+8 Karma per rank = +24 Karma total). Edge 7 provides a massive buffer.
-* **Hooder (Rank 3 — MAX):** `{python} inc_many(('Karma', 15), ('Negative_Quality_Karma', 15))` *(Sixth World Companion, p. 129)*
-  * Dedicated to helping the disadvantaged, taking low/zero-pay contracts or donating earnings (¥3,000/mo tithing). When paying monthly Hooder tithing, gain +1 Karma back! (+5 Karma per rank = +15 Karma total).
-
-> **Quality Karma & Slot Limit Compliance Check (*Sixth World Companion*, p. 28 / *SR6 Core*, p. 65):**
-> * Total Qualities Selected: **6 Qualities** (4 Positive, 2 Negative — 100% compliant with the 6-quality chargen limit).
-> * Positive Qualities: `{python} Positive_Quality_Karma` Karma
-> * Negative Qualities: +`{python} Negative_Quality_Karma` Karma
-> * **Net Quality Karma Gain:** **`{python} Negative_Quality_Karma + Positive_Quality_Karma` Karma** (`{python} "Legal: <= +20 Net Karma cap" if (Negative_Quality_Karma + Positive_Quality_Karma) <= 20 else "ILLEGAL: Exceeds +20 Net Karma cap"`)
+* **Emerged (Technomancer)**: `{python} inc('Character_Points', -10)`
+* Technomancers start with `{python} assign('Resonance', 1)`.
+* Unlocks access to complex forms (up to $\text{Resonance} \times 2 = 12$), purchasable at 2 CP or 5 Karma each (*6WC*, p. 29).
 
 ---
 
-## 5. Purchase Attributes with CP & Karma
+## 3. Purchase Special / Metatype Adjustment Points with CP
 
-All physical and mental attributes start at human baseline (1):
+* All characters start with 1 Edge: `{python} inc('Edge', 1)`
+* Free metatype adjustment point: `{python} inc('Resonance', 1)` (Resonance 1 $\rightarrow$ 2)
+* Purchase 9 additional adjustment points at 4 CP each (*6WC*, p. 29):
+  * 4 points to Resonance: `{python} inc('Resonance', 4)` : `{python} inc('Character_Points', -16)` (Resonance 2 $\rightarrow$ 6, unreduced)
+  * 5 points to Edge: `{python} inc('Edge', 5)` : `{python} inc('Character_Points', -20)` (Edge 1 $\rightarrow$ 6; racial max, saves **55 Karma** post-chargen)
+* Total CP spent on Special Adjustments: **36 CP** (9 points $\times$ 4 CP; $\le 12$-point *6WC* cap).
 
-* `{python} assign('Body', 1)`
-* `{python} assign('Agility', 1)`
-* `{python} assign('Reaction', 1)`
-* `{python} assign('Strength', 1)`
+---
+
+## 4. Purchase Attributes with CP
+
+All Matrix and mental attributes start at minimum 1:
+
+* `{python} assign('Firewall', 1)` (Body equivalent)
+* `{python} assign('Data_Processing', 1)` (Agility equivalent)
+* `{python} assign('Sleaze', 1)` (Reaction equivalent)
+* `{python} assign('Attack', 1)` (Strength equivalent)
 * `{python} assign('Willpower', 1)`
 * `{python} assign('Logic', 1)`
 * `{python} assign('Intuition', 1)`
 * `{python} assign('Charisma', 1)`
 
-### Attribute Increments 
+All characters receive 4 free attribute points (*6WC*, p. 29):
+* `{python} inc('Data_Processing', 4)` (Data Processing 1 $\rightarrow$ 5)
 
-Every character receives **4 Free Attribute Points** (0 CP cost). Additional attribute points are purchased at **2 CP per point** (30 CP total spent on attributes, saving CP on Agility/Strength since 4 cyberlimbs provide all physical attributes):
+Purchase 20 additional attribute points at 2 CP each (40 CP):
+* `{python} inc('Firewall', 4)` : `{python} inc('Character_Points', -8)` (Firewall 1 $\rightarrow$ 5)
+* `{python} inc('Data_Processing', 2)` : `{python} inc('Character_Points', -4)` (Data Processing 5 $\rightarrow$ 7)
+* `{python} inc('Willpower', 4)` : `{python} inc('Character_Points', -8)` (Willpower 1 $\rightarrow$ 5)
+* `{python} inc('Logic', 3)` : `{python} inc('Character_Points', -6)` (Logic 1 $\rightarrow$ 4; max 5)
+* `{python} inc('Intuition', 4)` : `{python} inc('Character_Points', -8)` (Intuition 1 $\rightarrow$ 5; max 8)
+* `{python} inc('Charisma', 3)` : `{python} inc('Character_Points', -6)` (Charisma 1 $\rightarrow$ 4; max 5; 24 Contact Points)
 
-1. **Logic (Priority 1 — +4 Free Points + 1 Purchased Point @ 2 CP):** `{python} inc_many(('Logic', 5), ('Character_Points', -2))` *(Logic = 6, Human Natural Maximum)*
-2. **Willpower (Priority 2 — +4 Purchased Points @ 8 CP):** `{python} inc_many(('Willpower', 4), ('Character_Points', -8))` *(Willpower = 5; becomes **7** with Cyber Singularity Seeker)*
-3. **Intuition (Priority 3 — +4 Purchased Points @ 8 CP):** `{python} inc_many(('Intuition', 4), ('Character_Points', -8))` *(Intuition = 5)*
-4. **Body (Priority 4 — +4 Purchased Points @ 8 CP):** `{python} inc_many(('Body', 4), ('Character_Points', -8))` *(Body = 5; supports Max NV ≤ 2 * Body = 10)*
-5. **Reaction (Priority 5 — +1 Purchased Point @ 2 CP):** `{python} inc_many(('Reaction', 1), ('Character_Points', -2))` *(Reaction = 2)*
-6. **Charisma (Priority 6 — +1 Purchased Point @ 2 CP):** `{python} inc_many(('Charisma', 1), ('Character_Points', -2))` *(Charisma = 2; locks in 12 Contact Points)*
-7. **Agility (Priority 7 — Baseline 1):** Natural biological core is 1 (0 CP spent; full cyberlimbs provide **Agility 8** passively, and **Agility 10** overdriven).
-8. **Strength (Priority 8 — Baseline 1):** Natural biological core is 1 (0 CP spent; full cyberlimbs provide **Strength 4** passively, and **Strength 6** overdriven).
-
----
-
-## 6. Attribute Allocation Summary
-
-| Attribute | Natural Value | Augmented / Quality Value | Racial Maximum |
-| :--- | :---: | :---: | :---: |
-| **Body** | **`{python} Body`** | **`{python} Body`** *(+4 Soak from Bone Density 4)* | 6 |
-| **Agility** | **`{python} Agility`** | **8** *(2 Base + 4 Enhancement + 2 Redliner; +2 Overdriven -> 10)* | 6 |
-| **Reaction** | **`{python} Reaction`** | **`{python} Reaction`** *(Monad Boost adds +4 Minor Actions)* | 6 |
-| **Strength** | **`{python} Strength`** | **4** *(2 Base + 2 Redliner; +2 Overdriven)* | 6 |
-| **Willpower** | **`{python} Willpower`** | **7** *(5 Base + 2 Cyber Singularity Seeker)* | 6 |
-| **Logic** | **`{python} Logic`** | **`{python} Logic`** *(Natural Maximum; pushes to 10 post-chargen)* | 6 |
-| **Intuition** | **`{python} Intuition`** | **`{python} Intuition`** | 6 |
-| **Charisma** | **`{python} Charisma`** | **`{python} Charisma`** | 6 |
-| **Edge** | **`{python} Edge`** | **`{python} Edge` (MAX)** | **7** |
-| **Nanite Volume** | **`{python} Nanite_Volume`** | **`{python} Nanite_Volume`** | `{python} 2 * Body` |
-
-* **Combat Action Economy (Monad Physical Boost):** Spending 1 Minor Action + 4 Edge on Turn 1 rolls **13 exploding dice** (NV 6 + Edge 7), yielding **+4 Minor Actions** for 4 rounds (convertible to **2 Major Actions and 1 Minor Action per round**).
-* **Cyberlimb Overdrive:** Overdriving cyberlimbs grants +2 Agility and +2 Strength $\rightarrow$ **Agility 10, Strength 6** (with wild die), and generates **+1 Edge** via Maximum Overdrive.
+::: {.callout-tip title="Attribute Legality Verification"}
+* **Chargen Max Constraint**: Only **one** attribute (**Data Processing 7**) is at its racial maximum (*SR6 CRB*, p. 66 compliant), yielding **passive DP 9** with Resonance 6 even when Nathan operates separately.
+:::
 
 ---
 
-## 7. Purchase Skills, Martial Arts & Cyberware Resources
+## 5. Purchase Skills with CP
 
-### Skill Ranks
+Per *Hack & Slash* (pp. 141, 158), Digital Intelligences take the three foundational Matrix/Resonance skills. Only **one** skill (**Electronics 6**) starts at the chargen maximum, pre-qualifying Veronica to upgrade **Nathan** to Level 6 post-chargen.
 
-Characters receive **12 Free Skill Points** (0 CP). Additional skill ranks / specializations cost **2 CP per point** (*Sixth World Companion*, p. 29, 33). We allocate our 12 free skill points across core technical skills, baseline kinetic athleticism, and critical intelligence knowledge:
+All characters start with 12 free skill points (*6WC*, p. 29):
+* `{python} inc('Electronics', 6)` (Base 0 $\rightarrow$ 6)
+* `{python} inc('Cracking', 5)` (Base 0 $\rightarrow$ 5)
+* `{python} inc('Tasking', 1)` (Base 0 $\rightarrow$ 1)
 
-* **Electronics (Rating 6):** `{python} assign('Electronics', 6)` *(6 Free Skill Points)* + **Computer Specialization** *(1 Free Skill Point)*
-* **Athletics (Rating 1):** `{python} assign('Athletics', 1)` *(1 Free Skill Point)* $\rightarrow$ Eliminates the $-1$ unskilled penalty on jumping, running, climbing, and flying kicks without tying up Skillwire memory!
+Additional skill points cost 2 CP each:
+* `{python} inc('Tasking', 4)` : `{python} inc('Character_Points', -8)` (Tasking 1 $\rightarrow$ 5)
 
-### Knowledge Skills & Languages
-
-We use our **4 remaining free skill points** to acquire **4 Knowledge Skills** (0 CP spent):
-
-1. **Small Unit Tactics** `{python} knowledge_skill('Small Unit Tactics')`
-2. **Espionage Techniques** `{python} knowledge_skill('Espionage Techniques')`
-3. **Security Systems** `{python} knowledge_skill('Security Systems')`
-4. **Resonance Realms** `{python} knowledge_skill('Resonance Realms')`
-
-#### Languages
-
-* **English (CAS Dialect):** Native language (Nathan) `{python} language('English', rating=4, notes='CAS dialect')`
-* **Mindspeech:** Native ideational language (Veronica) `{python} language('Mindspeech', rating=4, notes='Direct ideation, resonance non-acoustic')`
-
-### Martial Arts & Kinetic Training
-* Martial Arts techniques (such as Tae Kwon Do Style, Kick Attack, and Flying Kick) do not double in cost post-chargen (unlike Qualities). To maximize permanent chargen benefits, we invest our Karma into **Augmentation Acclimation Rating 10** at launch and acquire formal Martial Arts training during early post-chargen downtime.
-
-### Activesofts & Software Licenses
-
-* **Close Combat Activesoft (Rating 6 — Downloaded via Matrix Subscription):** `{python} assign('Close_Combat', 6)` *(Downloaded on-demand via matrix skillsoft subscription for 0¥ retail capital — 15d6 attack pool with Cyberarm AGI 7, Wires-ON [+1], and Neural Pattern Reinforcement [+1]; 17d6 when Overdriven to AGI 9)*
-* **Cracking Activesoft (Rating 6 — Purchased with Nuyen):** `{python} assign('Cracking', 6)` *(¥30,000 market value — 14d6 baseline matrix attack pool with LOG 6, Wires-ON [+1], and Neocortical Neural Amp [+1])*
-
-### Resource Allocation (Starting Nuyen)
-
-* **Base Starting Resources (*Sixth World Companion*, p. 29-30):** ¥10,000 base starting allowance: `{python} assign('Nuyen', 10000)`
-* **Resource Purchase (20 CP):** 20 CP spent @ 20,000 Nuyen / CP = **+¥400,000 Nuyen**:
-  * `{python} inc_many(('Character_Points', -20), ('Nuyen', 400000))`
-* **Karma Conversion to Starting Funds (*SR6 Core*, p. 66):** 3 Karma converted at 1 Karma : 2,000 Nuyen:
-  * `{python} inc_many(('Karma', -3), ('Nuyen', 6000))`
-* **Total Chargen Capital:** **¥416,000 Nuyen** *(¥10,000 base + ¥400,000 CP + ¥6,000 Karma conversion; leaves exactly 3 Karma carryover)*.
-
-### Geneware, Cyberware & Dual Cyberleg Nanohives
-
-* **Adapsin Therapy (Therapeutic Geneware):** `{python} inc_many(('Nuyen', -30000), ('Essence', -0.10))` *(Body Shop, p. 4, 10 — 0.10 Ess, ¥30,000, Avail 5(L), 2 weeks treatment time. Implantation reduces the Essence cost of all installed cyberware by 10% [round down], applied after grade adjustments!)*
-* **Two Full Synthetic Cyberarms (Used Grade w/ Agility +4 Enhancement):** `{python} inc_many(('Nuyen', -40000), ('Essence', -1.98))` *(SR6 Core, p. 288 & p. 247; Body Shop, p. 5 — Used 0.5x cost: ¥10,000 base + ¥10,000 Agility [+4] each [¥40,000 total]; Essence: 1.00 x 1.1 [Used] x 0.9 [Adapsin] = 0.99 Ess each [1.98 Ess total]; 16 Total Capacity [8 each; Left Arm: 4 AGI+4 + 2 Utility Kit -> 2 Open Capacity; Right Arm: 4 AGI+4 -> 4 Open Capacity], Avail 4)*
-* **Built-in Utility Kit (Installed in Left Cyberarm):** `{python} inc('Nuyen', -1000)` *(Body Shop, p. 44 — 1,000¥, Avail 4; consumes 2 Capacity in Left Cyberarm and **0.00 Essence**; integrated micro-soldering, lock diagnostics, and optical wire taps for zero-penalty hardware decker bypass)*
-* **Two Full Synthetic Cyberlegs (Used Grade w/ Agility +4 Enhancement & Bulk Mod R4):** `{python} inc_many(('Nuyen', -40000), ('Essence', -1.98))` *(SR6 Core, p. 288 & p. 247; Body Shop, p. 5, 44 — Used 0.5x cost: ¥10,000 base + ¥10,000 Agility [+4] each [¥40,000 total]; Essence: 1.00 x 1.1 [Used] x 0.9 [Adapsin] = 0.99 Ess each [1.98 Ess total]; Bulk Modification R4 adds +4 Capacity per leg [14 Capacity total each: 4 AGI+4 + 6 Nanohive + 2 Skates + 2 Hydraulic Jacks R2 = 14/14 Capacity fully utilized!], Avail 4)*
-* **Bulk Modification Rating 4 (2x Cyberlegs):** `{python} inc('Nuyen', -4000)` *(Body Shop, p. 44 — Rating 4 x 500¥ = 2,000¥ per leg [4,000¥ total]; expands each cyberleg to **14 Capacity** with 0.00 Essence cost)*
-* **Two Nanohives Rating 3 (Used Grade, Installed in Left & Right Cyberlegs):** `{python} inc('Nuyen', -45000)` *(Body Shop, p. 4, 10 — Used 0.5x cost: 3 x 15,000¥ x 0.5 = 22,500¥ each [¥45,000 total], Avail 3; installed into cyberlegs consuming `[3 x 2] = [6]` Capacity in each leg and **0.00 Essence**! Together they provide combined **Rating 6 Nanohive capacity**, managing up to 6 simultaneous colonies, supporting up to 18 Nanite Volume [24 wireless], and replenishing 6 NV/hr)*
-* **Hydraulic Jacks (Rating 2, Installed in 2x Cyberlegs):** `{python} inc('Nuyen', -5000)` *(SR6 Core, p. 289 — Rating 2 x 2,500¥ = 5,000¥ total, Avail 8; installed into cyberlegs consuming 2 Capacity in each leg [4 Cap total] and **0.00 Essence**; reduces Athletics jumping and Flying Kick launch threshold by 2 [minimum threshold 1 hit] and absorbs up to 4 boxes of falling damage)*
-* **Retractable Inline Skates (2x Legs):** `{python} inc('Nuyen', -500)` *(Body Shop, p. 48 — 2 Cap each in cyberlegs [4 Cap total], 250¥ each [500¥ total]; 10m high-speed ground glide)*
-* **Betaware Bone Density Augmentation Rating 4 (Bioware):** `{python} inc_many(('Nuyen', -30000), ('Essence', -0.84))` `{python} modifier("Bone Density Augmentation", "damage:unarmed", 4, type="augmentation", rule_anchor="rules/rules_and_downtime.html#augmentation-stacking", notes="4P Base Unarmed DV, +4 Body soak")` *(SR6 Core, p. 286 & Body Shop, p. 101 — 0.84 Ess [1.2 x 0.7 Betaware; bioware exempt from Adapsin], ¥30,000 [20,000 x 1.5], Avail 6L; +4 Body for damage resistance soak, 4P Unarmed DV, +3 AR)*
-* **Skilljack (Rating 6, Used Grade):** `{python} inc_many(('Nuyen', -60000), ('Essence', -0.59))` *(SR6 Core, p. 247 — Base Rating x 20,000¥ = 120k; Used 0.5x cost = ¥60,000; Essence: 0.60 x 1.1 x 0.9 [Adapsin] = 0.59 Ess, Avail 3; supports up to Rating 6 skillsofts)*
-* **Skillwires (Rating 6, Used Grade):** `{python} inc_many(('Nuyen', -60000), ('Essence', -0.59))` `{python} modifier("Skillwires (Wireless ON - Close Combat)", "skill:close_combat", 1, type="other", rule_anchor="rules/rules_and_downtime.html#skillwires-protocols", notes="+1 dice pool modifier to active skills routed via skillwires")` `{python} modifier("Skillwires (Wireless ON - Cracking)", "skill:cracking", 1, type="other", rule_anchor="rules/rules_and_downtime.html#skillwires-protocols", notes="+1 dice pool modifier to active skills routed via skillwires")` *(SR6 Core, p. 247 — Base Rating x 20,000¥ = 120k; Used 0.5x cost = ¥60,000; Essence: 0.60 x 1.1 x 0.9 [Adapsin] = 0.59 Ess, Avail 3; +1 dice pool modifier to all skills routed through skillwires)*
-* **Math SPU (Used Grade):** `{python} inc_many(('Nuyen', -12500), ('Essence', -0.25))` `{python} modifier("Math SPU", "edge_boost_cost:logic_skills", 1, type="gear", rule_anchor="rules/rules_and_downtime.html#cyberware-overdrive", notes="Reduces Edge boost cost by 1 (min 1) on Cracking, Electronics, and Build/Repair tests; overdrive reduces cost by 2 with +1 wild die")` *(Body Shop, p. 5 — Used 0.5x cost = ¥12,500; Essence: 0.25 x 1.1 x 0.9 [Adapsin] = 0.25 Ess, Avail 3; lowers Edge boost cost by 1, or by 2 when overdriven with +1 wild die; 0 Bad Luck penalty)*
-### Nanite Colony Suite (1 Permanent Template + 6 Prioritized Bioamplifiers)
-
-* **Neuromuscular Amplifier Colony Template (Permanent Nanohive Software):** `{python} inc('Nuyen', -15000)` `{python} modifier("Neuromuscular Amplifier", "damage:unarmed", 1, type="augmentation", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 DV to all melee and unarmed attacks")` *(Body Shop, p. 4, 86 — 15,000¥, Avail 5(I), min 2 NV; permanent template loaded into Nanohive forge. Requires at least 2 NV to form the colony, but additional NV can be assigned for overdriving. Skeletal muscle biopolymers: **adds +1 DV to all melee attacks** [Punch/Kick base 5P physical damage]; permanently synthesizable on demand!)*
-* **Pre-Built Bio-Response Override Colony (Dose):** `{python} inc('Nuyen', -3500)` `{python} modifier("Bio-Response Override", "attribute:willpower", 1, type="augmentation", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 Willpower, +1 box to Stun Condition Monitor")` *(Body Shop, p. 4 — 3,500¥, Avail 5(I), 3 NV; single colony unit requiring 3 NV from the nanohive to sustain [dies in 1 week without hive maintenance]; sensory damping structures: **increases Willpower attribute by +1** [raising natural WIL from 7 to **8**], adds **+1 box to Stun Condition Monitor**; Overdrive offsets wound penalties)*
-* **Pre-Built Neurochemical Regulator Colony (Dose):** `{python} inc('Nuyen', -4500)` `{python} modifier("Neurochemical Regulator", "attribute:charisma", 1, type="augmentation", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 Charisma on social and composure tests")` *(Body Shop, p. 4 — 4,500¥, Avail 5(I), 2 NV; single colony unit requiring 2 NV from the nanohive to sustain [dies in 1 week without hive maintenance]; emotional stabilization structures: **increases Charisma by +1 in all social situations and composure tests**; Overdrive adds bonus dice on Charisma tests)*
-* **Pre-Built Neocortical Neural Amplifier Colony (Dose):** `{python} inc('Nuyen', -5500)` `{python} modifier("Neocortical Neural Amp", "attribute:logic", 1, type="skill bonus", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 dice pool on all skill tests linked to Logic (Cracking, Electronics, Biotech, etc.)")` *(Body Shop, p. 4 — 5,500¥, Avail 3(I), 2 NV; single colony unit requiring 2 NV from the nanohive to sustain [dies in 1 week without hive maintenance]; constructs frontal lobe nanostructures granting **+1 dice pool modifier on all skill tests linked to Logic** [Cracking, Electronics, Biotech, etc.]; Overdrive adds +1 die per NV burnt)*
-* **Pre-Built Limbic Neural Amplifier Colony (Dose):** `{python} inc('Nuyen', -6500)` `{python} modifier("Limbic Neural Amp", "attribute:intuition", 1, type="skill bonus", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 dice pool on all skill tests linked to Intuition (Perception, Stealth, etc.)")` *(Body Shop, p. 4 — 6,500¥, Avail 4(I), 2 NV; single colony unit requiring 2 NV from the nanohive to sustain [dies in 1 week without hive maintenance]; supplemental parallel neural sensory pathways granting **+1 dice pool modifier on all skill tests linked to Intuition** [Perception, Stealth, etc.]; Overdrive adds +1 die per NV burnt)*
-* **Pre-Built Neural Pattern Reinforcement Colony (Dose):** `{python} inc('Nuyen', -7000)` `{python} modifier("Neural Pattern Reinforcement", "attribute:agility", 1, type="skill bonus", rule_anchor="rules/rules_and_downtime.html#monad-nanite-boosts", notes="+1 dice pool on all skill tests linked to Agility (Athletics, Firearms, Close Combat, etc.)")` *(Body Shop, p. 4 — 7,000¥, Avail 5(I), 2 NV; single colony unit requiring 2 NV from the nanohive to sustain [dies in 1 week without hive maintenance]; refined muscle memory pathways granting **+1 dice pool modifier on all skill tests linked to Agility** [Athletics, Firearms, Close Combat, etc.]; Overdrive adds +1 die per NV burnt)*
-* **Pre-Built Tech Infestation Colony (Dose):** `{python} inc('Nuyen', -3500)` *(Body Shop, p. 4, 86 — 3,500¥, Avail 5(I), 1+ NV; single colony unit requiring 1+ NV from the nanohive to sustain [dies in 1 week without hive maintenance]; monad-derived free-floating nanites extruded from palms over 30 seconds into electronic hardware, wiring, or maglocks; rolls Nanohive Rating 6 + Colony NV vs. Willpower + Firewall to hijack User/Admin access directly into Venn's Living Persona or nanohive without needing a physical data tap!)*
-
-### Additional Field Gear, Weapons & Lifestyle
-
-* **Cracking Activesoft (Rating 6 — Commercial License):** `{python} inc('Nuyen', -30000)` *(Commercial activesoft software license — runs via Skilljack/Skillwires with full wireless Edge access without taking up active skill slots)*
-* **Colt Manhunter (Heavy Pistol):** `{python} inc('Nuyen', -1500)` *(w/ Smartlink, Concealed Holster, Silencer, 5 spare clips, 100 regular, 100 gel rounds)*
-* **Securetech SkinShield (w/ Ballistic Hood):** `{python} inc('Nuyen', -3150)` *(Firing Squad, p. 3 / Seattle, p. 5 — +2 DR form-fitting under-armor, +1 DR Ballistic Hood, Capacity 2, Avail 3, Social Mod 0)*
-* **Contacts (Rating 3 w/ Smartlink & Flare Compensation):** `{python} inc('Nuyen', -2850)` *(SR6 Core, p. 274 — Rating 3 [600¥, 3 Cap], Smartlink [+2,000¥, 2 Cap], Flare Compensation [+250¥, 1 Cap]; total 2,850¥, 3/3 Capacity; provides direct wireless optical targeting HUD and flash protection without invasive ocular cyberware)*
-* **Earbuds (Rating 2 w/ Audio Enhancement & Soundlink):** `{python} inc('Nuyen', -630)` *(SR6 Core, p. 275 & SRMG v2.4, p. 20 — Rating 2 [100¥, 2 Cap], Audio Enhancement Rating 1 [+500¥, 1 Cap], Soundlink [+30¥, 1 Cap]; total 630¥, 2/2 Capacity; acoustic hearing enhancement and audio DNI routing)*
-* **Commlink: Renraku Sensei:** `{python} inc('Nuyen', -1000)` *(DR 3 | DP 3 | FW 1; everyday burner SIN broadcast)*
-* **Fake License (Rating 4 — Firearms):** `{python} inc('Nuyen', -800)` *(Firearms license for Colt Manhunter)*
-* **Low Lifestyle (1 Month Prepaid):** `{python} inc('Nuyen', -2000)` *(Off-Grid Coastal Boathouse; includes ongoing nanohive precursor fluid and basic sustenance)*
+Total CP spent on Skills: **8 CP**.
 
 ---
 
-## 8. Contacts & Network Memberships
+## 6. Purchase Resources & Bonus Complex Form with CP
 
-Gain **6 * Charisma** contact points to spend:
-* `{python} inc_many(('Contact_Points', 6 * Charisma))`
-
-### Active Contacts Allocation (12 Points Available)
-
-* **Parnell** (Atlanta Shadow Fixer, Dwarf — Connection 4 / Loyalty 2): `{python} inc('Contact_Points', -6)`
-  * *Narrative Anchor:* Chapter 7 (*The First Contract*). A seasoned dwarf fixer operating out of the subterranean dive bars beneath the Atlanta transit interchange. Brokers supply runs, fences pharmaceutical lots, and coined the operational handle "Venn".
-* **Dr. Caleb Ortiz** (Perimeter Free Clinic Director / Streetdoc, Human — Connection 3 / Loyalty 3): `{python} inc('Contact_Points', -6)`
-  * *Narrative Anchor:* Chapter 7 (*The First Contract*). Runs the Fulton squatter perimeter free clinic. Beholden to Venn after receiving hijacked Evo neuro-immunosuppressants; provides surgical anonymity, trauma patching, and cyber-rejection therapy aligned with Venn's *Shadow Healthcare Community* network.
-
-### Special SRM Network Memberships & Karma Adjustments
-
-* **Shadow Healthcare Community Membership:** `{python} inc('Karma', -6)` *(Shadowrun Missions Guide v2.4, p. 20)*
-  * **Game Effect:** Grants official membership in the Shadow Healthcare Community network, providing street doc medical assistance, cyberware maintenance, and specialized trauma support.
-  * Unlocks access to the **Working for the Streetdoc** Major Downtime Activity: convert an unlimited amount of Karma at 1 Karma : ¥7,000 Nuyen to purchase augmentations.
-  * May sell back Augmentations for full price (cyberware/non-cultured bioware only).
+* Base starting allowance: `{python} assign('Nuyen', 10000)` (10,000¥ free).
+* Purchase **4 CP of resources** at 20,000¥ per CP (*6WC*, p. 29):
+  * `{python} inc_many(('Nuyen', 80000), ('Character_Points', -4))` (**90,000¥ total budget**)
+* Spend final **2 CP** on a 5th Complex Form (*6WC*, p. 29):
+  * **Resonance Wires** (*Hack & Slash*, p. 66): `{python} inc('Character_Points', -2)` `{python} complex_form('Resonance Wires', fading=2, duration='Sustained', target='Device/Character', notes='Electronics + RES (2 + noise) establishes remote direct connection to any/all devices on target in LOS, including wireless-off or powered-off devices.')`
 
 ---
 
-## Budget Summary
+## 7. Character Points (CP) Balance Verification
 
-* **Total Character Points Remaining:** `{python} Character_Points`
-* **Total Liquid Nuyen Remaining:** ¥`{python} f"{Nuyen:,}"` *(100% compliant with SRM ≤ ¥5,000 carryover cap)*
-* **Remaining Essence:** `{python} f"{Essence:.2f}"` *(Raw: 6.34 Ess consumed | Buffer: +1.00 Ess | Biological: 0.66 Ess | Cyberpsychosis Rank 3 active [≤ 1.00 Ess])*
-* **Total Starting Karma Remaining:** `{python} Karma` *(100% compliant with SRM ≤ 5 Karma carryover cap)*
-* **Total Contact Points:** `{python} Contact_Points`
+| Step | Allocation | CP Spent | Remaining CP |
+|:---|:---|:---:|:---:|
+| **Starting Pool** | Base CP (*6WC*, p. 28) | — | 100 |
+| **Step 2** | Emerged (Technomancer) | 10 | 90 |
+| **Step 3** | Special Adjustments (Resonance +4, Edge +5) | 36 | 54 |
+| **Step 4** | Attributes (20 bought points @ 2 CP) | 40 | 14 |
+| **Step 5** | Skills (4 bought points @ 2 CP: Electronics 6, Cracking 5, Tasking 5) | 8 | 6 |
+| **Step 6a** | Resources (4 CP @ 20,000¥ = 90,000¥) | 4 | 2 |
+| **Step 6b** | Bonus Complex Form (*Resonance Wires*, 2 CP) | 2 | **0** |
 
 ---
+
+## 8. Qualities Selection (6-Slot Legal)
+
+* **Positive Qualities (3 Slots / -46 Karma):**
+  * **Sourceror Stream** (*Hack & Slash*, p. 129, 131): `{python} inc('Karma', -20)`
+    * `-2` Fade on all complex form Threading tests; sustains $\lfloor \text{Grade}/2 \rfloor$ complex forms without penalty (1 hyperthreaded pair Day 1 for *Attack + Sleaze Attribution*).
+  * **Natural Hacker** (*Hack & Slash*, p. 80): `{python} inc('Karma', -15)`
+    * Substitutes RES for any mental attribute in Matrix actions or defense tests.
+  * **Jack Jockey** (*Hack & Slash*, p. 82): `{python} inc('Karma', -11)`
+    * On any direct connection (physical tap or sustained *Resonance Wires*), targets **cannot gain/spend Edge on defense**, **lose external PAN Firewall**, and powered-off devices can be turned on via *Control Device*—recreating the classic Monad direct-hijack signature.
+* **Negative Qualities (3 Slots / +42 Karma):**
+  * **Hooder (Rating 3)** (*6WC*, p. 137): `{python} inc('Karma', 15)`
+    * ¥3,000/month community tithing toward Dr. Ortiz's Fulton clinic and off-grid refugees; directly funds *Work for the People* (`+1 Karma/month`).
+  * **Gear Acquisition Syndrome (Rating 3 — Drones)** (*6WC*, p. 137): `{python} inc('Karma', 15)`
+    * Diegetic devotion: Veronica compulsively upgrades the `Shiawase Man-at-Arms` sensor and tactile suite to restore physical fidelity for Nathan (`Engineering [Industrial Mechanic] R9` satisfies skill requirement).
+  * **Sprite Bane (Primal)** (*CRB*, p. 77): `{python} inc('Karma', 12)`
+    * Wild Primal sprites despise digital spirits bound to artificial vessel architecture.
+* **0-Karma Narrative Vow:** *Honorbound (Pirate's Code)* is upheld strictly in roleplay (`0 Karma`, `0` quality slots).
+
+::: {.callout-note title="Qualities Accounting (6-Slot Compliant)"}
+* **Total Qualities**: **6** (3 Positive, 3 Negative).
+* **Positive Karma**: -46 | **Negative Karma**: +42 | **Net Quality Balance**: **-4 Karma** ($\le +20$ ceiling compliant).
+:::
+
+---
+
+## 9. Submersion, MUG Affiliation, Focus, Complex Forms & Specialization
+
+### Matrix User Group (MUG): River People
+* **River People (Connection 7 / Loyalty 8)** Membership Fee (*SRMG v2.4*, pp. 59–60): `{python} inc('Karma', -6)`
+* Unlocks the MUG Decay Protocol (`-8K` submersion discount at Loyalty 8, decaying naturally to the `-4K` Loyalty 4 floor).
+
+### Submersion & Echoes (Grades 1 & 2 @ Loyalty 8 Discount)
+* **Submersion Grade 1**: $10 + 1 - 8 = \mathbf{3\text{ Karma}}$ `{python} inc('Karma', -3)` `{python} echo('Sprite Conduit')`
+  * Direct resonance channeling through compiled and registered sprites.
+* **Submersion Grade 2**: $10 + 2 - 8 = \mathbf{4\text{ Karma}}$ `{python} inc('Karma', -4)` `{python} echo('Sprite Symbiosis')`
+  * *SRMG v2.4* p. 65 waives Sprite Reputation. Merges **Nathan** (Level 1 Machine Ally Sprite) inside Veronica's Living Persona for `+0/1/2/3 ASDF`, `+Level/2` Teamwork dice, and ablative damage absorption.
+
+### Focus Bonding
+* **Resonance Focus (Rating 4)**: `{python} inc('Karma', -4)`
+  * `{python} modifier("Resonance Focus", "attribute:resonance", 4, type="focus", rule_anchor="rules/rules_matrix.html#foci", notes="+4 dice to tests using RES")`
+  * Elevates effective Resonance dice pool from 6 to **10**.
+
+### Complex Forms (Karma Purchases — 5th Form `Resonance Wires` Bought w/ CP)
+* **Attack Attribution** (*Hack & Slash*, pp. 62–63): `{python} inc('Karma', -5)` `{python} complex_form('Attack Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Attack equal to hits on Electronics + RES test.')`
+* **Sleaze Attribution** (*Hack & Slash*, pp. 66–67): `{python} inc('Karma', -5)` `{python} complex_form('Sleaze Attribution', fading='Hits', duration='Sustained', target='Persona', notes='Target gains Sleaze equal to hits on Electronics + RES test.')`
+* **Hyperthreading** (*Hack & Slash*, p. 131): `{python} inc('Karma', -5)` `{python} complex_form('Hyperthreading', fading=3, duration='Immediate', target='Persona', notes='Allows simultaneous threading and sustaining of multiple complex forms sharing target and level.')`
+* **Enlighten Automaton** (*Hack & Slash*, p. 130): `{python} inc('Karma', -5)` `{python} complex_form('Enlighten Automaton', fading=4, duration='Sustained', target='Piloted Device', notes='Increase Pilot or Sensors of device by hits up to double original rating.')`
+
+### Skill Specialization
+* **Electronics Specialization: Complex Forms**: `{python} inc('Karma', -5)`
+  * Pushes Day-1 Threading pool to **`18d6`** (`Electronics 6 + Spec 2 + RES 6 + Focus 4` = **4 bought hits** safely).
+
+*(Remaining Customization Karma: **`4 Karma`** — banked to compile & bond **Nathan, Level 1 Machine Ally Sprite** [`2K` permanent reg + `2K` Ally Bond; native `Diagnostics`, `Override`, `Stability`] in Session 1!)*
+
+---
+
+## 10. Equipment, Drone Chassis, Nanotech Disguise & Software (90,000¥ Budget)
+
+### 1. Drone Chassis: Shiawase Bi-Drone Man-at-Arms (*Double Clutch*, p. 117)
+* **Shiawase Bi-Drone Man-at-Arms Medium Anthro Drone**: **4,500¥** `{python} inc('Nuyen', -4500)` *(Avail 3L; human-scale `~1.45m` frame, `BOD 10 / ARM 8 / PLT 2 / SEN 2`, `10/10/10` mod slots, `3` Std Hardpoints [1 arm mount stock], `STR 3` cyberlimbs)*
+* **Passive Stealth Features**: **1,000¥** `{python} inc('Nuyen', -1000)` *(Avail 3, `1` Elec slot; `+1` detection Threshold)*
+* **Electrochromic Paint**: **1,500¥** `{python} inc('Nuyen', -1500)` *(DC p. 138, Avail 2, `1` Elec slot; shifts surface color/pattern as a Minor Action — core layer of Venn's nanotech *Resculpt*)*
+
+### 2. Data Structure Hardware & Workshops
+* **Resonance Focus (Rating 4) Hardware** (*Hack & Slash*, p. 71): **20,000¥** `{python} inc('Nuyen', -20000)`
+* **Engineering [Industrial Mechanic] Shop**: **5,000¥** `{python} inc('Nuyen', -5000)` + **Toolkit**: **500¥** `{python} inc('Nuyen', -500)`
+* **Coding Shop** (*Hack & Slash*, p. 56): **500¥** `{python} inc('Nuyen', -500)` *(supports source-code encoding for Nathan's Ally Sprite upgrades)*
+
+### 3. Custom Autosofts (Rating 9 via Ouro's Atlanta Drone Shop)
+* **7 Autosofts @ Rating 9 ($7 \times 4,500¥ = 31,500¥$)** `{python} inc('Nuyen', -31500)`:
+  * `Clearsight (R9)`, `Evasion (R9)`, `Maneuvering [Shiawase Man-at-Arms] (R9)`, `Stealth [Shiawase Man-at-Arms] (R9)`, `Close Combat (R9)`, `Targeting [Heavy Pistols] (R9)`, `Engineering [Industrial Mechanic] (R9)`.
+
+### 4. Datasofts, Languages & Cyberprograms
+* **Datasofts & Languages (`3,350¥`)**:
+  * Personal Assistant (R6): **600¥** `{python} inc('Nuyen', -600)`
+  * Mapsoft (Atlanta & Coastal Georgia): **100¥** `{python} inc('Nuyen', -100)`
+  * Shopsoft (Drones, Weapons, Software): **150¥** `{python} inc('Nuyen', -150)`
+  * Soft Language: English (R5): **2,500¥** `{python} inc('Nuyen', -2500)`
+* **Cyberprograms (`3,240¥`)**:
+  * 4 Basic (`Baby Monitor, Emulator, Signal Scrubber, Toolbox` @ 60¥): **240¥** `{python} inc('Nuyen', -240)`
+  * 6 Standard (`Armor, Directional Shield, Encryption, Fork, Hitchhiker, Overclock` @ 250¥): **1,500¥** `{python} inc('Nuyen', -1500)`
+  * `Nexus Protocol`: **1,000¥** `{python} inc('Nuyen', -1000)`
+  * `P-Ice Spines`: **500¥** `{python} inc('Nuyen', -500)`
+  * `MeFeed`: **0¥**
+
+### 5. "Resculpt" Nanotech Disguise & Street Kit (`5,350¥`)
+* **Nanopaste Disguise** (*Smooth Operations*, pp. 122–123, 126): **2,000¥** `{python} inc('Nuyen', -2000)` *(Avail 4I; commlink-reconfigurable facial mask)*
+* **Smart Cosmetics** (*Smooth Operations*, pp. 124, 126): **850¥** `{python} inc('Nuyen', -850)` *(Avail 4; PAN-linked color-shifting nanocosmetics)*
+* **Armor Jacket** (*CRB*, p. 265 — weathered coastal oilskin cut): **1,000¥** `{python} inc('Nuyen', -1000)` *(worn over Man-at-Arms, `0` mod slots)*
+* **Colt Manhunter (Heavy Pistol)**: **1,500¥** `{python} inc('Nuyen', -1500)` *(w/ Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds)*
+
+### 6. Identity & Lifestyle (`12,800¥`)
+* **Fake SIN (Rating 4)**: **10,000¥** `{python} inc('Nuyen', -10000)`
+* **Fake License (Rating 4 — Firearms)**: **800¥** `{python} inc('Nuyen', -800)`
+* **Low Lifestyle (1 Month)** (*CRB*, p. 238): **2,000¥** `{python} inc('Nuyen', -2000)` *(St. Simon's Island / Atlanta safehouse)*
+
+---
+
+## 11. Contacts Allocation (24 Points Available)
+
+* `{python} inc('Contact_Points', 6 * Charisma)`
+
+* **River People** (NOLA / Gulf MUG, **Connection 7 / Loyalty 8**): `{python} inc('Contact_Points', -15)`
+  * Unlocks the MUG Decay Protocol (`-8K → -4K` submersion discount floor).
+* **Ouro** (Atlanta Drone Shop Owner & Emergent Software Contact, **Connection 4 / Loyalty 2**): `{python} inc('Contact_Points', -6)`
+  * Runs an independent Atlanta drone workshop; supplies Venn's Rating 9 core autosofts and hardline bench access.
+* **Dr. Caleb Ortiz** (Perimeter Free Clinic Director, Fulton / Atlanta, **Connection 2 / Loyalty 1**): `{python} inc('Contact_Points', -3)`
+  * Witnessed Nathan's voluntary crossing; provides trauma refuge and receives Hooder R3 clinic support.
+
+Total Contact Points Remaining: `{python} Contact_Points`
+
+---
+
+## 12. Languages & Knowledge Skills
+
+* **Mindspeech (Native):** `{python} language('Mindspeech', rating=4, notes='Direct DI/Resonance ideation and machine concept syntax')`
+* **English (Slotted Linguasoft):** `{python} language('English', rating=5, notes='Slotted Linguasoft')`
+* **Resonance Realms:** `{python} knowledge_skill('Resonance Realms', notes='Deep Matrix cartography and emergent migration paths')`
+* **Small Unit Tactics:** `{python} knowledge_skill('Small Unit Tactics', notes='Tactical field protocols')`
+* **Security Systems:** `{python} knowledge_skill('Security Systems', notes='Physical/electronic perimeter bypasses')`
+* **Atlanta & Coastal Georgia Smuggling Routes:** `{python} knowledge_skill('Atlanta & Coastal Georgia Smuggling Routes', notes='Backroad runs between Fulton and St. Simon\'s Island')`
+
+---
+
+## 13. Final Totals & Verification
+
+| Metric | Final Value | Target / Rules Limit | Status |
+|:---|:---:|:---:|:---:|
+| **Character Points (CP)** | `{python} Character_Points` | 0 Remaining (100 Spent) | **Exact Match** |
+| **Edge** | `{python} Edge` | 6 / 6 | **Rules Legal** |
+| **Resonance** | `{python} Resonance` | 6 (10 w/ R4 Focus) | **Rules Legal** |
+| **Spark (AI Essence)** | `{python} round(Spark, 2)` | 6.00 / 6.00 (0 Codemods) | **Rules Legal** |
+| **Submersion Grade** | **2** | *Sprite Conduit*, *Sprite Symbiosis* | **Verified** |
+| **Contact Points** | `{python} Contact_Points` | 0 Remaining (24 Spent) | **Exact Match** |
+| **Customization Karma** | `{python} Karma` | 4 Karma banked (`→` Session-1 Nathan Ally Sprite) | **Rules Legal (<= 5)** |
+| **Starting Pocket Cash** | ¥`{python} f"{Nuyen:,}"` | $\le 5,000¥$ limit | **Compliant** |
 
 ## Starting Operational Pools
 
-* **Astral**: 0d6 (Mundane)
-* **Matrix**: Cracking (6 + 1 wireless) + LOG (6) + Neocortical Neural Amp (1) = **14d6** *(Monad Matrix Attributes ASDF `3/5/6/8`)*
-* **Physical**: Close Combat (6 + 1 wireless) + Cyberarm AGI (8, Redliner) + Neural Pattern Reinforcement (1) = **16d6** (`18d6` Overdriven) | Skillwires R6 across all physical skills = **15–16d6**
-* **Social**: Con / Influence (6 + 1 wireless) + CHA (3, Neurochemical Regulator) = **10d6**
-* **Defense**: REA (2) + INT (5) = 7d6 *(9d6 w/ Monad Boost; durability anchored by Body 5 + Bone Density 4 + SkinShield +2 + Monad Toughness [+3 CM, wound shift] + Rapid Cellular Healing)*
-* **Initiative**: 1D6+7 base (`2 Major Actions` via *Monad Physical Attribute Boost*: `13d6` w/ Edge $\rightarrow$ `+4` Minor Actions)
-* **Edge Engine**: Maximum Overdrive (+1 Edge when overdriving cyberware/nanohives) + Math SPU (-1/-2 Edge Boost cost on Logic tests)
+* **Astral**: 0d6 (Digital Intelligence)
+* **Matrix**: Threading (`Electronics 6 + Spec 2 + RES 6 + Focus 4`) = **18d6** (`4` bought hits) | Cracking (`5 + RES 6 + Focus 4 + Symbiosis 1`) = **16d6** *(ASDF `5/5/9/9` w/ `Toolbox` + `Encryption` + `RES 6`)*
+* **Physical**: Close Combat (`Autosoft 9 + INT 5 + Pilot Origins 1`) = **15d6** | Firearms (`Autosoft 9 + LOG 4 + Pilot Origins 1`) = **14d6** | Engineering (`Autosoft 9 + LOG 4 + Pilot Origins 1`) = **14d6**
+* **Social**: `CHA 4` (expanding rapidly as **Nathan** learns `Con` and `Influence` as an Ally Sprite)
+* **Defense**: `RES 6 + Focus 4 + FW 9 + PA 3 + Directional Shield (DP:9)` = **31d6** Matrix Defense | Drone `Body 10 / Armor 8` (`DR 18`, Stun `≤10` immune Day 1)
+* **Initiative**: 4d6 (Hot-Sim VR, 2 Major Actions)
+* **Edge Engine**: `Jack Jockey` + `Resonance Wires` (strips target Edge & external PAN Firewall on LOS devices)
 
 ---
 
 ## Session 4 Checkpoint (SRM Mulligan Gate: +28 Karma / +30,000¥)
 
-*Resources Available:* **`31 Karma`** (`3K` banked + `28K`) and **`¥30,570`** (`¥570` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
+*Resources Available:* **`32 Karma`** (`4K` banked + `28K`) and **`¥30,760`** (`¥760` banked + `¥30,000`) across **4 Major + 4 Minor Downtime Actions**.
 
-* **Major Actions (Working for the Streetdoc, *SRMG v2.4* p. 18–20):** Converts **`15 Karma`** $\rightarrow$ **`+¥105,000`** augmentation capital (`¥135,570` total) and leverages SHC full-price cyberware trade-ins to upgrade **Used Cyberarms $\rightarrow$ Alphaware** (recovering `+0.54` Essence buffer!).
-* **Karma Queue (`27K` spent, `4K` left):** `15K` (*Streetdoc* conversion) + `7K` (**Tae Kwon Do** Martial Art) + `5K` (**Kick Attack** technique).
-* **Nuyen / Gear Queue:** **Firearms Activesoft (R6)** (`¥30,000`), **Fake SIN (R4)** (`¥10,000`), **Alphaware Cyberarm Refit** (`+¥12,000` net trade-in), **Reaction Enhancers R2 / Reflex Recorder** (`¥42,000`), **Armor Jacket + Silencer / Ammo Kit** (`¥3,000`).
+* **Major Actions (2 of 4 used):** Submersion Grade 3 (**`Living Network`**, `5K` @ L8) + Grade 4 (**`Transcendent Network`**, `6K` @ L8).
+* **Karma Queue (`30K` spent, `2K` left):** `4K` (**Nathan: Level 1 Machine Ally Sprite**, Session 1) + `11K` (`Living` + `Transcendent Network`) + `5K` (**Diffusion [Firewall]**) + `5K` (**Cleaner**) + `5K` (**Resonance Spike**).
+* **Nuyen / DIY Queue (`¥29,000` spent, `¥1,760` left):** **Secondary Propulsion: Wheeled** (`¥5,000 DIY`), **Realistic Features R1** (`¥5,000 DIY`), **Chameleon Coating 4** (`¥9,000 DIY`), **Enhanced Sensors R2 $\rightarrow$ R4** (`¥5,000 DIY`), **2× Small Weapon Mounts + Pop-Out** (`¥3,000 DIY`) + **Ammo/Street Kit** (`¥2,000`).
 * **Session 4 Operational Pools:**
-  * **Astral**: 0d6 (Mundane)
-  * **Matrix**: 14d6
-  * **Physical**: Close Combat **17d6** (`19d6` Overdriven, +Kick Attack) | Firearms **16d6**
-  * **Social**: 10d6
-  * **Defense**: 9d6 (REA 4 + INT 5)
-  * **Initiative**: 1d6+9 (2 Major Actions via *Monad Physical Boost*)
-  * **Edge Engine**: Maximum Overdrive + Math SPU
-  * **Bonus TEK**: +165
-  * **Key Unlocks**: Streetdoc 1:7,000¥ conversion (+¥105k), Alphaware Cyberarm Essence recovery, Tae Kwon Do + Kick Attack, Firearms R6, Defense Floor 9d6, Fake SIN R4
+  * **Astral**: 0d6
+  * **Matrix**: **18d6** Threading (`4` bought hits, ASDF `5/5/9/9`), `Resonance Wires + Jack Jockey`, `Living + Transcendent Network`
+  * **Physical**: Close Combat **15d6** | Firearms **14d6** (`Wheeled 15/120`, `Chameleon 4`, `Electrochromic Paint`, `Nanopaste` + `Smart Cosmetics`)
+  * **Social**: `CHA 4` (scaling with Nathan's `Con`/`Influence` upgrades)
+  * **Defense**: 31d6 Matrix / `DR 18` Phys
+  * **Initiative**: 4d6 (Hot-Sim VR)
+  * **Edge Engine**: `Jack Jockey` + `Transcendent Network` shared Edge
+  * **Bonus TEK**: +220
+  * **Key Unlocks**: Session-1 Nathan Ally Sprite, Living & Transcendent Network, Wheeled + RF1 + Chameleon 4 + Sensors 4 DIY

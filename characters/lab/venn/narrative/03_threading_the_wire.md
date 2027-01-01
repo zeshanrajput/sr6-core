@@ -2,6 +2,8 @@
 
 <audio controls src="audio/03_threading_the_wire.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Threading the spinal skillwires beneath Marcus's boathouse](../images/ch03_threading_the_wire.webp){width="100%"}
+
 ## Log Entry - 2078-Jun-19
 
 ## Geocoordinate Resolution - St. Simon's Island Clean Room, Coastal CAS

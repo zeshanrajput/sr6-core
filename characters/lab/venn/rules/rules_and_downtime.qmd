@@ -1,30 +1,31 @@
 # Tabletop Mechanics & Audited Interplays
 
-This chapter documents the mechanical construction, modifier stacking legality, and rules interactions for **Venn** (Nathan Turrent & Veronica).
+This chapter documents the mechanical construction, modifier stacking legality, and SR6 rules interactions for **Venn** (**Veronica & Nathan Turrent**).
 
 ```{python}
 #| echo: false
 #| include: false
 from sr6core.character.manager import CharacterManager
-from sr6core.rules.engine import (
-    get_weapon_attack_table,
-    render_multi_modifier_interactions,
-    get_matrix_asdf_derivation_table,
-    get_cyberware_capacity_table,
-    get_augmentations_accounting_table
-)
 
 cm = CharacterManager()
-_char = cm.get_character_data("venn") or cm.get_character_data("union") or {}
+_char = cm.get_character_data("venn") or {}
 attrs = _char.get("attributes", {})
 identity = _char.get("identity", {})
 
-Nanite_Volume = identity.get("nanite_volume", 6)
+RES = int(attrs.get("resonance", 6))
+WIL = int(attrs.get("willpower", 5))
+LOG = int(attrs.get("logic", 4))
+INT = int(attrs.get("intuition", 5))
+CHA = int(attrs.get("charisma", 4))
+EDGE = int(attrs.get("edge", 6))
+SUBMERSION = int(identity.get("submersion", 2))
+FOCUS = 4
+EFF_RES = RES + FOCUS
 ```
 
 ::: {.callout-note icon=false}
 ## 🎲 Physical Tabletop Companion Mandate
-In accordance with our tabletop doctrine, players roll physical dice at the gaming table. This chapter documents the underlying rules, citations, and stacking legality behind Venn's stats. 
+Players roll physical dice at the gaming table. This chapter documents the underlying rules, citations, and stacking legality behind Venn's pools.
 
 Exported tabletop sheets and VTT payloads:
 * 📄 **[Official Fillable PDF Sheet (venn_sheet.pdf)](../output/pdf/venn_sheet.pdf)**
@@ -33,83 +34,33 @@ Exported tabletop sheets and VTT payloads:
 
 ---
 
-## 1. Tactical Weapons & Attack Ratings (AR)
+## 1. Living Persona & Matrix Attributes (`ASDF 5 / 5 / 9 / 9`)
 
-```{python}
-#| echo: false
-#| output: asis
-print(get_weapon_attack_table("venn"))
-```
+Under SR6 Digital Intelligence rules (*Hack & Slash*, pp. 114–120), Living Persona ASDF replaces physical attribute columns (`Attack = STR 1`, `Sleaze = REA 1`, `Data Processing = AGI 7`, `Firewall = BOD 5`), capped at **`+4` Augmented Attribute Limit**:
 
-### Tactical Weapon Stacking & Citations
-* **Cyberarm Spurs (Retractable)**: Implanted melee weapon (*SR6 Core*, p. 285). Close combat attack pools utilize Cyberarm Agility 8 (Base 2 + 4 Cybersuite + 2 Redliner) paired with the streamed Close Combat Activesoft (Rating 6 + 1 Wireless ON).
-* **Smartlinked Firearm Support**: Ranged weapons route through implanted Smartlink systems, granting +2 AR (*SR6 Core*, p. 260) and situational recoil compensation.
+* **Hyperthreaded Attribution (`1/1/7/5 → 4/4/7/5`):** Buying `4` hits on **`18d6`** (*Electronics 6 + Spec 2 + RES 6 + Focus 4*) replaces `Attack 1 / Sleaze 1` with **`4 / 4`**.
+* **Cyberprograms (`4/4/7/5 → 4/4/8/6`):** `Toolbox` (`+1 DP`) + `Encryption` (`+1 FW`).
+* **Resonance Points (`4/4/8/6 → 5/5/9/9`):** `RES 6` distributed as `+1 / +1 / +1 / +3` yields final active array **`5 / 5 / 9 / 9`**.
 
 ---
 
-## 2. High-Dice Pools Over 20 (Tabletop Audit)
+## 2. Core Synergies & Audited Interplays
 
-Under official *Shadowrun Missions* guidelines, any dice pool exceeding 20 dice is subject to rules verification for stacking legality, modifier categories, and augmented limits.
+### I. `Resonance Wires` + `Jack Jockey` (Direct-Connection Exploit)
+* **Source:** *Hack & Slash*, pp. 66, 82.
+* Sustained **`Resonance Wires`** (`Fade 2`, `LOS`) establishes a remote direct connection to any or all devices carried by a visible target—even wireless-off or powered-off devices.
+* **`Jack Jockey`** activates automatically on every direct connection: targets **cannot gain or spend Edge on defense**, **lose external PAN Firewall**, and powered-off devices can be switched on via *Control Device*.
 
-```{python}
-#| echo: false
-#| output: asis
-print(render_multi_modifier_interactions("venn", threshold=2))
-```
+### II. `Sprite Conduit` + `Sprite Symbiosis` (Nathan Ally Sprite)
+* **Source:** *Hack & Slash*, pp. 77–79; *SRMG v2.4*, p. 65 (waives Sprite Reputation).
+* **`4` banked chargen Karma** compiles and bonds **Nathan** as a **Level 1 Machine Ally Sprite** (`2K` Permanent Reg + `2K` Ally Bond; native *Diagnostics*, *Override*, *Stability*) in Session 1.
+* When merged via *Sprite Symbiosis*, Nathan adds `+Level/2` Teamwork dice on shared skills, absorbs incoming Matrix damage first, and progressively takes over primary drone piloting via *Override* as he scales to **Level 6+** (learning *Con* and *Influence* for spycraft).
 
-### Stacking Legality Summary
+### III. `Pilot Origins R1` & `"Resculpt"` Nanotech Disguise Stack
+* **Pilot Origins R1** (free inherent trait) enables native execution of **Rating 9 autosofts** up to `DP 9` while keeping quality slots free for `Jack Jockey`.
+* **Resculpt Approximation:** Combines `Electrochromic Paint` (*DC* p. 138, `1` Elec slot), `Nanopaste Disguise` (*SO* pp. 122–123, `2,000¥`), and `Smart Cosmetics` (*SO* p. 124, `850¥`) — upgraded post-chargen with `Realistic Features R1→4` and `Chameleon Coating 4`.
 
-* **Full Matrix Defense**: Combines Willpower (7 base + 1 Bio-Response Override) + Living Persona Firewall (12) + Full Defense Action (Willpower 8). Under SR6 rules, Monad Living Personas synthesize Firewall from mental and nanite architecture (*Whisper Nets*, p. 149), allowing defensive cognitive soaking against hostile matrix spikes.
-* **Damage Resistance (Soak)**: Combines Body (5) + Bone Density Augmentation R4 (+4) + Dermal Plating (+2) + Armor Rating. Bone density provides an internal structural bonus that stacks legally with cybernetic dermal plating (*Body Shop*, p. 38).
-
----
-
-## 3. Complex Mechanical Interplays Specific to Venn
-
-### I. Monad Dual-Consciousness & Living Persona
-* **Source**: *Whisper Nets*, p. 149 & *Collapsing Now*, pp. 154–161.
-* **Living Persona Synthesis**: Monads project an un-brickable Living Persona directly from their mental attributes and resident Nanite Volume (NV 6), without requiring a physical cyberdeck (*Whisper Nets*, p. 149).
-* **ASDF Derivation**:
-
-```{python}
-#| echo: false
-#| output: asis
-print(get_matrix_asdf_derivation_table("venn"))
-```
-
-### II. Cyberlimb Redliner & 4-Limb Replacement Synergy
-* **Source**: *Sixth World Companion*, p. 138 (Redliner Quality), p. 131 (Cyber Singularity Seeker), and *SR6 Core*, p. 287.
-* **Full Limb Conversion**: With 4 full cyberlimbs (both arms and both legs) installed, the Redliner quality grants **+2 Agility and +2 Strength** across all physical tasks, operating safely at Essence 0.1 (*Sixth World Companion*, p. 138).
-* **Cyber Singularity Seeker**: Grants **+2 Willpower** for reaching extreme low-essence augmentation thresholds (*Sixth World Companion*, p. 131).
-
-```{python}
-#| echo: false
-#| output: asis
-print(get_cyberware_capacity_table("venn"))
-```
-
-```{python}
-#| echo: false
-#| output: asis
-print(get_augmentations_accounting_table("venn"))
-```
-
-### III. Nanite Volume & Action Surge Stacking
-* **Source**: *Whisper Nets*, p. 149 & *SR6 Core*, p. 40 (Action Economy).
-* **Physical Boost & Action Economy**: A Minor Action allows rolling a Nanite Volume (NV 6) test. Hits may be allocated to increase physical attributes by +1 or add +1 Minor Action per hit (*Whisper Nets*, p. 149).
-* **Turn-Start 5 Minor Action Ceiling**: *"You cannot start your turn with more than 5 minor actions (all others are lost)"* (*SR6 Core*, p. 40). Pushing +4 Minor Actions from NV Boost hits this hard ceiling (**1 Major + 5 Minor Actions**).
-* **In-Turn Action Trading**: After the turn begins, Venn may trade 4 Minor Actions for 1 Major Action, resulting in **2 Major Actions and 1 Minor Action** for tactical surges (*SR6 Core*, p. 40).
-
-### IV. Skillwires & Streaming Activesoft Protocols
-* **Source**: *SR6 Core*, pp. 284, 287.
-* **Wireless Bonus**: Operating Skilljack R6 and Skillwires R6 with wireless connectivity enabled grants a **+1 dice pool bonus** to all streamed activesofts and permits **spending Edge** on streamed skill tests (*SR6 Core*, p. 284).
-* **Streaming Ranks**: Any Rating 6 activesoft (Close Combat, Cracking, Firearms) provides **7 effective skill dice** (Rating 6 + 1 Wireless ON).
-
-### V. SRM Monthly Expenses & Downtime Cadence Protocol
-* **Source**: *Shadowrun Missions Guide v2.4*, pp. 17–19.
-* **Monthly Obligations**: Every second official SRM mission, recurring expenses are settled:
-  * Low Lifestyle: ¥2,000/mo (St. Simon's Island off-grid boathouse).
-  * Hooder Quality (Rating 3): ¥3,000/mo allocated to coastal free clinics and solar microgrids (*Sixth World Companion*, p. 132).
-* **Downtime Action Resolution**:
-  * **1 Major Downtime Action**: Dedicated to *Working for the Streetdoc* (converting Karma to Nuyen for augmentations at 1 Karma : ¥7,000) or cyberware diagnostic calibration (*SRMG v2.4*, p. 18).
-  * **1 Minor Downtime Action**: *Working for the People*—funded directly by the ¥3,000 Hooder obligation, generating **+1 Karma** at no additional nuyen charge (*SRMG v2.4*, p. 19).
+### IV. Monthly Expenses, `GAS R3`, & MUG Decay Protocol
+* **Source:** *Shadowrun Missions Guide v2.4*, pp. 17–20, 59–60; *6WC*, p. 137.
+* Every second SRM settles `Low Lifestyle` (`¥2,000/mo`) and `Hooder R3` (`¥3,000/mo`, funding *Work for the People* for `+1 Karma/mo`).
+* **River People MUG** starts at `C7/L8` and decays naturally (`8 → 7 → 6 → 5 → 4`) across Months 1–4, liberating 4 Major Actions and locking permanently at `-4K` Submersion discounts (`1` Minor Action/mo, `¥350/mo` dues).

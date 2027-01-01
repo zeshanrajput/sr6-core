@@ -451,7 +451,17 @@ def compile_character(char_id: str) -> Dict[str, Any]:
         "sins": purchases_data.get("sins", existing_char.get("sins", [])),
         "licenses": purchases_data.get("licenses", existing_char.get("licenses", [])),
         "living_persona": living_persona,
-        "monad_abilities": totals.get("Monad_Abilities", []) or existing_char.get("monad_abilities", []),
+        "monad_abilities": (
+            totals.get("Monad_Abilities", [])
+            or (
+                existing_char.get("monad_abilities", [])
+                if (
+                    "monad" in str(identity.get("mortype", "")).lower()
+                    or "monad" in str(identity.get("heritage", "")).lower()
+                )
+                else []
+            )
+        ),
         "synergies": synergies,
         "exceptions": ExceptionsRegistry.get_character_exceptions(char_id, repo_dir)
     }

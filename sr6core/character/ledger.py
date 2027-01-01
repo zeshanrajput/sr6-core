@@ -51,6 +51,14 @@ CHARGEN_BASELINES: Dict[str, Dict[str, Any]] = {
         "Heat": 0,
     },
     "venn": {
+        "Nuyen": 760,
+        "Karma": 4,
+        "Submersion_Grade": 2,
+        "Resonance": 6,
+        "Total_Reputation": 0,
+        "Heat": 0,
+    },
+    "cyber_monad": {
         "Nuyen": 570,
         "Karma": 3,
         "Nanite_Volume": 6,
@@ -79,7 +87,7 @@ def init_character(char_id: str) -> str:
     _GLOBAL_LOG_STATE["Character"] = cid
 
     baseline = CHARGEN_BASELINES.get(cid, {})
-    if cid == "venn":
+    if cid == "cyber_monad":
         _GLOBAL_LOG_STATE["Nuyen"] = baseline.get("Nuyen", 570)
         _GLOBAL_LOG_STATE["Lifetime_Nuyen"] = baseline.get("Nuyen", 570)
         _GLOBAL_LOG_STATE["Karma"] = baseline.get("Karma", 3)
@@ -1706,7 +1714,7 @@ def get_log_totals(log_path: Optional[Any] = None) -> Dict[str, Any]:
         "Submersion_Grade": _GLOBAL_LOG_STATE.get("Submersion_Grade", 0),
         "Initiation_Grade": _GLOBAL_LOG_STATE.get("Initiation_Grade", 0),
         "Resonance": _GLOBAL_LOG_STATE.get("Resonance", 0),
-        "Nanite_Volume": _GLOBAL_LOG_STATE.get("Nanite_Volume", 6 if _GLOBAL_LOG_STATE.get("Character") == "venn" else 0),
+        "Nanite_Volume": _GLOBAL_LOG_STATE.get("Nanite_Volume", 6 if _GLOBAL_LOG_STATE.get("Character") == "cyber_monad" else 0),
         "Reputation": rep_dict,
         "Total_Reputation": total_rep,
         "Sprites": _GLOBAL_LOG_STATE.get("Sprites", []),

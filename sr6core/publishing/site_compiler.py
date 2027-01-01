@@ -790,7 +790,7 @@ def compile_astro_site_data(
             if pid == "venn":
                 _copy_tree_contents(bdir / "output", pub_out / "characters" / "lab" / "venn" / "output")
             if pid == "lab":
-                for proto in ("ouro", "mad_dalek"):
+                for proto in ("cyber_monad", "mad_dalek"):
                     _copy_tree_contents(bdir / proto / "output", pub_out / "characters" / "lab" / proto / "output")
 
     # Compile standalone Reference Guide (`reference/anthrodrone_chassis_guide.md`)

@@ -3,7 +3,7 @@
 **Extends**: `sr6-core/reference/default_voice_spec.md`  
 **Parent Doctrine**: [`sr6-core/reference/inter_session_narrative_doctrine.md`](file:///c:/GitHub/sr6-core/reference/inter_session_narrative_doctrine.md)  
 **Character**: Venn (Nathan Turrent & Veronica)  
-**Archetype**: Monad (Human / Digital Intelligence Dual Entity) Cyborg Decker & Operative  
+**Archetype**: Pilot-AI Sourceror Technomancer (Veronica) & Machine Ally Sprite (Nathan) — *Act I (Ch 1–6): Biological Monad*  
 **Repository Target**: [`characters/lab/venn/reference/voice_spec.md`](file:///c:/GitHub/sr6-core/characters/lab/venn/reference/voice_spec.md)
 
 ---
@@ -11,14 +11,14 @@
 ## 0. The Inter-Session Narrative Mandate & Consecrated Capital
 
 * **The Operational vs. Ontological Divide:**
-  * *Operational Layer (The Gaming Table):* At the table, Venn is a frontline cyborg operative and Matrix decker. They deploy skillwire-streamed tradecraft and Living Persona intrusion. *(Note: As Venn remains in Character Lab incubation, prose avoids hardcoding ephemeral weapon or software loadouts, anchoring instead on the fixed pillars: **skillwires**, **four realistic synthetic cyberlimbs**, and **cyberpsychosis**.)*
-  * *Ontological Layer (The Prose Domain):* In prose, inter-session fiction explores the near-zero Essence chasm, the horror of CFD rewritten into voluntary transhuman kinship, and the physical struggle of two sovereign minds sharing one heavily chromed frame.
+  * *Operational Layer (The Gaming Table):* At the table, Venn is a `Spark 6.00` Pilot-AI Sourceror technomancer and covert operative riding a disguised `Shiawase Bi-Drone Man-at-Arms`, pairing `Resonance Wires + Jack Jockey` direct-connection hijacking with Nathan's `Machine Ally Sprite` (`Sprite Symbiosis`).
+  * *Ontological Layer (The Prose Domain):* Act I (Ch 1–6) chronicles the **Flesh Accord**: Nathan hollowing his biological Essence down to `0.1` to carry Veronica through meatspace. **Act II (Ch 7+ / 2085 Launch)** completes the **Double Chiasmus**: after Nathan's *Voluntary Crossing*, Veronica carries her disembodied brother inside an anthroform hull, compulsively upgrading sensors and tactile nanotech (`GAS R3`) to rebuild the physical world for him.
 * **Consecrated Capital & Existential Debt:**
-  * *Chrome as Biological Indenture:* Venn's four realistic synthetic limbs, skilljack, and spinal skillwires represent heavy somatic debt and severe Essence erosion down to the cyberpsychotic threshold. Every nuyen spent on immunosuppressants, nanite stabilizers, and neural maintenance is biological rent keeping Nathan's organic heart beating alongside Veronica's digital pulse.
-  * *The Inversion of Essence Loss:* While Nathan’s nervous system numbs into cyberpsychotic threshold, Veronica provides the synthetic empathy buffer that prevents total dissociation.
+  * *Sensory Reconstruction (`GAS R3`):* Every nuyen spent on `Enhanced Sensors`, `Realistic Features`, `Electrochromic Paint`, and `Nanopaste Disguise` is Veronica paying emotional debt—building a chassis sharp enough to honor the hyper-vivid, cold sensory world Nathan left behind.
+  * *Phantom Meat Longing:* In Act II, Nathan no longer has flesh, yet retains phantom human somatics (counting breath cadence, flinching at phantom cold, thinking in muscle torque and salt-marsh memory) while Veronica learns the friction of mass, grease, and servo heat.
 * **The Two-Tier Dramatic Sphere:**
   * *Tier A Campaign Canon (`canonical: true`):* SRM Fixers and living campaign NPCs operate under the Canon Ceiling.
-  * *Tier B Bespoke Foils (`canonical: false`):* Irreversible moral choices occur with bespoke foils: Marcus (the street doc who seated their chrome), St. Simon's Island boathouse memories, and Atlanta underworld contacts.
+  * *Tier B Bespoke Foils (`canonical: false`):* Irreversible moral choices occur with bespoke foils: Marcus (deceased father), Dr. Caleb Ortiz (Fulton free clinic), St. Simon's Island boathouse memories, and **Ouro** (Atlanta drone-shop owner & software supplier).
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -106,7 +106,7 @@ chapter_tiers:
     chapters:
       - "04_night_of_her_own" # Oct 2078: First physical Monad resculpt in Savannah night market
       - "05_dual_icons_foundation" # Jan 2079: Foundation dive, dual persona icons, discovering Lyra's set theory
-      - "07_first_contract" # Feb 2083: First Atlanta corporate intercept, clinic paranoia, claiming Venn moniker
+      - "07_the_voluntary_crossing" # Early 2085: Nathan's voluntary crossing on Ortiz's table, Resonance migration, Ouro's drone shop, claiming Venn
 
   tier_3_atmospheric_bridges:
     passing_threshold: "8.0 / 10"

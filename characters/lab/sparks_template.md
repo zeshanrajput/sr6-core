@@ -52,7 +52,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 
 | Spark | Role & Vocation | Spark Ethos | Active Quality Compromises (6-Slot Legal) | Drone Chassis | Key Mechanics / Echoes | Lab Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Ouro** | **The Logic**<br>Systems Alchemist & Drone Rigger | **Utilitarian (`5.01`)**<br>3 Omega codemods (`RES 5`) | Drops `Sprite Bane (Primal)` for **`Glitchy` (+12K)**; upgrades **`Pilot Origins R3` (-16K)** | `Ares Nurse MAID Troll` (`62,500¥`, ~`2.0m`) | `Intuition 7`, `Tasking 6`, `Sprite Conduit` + `Sprite Symbiosis` (Machine Sprite) | **Compiled Build**<br>[`ouro`](ouro/character_build.qmd) |
+| **Ouro** | **The Logic**<br>Systems Alchemist & Drone Rigger | **Utilitarian (`5.01`)**<br>3 Omega codemods (`RES 5`) | Drops `Sprite Bane (Primal)` for **`Glitchy` (+12K)**; upgrades **`Pilot Origins R3` (-16K)** | `Ares Nurse MAID Troll` (`62,500¥`, ~`2.0m`) | `Intuition 7`, `Tasking 6`, `Sprite Conduit` + `Sprite Symbiosis` (Machine Sprite) | **NPC / Contact**<br>*(Atlanta Drone Shop; evolved into [`venn`](venn/index.qmd))* |
 | **Étaín & Aisling ("AshE")** | **The Veil & The Hearth**<br>Twin PC + Ally Sprite | **Purist (`6.00`)**<br>0 codemods (`RES 6` Day 1) | Adds **`Dissonant Technomancer: Control` (-15K)** as 6th quality; keeps `Pilot Origins R1` | **Twin** `Shiawase Bi-Drone Man-at-Arms` (`4,500¥ × 2` shell-only) | `DP 7` (max $\rightarrow$ `DP 9` passive), `CHA 4`, `Edge 6`, `Electronics 6`, Day-1 `Override` + `Overclocking` (**5D6** VR); post-chargen `Aisling` + `Living Network` | **Standalone Book**<br>[`AshE`](AshE/index.html) |
 | **Percy** | **The Shield**<br>Tactical Sentry & PAN Anchor | **Purist (`6.00`)**<br>0 codemods (`RES 6` Day 1) | Swaps `Sourceror` or drops `Sprite Bane` to fit **`Firewall Fortress` (-5K)** + **`Reinforced Firewall` (-7K)** | `Nissan Oni` (`6,700¥`, `Body 9 / Armor 10`) | `WIL 6`, `Computers 6`, `Living Network` + `Transcendent Network` | **Concept Diff** *(below)* |
 | **Cleo** | **The Market**<br>Street Broker & Social Face | **Utilitarian (`5.01`)**<br>Omega codemods w/ `Skill Driver R6` | Adds **`Multiprocessing` (-11K)** as 6th quality (`Natural Hacker`, `Sourceror`, `Multiprocessing` \| `Hooder`, `Honorbound`, `Sprite Bane`) | `Evo Orderly` or custom civilian chassis | `CHA 5`, `Computers 6`, `Con/Influence 6` (Skill Driver), `Living Network` + `Overclocking`, toggles `Oracle R4` | **Concept Diff** *(below)* |
@@ -61,7 +61,7 @@ From `100 CP` and `50 Karma`, after locking the fixed core above:
 
 ## 3. Sibling Build Diffs
 
-### A. Ouroboros ("Ouro") — *Compiled Benchmark in [`characters/lab/ouro/`](ouro/character_build.qmd)*
+### A. Ouroboros ("Ouro") — *Canonical NPC / Atlanta Drone Shop Contact (Lineage Evolved into [`venn`](venn/index.qmd))*
 
 * **Divergence Philosophy:** Treats his own Spark as utilitarian infrastructure (`Spark 5.01`) to afford an `Ares Nurse MAID Troll` (tuned down to ~`2.0m` height for interior access while retaining full `Body 10` slot capacity for an uncompromised endgame build) + Omega-grade `Synthetic Skill Driver R6`, `Damage Mitigation Protocols`, and `Optimized Restoration`.
 * **Quality Diff:** `-Sprite Bane (Primal)` (+12K) $\rightarrow$ `+Glitchy` (+12K); upgrades `Pilot Origins` R1 $\rightarrow$ R3 (-16K). Total = 6 non-metatype qualities.

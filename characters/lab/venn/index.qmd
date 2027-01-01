@@ -1,11 +1,11 @@
-# VENN // Nathan Turrent & Veronica
+# VENN // Veronica & Nathan Turrent
 
 ::: {.callout-note icon=false}
 ## 🔬 Character Lab Prototype // In Design
-This character build and narrative anthology is currently in the **[Character Lab](../../lab/README.md)** (Tabletop Canon Line: Pre-Play Incubation). Metrics reflect chargen optimization, theoretical mechanical benchmarks, and solo prelude interludes rather than active table campaign play.
+This character build and narrative anthology is currently in the **[Character Lab](../../lab/README.md)** (Tabletop Canon Line: Pre-Play Incubation). Venn's original biological Monad build is archived as a generic benchmark in **[Cyber Monad](../cyber_monad/character_build.qmd)**.
 :::
 
-Welcome to the consolidated operative dossier and story anthology for **Venn** (Nathan Turrent & Veronica) in Shadowrun 6th Edition.
+Welcome to the consolidated operative dossier and story anthology for **Venn** (**Veronica & Nathan Turrent**) in Shadowrun 6th Edition.
 
 ```{python}
 #| echo: false
@@ -27,21 +27,21 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 ### [CHARACTER_DOSSIER]
 
 * **Callsign:** Venn
-* **Physical Driver:** Nathan Turrent (Human Male)
-* **Resonant AI Engine:** Veronica (Emergent Digital Intelligence)
-* **Classification:** Monad (Consensual Dual Consciousness) (*Whisper Nets*, p. 149)
-* **Essence:** Cyberpsychotic Threshold *(Synthetic Cyberlimbs & Used Skillwires)*
+* **Primary Pilot / Vessel:** Veronica (`AI-Pilot AI`, `Spark 6.00`, `Sourceror`)
+* **Ally Sprite Companion:** Nathan Turrent (Level 1+ Machine Ally Sprite via *Sprite Symbiosis*)
+* **Physical Chassis:** `Shiawase Bi-Drone Man-at-Arms` (`Electrochromic Paint`, `Nanopaste Disguise`, `Smart Cosmetics`)
+* **Signature Edge:** `Resonance Wires` + `Jack Jockey` (remote direct-connection hijacking)
 * **System Status:** ONLINE // ACTIVE
 :::
 
 ::: {.g-col-6 .cyber-card}
 ### [CAMPAIGN_METRICS]
 
-* **Lifetime Karma:** `{python} log_totals.get('Lifetime_Karma', 0)`
-* **Current Karma:** `{python} log_totals.get('Karma', 0)`
-* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 4745):,}"`
-* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 4745):,}"`
-* **Hooder Commitment:** ¥2,000/month *(Coastal Free Clinics & Refugee Grids)*
+* **Lifetime Karma:** `{python} log_totals.get('Lifetime_Karma', 4)`
+* **Current Karma:** `{python} log_totals.get('Karma', 4)`
+* **Lifetime Nuyen Earned:** ¥`{python} f"{log_totals.get('Lifetime_Nuyen', 760):,}"`
+* **Liquid Capital:** ¥`{python} f"{log_totals.get('Nuyen', 760):,}"`
+* **Hooder Commitment:** ¥3,000/month *(Fulton Free Clinic & Coastal Refugees)*
 * **Total Reputation:** `{python} log_totals.get('Total_Reputation', 0)`
 :::
 
@@ -49,15 +49,11 @@ log_totals = get_log_totals(["core/character_log.qmd", "core/character_purchases
 
 ::: {.cyber-card}
 ### [CORE_SUMMARY & CREATIVE VISION]
-Born in 2062 from an embryo salvaged during the Renraku Arcology Shutdown and raised on the salt marshes of St. Simon's Island, Georgia, Nathan Turrent grew up alongside Veronica—an emergent digital intelligence recovered from the same sublevels. When four realistic synthetic limbs, a skilljack, and used spinal skillwires drove Nathan to the cyberpsychotic Essence threshold, Veronica voluntarily bonded with his nervous system to form **Venn**: a stable, sovereign Monad entity entering the 2085 shadows in his early twenties.
+Act I (Chapters 1–6) chronicles the **Flesh Accord**: born in 2062 from a cryo-embryo salvaged during the Renraku Arcology Shutdown and raised on St. Simon's Island alongside Veronica—an emergent digital intelligence recovered from the same sublevels—Nathan hollowed out his biological Essence down to the `0.1` cyberpsychotic threshold to carry his sister through meatspace.
 
-This anthology explores the tactile reality of dual-consciousness, extreme augmentation, and somatic integration:
+In Chapter 7 (*The Voluntary Crossing*), when seven years of failing used skillwires pushed Nathan to the brink of terminal dissociation, he made the sovereign choice to cross over rather than trap his sister inside a mindless husk. Now the roles are reversed: **Veronica** wears the `Shiawase Man-at-Arms` frame, compulsively upgrading its sensors and tactile nanotech (*GAS R3*) to rebuild the physical world for **Nathan's** surviving Machine Ally Sprite soul.
 
-* **The Shared Sensory Reservoir:** Overlapping meatspace telemetry and Matrix resonance without cartoon transformations or diagnostic jargon.
-* **Mutual Neural Grounding:** Veronica anchoring Nathan's fracturing human soul when the chrome goes cold, while Nathan provides a warm biological home in defiance of corporate extraction teams.
-* **Retaining Humanity at Low Essence:** The moral and visceral reckoning of extreme cyberware implantation balanced by quiet communal empathy on the coastal fringe.
-
-For Venn's canonical background questionnaire, Monad co-existence schema, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**.
+For Venn's canonical background questionnaire, ethics, and contact network, see **[Twenty Questions](chapters/twenty_questions.qmd)**, or browse the **[Visual Specification & Concept Gallery](chapters/visual_spec.qmd)**.
 
 ---
 
@@ -69,5 +65,5 @@ For Venn's canonical background questionnaire, Monad co-existence schema, ethics
 * **[A Night of Her Own](narrative/04_night_of_her_own.md)** *(Oct 2078 — Savannah Monad Resculpt)*
 * **[Dual Icons](narrative/05_dual_icons_foundation.md)** *(Jan 2079 — Deep Matrix Foundation)*
 * **[The Sabotaged Berth](narrative/06_sabotaged_berth.md)** *(Feb 2079 — Refusing the DSEC-I Mars Exodus)*
-* **[The First Contract](narrative/07_first_contract.md)** *(Feb 2083 — Atlanta Rail Yards & Claiming Venn)*
+* **[The Voluntary Crossing](narrative/07_the_voluntary_crossing.md)** *(2085 — Fulton Clean-Room, Ouro's Shop & Claiming Venn)*
 :::

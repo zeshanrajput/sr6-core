@@ -2,6 +2,8 @@
 
 <audio controls src="audio/06_sabotaged_berth.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Veronica keeping watch beside Nathan during the St. Simon's Island nor'easter](../images/ch06_sabotaged_berth.webp){width="100%"}
+
 ## Log Entry - 2079-Feb-14
 
 ## Geocoordinate Resolution - St. Simon's Island Boathouse, Coastal CAS

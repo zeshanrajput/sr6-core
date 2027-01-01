@@ -57,9 +57,9 @@ An off-grid coastal boathouse and marine repair shop on St. Simon’s Island. Th
 
 **Note**: TBD pending SRM 2085 contacts.
 
-- **Underground Street Doc (Dr. Ortiz / Shadow Healthcare Community)**: An old associate of Nathan's father who runs a perimeter free clinic, supplying used-grade cyberware diagnostics and receiving diverted corporate immunosuppressants.
-- **Maritime Hardware Smuggler**: Supplies off-grid satellite links, clean-room filters, and marine salvage parts along the Georgia coast.
-- **Shadow Fixer (Parnell)**: An Atlanta broker who verifies high-grade pharmaceutical grabs and provides cracked Activesofts.
+- **Ouro (Atlanta Drone Shop & Software Contact, Connection 4 / Loyalty 2)**: Runs an independent Atlanta drone workshop; supplies Venn's Rating 9 core autosofts and hardline bench access.
+- **Dr. Caleb Ortiz (Perimeter Free Clinic Director, Connection 2 / Loyalty 1)**: Runs the Fulton free clinic where Nathan crossed over; receives monthly Hooder R3 clinic support.
+- **River People (NOLA / Gulf MUG, Connection 7 / Loyalty 8)**: Emergent technomancer network linking Gulf coast relays and Atlanta nodes.
 
 10. Your character’s in between runs and there’s nothing on the to-do list until tomorrow afternoon. They might go hit the range, or maybe they run downtown to catch a combat biker match. What do they do for the day?
 
@@ -79,7 +79,7 @@ Venn strictly refuses contracts involving the capture, enslavement, or terminati
 
 13. If you have an Awakened or technomancer character, consider your character’s tradition or related paradigm. Even within the major established magical traditions and technomantic streams, they may have their own way of doing things. What drew your character to that particular paradigm, how does it affect the way they view the world and their abilities? How does it translate into their choice of mentor spirit or paragon, and how does it affect the appearance of the spirits or sprites they conjure or compile?  
 
-Venn is a Monad (Special Heritage) with natural nanite swarm processing operating a Monad Living Persona (*Whisper Nets*, p. 149). Becoming a Monad was the shared vision of their parents, raising Nathan and Veronica together. Early trode links and shared sensory experiments prepared both for consensual fusion—Nathan enduring the physical cyberware trauma while Veronica restructured her code to co-inhabit a biological host.
+Venn operates as a **Spark 6.00 Pilot-AI Sourceror Technomancer** (*Hack & Slash*, pp. 114, 129) anchored by **Sprite Symbiosis**—Veronica holds the living persona and `Shiawase Man-at-Arms` chassis while **Nathan** rides beside her as a **Level 1 Machine Ally Sprite**, a remnant of the brother who hollowed out his flesh to carry her through meatspace in Act I.
 
 14. Personal augmentations are common in the Sixth World, even though some prejudices against them persist. Cyberware and bioware are rarely cheap, and many augmentations are illegal or require licenses. How did your character come to have the enhancements they have, how were they paid for, and what motivated the choices they made?  
 

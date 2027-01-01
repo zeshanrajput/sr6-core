@@ -172,8 +172,8 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
         if body_chassis_nuyen == 0.0 and "drones" in data:
             # Fallback estimation from drone catalog
             body_chassis_nuyen = 136750.0
-    elif char_id == "venn":
-        # Venn's 4 used synthetic limbs, adapsin, medkit, nanohive were prioritized at chargen (Priority A/B)
+    elif char_id == "cyber_monad":
+        # Cyber Monad's 4 used synthetic limbs, adapsin, medkit, nanohive were prioritized at chargen (Priority A/B)
         # Essence dropped from 6.00 to 0.49 (-5.51 Essence)
         essence_lost = max(0.0, 6.00 - float(data.get("attributes", {}).get("essence", 0.49)))
         body_chassis_nuyen = max(body_chassis_nuyen, 275000.0)  # Standard ~275k chrome investment
@@ -201,8 +201,10 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
         pressure_indicators.append(f"Somatic Indenture: {body_share_pct}% of capital tied directly to physical frame/cyberware.")
     if char_id == "reiko":
         pressure_indicators.append("Homeostatic Metabolism: DIY used chassis modifications (Double Clutch sweat equity) consume scarce downtime actions on soldering, deburring, and firmware.")
+    elif char_id == "cyber_monad":
+        pressure_indicators.append("Homeostatic Maintenance: Low Essence chasm and 4 synthetic limbs demand continuous hydraulic flushing and nanite pacemaking to prevent host rejection.")
     elif char_id == "venn":
-        pressure_indicators.append("Homeostatic Maintenance: 0.49 Essence chasm and 4 synthetic limbs demand continuous hydraulic flushing and nanite pacemaking to prevent host rejection.")
+        pressure_indicators.append("Sensory Reconstruction (GAS R3): Ongoing Shiawase Man-at-Arms upgrades rebuild tactile and sensor fidelity for Nathan's Ally Sprite inside Veronica's helm.")
     elif char_id == "velvet":
         pressure_indicators.append("Somatic Recovery: High cosmetic distortion (Cosmetic Control R2) extracts downtime rest, tea rituals, and fascial recovery.")
     if identity_share_pct >= 15.0:

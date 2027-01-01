@@ -107,11 +107,11 @@ def test_export_velvet_commlink_xml():
 
 
 def test_export_venn_commlink_xml():
-    """Verify de novo export for Venn (Street Samurai / Cyborg) serializes cyberware & essence changes."""
+    """Verify de novo export for archived Cyber Monad (Street Samurai / Cyborg) serializes cyberware & essence changes."""
     cm = CharacterManager()
-    data = cm.get_character_data("venn")
+    data = cm.get_character_data("cyber_monad")
     assert data is not None
-    repo_path = cm.get_character_repo_dir("venn")
+    repo_path = cm.get_character_repo_dir("cyber_monad")
 
     xml_str = export_commlink_xml(data, char_repo_path=repo_path)
     root = ET.fromstring(xml_str)
@@ -405,19 +405,17 @@ def test_commlink_archetype_subsystem_segregation():
     assert v_root.find("adeptPowers") is not None and len(v_root.find("adeptPowers")) >= 3
     assert v_root.find("foci") is not None and len(v_root.find("foci")) >= 1
 
-    # 3. Venn (Street Samurai / Cyborg)
+    # 3. Venn (Spark 6.00 Pilot-AI Sourceror Technomancer)
     vn_data = cm.get_character_data("venn")
     vn_repo = cm.get_character_repo_dir("venn")
     vn_root = ET.fromstring(export_commlink_xml(vn_data, char_repo_path=vn_repo))
 
-    assert vn_root.find("datastructures") is None or len(vn_root.find("datastructures")) == 0
-    assert vn_root.find("complexforms") is None or len(vn_root.find("complexforms")) == 0
-    assert vn_root.find("metaEchoes") is None or len(vn_root.find("metaEchoes")) == 0
+    assert vn_root.find("datastructures") is not None and len(vn_root.find("datastructures")) >= 1
+    assert vn_root.find("complexforms") is not None and len(vn_root.find("complexforms")) >= 4
+    assert vn_root.find("metaEchoes") is not None and len(vn_root.find("metaEchoes")) >= 2
     assert vn_root.find("foci") is None or len(vn_root.find("foci")) == 0
     assert vn_root.find("spells") is None or len(vn_root.find("spells")) == 0
     assert vn_root.find("adeptPowers") is None or len(vn_root.find("adeptPowers")) == 0
-    assert vn_root.find("essenceChanges") is not None and len(vn_root.find("essenceChanges")) >= 8
-    assert len(vn_root.findall(".//items/item[@mode='IMPLANTED']")) >= 8
 
 
 def test_commlink_xml_structural_and_decision_invariants():

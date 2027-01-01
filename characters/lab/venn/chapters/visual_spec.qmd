@@ -1,0 +1,197 @@
+# Visual Specification & Concept Gallery
+
+> **Canonical Reference:** Maintained in [reference/visual_anchors.md](../reference/visual_anchors.md) and coupled directly to active launch hardware in [core/character_purchases.qmd](../core/character_purchases.qmd).
+
+::: {.callout-note}
+### Creative Reuse & AI Art Policy
+
+You are welcome to reference or work with Venn (Veronica & Nathan Turrent)!
+
+* **Original Character Writing:** Licensed under **CC BY 4.0** for public or commercial projects (credit me and note any changes). Please check with me before making substantial narrative changes (e.g., killing them off or altering core relationships).
+* **AI-Generated Character Art:** Only AI-generated art is used for my personal characters (never commissioned or licensed artist work). You are free to reuse these visual assets as long as the character's narrative context stays intact.
+
+[Read the full Creative Reuse & AI Policy →](../../../reference/creative_reuse_and_ai_policy.md){.btn .btn-sm .btn-outline-primary}
+:::
+
+---
+
+## 1. Visual Identity, Color Palettes & Art Direction
+
+Venn's visual design tracks the **Double Chiasmus** from coastal salt-marsh biology into matte-grey synthetic hardware—balancing weathered Atlantic practicality against crisp digital luminescence.
+
+### Master Color Palettes
+
+#### Physical & Coastal Palette (Meatspace & Hardware)
+
+| Swatch & Role | Hex | Usage Notes |
+| :--- | :--- | :--- |
+| `<span class="sr6-swatch" style="background:#2F4F4F;"></span>`{=html} Slate Grey | `#2F4F4F` | Matte-grey `Shiawase Man-at-Arms` polymer-alloy chassis, thermal layers, Atlantic storm skies. |
+| `<span class="sr6-swatch" style="background:#4A3B32;"></span>`{=html} Salted Oilskin Brown | `#4A3B32` | Nathan's weathered coastal oilskin duster coat (carried onto the Act II chassis as an `Armor Jacket`). |
+| `<span class="sr6-swatch" style="background:#8B5A2B;"></span>`{=html} Weathered Bronze | `#8B5A2B` | Marcus's twin brass optical loupes, dockside hardware, warm tungsten workshop lamps. |
+
+#### Matrix & Resonance Palette (Digital Identity & Sprite Signature)
+
+| Swatch & Role | Hex | Usage Notes |
+| :--- | :--- | :--- |
+| `<span class="sr6-swatch" style="background:#00FFFF;"></span>`{=html} Electric Cyan | `#00FFFF` | Veronica's optic feeds, AR photonic bleed, fiber-optic avatar threads, Foundation conduits. |
+| `<span class="sr6-swatch" style="background:#4B0082;"></span>`{=html} Deep Indigo | `#4B0082` | Veronica's luminous avatar irises, Deep Matrix shadows, atmospheric depth. |
+| `<span class="sr6-swatch" style="background:#E6E6FA;"></span>`{=html} Silver-White | `#E6E6FA` | Primary fiber-optic avatar weave, Resculpt highlights, clean-room halogen bounce. |
+| `<span class="sr6-swatch" style="background:#FFB000;"></span>`{=html} Warm Amber | `#FFB000` | **Nathan's** Matrix persona wireframe (`Ch 05`) and inner optic spark when co-piloting via *Sprite Symbiosis*. |
+
+### Act I vs. Act II Design Anchors
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+### Act I — The Flesh Accord (Ch 01–06)
+
+* **Physical Anchor:** **Nathan Turrent** (`he/him`), lean 23yo human (~178 cm) in weathered brown oilskin duster over slate-grey thermal wear, titanium skilljack socket behind the right ear, and four realistic synthetic limbs with cool seam traces.
+* **Resonant Partner:** **Veronica** (`she/her`), translucent silver-white and electric-cyan fiber-optic AR projection (*Blade Runner 2049* photonic bleed and superimposition).
+* **Meatspace Disguise:** *Monad Resculpt* (canonical Ch 04 form — shoulder-length mousey brown hair with blonde highlights, brown-grey eyes, dark coastal rainwear).
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+### Act II — 2085 Launch Vessel (Ch 07+)
+
+* **Physical Vessel:** **`Shiawase Bi-Drone Man-at-Arms`** (~1.45–1.55m, matte-grey anthroform chassis) draped in Nathan's weathered oilskin duster coat (`Armor Jacket`) over dark tactical cargo trousers and heavy boots.
+* **Disguise Layer (`"Resculpt"` Stack):** Smooth sculpted blank synthetic faceplate dressed with commlink-reconfigurable **`Nanopaste Disguise`** and PAN-linked **`Smart Cosmetics`** over **`Electrochromic Paint`** panels.
+* **Dual Optic Signature:** Crisp electric-cyan optics (`Veronica`) flickering with a small, stubborn inner warm-amber spark (`Nathan` riding via *Sprite Symbiosis*).
+:::
+
+:::
+
+### Staging & Photonic Bleed Rules
+
+* **AR Superimposition:** When Veronica projects in Act I scenes, her cyan-silver light casts genuine photons onto wet cedar planks, surgical steel, and wool blankets—never floating as flat 2D holograms.
+* **Clinical Tension Over Melodrama:** Surgical and crossing scenes favor stark halogen contrast, steady negative space, and restrained blocking to keep the body-horror stakes clear.
+* **Meatspace Dissonance:** Third-party observers notice brief stillness while internal consensus resolves, breath-metered cadence, and quiet mechanical precision beneath the worn coastal coat.
+
+---
+
+## 2. Studio Reference Turnaround Sheets (`16:9` WebP)
+
+All studio sheets use a grounded DSLR photorealistic dual-panel (front + three-quarter) turnaround layout with zero text or labels.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Nathan Turrent — Act I Host (`ref_nathan.webp`)
+![Nathan Turrent — Studio Turnaround Sheet](../images/ref_nathan.webp){width="100%"}
+
+Lean athletic 23yo build, mousey brown hair with sun-bleached blonde highlights, blue-grey eyes with subtle AR catchlight, faint wrist/collar synthskin seams, titanium skilljack socket behind the lower right ear, weathered oilskin duster.
+
+`<a href="../images/ref_nathan.webp" download="ref_nathan.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Veronica — Digital Avatar (`ref_veronica_avatar.webp`)
+![Veronica — Foundation Digital Avatar Turnaround Sheet](../images/ref_veronica_avatar.webp){width="100%"}
+
+Translucent silver-white fiber-optic light woven with electric-cyan data conduits, shimmering shoulder-length hair, luminous deep-indigo eyes, poised analytical warmth on a dark charcoal backdrop.
+
+`<a href="../images/ref_veronica_avatar.webp" download="ref_veronica_avatar.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Veronica — Canonical Meatspace (`ref_veronica_meatspace.webp`)
+![Veronica — Meatspace & Resculpt Reference Sheet](../images/ref_veronica_meatspace.webp){width="100%"}
+
+Locked from Chapter 4 (*A Night of Her Own*): soft jawline, intelligent brown-grey eyes, shoulder-length mousey brown hair with natural blonde highlights, dark weathered coastal oilskin rain jacket over casual layers. Canonical target for *Resculpt* and *Nanopaste* disguises.
+
+`<a href="../images/ref_veronica_meatspace.webp" download="ref_veronica_meatspace.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Venn — Act II Launch Chassis (`ref_venn_chassis.webp`)
+![Venn — Shiawase Bi-Drone Man-at-Arms Turnaround Sheet](../images/ref_venn_chassis.webp){width="100%"}
+
+Compact (~1.50m) matte-grey `Shiawase Bi-Drone Man-at-Arms` chassis with tight-ankle industrial legs, smooth blank sculpted faceplate, dual cyan-and-warm-amber optics, and Nathan's oversized weathered oilskin duster.
+
+`<a href="../images/ref_venn_chassis.webp" download="ref_venn_chassis.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+:::
+
+### Supporting Contact Reference
+
+::: {.cyber-card}
+#### Ouro — Atlanta Drone Shop Contact (`ref_ouro.webp`)
+![Ouro — Canonical Studio Reference Sheet](../images/ref_ouro.webp){fig-align="center" width="70%"}
+
+Canonical visual sheet shared with the `AshE` portfolio: youthful East Asian features, neat dark hair, translucent **phosphor-green grid smartvisor**, and dark ribbed charcoal crewneck sweater. In Venn's Atlanta scenes, Ouro operates his workshop inside a tall, broad-shouldered **Ares Large Nurse MAID** (`Nurse MAID Troll`) anthroform drone frame.
+
+`<a href="../images/ref_ouro.webp" download="ref_ouro.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+---
+
+## 3. Narrative Anthology Chapter Stills (`16:9` WebP)
+
+Grounded 35mm DSLR cyberpunk film stills spanning Act I (*The Flesh Accord*) through *The Voluntary Crossing*.
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 01 — [The Day a God Fell](../narrative/01_the_day_a_god_fell.md)
+![Dr. Marcus Turrent and Lyra fleeing the collapsing Renraku Arcology](../images/ch01_the_day_a_god_fell.webp){width="100%"}
+
+*Aug 2061 — Renraku Arcology.* Dr. Marcus Turrent clutches a cryo-embryo canister while Lyra carries the glowing cyan optical databrick through smoke-filled red-lit corridors.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 02 — [The Salt Marsh Node](../narrative/02_salt_marsh_node.md)
+![Seven-year-old Nathan and Veronica on the St. Simon's Island boathouse dock](../images/ch02_salt_marsh_node.webp){width="100%"}
+
+*Oct 2069 — St. Simon's Island.* Seven-year-old Nathan holds wet pluff mud toward Veronica's cyan-silver AR projection at blue-hour dusk on the cedar dock.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 03 — [Threading the Wire](../narrative/03_threading_the_wire.md)
+![Threading the spinal skillwires beneath Marcus's boathouse](../images/ch03_threading_the_wire.webp){width="100%"}
+
+*Jun 2078 — Boathouse Clean-Room.* Marcus operates behind Nathan's right ear under harsh halogen glare while Veronica stands right at Nathan's bedside like a worried nurse, resting one glowing cyan hand gently on his head.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 04 — [A Night of Her Own](../narrative/04_night_of_her_own.md)
+![Veronica experiencing Savannah's River Street night market via Monad Resculpt](../images/ch04_night_of_her_own.webp){width="100%"}
+
+*Oct 2078 — Savannah.* Veronica's first night of physical embodiment under warm amber market lanterns on rain-slick River Street—locked as `ref_veronica_meatspace.webp`.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 05 — [Dual Icons](../narrative/05_dual_icons_foundation.md)
+![Dual sovereign icons inside the Deep Matrix Foundation](../images/ch05_dual_icons.webp){width="100%"}
+
+*Jan 2079 — Deep Matrix Foundation.* Nathan in unmistakable obsidian-slate and warm-amber (`#FFB000`) wireframe Matrix icon form beside Veronica's silver-cyan avatar before the overlapping set-theory archive.
+:::
+
+::: {.g-col-12 .g-col-md-6 .cyber-card}
+#### Ch 06 — [The Sabotaged Berth](../narrative/06_sabotaged_berth.md)
+![Veronica keeping watch beside Nathan during the St. Simon's Island nor'easter](../images/ch06_sabotaged_berth.webp){width="100%"}
+
+*Feb 2079 — St. Simon's Island.* Nor'easter night inside the dim boathouse: Veronica rests one glowing palm into the wool over sleeping Nathan's chest beside the dark diagnostic terminal and hanging brass loupes.
+:::
+
+:::
+
+::: {.cyber-card}
+#### Ch 07 — [The Voluntary Crossing](../narrative/07_the_voluntary_crossing.md)
+![Venn and Ouro inside the Atlanta drone bay](../images/ch07_the_voluntary_crossing.webp){fig-align="center" width="100%"}
+
+*Jan 2085 — Ouro's Atlanta Drone Shop.* Broad-shouldered Ouro (`Ares Large Nurse MAID` in charcoal crewneck and phosphor-green grid smartvisor) rests a palm on the steel cradle as Venn (`Shiawase Man-at-Arms` draped in Nathan's weathered oilskin duster) smooths a first ridge of silver-grey nanopaste onto a blank synthetic cheekbone, inner amber spark glowing behind cyan optics.
+:::
+
+---
+
+## 4. Hardware-Visual Coupling (`Man-at-Arms` & `"Resculpt"` Stack)
+
+Active visual hardware tracked in [core/character_purchases.qmd](../core/character_purchases.qmd) and [reference/mechanical_plan.md](../reference/mechanical_plan.md):
+
+| Component | Active Launch Spec | Visual Presentation |
+| :--- | :--- | :--- |
+| **Primary Chassis** | `Shiawase Bi-Drone Man-at-Arms` (`4,500¥`) | Compact `~1.50m` matte-grey anthroform frame, clean polymer-alloy joints, tight-ankle legs. |
+| **Surface Shift** | `Electrochromic Paint` (`1,500¥`, `1` Elec slot) | Instant colorway and pattern shifting across exterior panels (Minor Action). |
+| **Facial Disguise** | `Nanopaste Disguise` (`2,000¥`) + `Smart Cosmetics` (`850¥`) | Commlink-reconfigurable synthetic features recreating *Monad Resculpt* on demand. |
+| **Outerwear & Sidearm** | `Armor Jacket` (oilskin cut, `1,000¥`) + `Colt Manhunter` (`1,500¥`) | Nathan's weathered dark brown coastal oilskin duster; concealed silenced heavy pistol. |
+| **Endgame Roadmap** | `Enhanced Sensors 8` + `Chameleon Coating 4` + `Realistic Features 4` | Penciled-in `10/10` Electronics slots restoring tactile/sensor fidelity for Nathan. |

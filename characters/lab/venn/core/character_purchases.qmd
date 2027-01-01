@@ -6,91 +6,70 @@
 from sr6core.character.ledger import inc, inc_many, modifier
 ```
 
-This ledger itemizes character creation augmentations, nanite abilities, nanite colonies, tactical gear, activesofts, identities, and operational maintenance.
+This ledger itemizes character creation hardware, software, nanotech disguise gear, identity documents, and operational maintenance for **Venn (Veronica & Nathan)**.
 
 ---
 
-### Monad Nanite Abilities
+### Drone Chassis & Installed Modifications
 
-* **Monad Matrix Attributes:** *(Whisper Nets, p. 149 — Character Creation, 5 Karma)*
-  * Synthesizes Living Persona ASDF (Attack: CHA, Sleaze: INT, Data Processing: LOG, Firewall: WIL) via internal nanite matrix co-processing.
-* **Resculpt:** *(Collapsing Now, p. 11 / Whisper Nets, p. 145 — Character Creation, 5 Karma)*
-  * Extended Intuition + NV (16, 1 combat round) test to alter facial appearance, skin tone, and voice (+2 dice pool bonus on Disguise tests; provides physical embodiment vehicle for Veronica).
-* **Monad Toughness:** *(Collapsing Now, p. 154–161 — Character Creation, 5 Karma)*
-  * Adds one-half Nanite Volume (+3 boxes at NV 6) to Condition Monitors (+2 Physical, +1 Stun), and shifts all Wound Modifiers down by one level.
-* **Physical Attribute Boost:** *(Whisper Nets, p. 149 — Character Creation, 5 Karma)*
-  * Minor Action: roll NV test (6 dice). Each hit can add +1 Minor Action per combat round or boost a physical attribute for duration.
-* **Rapid Cellular Healing:** *(Collapsing Now, p. 154–161 — Character Creation, 5 Karma)*
-  * Minor or Major Action: roll NV test (6 dice) to reduce Condition Monitor damage boxes by hits (Major Action heals double hits and grants +1 situational Edge).
-* **Adrenal Control:** *(Collapsing Now, p. 154–161 — Character Creation, 5 Karma)*
-  * Minor Action: WIL + NV test to remain conscious and active when physical or stun condition monitors are full.
+* **Shiawase Bi-Drone Man-at-Arms (Medium Anthro Drone):** *(Double Clutch, p. 117 — 4,500¥, Avail 3L)*
+  * `BOD 10 / ARM 8 / PLT 2 / SEN 2` (`3` w/ *Sensor Upgrade*), `10/10/10` mod slots, `3` Std Hardpoints (`1` stock arm mount), `STR 3` cyberlimbs.
+* **Passive Stealth Features:** *(Double Clutch, p. 139 — 1,000¥, 1 Elec slot)*
+  * `+1` detection Threshold / `-1` defender hit.
+* **Electrochromic Paint:** *(Double Clutch, p. 138 — 1,500¥, 1 Elec slot, Avail 2)*
+  * Alters surface color and livery as a Minor Action (core layer of Venn's nanotech *Resculpt* stack).
 
 ---
 
-### Cyberware, Bioware & Geneware Augmentations
+### Data Structure Hardware & Workshops
 
-* **Adapsin Therapy (Therapeutic Geneware):** *(Body Shop, p. 4, 10 — 30,000¥ / 0.10 Ess)*
-  * Reduces Essence cost of all installed cyberware by 10% (round down) post-grade calculations (cyberware only; bioware and geneware are exempt).
-* **Two Full Synthetic Cyberarms (Used Grade w/ Agility +4 Enhancement):** *(SR6 Core, p. 288 & p. 247; Body Shop, p. 5 — 40,000¥ / 1.98 Ess total)*
-  * Capacity: 8 each (Left Arm: 4 AGI+4 + 2 Utility Kit -> **2 Open Capacity**; Right Arm: 4 AGI+4 -> **4 Open Capacity**), Avail 4.
-  * With Redliner operates at **Agility 8 / Strength 4** (surges to **Agility 10 / Strength 6** when overdriven).
-* **Built-in Utility Kit (Installed in Left Cyberarm):** *(Body Shop, p. 44 — 1,000¥ / 0.00 Ess, 2 Cap)*
-  * Integrated micro-soldering, lock diagnostics, and optical wire taps for zero-penalty hardware decker bypass.
-* **Two Full Synthetic Cyberlegs (Used Grade w/ Agility +4 Enhancement & Bulk Mod R4):** *(SR6 Core, p. 288 & p. 247; Body Shop, p. 5, 44 — 40,000¥ / 1.98 Ess total)*
-  * Capacity: 14 each (4 AGI+4 + 6 Nanohive + 2 Inline Skates + 2 Hydraulic Jacks R2 = 14/14 Capacity fully utilized!), Avail 4.
-  * With Redliner operates at **Agility 8 / Strength 4** (surges to **Agility 10 / Strength 6** when overdriven).
-* **Bulk Modification Rating 4 (2x Cyberlegs):** *(Body Shop, p. 44 — 4,000¥ / 0.00 Ess)*
-  * Expands each cyberleg to **14 Capacity**.
-* **Two Nanohives Rating 3 (Used Grade, Installed in Left & Right Cyberlegs):** *(Body Shop, p. 4, 10 — 45,000¥ / 0.00 Ess)*
-  * 6/6 Capacity in each leg; combined Rating 6 Nanohive capacity, supporting up to 18 Nanite Volume (24 wireless) and replenishing 6 NV/hr.
-* **Hydraulic Jacks Rating 2 (Installed in 2x Cyberlegs):** *(SR6 Core, p. 289 — 5,000¥ / 0.00 Ess, 2 Cap each)*
-  * Reduces Athletics jumping and Flying Kick launch threshold by 2 (minimum threshold 1 hit); absorbs up to 4 boxes of falling damage.
-* **Retractable Inline Skates (2x Cyberlegs):** *(Body Shop, p. 48 — 500¥, 4 Cap total)*
-  * 10m high-speed ground glide.
-* **Betaware Bone Density Augmentation Rating 4 (Bioware):** *(SR6 Core, p. 286 & Body Shop, p. 101 — 30,000¥ / 0.84 Ess)*
-  * Bioware — exempt from Adapsin discount (cyberware only). Base 1.20 Ess x 0.7 Betaware = 0.84 Ess.
-  * +4 Body for damage resistance soak (9 Soak unarmored), 4P Unarmed DV, +3 Attack Rating.
-* **Used Skilljack (Rating 6):** *(SR6 Core, p. 247 — 60,000¥ / 0.59 Ess)*
-  * Supports up to Rating 6 skillsofts; total rating capacity = 24.
-* **Used Skillwires (Rating 6):** *(SR6 Core, p. 247 — 60,000¥ / 0.59 Ess)*
-  * Wireless Bonus: Grants +1 dice pool modifier to active skills routed via skillwires.
-* **Used Math SPU:** *(Body Shop, p. 5 — 12,500¥ / 0.25 Ess)*
-  * Lowers Edge boost cost by 1 (to minimum 1) on Cracking, Electronics, and Build/Repair tests; lowers by 2 when overdriven with +1 wild die.
+* **Resonance Focus (Rating 4) Hardware:** *(Hack & Slash, p. 71 — 20,000¥)*
+  * Bonded for `4 Karma`; grants `+4` dice to Resonance-linked tests (`6 → 10` effective).
+* **Engineering [Industrial Mechanic] Shop:** *(CRB, p. 274 — 5,000¥)* + **Toolkit:** *(500¥)*
+* **Coding Shop:** *(Hack & Slash, p. 56 — 500¥)*
+  * Supports source-code encoding for upgrading **Nathan**'s Ally Sprite.
 
 ---
 
-### Nanite Colony Suite (1 Template + 6 Prioritized Bioamplifiers)
+### Custom Autosofts (Rating 9 via Ouro's Atlanta Drone Shop)
 
-* **Neuromuscular Amplifier Colony Template (Permanent Nanohive Software):** *(Body Shop, p. 4, 86 — 15,000¥, 2 NV)*
-  * Adds +1 DV to all melee and unarmed attacks (5P Unarmed base DV).
-* **Pre-Built Bio-Response Override Colony (Dose):** *(Body Shop, p. 4 — 3,500¥, 3 NV)*
-  * Increases Willpower attribute by +1 (WIL 8) and adds +1 box to Stun Condition Monitor (13 boxes).
-* **Pre-Built Neurochemical Regulator Colony (Dose):** *(Body Shop, p. 4 — 4,500¥, 2 NV)*
-  * Increases Charisma by +1 in social situations and composure tests (CHA 3 / Persona Attack 3).
-* **Pre-Built Neocortical Neural Amplifier Colony (Dose):** *(Body Shop, p. 4 — 5,500¥, 2 NV)*
-  * Grants +1 dice pool modifier on all skill tests linked to Logic (Cracking, Electronics, Biotech, etc.).
-* **Pre-Built Limbic Neural Amplifier Colony (Dose):** *(Body Shop, p. 4 — 6,500¥, 2 NV)*
-  * Grants +1 dice pool modifier on all skill tests linked to Intuition (Perception, Stealth, etc.).
-* **Pre-Built Neural Pattern Reinforcement Colony (Dose):** *(Body Shop, p. 4 — 7,000¥, 2 NV)*
-  * Grants +1 dice pool modifier on all skill tests linked to Agility (Athletics, Firearms, Close Combat, etc.).
-* **Pre-Built Tech Infestation Colony (Dose):** *(Body Shop, p. 4, 86 — 3,500¥, 1+ NV)*
-  * Direct hardware hijacking into Living Persona without physical data tap.
+* **Clearsight (R9):** *(4,500¥)*
+* **Evasion (R9):** *(4,500¥)*
+* **Maneuvering [Shiawase Man-at-Arms] (R9):** *(4,500¥)*
+* **Stealth [Shiawase Man-at-Arms] (R9):** *(4,500¥)*
+* **Close Combat (R9):** *(4,500¥)*
+* **Targeting [Heavy Pistols] (R9):** *(4,500¥)*
+* **Engineering [Industrial Mechanic] (R9):** *(4,500¥)*
 
 ---
 
-### Activesoft Roster & Field Equipment
+### Datasofts, Languages & Cyberprograms
 
-* **Close Combat Activesoft (Rating 6 — Matrix Subscription):** *(0¥ / Matrix Subscription)*
-  * Runs via Skillwires R6 with Wireless-ON (+1) for 7 skill dice (15d6 Unarmed pool with Cyberarm AGI 7 + Neural Pattern Reinforcement; 17d6 when Overdriven to AGI 9).
-* **Cracking Activesoft (Rating 6 — Commercial License):** *(30,000¥)*
-  * Commercial license running via Skilljack/Skillwires with full wireless Edge access (14d6 Cracking pool with LOG 6 + Neural Amp; 16d6 with Math SPU Overdrive).
+* **Personal Assistant (R6):** *(600¥)*
+* **Mapsoft (Atlanta & Coastal Georgia):** *(100¥)*
+* **Shopsoft (Drones, Weapons, Software):** *(150¥)*
+* **Soft Language: English (R5):** *(2,500¥)*
+* **Basic Cyberprograms (4 @ 60¥ = 240¥):** `Baby Monitor`, `Emulator`, `Signal Scrubber`, `Toolbox`.
+* **Standard Hacking & Rigger Programs (6 @ 250¥ = 1,500¥):** `Armor`, `Directional Shield`, `Encryption`, `Fork`, `Hitchhiker`, `Overclock`.
+* **Nexus Protocol:** *(1,000¥)* | **P-Ice Spines:** *(500¥)* | **MeFeed:** *(0¥)*.
+
+---
+
+### "Resculpt" Nanotech Disguise, Armor & Weaponry
+
+* **Nanopaste Disguise:** *(Smooth Operations, pp. 122–123, 126 — 2,000¥, Avail 4I)*
+  * Commlink-reconfigurable facial mask providing on-demand identity shifts without reapplication.
+* **Smart Cosmetics:** *(Smooth Operations, pp. 124, 126 — 850¥, Avail 4)*
+  * PAN-linked color-shifting nanocosmetics for rapid subtle disguise maintenance.
+* **Armor Jacket (Weathered Oilskin Cut):** *(CRB, p. 265 — 1,000¥)*
+  * Worn over the `Man-at-Arms` frame (`0` mod slots).
 * **Colt Manhunter (Heavy Pistol):** *(1,500¥)*
-  * Smartlink (+2 AR), Concealed Holster, Silencer, 5 spare clips, 100 regular, 100 gel rounds.
-* **Securetech SkinShield (w/ Ballistic Hood):** *(Firing Squad p. 3 / Seattle p. 5 — 3,150¥)*
-  * +2 DR form-fitting under-armor, +1 DR Ballistic Hood, Capacity 2, Avail 3, Social Mod 0.
-* **Contacts (Rating 3 w/ Smartlink & Flare Compensation):** *(2,850¥, 3/3 Cap)*
-* **Earbuds (Rating 2 w/ Audio Enhancement & Soundlink):** *(630¥, 2/2 Cap)*
-* **Renraku Sensei Commlink:** *(1,000¥)*
-  * DR 3 | DP 3 | FW 1; everyday burner SIN broadcast. Veronica uses Monad Living Persona for all Shadow Matrix operations.
+  * Smartlink, Silencer, Concealed Holster, 5 spare clips, regular & gel rounds.
+
+---
+
+### Identity & Lifestyle
+
+* **Fake SIN (Rating 4):** *(10,000¥)*
 * **Fake License (Rating 4 — Firearms):** *(800¥)*
-* **Low Lifestyle (Off-Grid Coastal Boathouse):** *(2,000¥ / 1st month prepaid)*
+* **Low Lifestyle (1 Month Prepaid):** *(2,000¥)*

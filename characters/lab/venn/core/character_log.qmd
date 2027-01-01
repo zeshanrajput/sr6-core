@@ -3,12 +3,12 @@
 ```{python}
 #| echo: false
 #| include: false
-from sr6core.character.ledger import init_character, state, print_contacts_summary
+from sr6core.character.ledger import init_character, state, print_contacts_summary, contact
 
 init_character("venn")
 ```
 
-This ledger records complete campaign mission history, Karma earned and spent, liquid Nuyen balances, reputation, and contact favor progressions.
+This ledger records complete campaign mission history, Karma earned and spent, liquid Nuyen balances, Submersion progression, reputation, and contact favor progressions for **Venn** (**Veronica & Nathan Turrent**).
 
 ---
 
@@ -19,7 +19,7 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 * **Current Nuyen:** ¥`{python} f"{state['Nuyen']:,}"`
 * **Lifetime Nuyen Earned:** ¥`{python} f"{state['Lifetime_Nuyen']:,}"`
 * **Total Reputation:** `{python} state.get('Total_Reputation', 0)`
-* **Monad Nanite Volume:** `{python} state.get('Nanite_Volume', 6)`
+* **Resonance:** `{python} state.get('Resonance', 6)` | **Submersion Grade:** `{python} state.get('Submersion_Grade', 2)`
 
 ---
 
@@ -27,10 +27,12 @@ This ledger records complete campaign mission history, Karma earned and spent, l
 
 | Date | Mission Title | GM | Karma Earned | Nuyen Earned | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **2026-07-26** | *Character Creation (Point Buy 100)* | System | 3 | ¥570 | Full Monad Cyborg Chargen Balance |
+| **2027-01-01** | *Character Creation (Point Buy 100)* | System | 4 | ¥760 | Spark 6.00 Pilot-AI Sourceror (`Man-at-Arms`, `Jack Jockey + Resonance Wires`, `GAS R3`, `Sprite Conduit + Symbiosis`, `4K` banked for Session-1 Nathan Ally Sprite) |
 
 ---
 
-## Contact Roster
+## Contact Roster (Chargen Baseline)
 
-*(Contacts roster pending official launch of the SRM 2085 season).*
+* `{python} contact("River People", connection=7, loyalty=8, type_name="NOLA / Gulf MUG", region="NOLA", types=["Matrix"], notes="Character Creation — Emergent Group (MUG Decay Protocol)")`
+* `{python} contact("Ouro", connection=4, loyalty=2, type_name="Drone Shop Owner / Emergent Software", region="ATL", types=["Matrix", "Engineering"], notes="Character Creation — Atlanta workshop & Rating 9 autosoft supplier")`
+* `{python} contact("Dr. Caleb Ortiz", connection=2, loyalty=1, type_name="Free Clinic Director", region="ATL", types=["Medical"], notes="Character Creation — Fulton perimeter clinic; witnessed Nathan's voluntary crossing")`

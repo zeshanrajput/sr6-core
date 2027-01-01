@@ -134,9 +134,8 @@ def test_fillable_pdf_velvet_and_venn(char_manager, tmp_path):
     char_manager.export_character("venn", fmt="pdf", output_path=str(venn_pdf))
     n_pages, n_vals, _ = _read_pdf_widgets(str(venn_pdf))
     assert n_pages == 2
-    assert n_vals["Essence"] == "0.49"
-    assert "Synthetic Cyberarm" in n_vals["Augmentations"]
-    assert "[Monad]" in n_vals["Adept Powers or Other Abilities"]
+    assert n_vals["Essence"] == "6.0"
+    assert "Resonance Wires" in n_vals["Spells/Preparations/Rituals/Complex Forms"] or "Attack Attribution" in n_vals["Spells/Preparations/Rituals/Complex Forms"]
 
 
 def test_fillable_pdf_ashe_sheet(char_manager, tmp_path):

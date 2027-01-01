@@ -2,6 +2,8 @@
 
 <audio controls src="audio/02_salt_marsh_node.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Seven-year-old Nathan and Veronica on the St. Simon's Island boathouse dock](../images/ch02_salt_marsh_node.webp){width="100%"}
+
 ## Log Entry - 2069-Oct-04
 
 ## Geocoordinate Resolution - St. Simon's Island, Coastal Confederate American States

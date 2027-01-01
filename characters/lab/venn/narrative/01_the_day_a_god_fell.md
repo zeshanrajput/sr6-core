@@ -2,6 +2,8 @@
 
 <audio controls src="audio/01_the_day_a_god_fell.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Dr. Marcus Turrent and Lyra fleeing the collapsing Renraku Arcology](../images/ch01_the_day_a_god_fell.webp){width="100%"}
+
 ## Log Entry - 2061-Aug-15
 
 ## Geocoordinate Resolution - Renraku Arcology, Seattle, North America

@@ -2,6 +2,8 @@
 
 <audio controls src="audio/05_dual_icons_foundation.mp3" style="width: 100%; margin-bottom: 20px;"></audio>
 
+![Dual sovereign icons inside the Deep Matrix Foundation](../images/ch05_dual_icons.webp){width="100%"}
+
 ## Log Entry - 2079-Jan-12
 
 ## Geocoordinate Resolution - Unmapped Foundation Node, Deep Matrix Domain

@@ -3,7 +3,7 @@
 **Extends**: [`reference/default_storyboard_spec.md`](../../../reference/default_storyboard_spec.md)  
 **Parent Doctrine**: [`reference/inter_session_narrative_doctrine.md`](../../../reference/inter_session_narrative_doctrine.md)  
 **Character**: Venn (Nathan Turrent & Veronica)  
-**Archetype**: Monad (Human / Digital Intelligence Dual Entity) Technomancer & Operative  
+**Archetype**: Pilot-AI Sourceror Technomancer (Veronica) & Machine Ally Sprite (Nathan)  
 
 This document tracks the modular narrative architecture for **Venn (Nathan Turrent & Veronica)** across living campaign play ([SRM / CMP][doctrine]). Because tabletop missions are played across disparate operational environments, Venn's dual-consciousness dynamics, Essence-erosion chiasmus, and Monad survival vectors are organized into **six thematic verticals** (three external campaign vectors and three internal existential crucibles).
 
@@ -160,7 +160,7 @@ TBD
 | `[ch-04]` | [04_night_of_her_own.md](../narrative/04_night_of_her_own.md) | Chapter | Oct 2078: Veronica's first physical embodiment via Resculpt |
 | `[ch-05]` | [05_dual_icons_foundation.md](../narrative/05_dual_icons_foundation.md) | Chapter | Jan 2079: Foundation dive; dual resonant icons |
 | `[ch-06]` | [06_sabotaged_berth.md](../narrative/06_sabotaged_berth.md) | Chapter | Feb 2079: Marcus's burial; sabotaging the DSEC-I Gagarin Mars manifest |
-| `[ch-07]` | [07_first_contract.md](../narrative/07_first_contract.md) | Chapter | Feb 2083: First professional shadow contract in Atlanta |
+| `[ch-07]` | [07_the_voluntary_crossing.md](../narrative/07_the_voluntary_crossing.md) | Chapter | Early 2085: Voluntary crossing, Resonance migration, Ouro's shop & claiming Venn |
 
 <!-- Markdown Reference Link Definitions (Single Point of Maintenance) -->
 [doctrine]: ../../../reference/inter_session_narrative_doctrine.md
@@ -176,4 +176,4 @@ TBD
 [ch-04]: ../narrative/04_night_of_her_own.md
 [ch-05]: ../narrative/05_dual_icons_foundation.md
 [ch-06]: ../narrative/06_sabotaged_berth.md
-[ch-07]: ../narrative/07_first_contract.md
+[ch-07]: ../narrative/07_the_voluntary_crossing.md
