@@ -150,8 +150,9 @@
 * **5. New Year's Eve `2081 → 2082` Puyallup Studio Party Sequence (`POSTED` — `mefeed.qmd` + `visual_spec.qmd`):**
   * **Chronological Order (Reverse-Chron on `mefeed.qmd`; Midnight Kiss Last):**
     1. **`22:47` Roll-In at the Puyallup Garage** (`POSTED` — [nye_garage_arrival.webp](../images/nye_garage_arrival.webp), [nye_garage_arrival_closeup.webp](../images/nye_garage_arrival_closeup.webp)): Pre-midnight arrival of Aisling, SegFault, Étaín, Piper, M0dem, and Rout3r.
-    2. **`23:18` Repeater Duty & Cross-Grid Family Toast** (`POSTED` — [nye_repeater_family_toast.webp](../images/nye_repeater_family_toast.webp)): Étaín supervising Table Six at the workbench while Cleo, Percy, and Ouro toast through the party's pocket-host AR projection (`2K` `.webp`).
-    3. **`00:00:04` Backseat First Kiss — *Aisling & SegFault*** (`POSTED` — [nye_backseat_kiss.webp](../images/nye_backseat_kiss.webp), **final midnight beat**): OPSEC-scrubbed midnight drop from the parked SUV (`2720×1530` `2K` `.webp`, zero fellow-PC dialogue fabricated).
+    2. **`23:18` Repeater Duty & Cross-Grid Family Toast** (`POSTED` — [nye_repeater_family_toast.webp](../images/nye_repeater_family_toast.webp)): Étaín supervising Table Six at the workbench while Cleo, Percy, and Ouro stand in glowing cyan-blue wireframe AR (`2K` `.webp`).
+    3. **`23:48` Point-Zero Ping — Reiko's Visit** (`POSTED` — [nye_reiko_apophenian_visit.webp](../images/nye_reiko_apophenian_visit.webp), locked ref [ref_reiko_apophenian.webp](../images/ref_reiko_apophenian.webp)): Encrypted inner-circle ping where Étaín hugs Reiko's "black-glowy" Dissonant Avatar of Apophenian AR form seamlessly while Aisling reassures a shocked SegFault beside them (`2K` `.webp`).
+    4. **`00:00:04` Backseat First Kiss — *Aisling & SegFault*** (`POSTED` — [nye_backseat_kiss.webp](../images/nye_backseat_kiss.webp), **final midnight beat**): OPSEC-scrubbed midnight drop from the parked SUV (`2720×1530` `2K` `.webp`, zero fellow-PC dialogue fabricated).
 
 ---
 

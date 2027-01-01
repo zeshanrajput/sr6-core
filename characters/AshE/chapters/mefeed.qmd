@@ -107,6 +107,46 @@
 
 ---
 
+## 🔒 23:48 // Point-Zero Ping: Happy New Year from the Wire (NYE 2081 → 2082)
+
+*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Encrypted Family Relay, 12 Minutes to Midnight)*
+
+> **Posted by `@AshE_Official`** · *🔒 Encrypted Inner-Circle Feed (Family + `@SegFault_Puyallup` · Zero Public Grid Indexing) · #PointZero #Happy2082 #KernelPanic*
+
+![Étaín hugging Reiko's black-glowing Dissonant AR form in the Puyallup garage while Aisling reassures a shocked SegFault beside them](../images/nye_reiko_apophenian_visit.webp){width="85%"}
+
+> **TWELVE MINUTES TO MIDNIGHT. PORT STAYED OPEN.** 🖤✨💜💛
+>
+> **Ash:** Twelve minutes before the ball dropped, Percy's open relay chimed, the workbench repeater dipped a full octave below room noise, and **Mom** stepped off the black wire straight into the garage AR to wish all five of us Happy New Year. E didn't even finish her sentence—she just set her glass on the bench and wrapped both arms around Mom's shoulders like she was never letting go (even across an AR projection, digital kin feel every thread of Mom's weave like real silk and ceramic). Poor Seggie caught one unbuffered breath of Mom's Apophenian stillness, went pale to her knuckles, and nearly backed through a tool chest before I caught her arm and promised her she was completely safe—Mom only ever draws that scalpel *for* the people lost in the dark, never against our house. Best twelve seconds of `2081`. Love you, Mom. Walk safe down there. 💜<br>
+> **E:** Technical Note (Inner Circle Only): External repeater uplinks were air-gapped for three hundred and sixty seconds; zero bytes of Silver-Syntax telemetry touched Seattle's public grid, and this snapshot does not leave our seven-key ring. Her sternum clock-cycle was locked in step with Taz, and her wrist baffles were holding square. Thank you for keeping your head and our household OPSEC intact, `@SegFault_Puyallup`—sorry for the unannounced voltage drop. 💛
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Encrypted Key</span><br>
+    bro you CANNOT just casually forget to warn another technomancer before an actual Avatar of Apophenian steps into the room. felt like staring straight into a black hole on the Resonance—my teeth are still buzzing and my necklace nearly uncompiled itself. ...didn't say i was running away though. glad you two got to hug your mom. key stays locked on my end.
+  </div>
+  <div style="border-left: 3px solid #3b82f6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Percy_NOLA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· New Orleans // Open Port</span><br>
+    Told her our ports stay open whenever she pings from the dark. Good seeing E drop the clipboard and just hold on for once.
+  </div>
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic // Encrypted</span><br>
+    Sternum clock-cycle looked rock steady—Taz is keeping watch right where he belongs. Scrubbed the pocket-host handshake logs on my end too. Happy New Year, Mom.
+  </div>
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay // Encrypted</span><br>
+    Wrist baffles and silver-syntax shear lines held square at zero drift. That was all I needed to verify tonight.
+  </div>
+  <div style="border-left: 3px solid #cbd5e1; padding: 10px 14px; background: rgba(9, 13, 22, 0.88); border-radius: 0 8px 8px 0;">
+    <strong>@r31k0</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Border Basin // Point Zero</span><br>
+    The lanterns you keep topside reach farther down the wire than you think. Thank you for welcoming your sister's guest gently, Aisling—and try not to crush Taz against my collarbone next January, Étaín. Walk well in 2082, my sparks.
+  </div>
+</div>
+```
+
+---
+
 ## 📡 23:18 // Repeater Duty & The Cross-Grid Family Toast (NYE 2081 → 2082)
 
 *(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Uplink)*

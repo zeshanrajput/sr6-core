@@ -467,6 +467,13 @@ Pre-midnight `23:18` workshop candid at the Puyallup studio garage pegboard benc
 :::
 
 ::: {.cyber-card}
+#### New Year's Eve Point-Zero Visit — Reiko AR Hug (`nye_reiko_apophenian_visit.webp`)
+![New Year's Eve Point-Zero Visit — Reiko AR Hug](../images/nye_reiko_apophenian_visit.webp){fig-align="center" width="100%"}
+
+Pre-midnight `23:48` encrypted inner-circle candid in the Puyallup studio garage—Étaín (eyes closed in relief) tightly hugging Reiko's "black-glowy" subtractive Dissonant Avatar of Apophenian AR form (`ref_reiko_apophenian.webp`) seamlessly while Aisling gently reassures a visibly shocked SegFault on the left and Cleo, Percy, and Ouro watch warmly in glowing cyan-blue wireframe AR on the right.
+:::
+
+::: {.cyber-card}
 #### New Year's Eve Backseat First Kiss (`nye_backseat_kiss.webp`)
 ![New Year's Eve Backseat First Kiss — Aisling & SegFault](../images/nye_backseat_kiss.webp){fig-align="center" width="100%"}
 
@@ -667,6 +674,16 @@ Deep indigo-navy kimono-collar silk jacket, Solar Gold / Neon Indigo / Abyssal N
 :::
 
 ::: {.g-col-12 .g-col-md-4 .cyber-card}
+#### Reiko — Avatar of Apophenian (AR)
+`<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Personal player character."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Personal PC</span></div>`{=html}
+![Reiko Avatar of Apophenian AR Studio Reference Sheet](../images/ref_reiko_apophenian.webp){width="100%"}
+
+"Black-glowy" subtractive Dissonant AR hologram: smoked-obsidian & ice-silver wireframe, asymmetric bob, Syntax Error ceramic armor w/ 8-bit Taz crest, open nightshade kimono haori, Dead Pixel & peeling Triple Braid.
+
+`<a href="../images/ref_reiko_apophenian.webp" download="ref_reiko_apophenian.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
+:::
+
+::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Cleo
 `<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only original NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
 ![Cleo Studio Reference Sheet](../images/ref_cleo.webp){width="100%"}
@@ -686,7 +703,7 @@ Pan-Asian systems alchemist, glowing phosphor-green grid smartvisor, dark ribbed
 `<a href="../images/ref_ouro.webp" download="ref_ouro.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
-::: {.g-col-12 .g-col-md-6 .cyber-card}
+::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Percy
 `<div class="ip-badge-row"><span class="ip-badge ip-cc" title="Original IP licensed under CC BY 4.0. Credit me and note changes; check before major narrative shifts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 10a2.5 2.5 0 1 0 0 4M15 10a2.5 2.5 0 1 0 0 4"/></svg>CC BY 4.0 · Original IP</span><span class="ip-badge tier-story" title="Narrative-only original NPC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>Story NPC</span></div>`{=html}
 ![Percy Studio Reference Sheet](../images/ref_percy.webp){width="100%"}
@@ -696,7 +713,7 @@ Cobalt-blue and solar-gold wind-swept hair, dark technician coat with cobalt-and
 `<a href="../images/ref_percy.webp" download="ref_percy.webp" class="sr6-btn">⬇ Download WebP</a>`{=html}
 :::
 
-::: {.g-col-12 .g-col-md-6 .cyber-card}
+::: {.g-col-12 .g-col-md-4 .cyber-card}
 #### Brynne Taggart
 `<div class="ip-badge-row"><span class="ip-badge ip-cgl" title="Underlying character belongs to Catalyst Game Labs' Shadowrun setting. Studio sheet is original AI campaign art."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.5a3.5 3.5 0 1 0 0 5"/></svg>© CGL · Setting IP</span><span class="ip-badge tier-t1" title="Tier 1 SRMG Canon — Connection rating is locked."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>T1 · SRMG Canon</span></div>`{=html}
 ![Brynne Taggart Studio Reference Sheet](../images/ref_brynne_taggart.webp){width="100%"}
