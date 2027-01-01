@@ -180,3 +180,28 @@ def test_story_finalize_dry_run(tmp_path: Path):
     res = finalize_chapter(ch, char_id="reiko", dry_run=True)
     assert res["dry_run"] is True
     assert res["word_count"] > 20
+
+
+def test_mefeed_album_syntax_and_tagging(tmp_path: Path):
+    from sr6core.publishing.site_compiler import _compile_mefeed_data, _transform_quarto_syntax
+
+    chapters_dir = tmp_path / "chapters"
+    chapters_dir.mkdir(parents=True)
+    mf = chapters_dir / "mefeed.qmd"
+    mf.write_text(
+        "# @AshE_Official\n\n"
+        "## 📸 NYE Album\n\n"
+        "::: {.mefeed-album}\n\n"
+        "### 🥂 22:47 — Roll-In\n\n"
+        "![Arrival](../images/a.webp){width=\"88%\"}\n\n"
+        "### 🎆 00:00:04 — Midnight\n\n"
+        "![Kiss](../images/b.webp){width=\"88%\"}\n\n"
+        ":::\n\n---\n",
+        encoding="utf-8",
+    )
+    assert "sr6-mefeed-album" in _transform_quarto_syntax("::: {.mefeed-album}\nHello\n:::")
+    data = _compile_mefeed_data(tmp_path, {"__name__": "__qmd__"})
+    assert len(data["posts"]) == 1
+    post = data["posts"][0]
+    assert "sr6-mefeed-album" in post["html"]
+    assert "Photo Album" in post["tags"]

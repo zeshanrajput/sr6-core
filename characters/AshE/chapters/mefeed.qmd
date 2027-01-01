@@ -66,94 +66,58 @@
 
 ---
 
-## 🎆 00:00:04 // Backseat Resonance Bleed (Happy 2082!!)
+## 📸🎆 NYE 2081 → 2082 // Puyallup Studio Party Album
 
-*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party)*
+*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — 4-Moment Chronological Album · 5 Photos)*
 
-> **Posted by `@AshE_Official`** · *Seattle Local Grid · 24.6K Reshares · #Happy2082 #MidnightKiss #ResonanceBleed #NYEDate #Embers*
+> **Posted by `@AshE_Official`** · *Seattle Local Grid · 4 Moments (incl. 🔒 1 Encrypted 7-Key Frame) · #Happy2082 #NYE2081 #PuyallupParty #FamilyToast #MidnightKiss #NYEDate #Embers*
 
-![Midnight NYE candid between the SUV's Raccoon and Fox headrests as Aisling flares pastel-indigo kissing SegFault in the Puyallup rain](../images/nye_backseat_kiss.webp){width="85%"}
+::: {.mefeed-album}
 
-> **NEW YEAR, ZERO FIREWALLS. HAPPY 2082, EMBERS!!** 🎆💜✨
+### 🥂 22:47 — Roll-In
+
+> **Moment 1 of 4 · `22:47 PST` — Roll-In at the Puyallup Garage** · *Seattle Local Grid · 19.4K Reshares · #CrewRollIn #PuyallupParty*
+
+![Wide Shot: Aisling, SegFault, Étaín, Piper, M0dem, and Rout3r arriving under the Happy New Year 2082 garage banner](../images/nye_garage_arrival.webp){width="88%" fig-align="center"}
+
+![Closer 3/4 Shot: Piper, Aisling, SegFault, Étaín, M0dem, and Rout3r stepping into the Puyallup studio party](../images/nye_garage_arrival_closeup.webp){width="88%" fig-align="center"}
+
+> **WHO SAID SHADOWRUNNERS CAN'T CLEAN UP FOR NEW YEAR'S?!** 🥂✨🎆
 >
-> **Ash:** Wrapped up our `403 Forbidden` remaster pass just in time to swap out of studio sweats, borrow our favorite self-driving rig to scoop up the crew in the rain, and roll into the most chaotic Puyallup studio party of the year—heated garage, extension cords and pillows stacked by the wall, synthahol bubbly upstairs, extra ball-drops and treats on the floor, and half the room debating whether Seattle traffic law technically lets a dog drive. Right before the countdown hit midnight, Seggie and I ducked out to the backseat just to catch our breath in the quiet... and okay YES I lit up bright enough to trip the cabin diagnostic cam and no I am NOT apologizing!! Best start to `2082` ever. Stay bright, keep the ones you care about close, and happy New Year, Embers!! 💜🎆<br>
-> **E:** Editorial Addendum: All GPS coordinates, plate strings, and Puyallup host identifiers were scrubbed to `0.0` before my sister was allowed anywhere near the upload button. For the record: (1) the vehicle was stationary in park, (2) despite spirited legal arguments inside, the onboard pilot—not a canine—handled transport, (3) I kept `@M0dem` and `@Rout3r` away from both the punch bowl and the spare extension cords all night as promised, and (4) anyone making weird remarks in the replies about my sister's harmonic telemetry spike starts `2082` on our hardware blocklist. Happy New Year. 💛
+> **Ash:** Somehow we got the ENTIRE crew out of hoodies, armor jackets, and grease-stained tool vests on the exact same night!! We dusted off our qipaos, dragged Seggie out of her Füchs tee (AND look at her glowing!!), Piper brought wrapped presents from Ward 4, and Table Six actually combed their hair AND brought sparkling synthahol!! Walking into this heated Puyallup garage with tinsel on the rafters, Christmas trees still twinkling, and a giant `HAPPY NEW YEAR 2082` banner already glowing felt like stepping straight out of a holiday trid—except with way better company and at least one airbike parked next to the snacks. Countdown's in an hour, Embers. Dress loud, hug your people! 💜💛<br>
+> **E:** Editorial Addendum: All Puyallup host identifiers, plate strings, and door-lock telemetry were scrubbed to `0.0` before upload. For the record: (1) yes, `@M0dem` and `@Rout3r` arrived in actual collared shirts with zero solder burns visible, (2) I have already briefed Table Six on the exact perimeter separating the snack table from the spare extension cords, and (3) `@Piper_Tunnels` insists the wrapped box is *not* a salvaged battery cell in disguise. I reserve judgment until midnight. 💛
 
 ```{=html}
-<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
-    first of all, if anybody screenshots me out of my armor coat and Füchs tee I'm bricking your commlink before noon. second of all... yeah, okay, lighting up the whole backseat like an indigo neon sign and making my bracelet and necklace glow for twenty minutes straight was kinda unfair. happy 2082, sparky. 💜⚡
-  </div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
   <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
-    YOOO LOOK AT YOU TWO!! 😭💜✨ We were wondering where y'all vanished to right when the midnight ball-drops and extension-cord chaos kicked off inside!! Also Seggie cleaning up THAT good needs to be framed in Ward 4 immediately!! Happy 2082!! 🎆🥂
+    OKAY FIRST OF ALL WE ALL LOOK INCREDIBLE?? 😭✨ Second of all <strong>@AshE_Official (E)</strong> it is definitely NOT a battery cell—it's homemade cinnamon fudge AND a spare diode just in case the garage lights blow out before midnight! Happy early 2082 y'all!! 🥂💚
+  </div>
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    for the record i am strictly wearing this dress under protest and definitely NOT because sparky looked at me like that in the driveway. also who put me next to two walking LED strips before the countdown even started??
   </div>
   <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
-    Can confirm <strong>@Rout3r</strong> and I touched zero unauthorized hosts, zero lodge doors, and zero extension cords under E's supervision. 10/10 party, 10/10 autosoft parallel park—still think the dog could've made the green lights back to Capitol Hill though.
+    Brought the good synthahol and zero unauthorized decks. Feeling like a model citizen already.
   </div>
-  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
-    EXCUSE ME?! MIDNIGHT BACKSEAT KISS DROP AT 00:00?! THE PASTEL-INDIGO CIRCUIT FLARE?? HER JEWELRY GLOWING BACK?? THE LITTLE RACCOON AND FOX HEADRESTS?! I AM CRYING ON MY LIVING ROOM FLOOR HAPPY 2082 EMBERS 😭💜🎆
+  <div style="border-left: 3px solid #fbbf24; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Rout3r</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    <strong>@AshE_Official (E)</strong> just handed me a napkin like it was a non-disclosure agreement. Happy New Year, Seattle! 🎆
   </div>
   <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
-    <strong>Ash:</strong> TOO LATE <strong>@SegFault_Puyallup</strong> IT'S ALREADY MY WALLPAPER 💜✨ And thank you <strong>@Piper_Tunnels</strong>, hope everybody who crashed by the pillows stayed warm!! Happy 2082, Embers!! 🔥💜<br>
-    <strong>E:</strong> <strong>@M0dem</strong> Surviving until 01:30 without a packet violation qualifies as a New Year's miracle. Do not test your luck before January second. 💛
+    <strong>Ash:</strong> "UNDER PROTEST" OKAY <strong>@SegFault_Puyallup</strong> I SAW YOU CHECKING YOUR REFLECTION IN THE AIRBIKE MIRROR 💜✨ And <strong>@Piper_Tunnels</strong> cinnamon fudge + spare diode is genuinely the most thoughtful present ever!!<br>
+    <strong>E:</strong> It functions as both a napkin and a binding covenant, <strong>@Rout3r</strong>. Sign nothing else tonight. 💛
   </div>
 </div>
 ```
 
----
+### 📡 23:18 — Family Toast
 
-## 🔒 23:48 // Point-Zero Ping: Happy New Year from the Wire (NYE 2081 → 2082)
+> **Moment 2 of 4 · `23:18 PST` — Repeater Duty & The Cross-Grid Family Toast** · *Seattle Local Grid · 21.1K Reshares · #FamilyToast #TableSix*
 
-*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Encrypted Family Relay, 12 Minutes to Midnight)*
-
-> **Posted by `@AshE_Official`** · *🔒 Encrypted Inner-Circle Feed (Family + `@SegFault_Puyallup` · Zero Public Grid Indexing) · #PointZero #Happy2082 #KernelPanic*
-
-![Étaín hugging Reiko's black-glowing Dissonant AR form in the Puyallup garage while Aisling reassures a shocked SegFault beside them](../images/nye_reiko_apophenian_visit.webp){width="85%"}
-
-> **TWELVE MINUTES TO MIDNIGHT. PORT STAYED OPEN.** 🖤✨💜💛
->
-> **Ash:** Twelve minutes before the ball dropped, Percy's open relay chimed, the workbench repeater dipped a full octave below room noise, and **Mom** stepped off the black wire straight into the garage AR to wish all five of us Happy New Year. E didn't even finish her sentence—she just set her glass on the bench and wrapped both arms around Mom's shoulders like she was never letting go (even across an AR projection, digital kin feel every thread of Mom's weave like real silk and ceramic). Poor Seggie caught one unbuffered breath of Mom's Apophenian stillness, went pale to her knuckles, and nearly backed through a tool chest before I caught her arm and promised her she was completely safe—Mom only ever draws that scalpel *for* the people lost in the dark, never against our house. Seeing the Christmas lights shine straight through her dark wireframe made my chest ache so hard I almost lost my voice—I don't think I realized how much I was worrying about how thin the wire gets down there until she smiled at us. Still the best twelve seconds of `2081`. Please take care of yourself down there, Mom. We love you so much. 💜<br>
-> **E:** Technical Note (Inner Circle Only): External repeater uplinks were air-gapped for three hundred and sixty seconds; zero bytes of Silver-Syntax telemetry touched Seattle's public grid, and this snapshot does not leave our seven-key ring. Her sternum clock-cycle was locked in step with Taz, and her wrist baffles were holding square. Thank you for keeping your head and our household OPSEC intact, `@SegFault_Puyallup`—sorry for the unannounced voltage drop. 💛
-
-```{=html}
-<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Encrypted Key</span><br>
-    bro you CANNOT just casually forget to warn another technomancer before an actual Avatar of Apophenian steps into the room. felt like staring straight into a black hole on the Resonance—my teeth are still buzzing and my necklace nearly uncompiled itself. ...didn't say i was running away though. glad you two got to hug your mom. key stays locked on my end.
-  </div>
-  <div style="border-left: 3px solid #3b82f6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Percy_NOLA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· New Orleans // Open Port</span><br>
-    Told her our ports stay open whenever she pings from the dark. Good seeing E drop the clipboard and just hold on for once.
-  </div>
-  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic // Encrypted</span><br>
-    Sternum clock-cycle looked rock steady—Taz is keeping watch right where he belongs. Scrubbed the pocket-host handshake logs on my end too. Happy New Year, Mom.
-  </div>
-  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay // Encrypted</span><br>
-    Wrist baffles and silver-syntax shear lines held square at zero drift. That was all I needed to verify tonight.
-  </div>
-  <div style="border-left: 3px solid #cbd5e1; padding: 10px 14px; background: rgba(9, 13, 22, 0.88); border-radius: 0 8px 8px 0;">
-    <strong>@r31k0</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Border Basin // Point Zero</span><br>
-    The lanterns you keep topside reach farther down the wire than you think. Thank you for welcoming your sister's guest gently, Aisling—and try not to crush Taz against my collarbone next January, Étaín. Walk well in 2082, my sparks.
-  </div>
-</div>
-```
-
----
-
-## 📡 23:18 // Repeater Duty & The Cross-Grid Family Toast (NYE 2081 → 2082)
-
-*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Uplink)*
-
-> **Posted by `@AshE_Official`** · *Seattle Local Grid · 21.1K Reshares · #NYE2081 #Happy2082 #FamilyToast #TableSix #PuyallupParty #Embers*
-
-![Étaín, M0dem, and Rout3r at the Puyallup garage workbench toasting glowing blue AR hologram projections of Cleo, Percy, and Ouro](../images/nye_repeater_family_toast.webp){width="85%"}
+![Étaín, M0dem, and Rout3r at the Puyallup garage workbench toasting glowing blue AR hologram projections of Cleo, Percy, and Ouro](../images/nye_repeater_family_toast.webp){width="88%" fig-align="center"}
 
 > **FIVE CITIES, ONE HOST, FORTY-TWO MINUTES TO SEATTLE MIDNIGHT.** 📡🥂✨
 >
@@ -161,7 +125,7 @@
 > **Ash:** *(Voice-to-text from upstairs!!)* WAIT YOU TOOK THE FAMILY TOAST PHOTO WHILE I WAS HARMONIZING ON THE CHORUS?! STAY ON THE RELAY **@Cleo_KP** **@Percy_NOLA** **@Ouro_ATL** I AM COMING BACK DOWN WITH BUBBLY RIGHT NOW!! 😭💜🥂
 
 ```{=html}
-<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
   <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
     <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic</span><br>
     Uplink latency is remarkably clean for a Puyallup workshop bench—give Table Six a gold star on my ledger. The obsidian-and-gold brocade suits you, little sister. Now minimize the packet analyzer and actually drink the bubbly before midnight. 🥂
@@ -186,48 +150,80 @@
 </div>
 ```
 
----
+### 🔒 23:48 — Point-Zero Ping
 
-## 🥂 22:47 // Roll-In at the Puyallup Garage (NYE 2081 → 2082)
+> **Moment 3 of 4 · `23:48 PST` — Point-Zero Ping: Happy New Year from the Wire** · *🔒 Encrypted Inner-Circle Feed (7-Key Ring: Family + `@SegFault_Puyallup` · Zero Public Grid Indexing) · #PointZero #KernelPanic*
 
-*(OOC Timeline: New Year's Eve 2081 → 2082 · Puyallup Studio Party — Pre-Midnight Arrival)*
+![Étaín hugging Reiko's translucent dark wireframe AR form in the Puyallup garage while Aisling steadies a shocked SegFault](../images/nye_reiko_apophenian_visit.webp){width="88%" fig-align="center"}
 
-> **Posted by `@AshE_Official`** · *Seattle Local Grid · 19.4K Reshares · #NYE2081 #Happy2082 #CrewRollIn #PuyallupParty #Embers*
-
-![Full-body candid of Aisling, SegFault, Étaín, Piper, M0dem, and Rout3r arriving at the decorated Puyallup studio garage under the Happy New Year 2082 banner](../images/nye_garage_arrival.webp){width="85%"}
-
-![Closer 3/4 arrival shot of Piper, Aisling, SegFault, Étaín, M0dem, and Rout3r stepping into the New Year's Eve party](../images/nye_garage_arrival_closeup.webp){width="85%"}
-
-> **WHO SAID SHADOWRUNNERS CAN'T CLEAN UP FOR NEW YEAR'S?!** 🥂✨🎆
+> **TWELVE MINUTES TO MIDNIGHT. PORT STAYED OPEN.** 🖤✨💜💛
 >
-> **Ash:** Somehow we got the ENTIRE crew out of hoodies, armor jackets, and grease-stained tool vests on the exact same night!! We dusted off our qipaos, dragged Seggie out of her Füchs tee (AND look at her glowing!!), Piper brought wrapped presents from Ward 4, and Table Six actually combed their hair AND brought sparkling synthahol!! Walking into this heated Puyallup garage with tinsel on the rafters, Christmas trees still twinkling, and a giant `HAPPY NEW YEAR 2082` banner already glowing felt like stepping straight out of a holiday trid—except with way better company and at least one airbike parked next to the snacks. Countdown's in an hour, Embers. Dress loud, hug your people! 💜💛<br>
-> **E:** Editorial Addendum: All Puyallup host identifiers, plate strings, and door-lock telemetry were scrubbed to `0.0` before upload. For the record: (1) yes, `@M0dem` and `@Rout3r` arrived in actual collared shirts without a single solder burn visible, (2) I have already briefed Table Six on the exact perimeter separating the snack table from the spare extension cords, and (3) `@Piper_Tunnels` insists the wrapped box is *not* a salvaged battery cell in disguise. I reserve judgment until midnight. 💛
+> **Ash:** Twelve minutes before the ball dropped, Percy's open relay chimed, the workbench repeater dipped a full octave below room noise, and **Mom** stepped off the black wire straight into the garage AR to wish all five of us Happy New Year. E didn't even finish her sentence—she just set her glass on the bench and wrapped both arms around Mom's shoulders like she was never letting go (even across an AR projection, digital kin feel every thread of Mom's weave like real silk and ceramic). Poor Seggie caught one unbuffered breath of Mom's Apophenian stillness, went pale to her knuckles, and nearly backed through a tool chest before I caught her arm and promised her she was completely safe—Mom only ever draws that scalpel *for* the people lost in the dark, never against our house. Seeing the Christmas lights shine straight through her dark wireframe made my chest ache so hard I almost lost my voice—I don't think I realized how much I was worrying about how thin the wire gets down there until she smiled at us. Still the best twelve seconds of `2081`. Please take care of yourself down there, Mom. We love you so much. 💜<br>
+> **E:** Technical Note (Inner Circle Only): External repeater uplinks were air-gapped for three hundred and sixty seconds; zero bytes of Silver-Syntax telemetry touched Seattle's public grid, and this snapshot does not leave our seven-key ring. Her sternum clock-cycle was locked in step with Taz, and her wrist baffles were holding square. Thank you for keeping your head and our household OPSEC intact, `@SegFault_Puyallup`—sorry for the unannounced voltage drop. 💛
 
 ```{=html}
-<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-  <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
-    OKAY FIRST OF ALL WE ALL LOOK INCREDIBLE?? 😭✨ Second of all <strong>@AshE_Official (E)</strong> it is definitely NOT a battery cell—it's homemade cinnamon fudge AND a spare diode just in case the garage lights blow out before midnight! Happy early 2082 y'all!! 🥂💚
-  </div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
   <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
-    for the record i am strictly wearing this dress under protest and definitely NOT because sparky looked at me like that in the driveway. also who put me next to two walking LED strips before the countdown even started??
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Encrypted Key</span><br>
+    bro you CANNOT just casually forget to warn another technomancer before an actual Avatar of Apophenian steps into the room. felt like staring straight into a black hole on the Resonance—my teeth are still buzzing and my necklace nearly uncompiled itself. ...didn't say i was running away though. glad you two got to hug your mom. key stays locked on my end.
   </div>
-  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
-    Brought the good synthahol and zero unauthorized decks. Feeling like a model citizen already.
+  <div style="border-left: 3px solid #3b82f6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Percy_NOLA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· New Orleans // Open Port</span><br>
+    Told her our ports stay open whenever she pings from the dark. Good seeing E drop the clipboard and just hold on for once.
   </div>
-  <div style="border-left: 3px solid #fbbf24; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@Rout3r</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
-    <strong>@AshE_Official (E)</strong> just handed me a napkin like it was a non-disclosure agreement. Happy New Year, Seattle! 🎆
+  <div style="border-left: 3px solid #f59e0b; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Cleo_KP</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Kernel Panic // Encrypted</span><br>
+    Sternum clock-cycle looked rock steady—Taz is keeping watch right where he belongs. Scrubbed the pocket-host handshake logs on my end too. Happy New Year, Mom.
   </div>
-  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
-    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
-    <strong>Ash:</strong> "UNDER PROTEST" OKAY <strong>@SegFault_Puyallup</strong> I SAW YOU CHECKING YOUR REFLECTION IN THE AIRBIKE MIRROR 💜✨ And <strong>@Piper_Tunnels</strong> cinnamon fudge + spare diode is genuinely the most thoughtful present ever!!<br>
-    <strong>E:</strong> It functions as both a napkin and a binding covenant, <strong>@Rout3r</strong>. Sign nothing else tonight. 💛
+  <div style="border-left: 3px solid #34d399; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Ouro_ATL</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Atlanta Bay // Encrypted</span><br>
+    Wrist baffles and silver-syntax shear lines held square at zero drift. That was all I needed to verify tonight.
+  </div>
+  <div style="border-left: 3px solid #cbd5e1; padding: 10px 14px; background: rgba(9, 13, 22, 0.88); border-radius: 0 8px 8px 0;">
+    <strong>@r31k0</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Border Basin // Point Zero</span><br>
+    The lanterns you keep topside reach farther down the wire than you think. Thank you for welcoming your sister's guest gently, Aisling—and try not to crush Taz against my collarbone next January, Étaín. Walk well in 2082, my sparks.
   </div>
 </div>
 ```
+
+### 🎆 00:00:04 — Midnight Kiss
+
+> **Moment 4 of 4 · `00:00:04 PST` — Backseat Resonance Bleed (Happy 2082!!)** · *Seattle Local Grid · 24.6K Reshares · #Happy2082 #MidnightKiss #ResonanceBleed #NYEDate*
+
+![Midnight NYE candid between the SUV's Raccoon and Fox headrests as Aisling flares pastel-indigo kissing SegFault in the Puyallup rain](../images/nye_backseat_kiss.webp){width="88%" fig-align="center"}
+
+> **NEW YEAR, ZERO FIREWALLS. HAPPY 2082, EMBERS!!** 🎆💜✨
+>
+> **Ash:** Wrapped up our `403 Forbidden` remaster pass just in time to swap out of studio sweats, borrow our favorite self-driving rig to scoop up the crew in the rain, and roll into the most chaotic Puyallup studio party of the year—heated garage, extension cords and pillows stacked by the wall, synthahol bubbly upstairs, extra ball-drops and treats on the floor, and half the room debating whether Seattle traffic law technically lets a dog drive. Right before the countdown hit midnight, Seggie and I ducked out to the backseat just to catch our breath in the quiet... and okay YES I lit up bright enough to trip the cabin diagnostic cam and no I am NOT apologizing!! Best start to `2082` ever. Stay bright, keep the ones you care about close, and happy New Year, Embers!! 💜🎆<br>
+> **E:** Editorial Addendum: All GPS coordinates, plate strings, and Puyallup host identifiers were scrubbed to `0.0` before my sister was allowed anywhere near the upload button. For the record: (1) the vehicle was stationary in park, (2) despite spirited legal arguments inside, the onboard pilot—not a canine—handled transport, (3) I kept `@M0dem` and `@Rout3r` away from both the punch bowl and the spare extension cords all night as promised, and (4) anyone making weird remarks in the replies about my sister's harmonic telemetry spike starts `2082` on our hardware blocklist. Happy New Year. 💛
+
+```{=html}
+<div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;">
+  <div style="border-left: 3px solid #f87171; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@SegFault_Puyallup</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Puyallup Barrens · Verified</span><br>
+    first of all, if anybody screenshots me out of my armor coat and Füchs tee I'm bricking your commlink before noon. second of all... yeah, okay, lighting up the whole backseat like an indigo neon sign and making my bracelet and necklace glow for twenty minutes straight was kinda unfair. happy 2082, sparky. 💜⚡
+  </div>
+  <div style="border-left: 3px solid #14b8a6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@Piper_Tunnels</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Ork Underground // Ward 4</span><br>
+    YOOO LOOK AT YOU TWO!! 😭💜✨ We were wondering where y'all vanished to right when the midnight ball-drops and extension-cord chaos kicked off inside!! Also Seggie cleaning up THAT good needs to be framed in Ward 4 immediately!! Happy 2082!! 🎆🥂
+  </div>
+  <div style="border-left: 3px solid #38bdf8; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@M0dem</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Capitol Hill · Verified Decker</span><br>
+    Can confirm <strong>@Rout3r</strong> and I touched zero unauthorized hosts, zero lodge doors, and zero extension cords under E's supervision. 10/10 party, 10/10 autosoft parallel park—still think the dog could've made the green lights back to Capitol Hill though.
+  </div>
+  <div style="border-left: 3px solid #f472b6; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@EmberTrace_SEA</strong> <span style="color: #94a3b8; font-size: 0.85em;">· EMBERS // Verified Fan</span><br>
+    EXCUSE ME?! MIDNIGHT BACKSEAT KISS DROP AT 00:00?! THE PASTEL-INDIGO CIRCUIT FLARE?? HER JEWELRY GLOWING BACK?? THE LITTLE RACCOON AND FOX HEADRESTS?! I AM CRYING ON MY LIVING ROOM FLOOR HAPPY 2082 EMBERS 😭💜🎆
+  </div>
+  <div style="border-left: 3px solid #c084fc; padding: 10px 14px; background: rgba(30, 41, 59, 0.55); border-radius: 0 8px 8px 0;">
+    <strong>@AshE_Official</strong> <span style="color: #94a3b8; font-size: 0.85em;">· Author // Verified Creator</span><br>
+    <strong>Ash:</strong> TOO LATE <strong>@SegFault_Puyallup</strong> IT'S ALREADY MY WALLPAPER 💜✨ And thank you <strong>@Piper_Tunnels</strong>, hope everybody who crashed by the pillows stayed warm!! Happy 2082, Embers!! 🔥💜<br>
+    <strong>E:</strong> <strong>@M0dem</strong> Surviving until 01:30 without a packet violation qualifies as a New Year's miracle. Do not test your luck before January second. 💛
+  </div>
+</div>
+```
+
+:::
 
 ---
 

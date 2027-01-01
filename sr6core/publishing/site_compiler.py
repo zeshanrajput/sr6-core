@@ -228,6 +228,8 @@ def _transform_quarto_syntax(md_text: str) -> str:
                     div_cls.append(f"sr6-{gc}")
             if "panel-tabset" in classes:
                 div_cls.append("sr6-tabset")
+            if "mefeed-album" in classes:
+                div_cls.append("sr6-mefeed-album")
             style_val = (style_m.group(1) if style_m.group(1) is not None else style_m.group(2)) if style_m else ""
             style_attr = f' style="{html.escape(style_val, quote=True)}"' if style_val else ""
             stack.append("div")
@@ -416,6 +418,8 @@ def _compile_mefeed_data(ashe_dir: Path, ns: Dict[str, Any]) -> Dict[str, Any]:
             plain_title = re.sub(r"[`*_]", "", raw_title).strip()
             low_blob = f"{plain_title} {body_md}".lower()
             tags: List[str] = []
+            if "sr6-mefeed-album" in transformed:
+                tags.append("Photo Album")
             if "<video" in low_blob or ".mp4" in low_blob:
                 tags.append("Music Video")
             if "<audio" in low_blob or ".m4a" in low_blob or "single" in low_blob or "album cut" in low_blob:

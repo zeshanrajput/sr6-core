@@ -217,6 +217,196 @@ const isAshe = charId === 'AshE';
           box.appendChild(bar);
           panels.forEach(function (p) { box.appendChild(p); });
         });
+
+        // MeFeed interactive `.sr6-mefeed-album` initializer (splits child H3 moments into thumbnail filmstrip + prev/next + inner multi-photo toggle)
+        document.querySelectorAll('.sr6-mefeed-album').forEach(function (album) {
+          if (album.dataset.albumReady === '1') return;
+          album.dataset.albumReady = '1';
+          var headings = Array.from(album.querySelectorAll(':scope > h3'));
+          if (headings.length < 2) return;
+
+          album.setAttribute('tabindex', '0');
+
+          var panels = [];
+          var labels = [];
+          var thumbBtns = [];
+          var strip = document.createElement('div');
+          strip.className = 'sr6-album-strip';
+
+          var topNav = document.createElement('div');
+          topNav.className = 'sr6-album-nav';
+          var prevTop = document.createElement('button');
+          prevTop.type = 'button';
+          prevTop.className = 'sr6-btn sr6-album-nav-btn';
+          prevTop.textContent = '← Prev';
+          var statusTop = document.createElement('div');
+          statusTop.className = 'sr6-album-status';
+          var nextTop = document.createElement('button');
+          nextTop.type = 'button';
+          nextTop.className = 'sr6-btn sr6-album-nav-btn';
+          nextTop.textContent = 'Next →';
+          topNav.appendChild(prevTop);
+          topNav.appendChild(statusTop);
+          topNav.appendChild(nextTop);
+
+          var botNav = document.createElement('div');
+          botNav.className = 'sr6-album-nav-bottom';
+          var prevBot = document.createElement('button');
+          prevBot.type = 'button';
+          prevBot.className = 'sr6-btn sr6-album-nav-btn';
+          var nextBot = document.createElement('button');
+          nextBot.type = 'button';
+          nextBot.className = 'sr6-btn sr6-album-nav-btn';
+          botNav.appendChild(prevBot);
+          botNav.appendChild(nextBot);
+
+          headings.forEach(function (h3, idx) {
+            var label = (h3.textContent || ('Moment ' + (idx + 1))).trim();
+            var isEncrypted = label.indexOf('🔒') !== -1;
+            labels.push(label);
+
+            var panel = document.createElement('div');
+            panel.className = 'sr6-album-panel' + (isEncrypted ? ' is-encrypted' : '');
+            panel.style.display = idx === 0 ? 'block' : 'none';
+            panel.dataset.albumIdx = String(idx);
+
+            var sib = h3.nextSibling;
+            while (sib && !(sib.nodeType === 1 && sib.tagName === 'H3')) {
+              var nextSib = sib.nextSibling;
+              panel.appendChild(sib);
+              sib = nextSib;
+            }
+            h3.remove();
+
+            var figs = Array.from(panel.querySelectorAll(':scope > figure.sr6-figure'));
+            var firstImg = panel.querySelector('img');
+            var thumbSrc = firstImg ? firstImg.getAttribute('src') : '';
+            var thumbAlt = firstImg ? (firstImg.getAttribute('alt') || label) : label;
+
+            if (figs.length > 1) {
+              var subWrap = document.createElement('div');
+              subWrap.className = 'sr6-album-subwrap';
+              var subBar = document.createElement('div');
+              subBar.className = 'sr6-album-subbar';
+              var subBtns = [];
+
+              figs[0].parentNode.insertBefore(subWrap, figs[0]);
+              figs.forEach(function (fig, fi) {
+                fig.style.display = fi === 0 ? 'block' : 'none';
+                subWrap.appendChild(fig);
+
+                var capEl = fig.querySelector('figcaption');
+                var rawCap = capEl ? (capEl.textContent || '').trim() : '';
+                var shortCap = rawCap.indexOf(':') !== -1 ? rawCap.split(':')[0].trim() : ('Photo ' + (fi + 1));
+                var sbBtn = document.createElement('button');
+                sbBtn.type = 'button';
+                sbBtn.className = 'sr6-album-subbtn' + (fi === 0 ? ' active' : '');
+                sbBtn.textContent = '📸 Photo ' + (fi + 1) + '/' + figs.length + ' · ' + shortCap;
+                sbBtn.addEventListener('click', function () {
+                  subBtns.forEach(function (b, bi) { b.classList.toggle('active', bi === fi); });
+                  figs.forEach(function (f, pi) { f.style.display = pi === fi ? 'block' : 'none'; });
+                });
+                subBtns.push(sbBtn);
+                subBar.appendChild(sbBtn);
+              });
+              subWrap.appendChild(subBar);
+            }
+
+            var tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.className = 'sr6-album-thumb' + (idx === 0 ? ' active' : '') + (isEncrypted ? ' is-encrypted' : '');
+            var mediaDiv = document.createElement('div');
+            mediaDiv.className = 'sr6-album-thumb-media';
+            if (thumbSrc) {
+              var ti = document.createElement('img');
+              ti.src = thumbSrc;
+              ti.alt = thumbAlt;
+              ti.loading = 'lazy';
+              mediaDiv.appendChild(ti);
+            }
+            if (isEncrypted) {
+              var eb = document.createElement('span');
+              eb.className = 'sr6-album-thumb-badge encrypted';
+              eb.textContent = '🔒 7-KEY';
+              mediaDiv.appendChild(eb);
+            } else if (figs.length > 1) {
+              var pb = document.createElement('span');
+              pb.className = 'sr6-album-thumb-badge';
+              pb.textContent = figs.length + ' PHOTOS';
+              mediaDiv.appendChild(pb);
+            }
+            var lblDiv = document.createElement('div');
+            lblDiv.className = 'sr6-album-thumb-lbl';
+            lblDiv.textContent = (idx + 1) + ' · ' + label;
+
+            tBtn.appendChild(mediaDiv);
+            tBtn.appendChild(lblDiv);
+            tBtn.addEventListener('click', function () {
+              showMoment(idx, false);
+            });
+
+            thumbBtns.push(tBtn);
+            strip.appendChild(tBtn);
+            panels.push(panel);
+          });
+
+          var currentIdx = 0;
+          function showMoment(idx, scrollToTop) {
+            if (idx < 0 || idx >= panels.length) return;
+            currentIdx = idx;
+            panels.forEach(function (p, pi) { p.style.display = pi === idx ? 'block' : 'none'; });
+            thumbBtns.forEach(function (b, bi) { b.classList.toggle('active', bi === idx); });
+            statusTop.textContent = 'Moment ' + (idx + 1) + ' of ' + panels.length + ' — ' + labels[idx];
+            prevTop.disabled = idx === 0;
+            nextTop.disabled = idx === panels.length - 1;
+
+            if (idx > 0) {
+              prevBot.style.visibility = 'visible';
+              prevBot.textContent = '← Previous: ' + labels[idx - 1];
+            } else {
+              prevBot.style.visibility = 'hidden';
+            }
+            if (idx < panels.length - 1) {
+              nextBot.style.visibility = 'visible';
+              nextBot.textContent = 'Next: ' + labels[idx + 1] + ' →';
+            } else {
+              nextBot.style.visibility = 'hidden';
+            }
+
+            if (scrollToTop) {
+              album.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+
+          prevTop.addEventListener('click', function () { showMoment(currentIdx - 1, false); });
+          nextTop.addEventListener('click', function () { showMoment(currentIdx + 1, false); });
+          prevBot.addEventListener('click', function () { showMoment(currentIdx - 1, true); });
+          nextBot.addEventListener('click', function () { showMoment(currentIdx + 1, true); });
+
+          album.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+              showMoment(currentIdx - 1, false);
+            } else if (e.key === 'ArrowRight') {
+              showMoment(currentIdx + 1, false);
+            }
+          });
+
+          album.innerHTML = '';
+          album.appendChild(strip);
+          album.appendChild(topNav);
+          panels.forEach(function (p) { album.appendChild(p); });
+          album.appendChild(botNav);
+
+          var initialIdx = 0;
+          var h = (window.location.hash || '').toLowerCase();
+          if (h) {
+            if (h.indexOf('2247') !== -1 || h.indexOf('roll-in') !== -1) initialIdx = 0;
+            else if (h.indexOf('2318') !== -1 || h.indexOf('family-toast') !== -1) initialIdx = Math.min(1, panels.length - 1);
+            else if (h.indexOf('2348') !== -1 || h.indexOf('point-zero') !== -1) initialIdx = Math.min(2, panels.length - 1);
+            else if (h.indexOf('000004') !== -1 || h.indexOf('backseat') !== -1 || h.indexOf('midnight-kiss') !== -1) initialIdx = panels.length - 1;
+          }
+          showMoment(initialIdx, false);
+        });
       }
 
       document.addEventListener('astro:page-load', initPageEnhancements);
