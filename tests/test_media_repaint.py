@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -98,6 +99,7 @@ def test_splice_caps_loud_peak_below_098():
     assert float(np.max(np.abs(spliced))) <= 0.98 + 1e-6
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
 def test_clone_mp4_atoms_keeps_canonical_lyrics(tmp_path: Path):
     from mutagen.mp4 import MP4, MP4Cover
 

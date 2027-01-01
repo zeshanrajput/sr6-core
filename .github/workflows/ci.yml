@@ -38,6 +38,11 @@ jobs:
           uv sync
           echo "$GITHUB_WORKSPACE/.venv/bin" >> $GITHUB_PATH
 
+      - name: Install system dependencies (ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Run Test Suite (pytest)
         run: |
           uv run pytest -n auto --dist loadfile
