@@ -388,3 +388,62 @@ def test_three_tier_npc_schema_and_connection_locking():
     assert _GLOBAL_LOG_STATE["Contacts"]["SegFault"]["connection"] == 3
 
 
+def test_init_character_data_driven_baselines(tmp_path):
+    """Verify init_character and get_log_totals rely solely on CHARGEN_BASELINES/state."""
+    # Standalone cyber_monad loads baseline Nuyen, Karma, and Nanite_Volume
+    reset_log_state()
+    init_character("cyber_monad")
+    assert _GLOBAL_LOG_STATE["Nuyen"] == 570
+    assert _GLOBAL_LOG_STATE["Lifetime_Nuyen"] == 570
+    assert _GLOBAL_LOG_STATE["Karma"] == 3
+    assert _GLOBAL_LOG_STATE["Lifetime_Karma"] == 3
+    assert _GLOBAL_LOG_STATE["Nanite_Volume"] == 6
+
+    # Trio evaluation preserves pre-existing non-zero balances for cyber_monad too
+    reset_log_state()
+    _GLOBAL_LOG_STATE["Nuyen"] = 2500
+    _GLOBAL_LOG_STATE["Lifetime_Nuyen"] = 2500
+    _GLOBAL_LOG_STATE["Karma"] = 7
+    _GLOBAL_LOG_STATE["Lifetime_Karma"] = 7
+    init_character("cyber_monad")
+    assert _GLOBAL_LOG_STATE["Nuyen"] == 2500
+    assert _GLOBAL_LOG_STATE["Lifetime_Nuyen"] == 2500
+    assert _GLOBAL_LOG_STATE["Karma"] == 7
+    assert _GLOBAL_LOG_STATE["Lifetime_Karma"] == 7
+    assert _GLOBAL_LOG_STATE["Nanite_Volume"] == 6
+
+    # Pilot-AI venn loads updated 2760¥ baseline and stays isolated from Nanite_Volume
+    reset_log_state()
+    init_character("venn")
+    assert _GLOBAL_LOG_STATE["Nuyen"] == 2760
+    assert _GLOBAL_LOG_STATE["Karma"] == 4
+    assert _GLOBAL_LOG_STATE["Resonance"] == 6
+    assert _GLOBAL_LOG_STATE["Submersion_Grade"] == 2
+    assert _GLOBAL_LOG_STATE["Nanite_Volume"] == 0
+
+    # Unknown character ID defaults cleanly to zeroes
+    reset_log_state()
+    init_character("unknown_proto")
+    assert _GLOBAL_LOG_STATE["Nuyen"] == 0
+    assert _GLOBAL_LOG_STATE["Karma"] == 0
+    assert _GLOBAL_LOG_STATE["Nanite_Volume"] == 0
+
+    # get_log_totals populates Nanite_Volume via init_character(CHARGEN_BASELINES), not fallback
+    monad_log = tmp_path / "character_log.qmd"
+    monad_log.write_text(
+        "```{python}\ninit_character('cyber_monad')\n```\n",
+        encoding="utf-8",
+    )
+    totals = get_log_totals(str(monad_log))
+    assert totals["Nanite_Volume"] == 6
+    assert totals["Nuyen"] == 570
+    assert totals["Karma"] == 3
+
+    no_nv_log = tmp_path / "no_nv_log.qmd"
+    no_nv_log.write_text(
+        "```{python}\nstate['Character'] = 'cyber_monad'\nstate.pop('Nanite_Volume', None)\n```\n",
+        encoding="utf-8",
+    )
+    totals_no_nv = get_log_totals(str(no_nv_log))
+    assert totals_no_nv["Nanite_Volume"] == 0
+
