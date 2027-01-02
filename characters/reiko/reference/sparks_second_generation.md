@@ -20,7 +20,7 @@ In earlier narrative iterations (the deprecated `XX Fork.md`), Reiko attempted t
 ::: {.callout-note}
 The characters below are portrayed current state: as sprites that Reiko registers to function on the Matrix. Each section also outlines a future PC state for the Succession Arc (with the exception of Taz, who narratively never leaves Reiko's side).
 
-For the standardized **100 CP / 50 Karma Lab Master Template**, quality trade-offs, Spark Purist (`6.00`) vs. Codemod (`5.01`) split, and compiled Point Buy builds, see [`characters/lab/sparks_template.md`](../../../characters/lab/sparks_template.md), [`ouro`](../../../characters/lab/ouro/character_build.qmd), and [`AshE`](../../../characters/AshE/core/character_build.qmd).
+For the standardized **100 CP / 50 Karma Lab Master Template**, quality trade-offs, Spark Purist (`6.00`) vs. Codemod (`5.01`) split, and compiled Point Buy builds, see [`characters/lab/sparks_template.md`](../../../characters/lab/sparks_template.md), [`venn`](../../../characters/lab/venn/core/character_build.qmd), and [`AshE`](../../../characters/AshE/core/character_build.qmd).
 
 When created as a PC, all characters will have the following:
 

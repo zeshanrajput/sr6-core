@@ -26,7 +26,7 @@ Venn's visual design tracks the **Double Chiasmus** from coastal salt-marsh biol
 | Swatch & Role | Hex | Usage Notes |
 | :--- | :--- | :--- |
 | `<span class="sr6-swatch" style="background:#2F4F4F;"></span>`{=html} Slate Grey | `#2F4F4F` | Matte-grey `Shiawase Man-at-Arms` polymer-alloy chassis, thermal layers, Atlantic storm skies. |
-| `<span class="sr6-swatch" style="background:#4A3B32;"></span>`{=html} Salted Oilskin Brown | `#4A3B32` | Nathan's weathered coastal oilskin duster coat (carried onto the Act II chassis as an `Armor Jacket`). |
+| `<span class="sr6-swatch" style="background:#4A3B32;"></span>`{=html} Salted Oilskin Brown | `#4A3B32` | Nathan's weathered coastal oilskin duster coat (draped over the Act II `Man-at-Arms` chassis). |
 | `<span class="sr6-swatch" style="background:#8B5A2B;"></span>`{=html} Weathered Bronze | `#8B5A2B` | Marcus's twin brass optical loupes, dockside hardware, warm tungsten workshop lamps. |
 
 #### Matrix & Resonance Palette (Digital Identity & Sprite Signature)

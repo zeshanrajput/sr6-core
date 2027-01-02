@@ -8,7 +8,7 @@ This document establishes Venn's post-chargen **Spark 6.00 Pilot-AI Sourceror Te
 
 * **Spark / Resonance:** `Spark 6.00` (0 codemods) | `Resonance 6` (`10` effective w/ `Resonance Focus R4`)
 * **Living Persona ASDF:** `5 / 5 / 9 / 9` (`Attack/Sleaze Attribution` + `Toolbox` + `Encryption` + `RES 6`)
-* **Banked Chargen Resources:** **`4 Karma`** (funds Session-1 **Nathan: Level 1 Machine Ally Sprite**) | **`¥760`**
+* **Banked Chargen Resources:** **`4 Karma`** (funds Session-1 **Nathan: Level 1 Machine Ally Sprite**) | **`¥2,760`**
 * **Signature Edge:** `Resonance Wires` (`Fade 2`, LOS direct connection) + `Jack Jockey` (strips target Edge & external PAN Firewall)
 * **Endgame `Man-at-Arms` Electronics Plan (Penciled In):** `Enhanced Sensors 2 → 8` (`6` slots) + `Chameleon Coating 4` (`2` slots) + `Passive Stealth` (`1` slot) + `Electrochromic Paint` (`1` slot) = **`10/10` Electronics slots**. *(Optional `Nanomaintenance R1` later via slot shift, pending AshE playtest results).*
 

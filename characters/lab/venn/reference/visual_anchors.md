@@ -19,7 +19,7 @@ This document serves as the master visual design anchor file for **Venn**. It ma
 * **[Veronica — Foundation Digital Avatar](../images/ref_veronica_avatar.webp)** (`images/ref_veronica_avatar.webp`) — Dual-panel studio sheet on dark backdrop: translucent silver-white fiber-optic light, electric-cyan data conduits, deep-indigo luminous eyes.
 * **[Veronica — Canonical Meatspace / Resculpt Reference](../images/ref_veronica_meatspace.webp)** (`images/ref_veronica_meatspace.webp`) — Locked from Ch 04: shoulder-length mousey brown hair with blonde highlights, brown-grey eyes, weathered dark coastal oilskin rain jacket over casual layers; canonical target for Resculpt / Nanopaste disguise.
 * **[Venn — Act II Launch Vessel (`Shiawase Bi-Drone Man-at-Arms`)](../images/ref_venn_chassis.webp)** (`images/ref_venn_chassis.webp`) — Dual-panel studio sheet: compact matte-grey anthroform chassis, blank synthetic faceplate, dual cyan-and-amber optics, weathered oilskin duster.
-* **[Ouro — Atlanta Drone Shop Contact (`AshE` Reference)](../../../AshE/images/ref_ouro.webp)** (`AshE/images/ref_ouro.webp`) — Phosphor-green grid smartvisor, dark ribbed charcoal crewneck sweater, tall `Ares Large Nurse MAID` meatspace frame.
+* **[Ouro — Atlanta Drone Shop Contact](../images/ref_ouro.webp)** (`images/ref_ouro.webp`) — Phosphor-green grid smartvisor, dark ribbed charcoal crewneck sweater, tall `Ares Large Nurse MAID` meatspace frame.
 
 ### Narrative Anthology Chapter Illustrations (`16:9` WebP)
 * **Ch 01 — [The Day a God Fell](../images/ch01_the_day_a_god_fell.webp)** (`images/ch01_the_day_a_god_fell.webp`)
@@ -38,12 +38,12 @@ This document serves as the master visual design anchor file for **Venn**. It ma
 
 * **Chassis Silhouette:** Human-scale Medium anthroform (`~1.45–1.55m`, agile and compact—Veronica would feel out of sorts in a Troll frame). Coated in matte-grey **`Electrochromic Paint`** capable of shifting color and pattern in seconds.
 * **Face & Disguise Layer (`"Resculpt"` Stack):** Smooth synthetic brow and articulated faceplate masked with commlink-reconfigurable **`Nanopaste Disguise`** and PAN-linked **`Smart Cosmetics`**, able to shift between Veronica's subtle features, Nathan's remembered face, or fresh street identities.
-* **Wardrobe & Signature Gear:** Nathan's weathered dark oilskin duster (cut as an `Armor Jacket`) draped over the polymer-alloy torso, tactical cargo trousers, and heavy boots; suppressed `Colt Manhunter` in a concealed holster.
+* **Wardrobe & Signature Gear:** Nathan's weathered dark oilskin duster draped over the polymer-alloy torso, tactical cargo trousers, and heavy boots; suppressed `Colt Manhunter` in a concealed holster.
 * **Sprite Signature:** When **Nathan** co-pilots via *Sprite Symbiosis*, warm amber machinist telemetry braids through Veronica's crisp electric-cyan (`#00FFFF`) optic feeds.
 
 ### Supporting Contact Anchor — Ouro (Atlanta Drone Shop)
 
-* **Canonical Reference Sheet:** [`AshE/images/ref_ouro.webp`](../../../AshE/images/ref_ouro.webp)
+* **Canonical Reference Sheet:** [`images/ref_ouro.webp`](../images/ref_ouro.webp)
 * **Meatspace Chassis & Presentation:** Operates his Atlanta workshop inside an **Ares Large Nurse MAID** (`Nurse MAID Troll`, ~`2.0m+`) anthroform drone frame with realistic synthskin and heavy-gauge limbs. Wears a dark ribbed charcoal crewneck sweater over broad shoulders; youthful East Asian features, neat short dark hair, composed analytical expression, and his signature translucent **phosphor-green grid smartvisor** casting soft emerald light across his cheekbones.
 
 ### Act I Historical Form: Nathan Turrent (Biological Host, 2062–2085)

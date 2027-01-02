@@ -136,7 +136,7 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
     # 2. Compute Spiritual Karma (Submersions, Initiations, Metamagics, Echoes, Resonance/Magic increases, Foci)
     echoes = data.get("echoes") or data.get("meta_echoes") or []
     metamagic = data.get("metamagic") or []
-    submersion_grade = int(data.get("submersion_grade") or identity.get("submersion_grade") or len(echoes))
+    submersion_grade = int(data.get("submersion_grade") or identity.get("submersion_grade") or identity.get("submersion") or len(echoes))
     initiation_grade = int(data.get("initiation_grade") or identity.get("initiation_grade") or len(metamagic))
     complex_forms = data.get("complex_forms") or []
     spells = data.get("spells") or []
@@ -165,18 +165,30 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
 
     spiritual_karma += foci_karma
 
-    # If chargen character baseline accounted for initial values:
-    if char_id == "reiko":
-        # Reiko starts with Grade 2 submersion, has advanced further
-        # Her Shiawase Man-at-Arms is tracked under Vehicles & Drones
-        if body_chassis_nuyen == 0.0 and "drones" in data:
-            # Fallback estimation from drone catalog
-            body_chassis_nuyen = 136750.0
-    elif char_id == "cyber_monad":
-        # Cyber Monad's 4 used synthetic limbs, adapsin, medkit, nanohive were prioritized at chargen (Priority A/B)
-        # Essence dropped from 6.00 to 0.49 (-5.51 Essence)
-        essence_lost = max(0.0, 6.00 - float(data.get("attributes", {}).get("essence", 0.49)))
-        body_chassis_nuyen = max(body_chassis_nuyen, 275000.0)  # Standard ~275k chrome investment
+    # Data-driven baseline fallback when purchases ledger has no chassis/body entries
+    drones = data.get("drones") or []
+    vehicles = data.get("vehicles") or []
+    cyberware = data.get("cyberware") or []
+    augmentations = data.get("augmentations") or []
+    raw_essence = (data.get("attributes") or {}).get("essence")
+    essence = float(raw_essence) if raw_essence is not None else 6.0
+    nanite_volume = int(identity.get("nanite_volume") or 0)
+
+    if body_chassis_nuyen == 0.0:
+        for collection in (drones, vehicles, cyberware, augmentations):
+            if not isinstance(collection, list):
+                continue
+            for item in collection:
+                if not isinstance(item, dict):
+                    continue
+                for key in ("cost", "price", "nuyen"):
+                    val = item.get(key)
+                    if isinstance(val, (int, float)) and val > 0:
+                        body_chassis_nuyen += float(val)
+                        break
+
+    if body_chassis_nuyen == 0.0 and cyberware and essence < 2.0:
+        body_chassis_nuyen = round((6.0 - essence) * 50000.0, 2)
 
     # Percentages
     base_nuyen_denominator = max(lifetime_nuyen, body_chassis_nuyen + identity_masks_nuyen + matrix_gear_nuyen + combat_nuyen + lifestyle_nuyen)
@@ -195,18 +207,60 @@ def calculate_resource_pressure(char_id: str, repo_dir: Optional[str] = None) ->
         spiritual_karma_pct = 0.0
         mundane_karma_pct = 0.0
 
-    # Build qualitative pressure indicators
+    # Build qualitative pressure indicators strictly from dossier fields
+    def _extract_quality_names(qualities_obj: Any) -> List[str]:
+        items: List[Any] = []
+        if isinstance(qualities_obj, dict):
+            for bucket in qualities_obj.values():
+                if isinstance(bucket, list):
+                    items.extend(bucket)
+        elif isinstance(qualities_obj, list):
+            items.extend(qualities_obj)
+        names: List[str] = []
+        for entry in items:
+            if isinstance(entry, dict) and entry.get("name"):
+                names.append(str(entry["name"]).lower())
+            elif isinstance(entry, str):
+                names.append(entry.lower())
+        return names
+
+    def _extract_adept_powers(powers_obj: Any) -> Dict[str, Any]:
+        result: Dict[str, Any] = {}
+        if not isinstance(powers_obj, list):
+            return result
+        for entry in powers_obj:
+            if isinstance(entry, dict) and entry.get("name"):
+                result[str(entry["name"]).lower()] = entry.get("rating", 1)
+            elif isinstance(entry, str):
+                result[entry.lower()] = 1
+        return result
+
+    quality_names = _extract_quality_names(data.get("qualities"))
+    adept_powers = _extract_adept_powers(data.get("adept_powers"))
+    metatype = str(identity.get("metatype") or "").lower()
+
     pressure_indicators = []
     if body_share_pct >= 25.0:
         pressure_indicators.append(f"Somatic Indenture: {body_share_pct}% of capital tied directly to physical frame/cyberware.")
-    if char_id == "reiko":
-        pressure_indicators.append("Homeostatic Metabolism: DIY used chassis modifications (Double Clutch sweat equity) consume scarce downtime actions on soldering, deburring, and firmware.")
-    elif char_id == "cyber_monad":
-        pressure_indicators.append("Homeostatic Maintenance: Low Essence chasm and 4 synthetic limbs demand continuous hydraulic flushing and nanite pacemaking to prevent host rejection.")
-    elif char_id == "venn":
-        pressure_indicators.append("Sensory Reconstruction (GAS R3): Ongoing Shiawase Man-at-Arms upgrades rebuild tactile and sensor fidelity for Nathan's Ally Sprite inside Veronica's helm.")
-    elif char_id == "velvet":
-        pressure_indicators.append("Somatic Recovery: High cosmetic distortion (Cosmetic Control R2) extracts downtime rest, tea rituals, and fascial recovery.")
+    if essence < 2.0 and (cyberware or nanite_volume > 0):
+        nv_suffix = f" (Nanite Volume {nanite_volume})" if nanite_volume > 0 else ""
+        pressure_indicators.append(
+            f"Homeostatic Maintenance: Low Essence ({essence:.2f}) and {len(cyberware)} implanted augmentations{nv_suffix} demand continuous flushing and neural stabilization to prevent host rejection."
+        )
+    if ("pilot" in metatype or "ai" in metatype) and drones:
+        if any("gear acquisition syndrome" in q for q in quality_names):
+            pressure_indicators.append(
+                f"Chassis & Sensory Upgrade Drive (GAS): Active Pilot-AI across {len(drones)} drone frame(s) channels earnings and downtime into ongoing sensor, actuator, and chassis upgrades."
+            )
+        else:
+            pressure_indicators.append(
+                f"Homeostatic Chassis Metabolism: Pilot-AI inhabiting {len(drones)} drone frame(s) consumes scarce downtime actions on DIY chassis maintenance, calibration, and firmware."
+            )
+    if "cosmetic control" in adept_powers:
+        rating = adept_powers["cosmetic control"]
+        pressure_indicators.append(
+            f"Somatic Recovery: Sustained Cosmetic Control (R{rating}) extracts downtime rest, ritual recovery, and physical maintenance."
+        )
     if identity_share_pct >= 15.0:
         pressure_indicators.append(f"Mask Overhead: {identity_share_pct}% of earnings consumed by fake SINs and survival camouflage.")
     if liquid_ratio_pct <= 5.0:

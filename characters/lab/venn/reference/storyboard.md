@@ -1,7 +1,7 @@
 # Venn (Nathan Turrent & Veronica) — Master Narrative Storyboard
 
-**Extends**: [`reference/default_storyboard_spec.md`](../../../reference/default_storyboard_spec.md)  
-**Parent Doctrine**: [`reference/inter_session_narrative_doctrine.md`](../../../reference/inter_session_narrative_doctrine.md)  
+**Extends**: [`reference/default_storyboard_spec.md`](../../../../reference/default_storyboard_spec.md)  
+**Parent Doctrine**: [`reference/inter_session_narrative_doctrine.md`](../../../../reference/inter_session_narrative_doctrine.md)  
 **Character**: Venn (Nathan Turrent & Veronica)  
 **Archetype**: Pilot-AI Sourceror Technomancer (Veronica) & Machine Ally Sprite (Nathan)  
 
@@ -147,8 +147,8 @@ TBD
 
 | Reference Key | Target Document | Type | Scope & Summary |
 | :--- | :--- | :--- | :--- |
-| `[doctrine]` | [inter_session_narrative_doctrine.md](../../../reference/inter_session_narrative_doctrine.md) | Doctrine | Operational vs. Ontological mandate; living campaign guardrails |
-| `[storyboard-spec]` | [default_storyboard_spec.md](../../../reference/default_storyboard_spec.md) | Spec | Base 6-vertical schema, rules, and bibliographic standard |
+| `[doctrine]` | [inter_session_narrative_doctrine.md](../../../../reference/inter_session_narrative_doctrine.md) | Doctrine | Operational vs. Ontological mandate; living campaign guardrails |
+| `[storyboard-spec]` | [default_storyboard_spec.md](../../../../reference/default_storyboard_spec.md) | Spec | Base 6-vertical schema, rules, and bibliographic standard |
 | `[voice-spec]` | [voice_spec.md](voice_spec.md) | Craft Spec | POV, sensory lens, acoustic rules, pronoun discipline |
 | `[continuity]` | [story_continuity.md](story_continuity.md) | Ledger | Machine-synced chapter index, word counts, contact appearances |
 | `[build]` | [character_build.qmd](../core/character_build.qmd) | State | Chargen priorities, Essence 0.1, used skillwires, technomancy |
@@ -163,8 +163,8 @@ TBD
 | `[ch-07]` | [07_the_voluntary_crossing.md](../narrative/07_the_voluntary_crossing.md) | Chapter | Early 2085: Voluntary crossing, Resonance migration, Ouro's shop & claiming Venn |
 
 <!-- Markdown Reference Link Definitions (Single Point of Maintenance) -->
-[doctrine]: ../../../reference/inter_session_narrative_doctrine.md
-[storyboard-spec]: ../../../reference/default_storyboard_spec.md
+[doctrine]: ../../../../reference/inter_session_narrative_doctrine.md
+[storyboard-spec]: ../../../../reference/default_storyboard_spec.md
 [voice-spec]: voice_spec.md
 [continuity]: story_continuity.md
 [build]: ../core/character_build.qmd
