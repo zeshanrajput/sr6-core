@@ -87,20 +87,13 @@ def init_character(char_id: str) -> str:
     _GLOBAL_LOG_STATE["Character"] = cid
 
     baseline = CHARGEN_BASELINES.get(cid, {})
-    if cid == "cyber_monad":
-        _GLOBAL_LOG_STATE["Nuyen"] = baseline.get("Nuyen", 570)
-        _GLOBAL_LOG_STATE["Lifetime_Nuyen"] = baseline.get("Nuyen", 570)
-        _GLOBAL_LOG_STATE["Karma"] = baseline.get("Karma", 3)
-        _GLOBAL_LOG_STATE["Lifetime_Karma"] = baseline.get("Karma", 3)
-        _GLOBAL_LOG_STATE["Nanite_Volume"] = baseline.get("Nanite_Volume", 6)
-    else:
-        if _GLOBAL_LOG_STATE.get("Nuyen", 0) == 0:
-            _GLOBAL_LOG_STATE["Nuyen"] = baseline.get("Nuyen", 0)
-            _GLOBAL_LOG_STATE["Lifetime_Nuyen"] = baseline.get("Nuyen", 0)
+    if _GLOBAL_LOG_STATE.get("Nuyen", 0) == 0:
+        _GLOBAL_LOG_STATE["Nuyen"] = baseline.get("Nuyen", 0)
+        _GLOBAL_LOG_STATE["Lifetime_Nuyen"] = baseline.get("Nuyen", 0)
 
-        if "Karma" not in _GLOBAL_LOG_STATE or _GLOBAL_LOG_STATE.get("Karma", 0) == 0:
-            _GLOBAL_LOG_STATE["Karma"] = baseline.get("Karma", 0)
-            _GLOBAL_LOG_STATE["Lifetime_Karma"] = baseline.get("Karma", 0)
+    if "Karma" not in _GLOBAL_LOG_STATE or _GLOBAL_LOG_STATE.get("Karma", 0) == 0:
+        _GLOBAL_LOG_STATE["Karma"] = baseline.get("Karma", 0)
+        _GLOBAL_LOG_STATE["Lifetime_Karma"] = baseline.get("Karma", 0)
 
     for k, v in baseline.items():
         if k not in ["Nuyen", "Karma", "Lifetime_Nuyen", "Lifetime_Karma"]:
@@ -1714,7 +1707,7 @@ def get_log_totals(log_path: Optional[Any] = None) -> Dict[str, Any]:
         "Submersion_Grade": _GLOBAL_LOG_STATE.get("Submersion_Grade", 0),
         "Initiation_Grade": _GLOBAL_LOG_STATE.get("Initiation_Grade", 0),
         "Resonance": _GLOBAL_LOG_STATE.get("Resonance", 0),
-        "Nanite_Volume": _GLOBAL_LOG_STATE.get("Nanite_Volume", 6 if _GLOBAL_LOG_STATE.get("Character") == "cyber_monad" else 0),
+        "Nanite_Volume": _GLOBAL_LOG_STATE.get("Nanite_Volume", 0),
         "Reputation": rep_dict,
         "Total_Reputation": total_rep,
         "Sprites": _GLOBAL_LOG_STATE.get("Sprites", []),
