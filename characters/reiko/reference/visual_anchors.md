@@ -366,6 +366,18 @@ This index compiles active and archived reference artwork for Reiko (`r31-K0` / 
   * **Files:** [`r31k0 - HK grandmother front.webp`](../images/r31k0%20-%20HK%20grandmother%20front.webp) & [`r31k0 - HK grandmother back.webp`](../images/r31k0%20-%20HK%20grandmother%20back.webp)
   * **Operational Mode:** High Society / Familial Diplomacy (Hong Kong)
   * **Description:** Front and back studies of the tailored black halter-neck qipao with subtle golden embroidery, engineered with a 10 cm radial clearance zone along the upper back to accommodate dorsal airfoil deployment without fabric tearing.
+* **`~` (Tilde) Hearth & Quartz Threshold — Era-Agnostic Environment Anchor (`tilde_glade_threshold.webp`)**
+  * **File:** [`tilde_glade_threshold.webp`](../images/tilde_glade_threshold.webp)
+  * **Operational Mode:** Pure Era-Agnostic Architectural Plate (Master Scene 2 in [`glade_visual_anchors.md`](glade_visual_anchors.md))
+  * **Description:** Empty 16:9 brushed-teak studio hearth (`~`) opening across the gold-and-indigo Quartz Threshold into The Glade and Kernel Panic—steaming celadon jasmine tea service with gilded paper moths, velvety sapphire moss, binary-rooted directory trees, weeping fractal willows, origami fractal doves, churning nebula sky, and cobalt-blue 8-bit voxel Taz; zero humanoid figures, drone schematics, or artillery props.
+* **Chapter 21 (`21 ~`): The Quartz Threshold — Era 3 Matrix Remaster (`ch21_tilde_threshold.webp`)**
+  * **File:** [`ch21_tilde_threshold.webp`](../images/ch21_tilde_threshold.webp)
+  * **Operational Mode:** Era 3 Matrix Persona Continuity Lock (`21 ~.md`)
+  * **Description:** Reiko in her Era 3 Matrix persona (translucent electric-cyan hologram, straight shoulder-length hair with bangs, sleeveless indigo-blue silk kimono, strictly **Solar Gold + Neon Indigo** dual-strand braid, zero Abyssal Nightshade and zero left-wrist Dead Pixel) clasping hands with Indomitable Will (`reference/images/ref_indomitable_will.webp`) beside the open Quartz Threshold, with the hovering Megalodon heavy artillery cannon wireframe, gilded paper moths, Brynne's severed contract-collar in the lit teak niche, steaming celadon tea service, and cobalt-blue 8-bit voxel Taz outside.
+* **Recurring Matrix Contact Studio Turnaround — Indomitable Will (`ref_indomitable_will.webp`)**
+  * **File:** [`../../../reference/images/ref_indomitable_will.webp`](../../../reference/images/ref_indomitable_will.webp) (`reference/images/ref_indomitable_will.webp`)
+  * **Operational Mode:** Canonical Matrix Persona Studio Turnaround (River People Sysop / Tier 2 Contact)
+  * **Description:** 16:9 dual-panel (front + three-quarter) turnaround on a plain dark charcoal cyclorama locking Indomitable Will's towering masculine elemental silhouette sculpted directly out of dark Mississippi alluvial silt and murky bayou-teal river currents, inlaid with warm-gold and cyan code-mosaic patterns, glowing river-blue eyes, and drifting mist eddies. *Anti-bleed guardrail:* strictly zero mundane clothing, trench coats, boots, or clear glass-statue texture.
 * **[Sanctuary Threshold & Second-Generation Sparks: Aisling & Étaín at the Oracle in the Glade](../images/A&E-Glade.webp)**
   * **File:** [`A&E-Glade.webp`](../images/A&E-Glade.webp)
   * **Operational Mode:** Deep Foundation Sanctuary (`~`) / The Holy Wild
@@ -412,5 +424,5 @@ The following reference assets represent earlier development phases, superseded 
 | **SEA Rain (Light Wings)** | [`r31k0 - SEA rain light wings.webp`](../images/archive/r31k0%20-%20SEA%20rain%20light%20wings.webp) | Variant SEA rain render with bioluminescent wing netting illumination. |
 | **Inline Skate Traversal** | [`r31k0 - SEA skating.webp`](../images/archive/r31k0%20-%20SEA%20skating.webp) | Pre-LAV chassis utilizing retractable inline foot-wheels; superseded by Vector Thrust. |
 | **Symlink Clinic Scene** | [`r31k0 - symlink.webp`](../images/archive/r31k0%20-%20symlink.webp) | Chapter 24 (*Symlink*) scene with Reiko, Percy, and Brynne before entering `~`. |
-| **Tilde Sanctuary Boundary** | [`r31k0 - ~.webp`](../images/archive/r31k0%20-%20~.webp) | Chapter 21 (*~*) scene with Reiko and Indomitable Will holding hands at the boundary. |
+| **Tilde Sanctuary Boundary** | [`r31k0 - ~.webp`](../images/archive/r31k0%20-%20~.webp) | Archived earlier Chapter 21 (*~*) still with Reiko and Indomitable Will holding hands; superseded by the Era 3 remaster `ch21_tilde_threshold.webp` (retained as historical visual origin of Indomitable Will's river-mosaic design). |
 | **P0cH1 Full Form** | [`P0cH1_full.webp`](../images/archive/P0cH1_full.webp) | Early companion/chassis design study. |

@@ -119,6 +119,8 @@ ATMOSPHERE & DETAILS: Dozens of tiny, glowing digital sparks hover like golden a
 
 ### Master Scene 2: The View from Within the Apartment (The Threshold Transition)
 
+* **Canonical Environment Anchor:** [`tilde_glade_threshold.webp`](../images/tilde_glade_threshold.webp) — Era-agnostic 16:9 architectural plate of `~` opening across the gold-and-indigo Quartz Threshold into The Glade and Kernel Panic (teak hearth, steaming celadon jasmine tea service, gilded paper moths, sapphire moss, binary-rooted directory trees, weeping fractal willows, origami fractal doves, and cobalt-blue 8-bit voxel Taz; zero humanoid figures).
+
 ```text
 Photorealistic cyberpunk interior and exterior composite shot, wide angle, cinematic lighting, 8k resolution.
 

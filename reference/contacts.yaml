@@ -607,6 +607,12 @@ hliang_win:
   tier: non_canon
   types: Government
 indomitable_will:
+  appearance: Tall, broad-shouldered masculine Emergent Intelligence Matrix persona
+    sculpted directly out of swirling dark Mississippi delta alluvial silt and murky
+    bayou-teal river currents, inlaid with glowing warm-gold and cyan geometric river-code
+    mosaic patterns; calm weathered features, swept-back dark river-current hair, glowing
+    river-blue/cyan eyes, and wispy mist eddies; strictly no mundane clothing or trench
+    coat.
   archetype: River People Sysop
   canonical: true
   connection: 3
@@ -623,6 +629,7 @@ indomitable_will:
   tier: srmg_canon
   types: Corporate, Matrix
   uses: Banking, HVAC systems, Matrix
+  visual_anchor: reference/images/ref_indomitable_will.webp
 j_p_chakraborty:
   archetype: Aurelian Design Model
   canonical: true
